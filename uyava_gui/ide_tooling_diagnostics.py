@@ -9,6 +9,8 @@ import json
 import subprocess
 from pathlib import Path
 
+from ._legacy_provider import legacy_process_environment
+
 
 @dataclass(frozen=True)
 class Problem:
@@ -38,7 +40,7 @@ def read_diagnostics(project_root: Path, compiler_python: Path, *,
     try:
         completed = subprocess.run(
             [str(executable), "-m", "compiler", "tooling", "diagnostics", str(root)],
-            cwd=root, capture_output=True, text=True, timeout=timeout, check=False,
+            cwd=root, env=legacy_process_environment(executable), capture_output=True, text=True, timeout=timeout, check=False,
         )
         if completed.returncode:
             return DiagnosticSnapshot((), "Compiler tooling returned an error")

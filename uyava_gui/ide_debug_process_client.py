@@ -6,6 +6,8 @@ cannot inject commands or arbitrary paths into the subprocess.
 from __future__ import annotations
 
 from pathlib import Path
+
+from ._legacy_provider import legacy_process_environment
 from threading import RLock
 from uuid import uuid4
 
@@ -27,7 +29,7 @@ class DebugProcessClient:
         self.root = Path(root).resolve()
         # Keep the venv path: resolve() can follow its executable symlink
         # outside the Zunyite checkout, losing the compiler package root.
-        self.python = Path(python).absolute()
+        self.python = Path(python).expanduser().absolute()
         self._lock = RLock()
         self._worker = None
         self._session = None
@@ -136,14 +138,7 @@ class _Worker:
         if not self.python.is_file():
             raise DebugClientError("Zunyite compiler interpreter unavailable")
         import tempfile
-        env = os.environ.copy()
-        # A project is not the compiler checkout: the native IDE runs from
-        # the project directory, while the compiler lives beside its venv.
-        for parent in self.python.absolute().parents:
-            if (parent / "compiler" / "debug_worker.py").is_file():
-                env["PYTHONPATH"] = os.pathsep.join(
-                    filter(None, (str(parent), env.get("PYTHONPATH", ""))))
-                break
+        env = legacy_process_environment(self.python)
         self._stderr_file = tempfile.TemporaryFile(mode="w+b")
         self.process = subprocess.Popen(
             [str(self.python), "-u", "-m", "compiler.debug_worker"],

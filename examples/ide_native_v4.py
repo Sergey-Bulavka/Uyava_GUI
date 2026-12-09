@@ -358,16 +358,18 @@ def main() -> None:
     parser.add_argument("--nav-line", type=int, default=1)
     parser.add_argument("--nav-column", type=int, default=1)
     args = parser.parse_args()
+    from uyava_gui._legacy_provider import select_legacy_python
+    candidate_root = PREVIEW_PATH.resolve().parents[2]
+    compiler_python = select_legacy_python(candidate_root, args.compiler_python)
     document = PREVIEW_PATH.read_text(encoding="utf-8")
     document = document.replace("<body>", '<body class="workspace-mode">', 1)
     project_path = args.project
     if project_path is None:
-        candidate_root = PREVIEW_PATH.resolve().parents[2]
-        candidate = next((p for p in (candidate_root / "Zunyite", candidate_root / "PYNIX") if p.is_dir()), candidate_root / "Zunyite")
-        if candidate.is_dir():
+        candidate = candidate_root / "Uyava-Legacy"
+        if (candidate / "uyava.toml").is_file():
             project_path = candidate
         else:
-            raise SystemExit("No project selected. Run with --project /path/to/Zunyite")
+            raise SystemExit("No project selected. Run with --project /path/to/project")
     if project_path is not None:
         from uyava_gui.ide_workspace_session import WorkspaceSession
         from uyava_gui.ide_workspace_preview import attach_workspace, attach_git_snapshot
@@ -378,14 +380,12 @@ def main() -> None:
         if args.diagnostics:
             from uyava_gui.ide_tooling_diagnostics import read_diagnostics
             from uyava_gui.ide_workspace_preview import attach_diagnostics
-            compiler_python = args.compiler_python or (session.root / ".venv" / "bin" / "python")
             document = attach_diagnostics(document, read_diagnostics(session.root, compiler_python))
         if args.nav_command:
             if not args.nav_source:
                 parser.error("--nav-command requires --nav-source")
             from uyava_gui.ide_tooling_navigation import query_navigation
             from uyava_gui.ide_workspace_preview import attach_navigation
-            compiler_python = args.compiler_python or (session.root / ".venv" / "bin" / "python")
             result = query_navigation(session.root, compiler_python, args.nav_command,
                                       args.nav_source, args.nav_line, args.nav_column)
             document = attach_navigation(document, result, args.nav_command)
@@ -394,7 +394,7 @@ def main() -> None:
     if args.ide_core:
         from uyava_gui.ide_core_persistent import PersistentCoreReader
         from html import escape
-        compiler_for_core = args.compiler_python or (session.root / ".venv" / "bin" / "python")
+        compiler_for_core = compiler_python
         try:
             core_reader = PersistentCoreReader(args.ide_core, session.root, compiler_for_core)
             core_snapshot = core_reader.start()
@@ -405,7 +405,6 @@ def main() -> None:
         indicator = '<div class="uyava-core-bridge-indicator" role="status" style="position:fixed;right:16px;bottom:30px;z-index:9000;background:#1c2939;color:#e5effc;border:1px solid #496782;padding:5px 10px;border-radius:6px;font:12px system-ui">' + escape(core_status) + '</div>'
         document = document.replace("</body>", indicator + "</body>", 1)
     from uyava_gui.ide_tooling_navigation import query_navigation
-    compiler_python = args.compiler_python or (session.root / ".venv" / "bin" / "python")
     available_sources = set(session.list_files(limit=5000))
     class SemanticRenameHandler(NSObject):
         def userContentController_didReceiveScriptMessage_(self, controller, message):
@@ -978,9 +977,7 @@ def main() -> None:
     )
     native_shells = LocalTerminalSessions(session.root)
     atexit.register(native_shells.shutdown)
-    command_python = args.compiler_python or session.root / ".venv" / "bin" / "python"
-    if not command_python.is_file():
-        command_python = Path(sys.executable)
+    command_python = compiler_python
     pynix_commands = PynixCommandConsole(session.root, command_python)
 
     def publish_terminal_event(payload):

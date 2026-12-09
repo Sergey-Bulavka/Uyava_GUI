@@ -5,6 +5,8 @@ Queries are explicit user actions, never implicit compilation on each click.
 from __future__ import annotations
 import json
 from pathlib import Path
+
+from ._legacy_provider import legacy_process_environment
 import subprocess
 
 KINDS = {"definition": "definition", "references": "references", "type-at": "typeAt"}
@@ -27,7 +29,7 @@ def query_navigation(root: Path, python: Path, command: str, source: str,
         result = subprocess.run(
             [str(python), "-m", "compiler", "tooling", command, str(root),
              str(requested), str(line), str(column)],
-            cwd=root, capture_output=True, text=True, timeout=timeout, check=False,
+            cwd=root, env=legacy_process_environment(python), capture_output=True, text=True, timeout=timeout, check=False,
         )
         if result.returncode:
             detail = (result.stderr or result.stdout or "").strip()

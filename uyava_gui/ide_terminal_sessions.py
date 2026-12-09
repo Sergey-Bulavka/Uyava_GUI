@@ -10,6 +10,8 @@ from __future__ import annotations
 import codecs
 import os
 from pathlib import Path
+
+from ._legacy_provider import legacy_process_environment
 import select
 import shlex
 import signal
@@ -139,7 +141,7 @@ class PynixCommandConsole:
 
     def __init__(self, root: Path, python: Path):
         self.root = Path(root).resolve()
-        self.python = Path(python)
+        self.python = Path(python).expanduser().absolute()
         self._lock = threading.Lock()
 
     def execute(self, command: str) -> str:
@@ -175,7 +177,7 @@ class PynixCommandConsole:
                 [str(self.python), "-m", "compiler", "run",
                  str(path.relative_to(self.root)), "--single-file"],
                 cwd=self.root, capture_output=True, text=True, errors="replace",
-                timeout=25, env={**os.environ, "PYTHONPATH": str(self.root)},
+                timeout=25, env=legacy_process_environment(self.python),
                 check=False,
             )
             output = result.stdout + result.stderr

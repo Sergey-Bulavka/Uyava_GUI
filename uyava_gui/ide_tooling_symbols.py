@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+
+from ._legacy_provider import legacy_process_environment
 import subprocess
 
 
@@ -15,7 +17,7 @@ def read_symbols(project_root: Path, compiler_python: Path, *,
     try:
         completed = subprocess.run(
             [str(interpreter), "-m", "compiler", "tooling", "symbols", str(root)],
-            cwd=root, capture_output=True, text=True, check=False, timeout=timeout,
+            cwd=root, env=legacy_process_environment(interpreter), capture_output=True, text=True, check=False, timeout=timeout,
         )
         if completed.returncode:
             return {"error": "Compiler symbol lookup failed", "symbols": []}

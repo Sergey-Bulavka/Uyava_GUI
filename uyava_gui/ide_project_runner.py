@@ -5,6 +5,8 @@ workspace; output is captured and bounded, with explicit stop and cleanup.
 """
 from __future__ import annotations
 from pathlib import Path
+
+from ._legacy_provider import legacy_process_environment
 import subprocess
 import threading
 from collections.abc import Callable
@@ -25,11 +27,13 @@ class ProjectRunner:
         with self._lock:
             if self.process is not None and self.process.poll() is None:
                 raise RunError("A Zunyite process is already running")
+            env = None
             if source is None:
                 if not (self.root / "uyava.toml").is_file():
                     raise RunError("A uyava.toml project manifest is required")
                 if not self.python.is_file():
                     raise RunError("Zunyite compiler interpreter is unavailable")
+                env = legacy_process_environment(self.python)
                 command = [str(self.python), "-u", "-m", "compiler", mode, str(self.root)]
             else:
                 if not isinstance(source, str) or not source or "\\x00" in source:
@@ -44,6 +48,7 @@ class ProjectRunner:
                 if resolved.suffix == ".uy":
                     if not self.python.is_file():
                         raise RunError("Zunyite compiler interpreter is unavailable")
+                    env = legacy_process_environment(self.python)
                     command = [str(self.python), "-u", "-m", "compiler", "run",
                                str(resolved), "--single-file"]
                 else:
@@ -55,7 +60,7 @@ class ProjectRunner:
                     command = [str(interpreter), "-u", str(resolved)]
             self.process = subprocess.Popen(
                 command,
-                cwd=self.root, stdin=subprocess.DEVNULL,
+                cwd=self.root, env=env, stdin=subprocess.DEVNULL,
                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                 text=True, encoding="utf-8", errors="replace",
                 bufsize=1, start_new_session=True,

@@ -463,11 +463,13 @@ def test_debug_worker_discovers_compiler_outside_user_project(tmp_path):
     import sys
     from uyava_gui.ide_debug_process_client import _Worker
 
-    compiler_root = tmp_path / "PYNIX"
+    compiler_root = tmp_path / "custom-legacy"
     project = tmp_path / "user-project"
     project.mkdir()
     module = compiler_root / "compiler"
     module.mkdir(parents=True)
+    (module / "__main__.py").touch()
+    (compiler_root / "pyproject.toml").write_text('[project]\nname = "uyava-legacy"\n')
     (module / "__init__.py").write_text("", encoding="utf-8")
     (module / "debug_worker.py").write_text(
         "import sys, json\n"

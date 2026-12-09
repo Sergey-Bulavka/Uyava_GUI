@@ -28,3 +28,19 @@ def legacy_process_environment(python: Path) -> dict[str, str]:
             env["PYTHONPATH"] = str(parent)
             break
     return env
+
+
+def select_legacy_python(workspace: Path, explicit: Path | None = None) -> Path:
+    """Explicit CLI selection, then explicit environment, then canonical sibling.
+
+    Return the selected path even if unavailable so language actions report
+    their existing missing-provider errors. Never substitute project or GUI Python.
+    """
+    if explicit is not None:
+        return Path(explicit).expanduser().absolute()
+    configured = os.environ.get("UYAVA_LEGACY_PYTHON")
+    if configured:
+        return Path(configured).expanduser().absolute()
+    bindir = "Scripts" if os.name == "nt" else "bin"
+    executable = "python.exe" if os.name == "nt" else "python"
+    return Path(workspace).absolute() / "Uyava-Legacy" / ".venv" / bindir / executable

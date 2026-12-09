@@ -144,3 +144,20 @@ preserve the venv executable path. This is a narrow environment correction,
 not provider authentication or a new public API. Other launcher/default
 discovery and execution adapters remain separate follow-up work.
 Local tests and live Core integration for this commit remain OPEN.
+
+## Selected provider execution and V4 defaults (HIST-4D.4E.3.2A)
+
+Owner macOS ARM64 evidence at GUI `71bb4cfd4cd888b69ea923c3ccfa693da932d8ef`:
+984 tests passed; real three-checkout isolated Core buffer/restart/discard,
+Run Current File and debugger bridge passed. HIST-4D.4E.3.1 local acceptance
+is closed; manual native UI and other platforms remain separate.
+
+The V4 language provider is now selected once: explicit --compiler-python,
+then UYAVA_LEGACY_PYTHON, then the canonical Uyava-Legacy sibling venv.
+No fallback to the opened project's Python or GUI Python for language actions.
+Run, Check, tooling, console, debugger and Core use the selected environment;
+ordinary .py execution and system terminals retain their separate semantics.
+An absent provider remains unavailable. Checkout detection is metadata-based,
+not authentication or isolation against hostile project code. The shell
+launcher, integration scripts and IDE Core test configuration remain follow-up
+work (HIST-4D.4E.3.2B). Local acceptance of this commit is OPEN.
