@@ -376,7 +376,7 @@ def test_core_recovery_bridge_keeps_live_editor_text():
     assert '"uyavaCoreRecover"' in native
     assert "core_reader.restart_with_buffers(buffers)" in native
     assert "window.uyavaCoreRecoveryResult=reply=>" in preview
-    assert "event.target?.closest?.('.pynix-core-bridge-indicator')" in preview
+    assert "event.target?.closest?.('.uyava-core-bridge-indicator')" in preview
     assert "buffers.push({source,content:file.text,revision});" in preview
     assert "self._lines = queue.Queue()" in adapter
 

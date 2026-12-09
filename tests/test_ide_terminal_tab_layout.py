@@ -17,12 +17,12 @@ def css_rule(selector):
 
 
 def test_tab_strips_and_actions_retain_pycharm_spacing():
-    strip = css_rule(".workspace-mode .pynix-terminal-session-tabs")
+    strip = css_rule(".workspace-mode .uyava-terminal-session-tabs")
     assert "display:flex!important" in strip
     assert "gap:4px!important" in strip
     assert "overflow:hidden!important" in strip
     assert "flex:0 1 auto!important" in strip
-    spacer = css_rule(".workspace-mode .pynix-terminal-dock-gap")
+    spacer = css_rule(".workspace-mode .uyava-terminal-dock-gap")
     assert "flex:1 1 auto!important" in spacer
     assert "margin-left:auto!important" in spacer
     assert "header.append(title,sessions,newSession,chevron,gap,overflow,tools,hide)" in TERMINAL_DOCK_JS
@@ -56,7 +56,7 @@ def test_overflow_control_is_real_button_with_independent_menu():
     assert "overflow.classList.toggle('has-hidden-tabs',hasHidden);" in TERMINAL_DOCK_JS
     assert "overflow.style.setProperty('visibility',hasHidden?'visible':'hidden','important');" in TERMINAL_DOCK_JS
     assert "overflow.style.setProperty('pointer-events',hasHidden?'auto':'none','important');" in TERMINAL_DOCK_JS
-    assert ".pynix-tab-overflow-control.has-hidden-tabs{" in TERMINAL_DOCK_JS
+    assert ".uyava-tab-overflow-control.has-hidden-tabs{" in TERMINAL_DOCK_JS
     assert "visibility:visible!important" in TERMINAL_DOCK_JS
     assert "overflow.open=false" not in TERMINAL_DOCK_JS
 
@@ -65,14 +65,14 @@ def test_overflow_reserves_permanent_27px_slot_next_to_options():
     assert "header.append(title,sessions,newSession,chevron,gap,overflow,tools,hide)" in TERMINAL_DOCK_JS
     assert "flex:0 0 27px!important" in TERMINAL_DOCK_JS
     assert "display:flex!important;align-items:center!important;justify-content:center!important" in TERMINAL_DOCK_JS
-    assert ".pynix-tab-overflow-popup[hidden]{display:none!important}" in TERMINAL_DOCK_JS
-    assert ".pynix-tab-overflow-popup:not([hidden]){display:block!important}" in TERMINAL_DOCK_JS
+    assert ".uyava-tab-overflow-popup[hidden]{display:none!important}" in TERMINAL_DOCK_JS
+    assert ".uyava-tab-overflow-popup:not([hidden]){display:block!important}" in TERMINAL_DOCK_JS
     assert "overflowPopup.setAttribute('role','menu');" in TERMINAL_DOCK_JS
 
 
 def test_active_tab_remains_visible_and_hidden_tab_is_selectable():
     assert "include(activeIndex);" in TERMINAL_DOCK_JS
-    assert "uyavaId=id;paintSessions();paintPynix();" in TERMINAL_DOCK_JS
+    assert "uyavaId=id;paintSessions();paintUyava();" in TERMINAL_DOCK_JS
     assert "activeId=id;paintSessions();paintShell();" in TERMINAL_DOCK_JS
     assert "requestAnimationFrame(updateOverflow)" in TERMINAL_DOCK_JS
     assert "tabLayout:()=>({...tabOverflowDebug})" in TERMINAL_DOCK_JS
@@ -128,12 +128,12 @@ def test_both_chevrons_are_matching_centered_svg_icons():
     assert TERMINAL_DOCK_JS.count(icon) == 2
     assert "overflowToggle.innerHTML='<svg viewBox=" in TERMINAL_DOCK_JS
     assert "summary.innerHTML='<svg viewBox=" in TERMINAL_DOCK_JS
-    assert ".workspace-mode .pynix-tab-overflow-trigger svg," in TERMINAL_DOCK_JS
-    assert ".workspace-mode .pynix-terminal-shell-chevron svg{" in TERMINAL_DOCK_JS
+    assert ".workspace-mode .uyava-tab-overflow-trigger svg," in TERMINAL_DOCK_JS
+    assert ".workspace-mode .uyava-terminal-shell-chevron svg{" in TERMINAL_DOCK_JS
     assert "align-items:center!important;justify-content:center!important" in TERMINAL_DOCK_JS
     assert "overflowToggle.textContent='⌄';" not in TERMINAL_DOCK_JS
-    assert ".pynix-tab-overflow-control.has-hidden-tabs{" in TERMINAL_DOCK_JS
-    assert ".pynix-terminal-dock-bar:has(.pynix-terminal-session-tab[hidden])" in TERMINAL_DOCK_JS
+    assert ".uyava-tab-overflow-control.has-hidden-tabs{" in TERMINAL_DOCK_JS
+    assert ".uyava-terminal-dock-bar:has(.uyava-terminal-session-tab[hidden])" in TERMINAL_DOCK_JS
     assert "header.classList.toggle('has-overflow-tabs',hasHidden)" in TERMINAL_DOCK_JS
     assert "overflow.style.setProperty('display','flex','important')" in TERMINAL_DOCK_JS
     assert "overflow.style.setProperty('visibility',hasHidden?'visible':'hidden','important')" in TERMINAL_DOCK_JS
@@ -160,10 +160,10 @@ def test_native_final_layout_pass_reconciles_menu_and_arrow():
 
 def test_terminal_tabs_and_editor_use_13px_font():
     assert "font:500 13px/1 -apple-system,system-ui,sans-serif!important" in CHROME_STYLE
-    assert ".workspace-mode .editor-tabs .pynix-editor-tab-label{" in CHROME_STYLE
-    assert ".workspace-mode .pynix-edit-layer .pynix-source-input," in CHROME_STYLE
-    assert ".workspace-mode .pynix-edit-layer .pynix-edit-highlight," in CHROME_STYLE
-    assert ".workspace-mode .pynix-edit-layer .pynix-edit-gutter{" in CHROME_STYLE
-    assert ".workspace-mode .pynix-editor-code .pynix-code-line," in CHROME_STYLE
-    assert ".workspace-mode .pynix-editor-gutter .pynix-gutter-line{" in CHROME_STYLE
+    assert ".workspace-mode .editor-tabs .uyava-editor-tab-label{" in CHROME_STYLE
+    assert ".workspace-mode .uyava-edit-layer .uyava-source-input," in CHROME_STYLE
+    assert ".workspace-mode .uyava-edit-layer .uyava-edit-highlight," in CHROME_STYLE
+    assert ".workspace-mode .uyava-edit-layer .uyava-edit-gutter{" in CHROME_STYLE
+    assert ".workspace-mode .uyava-editor-code .uyava-code-line," in CHROME_STYLE
+    assert ".workspace-mode .uyava-editor-gutter .uyava-gutter-line{" in CHROME_STYLE
     assert CHROME_STYLE.count("font-size:13px!important") >= 3

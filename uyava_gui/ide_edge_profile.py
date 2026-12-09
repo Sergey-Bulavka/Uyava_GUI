@@ -29,8 +29,8 @@ TOOL_WINDOW_PROFILE = (
     ("Bookmarks", "toolwindows/bookmarks", "left-top", "unavailable"),
     # Screenshot-matched lower-left Zunyite tool stripe.
     ("Run", "toolwindows/run", "left-bottom", "existing"),
-    ("Zunyite Terminal", "pynix/pynix-terminal", "left-bottom", "existing"),
-    ("Zunyite Packages", "pynix/pynix-packages", "left-bottom", "existing"),
+    ("Zunyite Terminal", "pynix/uyava-terminal", "left-bottom", "existing"),
+    ("Zunyite Packages", "pynix/uyava-packages", "left-bottom", "existing"),
     ("Services", "toolwindows/services", "left-bottom", "existing"),
     ("Terminal", "terminal/terminal", "left-bottom", "existing"),
     ("Problems", "toolwindows/problems", "left-bottom", "existing"),
@@ -59,8 +59,8 @@ BOTTOM_LEFT_ICONS = (
     "Terminal", "Problems", "Git",
 )
 RIGHT_TOP_ICONS = ("Notifications", "AI Chat")
-PYNIX_BRANDED_TOOLS = frozenset({"Zunyite Terminal", "Zunyite Packages"})
-PYNIX_BRAND_ICON_FILES = {
+UYAVA_BRANDED_TOOLS = frozenset({"Zunyite Terminal", "Zunyite Packages"})
+UYAVA_BRAND_ICON_FILES = {
     "Zunyite Terminal": "pynix-terminal.svg",
     "Zunyite Packages": "pynix-packages.svg",
 }
@@ -93,7 +93,7 @@ EXISTING_ACTIONS = {
     "Debug": "dock:DEBUG CONSOLE", "Problems": "dock:PROBLEMS",
 }
 
-EDGE_PROFILE_STYLE = """<style id="pynix-edge-profile-style">
+EDGE_PROFILE_STYLE = """<style id="uyava-edge-profile-style">
 /* Single owner for every visible side icon: this JetBrains catalog.
    Hidden legacy controls preserve commands and keyboard shortcuts. */
 .workspace-mode .ide>.rail,.workspace-mode .right-tools{
@@ -107,73 +107,73 @@ EDGE_PROFILE_STYLE = """<style id="pynix-edge-profile-style">
    their Lucide artwork nor their CSS can paint over the new strip. */
 .workspace-mode .ide>.rail>.rail-item{display:none!important}
 .workspace-mode .right-tools>button{display:none!important}
-.workspace-mode .ide>.rail>.pynix-extra-tools[data-edge="left-top"]{order:1!important}
-.workspace-mode .ide>.rail>.pynix-extra-tools[data-edge="left-bottom"]{
+.workspace-mode .ide>.rail>.uyava-extra-tools[data-edge="left-top"]{order:1!important}
+.workspace-mode .ide>.rail>.uyava-extra-tools[data-edge="left-bottom"]{
  order:2!important;margin-top:auto!important
 }
-.workspace-mode .right-tools>.pynix-extra-tools[data-edge="right-top"]{order:0!important}
-.workspace-mode .right-tools>.pynix-extra-tools[data-edge="right-bottom"]{
+.workspace-mode .right-tools>.uyava-extra-tools[data-edge="right-top"]{order:0!important}
+.workspace-mode .right-tools>.uyava-extra-tools[data-edge="right-bottom"]{
  order:1!important;margin-top:auto!important
 }
-.workspace-mode .pynix-extra-tools{
+.workspace-mode .uyava-extra-tools{
  display:flex;flex-direction:column;align-items:center;gap:1px;
  flex:0 0 auto;width:100%;box-sizing:border-box
 }
-.workspace-mode .pynix-extra-tool{
+.workspace-mode .uyava-extra-tool{
  display:flex;align-items:center;justify-content:center;
  width:35px;height:37px;min-width:35px;min-height:37px;
  padding:7px;border:0;border-radius:6px;
  color:#afb2bb;background:transparent
 }
-.workspace-mode .pynix-extra-tool:not([aria-disabled="true"]){cursor:pointer}
-.workspace-mode .pynix-extra-tool:not([aria-disabled="true"]):hover{background:#3a3d45}
-.workspace-mode .pynix-extra-tool[aria-pressed="true"]{
+.workspace-mode .uyava-extra-tool:not([aria-disabled="true"]){cursor:pointer}
+.workspace-mode .uyava-extra-tool:not([aria-disabled="true"]):hover{background:#3a3d45}
+.workspace-mode .uyava-extra-tool[aria-pressed="true"]{
  background:#3574d6;color:#ffffff
 }
-.workspace-mode .pynix-extra-tool[aria-pressed="true"] svg [stroke]{
+.workspace-mode .uyava-extra-tool[aria-pressed="true"] svg [stroke]{
  stroke:#ffffff!important
 }
-.workspace-mode .pynix-extra-tool[aria-pressed="true"] svg [fill]:not([fill="none"]){
+.workspace-mode .uyava-extra-tool[aria-pressed="true"] svg [fill]:not([fill="none"]){
  fill:#ffffff!important
 }
-.workspace-mode .pynix-extra-tool[aria-disabled="true"]{opacity:.56;cursor:default}
-.workspace-mode .pynix-extra-tool.pynix-services-unpinned{display:none!important}
-.workspace-mode .pynix-extra-tool svg{display:block;width:20px;height:20px;flex:0 0 20px}
-.workspace-mode .pynix-extra-tool:focus-visible,
-.workspace-mode .pynix-tool-profile-more:focus-visible{
+.workspace-mode .uyava-extra-tool[aria-disabled="true"]{opacity:.56;cursor:default}
+.workspace-mode .uyava-extra-tool.uyava-services-unpinned{display:none!important}
+.workspace-mode .uyava-extra-tool svg{display:block;width:20px;height:20px;flex:0 0 20px}
+.workspace-mode .uyava-extra-tool:focus-visible,
+.workspace-mode .uyava-tool-profile-more:focus-visible{
  outline:2px solid #80b8f4;outline-offset:-2px
 }
-.workspace-mode .pynix-tool-profile-more{
+.workspace-mode .uyava-tool-profile-more{
  display:flex;align-items:center;justify-content:center;
  width:33px;height:30px;margin:0;padding:0;
  font:17px system-ui;color:#a9abb2;
  background:transparent;border:0;border-radius:6px;cursor:pointer
 }
-.workspace-mode .pynix-tool-profile-more:hover{background:#393b40}
+.workspace-mode .uyava-tool-profile-more:hover{background:#393b40}
 /* A screenshot-matched JetBrains tool stripe; other rails stay text-only. */
-.workspace-mode.pynix-iconless .pynix-extra-tools[data-edge="left-top"]{
+.workspace-mode.uyava-iconless .uyava-extra-tools[data-edge="left-top"]{
  gap:7px!important;padding-top:5px!important
 }
-.workspace-mode.pynix-iconless .pynix-extra-tools[data-edge="left-top"] .pynix-extra-tool{
+.workspace-mode.uyava-iconless .uyava-extra-tools[data-edge="left-top"] .uyava-extra-tool{
  display:flex!important;align-items:center!important;justify-content:center!important;
  width:36px!important;height:36px!important;
  min-width:36px!important;min-height:36px!important;
  padding:8px!important;border-radius:8px!important;
  font-size:0!important;flex:0 0 36px!important
 }
-.workspace-mode.pynix-iconless .pynix-extra-tools[data-edge="left-top"] .pynix-extra-tool[aria-disabled="true"]{
+.workspace-mode.uyava-iconless .uyava-extra-tools[data-edge="left-top"] .uyava-extra-tool[aria-disabled="true"]{
  opacity:.82!important
 }
-.workspace-mode.pynix-iconless .pynix-extra-tools[data-edge="left-top"] .pynix-extra-tool svg{
+.workspace-mode.uyava-iconless .uyava-extra-tools[data-edge="left-top"] .uyava-extra-tool svg{
  width:20px!important;height:20px!important;flex:0 0 20px!important;
 }
 /* Screenshot-matched lower-left rail: seven original JetBrains icons.
    The two Zunyite actions additionally use our OWN existing PNX brand image;
    all upstream JetBrains SVG artwork stays unchanged. */
-.workspace-mode.pynix-iconless .pynix-extra-tools[data-edge="left-bottom"]{
+.workspace-mode.uyava-iconless .uyava-extra-tools[data-edge="left-bottom"]{
  gap:7px!important;padding-bottom:7px!important;
 }
-.workspace-mode.pynix-iconless .pynix-extra-tools[data-edge="left-bottom"] .pynix-extra-tool{
+.workspace-mode.uyava-iconless .uyava-extra-tools[data-edge="left-bottom"] .uyava-extra-tool{
  position:relative!important;display:flex!important;
  align-items:center!important;justify-content:center!important;
  width:36px!important;height:36px!important;min-height:36px!important;
@@ -181,38 +181,38 @@ EDGE_PROFILE_STYLE = """<style id="pynix-edge-profile-style">
  padding:8px!important;border-radius:8px!important;
  font-size:0!important
 }
-.workspace-mode.pynix-iconless .pynix-extra-tools[data-edge="left-bottom"] .pynix-extra-tool[aria-disabled="true"]{
+.workspace-mode.uyava-iconless .uyava-extra-tools[data-edge="left-bottom"] .uyava-extra-tool[aria-disabled="true"]{
  opacity:.78!important
 }
-.workspace-mode.pynix-iconless .pynix-extra-tools[data-edge="left-bottom"] .pynix-extra-tool svg{
+.workspace-mode.uyava-iconless .uyava-extra-tools[data-edge="left-bottom"] .uyava-extra-tool svg{
  display:block;width:20px;height:20px;flex:0 0 20px
 }
-.workspace-mode.pynix-iconless .pynix-extra-tools[data-edge="left-bottom"]
-.pynix-extra-tool[data-uyava-brand]{
+.workspace-mode.uyava-iconless .uyava-extra-tools[data-edge="left-bottom"]
+.uyava-extra-tool[data-uyava-brand]{
  color:#CED0D6!important;
 }
-.workspace-mode.pynix-iconless .pynix-extra-tools[data-edge="left-bottom"]
-.pynix-extra-tool[data-uyava-brand][aria-pressed="true"]{
+.workspace-mode.uyava-iconless .uyava-extra-tools[data-edge="left-bottom"]
+.uyava-extra-tool[data-uyava-brand][aria-pressed="true"]{
  color:#FFFFFF!important;
 }
-.workspace-mode .pynix-extra-tools[data-edge="left-bottom"] .pynix-extra-tool svg{
+.workspace-mode .uyava-extra-tools[data-edge="left-bottom"] .uyava-extra-tool svg{
  transition:opacity 120ms ease
 }
-.workspace-mode.pynix-window-inactive .pynix-extra-tools[data-edge="left-bottom"] .pynix-extra-tool svg{
+.workspace-mode.uyava-window-inactive .uyava-extra-tools[data-edge="left-bottom"] .uyava-extra-tool svg{
  opacity:.48!important
 }
 @media(prefers-reduced-motion:reduce){
- .workspace-mode .pynix-extra-tools[data-edge="left-bottom"] .pynix-extra-tool svg{
+ .workspace-mode .uyava-extra-tools[data-edge="left-bottom"] .uyava-extra-tool svg{
   transition:none!important
  }
 }
 /* PyCharm right-top stripe: two genuine JetBrains vectors.
    AI Chat is the exact toolWindowChat@20x20.svg from JetBrains' Kotlin docs;
    theme-specific color is applied in CSS, never by modifying the asset. */
-.workspace-mode.pynix-iconless .pynix-extra-tools[data-edge="right-top"]{
+.workspace-mode.uyava-iconless .uyava-extra-tools[data-edge="right-top"]{
  display:flex!important;gap:7px!important;padding-top:5px!important;
 }
-.workspace-mode.pynix-iconless .pynix-extra-tools[data-edge="right-top"] .pynix-extra-tool{
+.workspace-mode.uyava-iconless .uyava-extra-tools[data-edge="right-top"] .uyava-extra-tool{
  position:relative!important;display:flex!important;
  align-items:center!important;justify-content:center!important;
  flex:0 0 36px!important;width:36px!important;height:36px!important;
@@ -220,85 +220,85 @@ EDGE_PROFILE_STYLE = """<style id="pynix-edge-profile-style">
  padding:8px!important;border-radius:8px!important;
  font-size:0!important;background:transparent!important;
 }
-.workspace-mode.pynix-iconless .pynix-extra-tools[data-edge="right-top"] .pynix-extra-tool[aria-disabled="true"]{
+.workspace-mode.uyava-iconless .uyava-extra-tools[data-edge="right-top"] .uyava-extra-tool[aria-disabled="true"]{
  opacity:1!important;
 }
-.workspace-mode.pynix-iconless .pynix-extra-tools[data-edge="right-top"] .pynix-extra-tool svg{
+.workspace-mode.uyava-iconless .uyava-extra-tools[data-edge="right-top"] .uyava-extra-tool svg{
  display:block!important;width:20px!important;height:20px!important;
  flex:0 0 20px!important;max-width:20px!important;max-height:20px!important;
  transition:opacity 120ms ease;
 }
-.workspace-mode.pynix-iconless .pynix-extra-tools[data-edge="right-top"] .pynix-extra-tool[data-tool-window="Notifications"] svg [stroke]{
+.workspace-mode.uyava-iconless .uyava-extra-tools[data-edge="right-top"] .uyava-extra-tool[data-tool-window="Notifications"] svg [stroke]{
  stroke:#9498a3!important;
 }
-.workspace-mode.pynix-iconless .pynix-extra-tools[data-edge="right-top"] .pynix-extra-tool[data-tool-window="AI Chat"] svg [fill="#6C707E"]{
+.workspace-mode.uyava-iconless .uyava-extra-tools[data-edge="right-top"] .uyava-extra-tool[data-tool-window="AI Chat"] svg [fill="#6C707E"]{
  fill:#9498a3!important;
 }
-.workspace-mode.pynix-iconless .pynix-extra-tools[data-edge="right-top"] .pynix-extra-tool[data-tool-window="AI Chat"] svg [stroke="#6C707E"]{
+.workspace-mode.uyava-iconless .uyava-extra-tools[data-edge="right-top"] .uyava-extra-tool[data-tool-window="AI Chat"] svg [stroke="#6C707E"]{
  stroke:#9498a3!important;
 }
-.workspace-mode.pynix-iconless .pynix-extra-tools[data-edge="right-top"] .pynix-extra-tool[data-preview-badge="true"]::after{
+.workspace-mode.uyava-iconless .uyava-extra-tools[data-edge="right-top"] .uyava-extra-tool[data-preview-badge="true"]::after{
  content:"";position:absolute;width:7px;height:7px;
  top:6px;right:5px;border-radius:50%;background:#467de4;
  border:1.5px solid #292b31;
 }
-.workspace-mode.pynix-window-inactive .pynix-extra-tools[data-edge="right-top"] .pynix-extra-tool svg,
-.workspace-mode.pynix-window-inactive .pynix-extra-tools[data-edge="right-top"] .pynix-extra-tool::after{
+.workspace-mode.uyava-window-inactive .uyava-extra-tools[data-edge="right-top"] .uyava-extra-tool svg,
+.workspace-mode.uyava-window-inactive .uyava-extra-tools[data-edge="right-top"] .uyava-extra-tool::after{
  opacity:.48!important;
 }
 @media(prefers-reduced-motion:reduce){
- .workspace-mode .pynix-extra-tools[data-edge="right-top"] .pynix-extra-tool svg{transition:none!important}
+ .workspace-mode .uyava-extra-tools[data-edge="right-top"] .uyava-extra-tool svg{transition:none!important}
 }
-.workspace-mode .pynix-tool-profile-more svg{
+.workspace-mode .uyava-tool-profile-more svg{
  display:block;width:20px;height:20px;flex:0 0 20px
 }
 /* Theme is determined by JetBrains' original _dark/_light SVG variant.
    Window key status is a separate state: soften the EXISTING vectors, never
    switch themes or edit the licensed artwork on focus changes. */
-.workspace-mode .pynix-extra-tools[data-edge="left-top"] .pynix-extra-tool svg,
-.workspace-mode .pynix-extra-tools[data-edge="left-top"] .pynix-tool-profile-more svg{
+.workspace-mode .uyava-extra-tools[data-edge="left-top"] .uyava-extra-tool svg,
+.workspace-mode .uyava-extra-tools[data-edge="left-top"] .uyava-tool-profile-more svg{
  transition:opacity 120ms ease;
 }
-.workspace-mode.pynix-window-inactive .pynix-extra-tools[data-edge="left-top"] .pynix-extra-tool svg,
-.workspace-mode.pynix-window-inactive .pynix-extra-tools[data-edge="left-top"] .pynix-tool-profile-more svg{
+.workspace-mode.uyava-window-inactive .uyava-extra-tools[data-edge="left-top"] .uyava-extra-tool svg,
+.workspace-mode.uyava-window-inactive .uyava-extra-tools[data-edge="left-top"] .uyava-tool-profile-more svg{
  opacity:.48!important;
 }
-.workspace-mode.pynix-window-inactive .pynix-extra-tools[data-edge="left-top"] .pynix-extra-tool[aria-pressed="true"]{
+.workspace-mode.uyava-window-inactive .uyava-extra-tools[data-edge="left-top"] .uyava-extra-tool[aria-pressed="true"]{
  background:#3a3b41!important;
 }
-.workspace-mode.pynix-window-inactive .pynix-extra-tools[data-edge="left-top"] .pynix-extra-tool:hover,
-.workspace-mode.pynix-window-inactive .pynix-extra-tools[data-edge="left-top"] .pynix-tool-profile-more:hover{
+.workspace-mode.uyava-window-inactive .uyava-extra-tools[data-edge="left-top"] .uyava-extra-tool:hover,
+.workspace-mode.uyava-window-inactive .uyava-extra-tools[data-edge="left-top"] .uyava-tool-profile-more:hover{
  background:transparent!important;
 }
 @media(prefers-reduced-motion:reduce){
- .workspace-mode .pynix-extra-tools[data-edge="left-top"] .pynix-extra-tool svg,
- .workspace-mode .pynix-extra-tools[data-edge="left-top"] .pynix-tool-profile-more svg{
+ .workspace-mode .uyava-extra-tools[data-edge="left-top"] .uyava-extra-tool svg,
+ .workspace-mode .uyava-extra-tools[data-edge="left-top"] .uyava-tool-profile-more svg{
   transition:none!important;
  }
 }
-.workspace-mode .pynix-extra-separator{
+.workspace-mode .uyava-extra-separator{
  width:24px;height:1px;min-height:1px;flex:0 0 1px;
  background:#4a4c52;border-radius:1px;margin:2px 0 3px
 }
-.workspace-mode.pynix-iconless .pynix-extra-tools[data-edge="left-top"] .pynix-tool-profile-more{
+.workspace-mode.uyava-iconless .uyava-extra-tools[data-edge="left-top"] .uyava-tool-profile-more{
  width:36px!important;height:36px!important;min-height:36px!important;
  padding:0!important;border-radius:8px!important;
  font-size:17px!important;letter-spacing:2px!important
 }
-.workspace-mode .pynix-tool-profile-popover{
+.workspace-mode .uyava-tool-profile-popover{
  position:fixed;z-index:600;width:220px;max-height:55vh;overflow-y:auto;
  padding:6px;border:1px solid #484a50;border-radius:8px;
  background:#292b30;box-shadow:0 9px 24px #0008;color:#dedfe2
 }
 /* PyCharm-style left-top More popup: icon / label / optional shortcut. */
-.workspace-mode .pynix-tool-profile-popover[data-edge="left-top"]{
+.workspace-mode .uyava-tool-profile-popover[data-edge="left-top"]{
  width:296px!important;max-width:calc(100vw - 20px)!important;
  max-height:min(55vh,410px)!important;
  padding:8px!important;background:#28292c!important;
  border:1px solid #575a62!important;border-radius:12px!important;
  box-shadow:0 14px 30px #0007!important;
 }
-.workspace-mode .pynix-tool-profile-popover[data-edge="left-top"] .pynix-more-item{
+.workspace-mode .uyava-tool-profile-popover[data-edge="left-top"] .uyava-more-item{
  display:flex!important;align-items:center!important;gap:10px!important;
  box-sizing:border-box!important;
  min-height:24px!important;height:24px!important;width:100%!important;
@@ -307,61 +307,61 @@ EDGE_PROFILE_STYLE = """<style id="pynix-edge-profile-style">
  white-space:nowrap!important;color:#d2d3d7!important;
  opacity:1!important;
 }
-.workspace-mode .pynix-tool-profile-popover[data-edge="left-top"] .pynix-more-item.is-highlighted{
+.workspace-mode .uyava-tool-profile-popover[data-edge="left-top"] .uyava-more-item.is-highlighted{
  background:#2d4978!important;color:#f2f5fa!important;
 }
-.workspace-mode .pynix-tool-profile-popover[data-edge="left-top"] .pynix-more-item:hover:not(:disabled){
+.workspace-mode .uyava-tool-profile-popover[data-edge="left-top"] .uyava-more-item:hover:not(:disabled){
  background:#3b4b64!important;color:#f2f5fa!important;
 }
-.workspace-mode .pynix-more-item .pynix-menu-icon{
+.workspace-mode .uyava-more-item .uyava-menu-icon{
  display:flex;align-items:center;justify-content:center;
  flex:0 0 20px;width:20px;height:20px;
 }
-.workspace-mode .pynix-more-item .pynix-menu-icon svg{
+.workspace-mode .uyava-more-item .uyava-menu-icon svg{
  display:block;width:20px;height:20px;
 }
-.workspace-mode .pynix-more-item .pynix-more-label{
+.workspace-mode .uyava-more-item .uyava-more-label{
  min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;
  text-align:left;
 }
-.workspace-mode .pynix-more-item .pynix-more-shortcut{
+.workspace-mode .uyava-more-item .uyava-more-shortcut{
  flex:0 0 auto;margin-left:auto;color:#a9acb4;
  font:12px/1.2 system-ui,-apple-system,sans-serif;
 }
-.workspace-mode .pynix-more-item.is-highlighted .pynix-more-shortcut{
+.workspace-mode .uyava-more-item.is-highlighted .uyava-more-shortcut{
  color:#bdc9e0;
 }
-.workspace-mode .pynix-tool-profile-popover[hidden]{display:none}
-.workspace-mode .pynix-tool-profile-popover button{
+.workspace-mode .uyava-tool-profile-popover[hidden]{display:none}
+.workspace-mode .uyava-tool-profile-popover button{
  display:block;width:100%;padding:6px 9px;text-align:left;
  font:12px/1.4 system-ui;background:transparent;color:inherit;
  border:0;border-radius:5px
 }
-.workspace-mode .pynix-tool-profile-popover button:hover:not(:disabled){background:#3c414d}
-.workspace-mode .pynix-tool-profile-popover button:disabled{opacity:.55}
+.workspace-mode .uyava-tool-profile-popover button:hover:not(:disabled){background:#3c414d}
+.workspace-mode .uyava-tool-profile-popover button:disabled{opacity:.55}
 @media(max-height:720px){
- .workspace-mode .pynix-extra-tool{height:30px;min-height:30px}
+ .workspace-mode .uyava-extra-tool{height:30px;min-height:30px}
 }
 /* Every V4 edge glyph occupies an equal, visible button hit target.
    Earlier rules made aria-disabled tools skip hover, and the right-top
    rule's transparent!important suppressed even enabled button highlights.
    Availability affects click routing, NOT hover/focus feedback.
    Keep the selected (aria-pressed) blue state authoritative. */
-.workspace-mode .pynix-extra-tools[data-edge] .pynix-extra-tool:hover:not([aria-pressed="true"]),
-.workspace-mode .pynix-extra-tools[data-edge] .pynix-extra-tool:focus-visible:not([aria-pressed="true"]),
-.workspace-mode .pynix-extra-tools[data-edge] .pynix-tool-profile-more:hover,
-.workspace-mode .pynix-extra-tools[data-edge] .pynix-tool-profile-more:focus-visible,
-.workspace-mode .pynix-extra-tools[data-edge] .pynix-tool-profile-more[aria-expanded="true"]{
+.workspace-mode .uyava-extra-tools[data-edge] .uyava-extra-tool:hover:not([aria-pressed="true"]),
+.workspace-mode .uyava-extra-tools[data-edge] .uyava-extra-tool:focus-visible:not([aria-pressed="true"]),
+.workspace-mode .uyava-extra-tools[data-edge] .uyava-tool-profile-more:hover,
+.workspace-mode .uyava-extra-tools[data-edge] .uyava-tool-profile-more:focus-visible,
+.workspace-mode .uyava-extra-tools[data-edge] .uyava-tool-profile-more[aria-expanded="true"]{
  background:#3a3d45!important;
 }
 /* Unavailable controls still respond visually; opacity of their idle
    artwork must not also dim the hover rectangle on the left edge. */
-.workspace-mode .pynix-extra-tools[data-edge] .pynix-extra-tool[aria-disabled="true"]:hover,
-.workspace-mode .pynix-extra-tools[data-edge] .pynix-extra-tool[aria-disabled="true"]:focus-visible{
+.workspace-mode .uyava-extra-tools[data-edge] .uyava-extra-tool[aria-disabled="true"]:hover,
+.workspace-mode .uyava-extra-tools[data-edge] .uyava-extra-tool[aria-disabled="true"]:focus-visible{
  opacity:1!important;
 }
 /* Do not let a hovered icon impersonate the active tool window. */
-.workspace-mode .pynix-extra-tools[data-edge] .pynix-extra-tool[aria-pressed="true"]{
+.workspace-mode .uyava-extra-tools[data-edge] .uyava-extra-tool[aria-pressed="true"]{
  background:#3574d6!important;color:#fff!important;
 }
 </style>"""
@@ -376,7 +376,7 @@ EDGE_PROFILE_SCRIPT = r"""<script>
  // handlers also cover HTML previews and non-native test harnesses.
  const setWindowActive=active=>{
   const workspace=document.querySelector('.workspace-mode');
-  if(workspace)workspace.classList.toggle('pynix-window-inactive',!active);
+  if(workspace)workspace.classList.toggle('uyava-window-inactive',!active);
  };
  window.uyavaSetWindowActive=setWindowActive;
  window.addEventListener('focus',()=>setWindowActive(true));
@@ -418,8 +418,8 @@ EDGE_PROFILE_SCRIPT = r"""<script>
    const tab=[...document.querySelectorAll('.workspace-mode .terminal-tabs>span,.workspace-mode .terminal-tabs>strong')]
     .find(el=>el.textContent.trim()===label);
    if(tab){
-    const collapsed=document.querySelector('.workspace-mode .integrated-terminal.pynix-tool-window-collapsed');
-    if(collapsed)document.querySelector('.workspace-mode .pynix-tool-window-restore')?.click();
+    const collapsed=document.querySelector('.workspace-mode .integrated-terminal.uyava-tool-window-collapsed');
+    if(collapsed)document.querySelector('.workspace-mode .uyava-tool-window-restore')?.click();
     tab.click();
    }
   }
@@ -434,12 +434,12 @@ EDGE_PROFILE_SCRIPT = r"""<script>
  const place=(edge,host)=>{
   if(!host||host.querySelector('[data-edge="'+edge+'"]'))return;
   const container=document.createElement('div');
-  container.className='pynix-extra-tools';
+  container.className='uyava-extra-tools';
   container.dataset.edge=edge;
   for(const entry of entries.filter(x=>x.edge===edge&&x.pinned)){
    const button=document.createElement('button');
    button.type='button';
-   button.className='pynix-extra-tool';
+   button.className='uyava-extra-tool';
    // Native disabled buttons suppress hover in some WebKit builds.
    // aria-disabled preserves disabled semantics while allowing hover/focus.
    const unavailable=entry.state==='unavailable';
@@ -459,7 +459,7 @@ EDGE_PROFILE_SCRIPT = r"""<script>
    if(iconless&&!pictogram)button.textContent=shortNames[entry.label]||entry.label;
    // Both Zunyite pictograms are their own monochrome 20px SVG vectors.
    // Neither the old document PNG nor any Python snake is painted.
-   if(entry.isPynixBrand)button.dataset.uyavaBrand=entry.label;
+   if(entry.isUyavaBrand)button.dataset.uyavaBrand=entry.label;
    const visual=(iconless&&!pictogram)?null:entry.svg;
    if(visual){
     const xml=new DOMParser().parseFromString(visual,'image/svg+xml');
@@ -490,7 +490,7 @@ EDGE_PROFILE_SCRIPT = r"""<script>
       try{pinned=localStorage.getItem('pynix.services.unpinned')!=='true';}
       catch(_){pinned=true;}
      }
-     button.classList.toggle('pynix-services-unpinned',!pinned);
+     button.classList.toggle('uyava-services-unpinned',!pinned);
     };
     window.addEventListener('pynix:services-pin',syncPin);
     syncPin();
@@ -557,7 +557,7 @@ EDGE_PROFILE_SCRIPT = r"""<script>
    container.appendChild(button);
    if(edge==='left-top'&&entry.label==='Pull Requests'){
     const separator=document.createElement('div');
-    separator.className='pynix-extra-separator';
+    separator.className='uyava-extra-separator';
     separator.setAttribute('role','separator');
     separator.setAttribute('aria-orientation','horizontal');
     container.appendChild(separator);
@@ -572,7 +572,7 @@ EDGE_PROFILE_SCRIPT = r"""<script>
   if(!entries.some(x=>x.edge===edge&&x.pinned)&&edge.endsWith('bottom'))return;
   const more=document.createElement('button');
   more.type='button';
-  more.className='pynix-tool-profile-more';
+  more.className='uyava-tool-profile-more';
   // The three-dot glyph is the actual JetBrains general/moreHorizontal SVG.
   // In icon-free zones retain the accessible text label.
   if(moreIcon&&(!iconless||edge==='left-top')){
@@ -587,11 +587,11 @@ EDGE_PROFILE_SCRIPT = r"""<script>
   more.title='More tool windows';
   more.setAttribute('aria-label','More tool windows');
   more.setAttribute('aria-expanded','false');
-  more.setAttribute('aria-controls','pynix-more-'+edge);
+  more.setAttribute('aria-controls','uyava-more-'+edge);
   const popover=document.createElement('div');
-  popover.className='pynix-tool-profile-popover';
+  popover.className='uyava-tool-profile-popover';
   popover.hidden=true;
-  popover.id='pynix-more-'+edge;
+  popover.id='uyava-more-'+edge;
   popover.dataset.edge=edge;
   popover.setAttribute('role','group');
   popover.setAttribute('aria-label','Available and planned tool windows');
@@ -601,13 +601,13 @@ EDGE_PROFILE_SCRIPT = r"""<script>
    for(const entry of leftTopMore){
     const row=document.createElement('button');
     row.type='button';
-    row.className='pynix-more-item';
+    row.className='uyava-more-item';
     row.disabled=!entry.action;
     if(row.disabled)row.title=entry.label+' — not implemented in Zunyite IDE';
     row.setAttribute('aria-label',entry.label+(entry.shortcut?' '+entry.shortcut:''));
     if(entry.label==='Bookmarks')row.classList.add('is-highlighted');
     const icon=document.createElement('span');
-    icon.className='pynix-menu-icon';
+    icon.className='uyava-menu-icon';
     icon.setAttribute('aria-hidden','true');
     if(entry.svg){
      const xml=new DOMParser().parseFromString(entry.svg,'image/svg+xml');
@@ -615,12 +615,12 @@ EDGE_PROFILE_SCRIPT = r"""<script>
       icon.appendChild(document.importNode(xml.documentElement,true));
     }
     const label=document.createElement('span');
-    label.className='pynix-more-label';
+    label.className='uyava-more-label';
     label.textContent=entry.label;
     row.append(icon,label);
     if(entry.shortcut){
      const shortcut=document.createElement('span');
-     shortcut.className='pynix-more-shortcut';
+     shortcut.className='uyava-more-shortcut';
      shortcut.textContent=entry.shortcut;
      row.appendChild(shortcut);
     }
@@ -672,7 +672,7 @@ EDGE_PROFILE_SCRIPT = r"""<script>
 
 def apply_edge_profile(document: str, directory: Path = BUNDLED_ICONS, *,
                        dark: bool = True, iconless: bool = False) -> str:
-    if '</body>' not in document or 'id="pynix-edge-profile-style"' in document:
+    if '</body>' not in document or 'id="uyava-edge-profile-style"' in document:
         return document
     try:
         # Resolve original JetBrains SVGs only for the requested left rails.
@@ -688,9 +688,9 @@ def apply_edge_profile(document: str, directory: Path = BUNDLED_ICONS, *,
                 (edge == "right-top" and label in RIGHT_TOP_ICONS)
             ):
                 return None
-            if label in PYNIX_BRAND_ICON_FILES:
+            if label in UYAVA_BRAND_ICON_FILES:
                 # Native Zunyite artwork, not a substituted JetBrains/Python logo.
-                return (branded_icons_dir / PYNIX_BRAND_ICON_FILES[label]).read_text(
+                return (branded_icons_dir / UYAVA_BRAND_ICON_FILES[label]).read_text(
                     encoding="utf-8"
                 )
             # All non-Zunyite tools stay the original JetBrains SVG.
@@ -699,7 +699,7 @@ def apply_edge_profile(document: str, directory: Path = BUNDLED_ICONS, *,
         entries = [{
             "label": label, "name": key, "edge": edge, "state": state,
             "svg": glyph(label, key, edge),
-            "isPynixBrand": label in PYNIX_BRANDED_TOOLS,
+            "isUyavaBrand": label in UYAVA_BRANDED_TOOLS,
             "pinned": label in PINNED_TOOLS,
             "action": EXISTING_ACTIONS.get(label, ""),
         } for label, key, edge, state in TOOL_WINDOW_PROFILE]

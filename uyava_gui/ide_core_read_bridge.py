@@ -36,7 +36,7 @@ def read_core_snapshot(ide_repo: Path, project: Path, compiler_python: Path,
                 or not (project / source).resolve().is_relative_to(project)
                 or not (project / source).is_file()):
             raise CoreSnapshotError("Source must be a Zunyite file inside project")
-    with tempfile.TemporaryDirectory(prefix="pynix-ide-read-") as work:
+    with tempfile.TemporaryDirectory(prefix="uyava-ide-read-") as work:
         root = Path(work)
         dest = root / "src"
         dest.mkdir()

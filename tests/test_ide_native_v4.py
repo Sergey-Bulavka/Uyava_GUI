@@ -172,19 +172,19 @@ def test_default_launch_never_silently_uses_demo_tree():
 def test_v4_tab_close_available_on_hover_and_keyboard_focus():
     """Inactive tabs must offer a discoverable close control to mouse and keyboard users."""
     html = app.PREVIEW_PATH.read_text(encoding="utf-8")
-    assert ".pynix-editor-tab.active .pynix-editor-tab-close," in html
-    assert ".pynix-editor-tab:hover .pynix-editor-tab-close," in html
-    assert ".pynix-editor-tab:focus-within .pynix-editor-tab-close{" in html
+    assert ".uyava-editor-tab.active .uyava-editor-tab-close," in html
+    assert ".uyava-editor-tab:hover .uyava-editor-tab-close," in html
+    assert ".uyava-editor-tab:focus-within .uyava-editor-tab-close{" in html
     assert "visibility:visible;pointer-events:auto;" in html
 
 
 def test_new_ui_precise_tab_title_and_close_geometry_are_scoped():
     html = app.PREVIEW_PATH.read_text(encoding="utf-8")
     style = html.split("</style>", 1)[0]
-    assert ".workspace-mode .editor-tabs .pynix-editor-tab .pynix-editor-tab-label{" in style
-    assert ".workspace-mode .editor-tabs .pynix-editor-tab .pynix-editor-tab-close{" in style
+    assert ".workspace-mode .editor-tabs .uyava-editor-tab .uyava-editor-tab-label{" in style
+    assert ".workspace-mode .editor-tabs .uyava-editor-tab .uyava-editor-tab-close{" in style
     assert "flex:0 0 18px!important" in style
-    assert ".pynix-editor-tab:is(.active,:hover,:focus-within) .pynix-editor-tab-close" in style
+    assert ".uyava-editor-tab:is(.active,:hover,:focus-within) .uyava-editor-tab-close" in style
     assert "visibility:hidden!important;pointer-events:none!important" in style
 
 
@@ -220,7 +220,7 @@ def test_v54_editor_gutter_stays_sticky_under_horizontal_scroll():
 def test_v54_terminal_and_tool_rail_have_scoped_visual_contracts():
     style = app.PREVIEW_PATH.read_text(encoding="utf-8").split("</style>", 1)[0]
     assert ".workspace-mode .integrated-terminal{" in style
-    assert ".workspace-mode .pynix-terminal-session-tab{" in style
+    assert ".workspace-mode .uyava-terminal-session-tab{" in style
     assert ".workspace-mode .right-tools{width:35px!important" in style
     assert ".workspace-mode .tree .project-entry.workspace-selected{" in style
 
@@ -229,9 +229,9 @@ def test_v55_window_drag_and_separate_editor_gutter_contract():
     native = Path(app.__file__).read_text(encoding="utf-8")
     style = app.PREVIEW_PATH.read_text(encoding="utf-8").split("</style>",1)[0]
     assert "window.setMovableByWindowBackground_(False)" in native
-    assert ".workspace-mode .pynix-editor-viewport{" in style
-    assert ".workspace-mode .pynix-editor-gutter{" in style
-    assert ".workspace-mode .pynix-editor-scroll{" in style
+    assert ".workspace-mode .uyava-editor-viewport{" in style
+    assert ".workspace-mode .uyava-editor-gutter{" in style
+    assert ".workspace-mode .uyava-editor-scroll{" in style
     assert ".workspace-mode .ide>.rail{" in style
     assert ".workspace-mode .integrated-terminal{margin-left:43px!important}" in style
 
@@ -252,9 +252,9 @@ def test_v56_outer_editor_scroll_is_disabled_and_terminal_right_edge_aligned():
 
 def test_editable_editor_gutter_occludes_scrolling_highlight_layer():
     style = app.PREVIEW_PATH.read_text(encoding="utf-8").split("</style>", 1)[0]
-    assert ".workspace-mode .pynix-edit-layer .pynix-edit-gutter{" in style
+    assert ".workspace-mode .uyava-edit-layer .uyava-edit-gutter{" in style
     assert "z-index:12!important;background:#1e1f22!important" in style
-    assert ".workspace-mode .pynix-edit-layer .pynix-source-input{" in style
+    assert ".workspace-mode .uyava-edit-layer .uyava-source-input{" in style
     assert "z-index:3!important;left:0!important;background:transparent!important" in style
 
 
@@ -305,7 +305,7 @@ def test_v515_rounded_surfaces_integrated_tabs_and_30px_status():
     assert "bottom:30px!important" in final
     # Gutter occlusion and independent editor scroll must survive chrome changes.
     assert "z-index:12!important;background:#1e1f22!important" in css
-    assert ".workspace-mode .pynix-editor-scroll{" in css
+    assert ".workspace-mode .uyava-editor-scroll{" in css
 
 
 def test_visual_diagnostics_are_read_only_and_include_computed_geometry():
@@ -315,11 +315,11 @@ def test_visual_diagnostics_are_read_only_and_include_computed_geometry():
     assert "getComputedStyle(el)" in html
     assert "canScrollVertically:el.scrollHeight>el.clientHeight+1" in html
     assert "canScrollHorizontally:el.scrollWidth>el.clientWidth+1" in html
-    assert "['editor scroll','.pynix-editor-scroll']" in html
+    assert "['editor scroll','.uyava-editor-scroll']" in html
     assert "event.ctrlKey&&event.altKey&&event.shiftKey&&event.code==='KeyM'" in html
     assert "report.readOnly=true" in html
     assert "['terminal','.integrated-terminal']" in html
-    assert "['active tab','.editor-tabs .pynix-editor-tab.active']" in html
+    assert "['active tab','.editor-tabs .uyava-editor-tab.active']" in html
 
 
 def test_v516_no_panel_strokes_and_wider_project_editor_gap():
@@ -356,15 +356,15 @@ def test_v517_tab_divider_real_gutter_and_centered_project_chevron():
     assert "height:43px!important" in tabs
     assert "padding:5px 6px 9px!important" in tabs
     assert "border-bottom:1px solid #34363c!important" in tabs
-    gutter = last_rule(".workspace-mode .pynix-edit-layer .pynix-edit-gutter")
+    gutter = last_rule(".workspace-mode .uyava-edit-layer .uyava-edit-gutter")
     assert "text-align:left!important" in gutter
     assert "padding:15px 0 15px 8px!important" in gutter
-    readonly_gutter = last_rule(".workspace-mode .pynix-editor-gutter .pynix-gutter-line")
+    readonly_gutter = last_rule(".workspace-mode .uyava-editor-gutter .uyava-gutter-line")
     assert "text-align:left!important" in readonly_gutter
     assert "align-items:center!important" in last_rule(
         ".workspace-mode .workspace-toolbar .current-branch")
     assert "width:14px!important;height:14px!important" in last_rule(
-        ".workspace-mode .workspace-toolbar .pynix-project-dropdown-chevron")
+        ".workspace-mode .workspace-toolbar .uyava-project-dropdown-chevron")
 
 
 def test_v518_scroll_targets_are_real_independent_overflow_hosts():
@@ -380,14 +380,14 @@ def test_v518_scroll_targets_are_real_independent_overflow_hosts():
     tree=rule(".workspace-mode .tree")
     assert "overflow-y:auto!important" in tree
     assert "overflow-x:hidden!important" in tree
-    layer=rule(".workspace-mode .pynix-edit-layer")
+    layer=rule(".workspace-mode .uyava-edit-layer")
     assert "flex:1 1 auto!important" in layer
     assert "min-height:0!important" in layer
-    textarea=rule(".workspace-mode .pynix-edit-layer .pynix-source-input")
+    textarea=rule(".workspace-mode .uyava-edit-layer .uyava-source-input")
     assert "overflow-x:auto!important" in textarea
     assert "overflow-y:auto!important" in textarea
     assert "scrollbar-width:auto!important" in textarea
-    readonly=rule(".workspace-mode .pynix-editor-scroll")
+    readonly=rule(".workspace-mode .uyava-editor-scroll")
     assert "height:100%!important" in readonly
     assert "overflow:auto!important" in readonly
     assert "left:64px!important" in final
@@ -572,9 +572,9 @@ def test_v524_line_numbers_share_left_edge_without_changing_scroll_geometry():
     marker = "/* V5.24: true left-edge line numbers"
     assert css.count(marker) == 1
     final = css.split(marker, 1)[1]
-    editable = _effective_css_rule(final, ".workspace-mode .pynix-edit-layer .pynix-edit-gutter")
-    readonly = _effective_css_rule(final, ".workspace-mode .pynix-editor-gutter .pynix-gutter-line")
-    fold = _effective_css_rule(final, ".workspace-mode .pynix-editor-gutter .pynix-gutter-fold-marker")
+    editable = _effective_css_rule(final, ".workspace-mode .uyava-edit-layer .uyava-edit-gutter")
+    readonly = _effective_css_rule(final, ".workspace-mode .uyava-editor-gutter .uyava-gutter-line")
+    fold = _effective_css_rule(final, ".workspace-mode .uyava-editor-gutter .uyava-gutter-fold-marker")
     assert "text-align:left!important" in editable
     assert "padding:15px 0 15px 8px!important" in editable
     assert "text-align:left!important" in readonly

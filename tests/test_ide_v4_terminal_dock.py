@@ -24,10 +24,10 @@ def test_two_real_tool_window_actions_never_alias():
 
 def test_pycharm_shell_header_keeps_functional_buttons():
     for expected in (
-        "title.className='pynix-terminal-dock-title'",
+        "title.className='uyava-terminal-dock-title'",
         "newSession.dataset.hint='New Tab (⌘T)'",
         "newSession.addEventListener('click',()=>{",
-        "summary.className='pynix-terminal-dock-action pynix-terminal-shell-chevron'",
+        "summary.className='uyava-terminal-dock-action uyava-terminal-shell-chevron'",
         "summary.innerHTML='<svg viewBox=",
         "for(const shell of ['bash','zsh'])",
         "menuButton(popup,'Settings'",
@@ -35,7 +35,7 @@ def test_pycharm_shell_header_keeps_functional_buttons():
         "native({scope:'shell',action:'create',shell})",
         "const shellTabs=new Map()",
         "paintSessions();paintShell()",
-        "const pynix=makePanel('pynix-language-terminal'",
+        "const pynix=makePanel('uyava-language-terminal'",
         "native({scope:'pynix',action:'execute',command})",
     ):
         assert expected in TERMINAL_DOCK_JS,expected
@@ -45,15 +45,15 @@ def test_pycharm_shell_header_keeps_functional_buttons():
 def test_project_tree_and_editor_reclaim_space_when_dock_hidden():
     css=CHROME_STYLE
     assert "Native V4 PyCharm terminal tool-window:" in css
-    assert ".integrated-terminal.pynix-tool-window-collapsed{" in css
+    assert ".integrated-terminal.uyava-tool-window-collapsed{" in css
     assert "display:none!important;height:0!important;min-height:0!important;" in css
     assert ".terminal-resizer[hidden]{" in css
     assert ".integrated-terminal .terminal-console[hidden]" in css
-    assert ".integrated-terminal .pynix-system-terminal[hidden]" in css
-    assert ".integrated-terminal .pynix-language-terminal[hidden]" in css
-    assert ".pynix-terminal-new,.workspace-mode .pynix-terminal-shell-dropdown{" in css
-    assert ".integrated-terminal:hover .pynix-terminal-new" in css
-    assert ".integrated-terminal:focus-within .pynix-terminal-shell-dropdown" in css
+    assert ".integrated-terminal .uyava-system-terminal[hidden]" in css
+    assert ".integrated-terminal .uyava-language-terminal[hidden]" in css
+    assert ".uyava-terminal-new,.workspace-mode .uyava-terminal-shell-dropdown{" in css
+    assert ".integrated-terminal:hover .uyava-terminal-new" in css
+    assert ".integrated-terminal:focus-within .uyava-terminal-shell-dropdown" in css
 
 
 def test_real_workspace_mounts_only_one_dock_controller(tmp_path):
@@ -81,4 +81,4 @@ def test_full_workspace_javascript_is_valid(tmp_path):
     assert run.returncode==0,run.stderr
     chrome=apply_pycharm_chrome('<html><body class="workspace-mode"></body></html>',
                                 iconless=True)
-    assert ".pynix-terminal-shell-chevron svg" in chrome
+    assert ".uyava-terminal-shell-chevron svg" in chrome

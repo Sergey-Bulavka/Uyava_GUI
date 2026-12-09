@@ -66,7 +66,7 @@ def test_atomic_save_updates_saved_snapshot(tmp_path):
     saved = session.save("main.pnx")
     assert file.read_text(encoding="utf-8") == "new content"
     assert not saved.dirty
-    assert list(tmp_path.glob(".pynix-save-*")) == []
+    assert list(tmp_path.glob(".uyava-save-*")) == []
 
 
 def test_external_disk_changes_block_save(tmp_path):

@@ -23,7 +23,7 @@ def test_completion_ui_has_explicit_hidden_state_and_accessibility():
     assert "completionBox.hidden=true" in source
     assert "completionBox.setAttribute('role','listbox')" in source
     assert "item.setAttribute('role','option')" in source
-    assert ".pynix-completion-popup[hidden]{display:none!important}" in html
+    assert ".uyava-completion-popup[hidden]{display:none!important}" in html
     assert "completionBox.appendChild(item)" in source
 
 
@@ -132,7 +132,7 @@ def test_automatic_inline_completion_accepts_tab_at_end_of_prediction():
     assert "event.key==='Tab'" in preview
     assert "completionBox.hidden&&acceptInlineCompletion()" in preview
     assert "editorInput.setSelectionRange(candidate.start+candidate.word.length,candidate.start+candidate.word.length)" in preview
-    assert ".pynix-inline-completion{" in html
+    assert ".uyava-inline-completion{" in html
 
 
 def test_editor_caret_stays_hidden_during_restoration():

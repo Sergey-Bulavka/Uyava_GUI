@@ -70,7 +70,7 @@ def _objc_gui_navigation_button_type():
     import AppKit
     import objc
 
-    class PynixGUINavigationButton(AppKit.NSButton):
+    class UyavaGUINavigationButton(AppKit.NSButton):
         def acceptsFirstResponder(self):
             return True
 
@@ -107,22 +107,22 @@ def _objc_gui_navigation_button_type():
             if key is not None:
                 # Enter and Backspace belong to file-table navigation only;
                 # preserve native activation of unrelated buttons.
-                meta = self._pynix_backend._control_meta(
-                    self._pynix_window, self
+                meta = self._uyava_backend._control_meta(
+                    self._uyava_window, self
                 )
                 if key not in {"enter", "backspace"} or (
                     meta is not None
                     and meta[0] == "tableRow"
                     and meta[1] == "files-table"
                 ):
-                    self._pynix_backend._queue_structured_key(
-                        self._pynix_window, self, key,
+                    self._uyava_backend._queue_structured_key(
+                        self._uyava_window, self, key,
                     )
                     return
 
-            objc.super(PynixGUINavigationButton, self).keyDown_(event)
+            objc.super(UyavaGUINavigationButton, self).keyDown_(event)
 
-    _OBJC_GUI_NAV_BUTTON_TYPE = PynixGUINavigationButton
+    _OBJC_GUI_NAV_BUTTON_TYPE = UyavaGUINavigationButton
     return _OBJC_GUI_NAV_BUTTON_TYPE
 
 
@@ -136,15 +136,15 @@ def _objc_gui_drag_source_type():
 
     import AppKit
 
-    class PynixGUIDragSourceView(AppKit.NSView):
+    class UyavaGUIDragSourceView(AppKit.NSView):
         def hitTest_(self, point):
             return self
 
         def mouseDragged_(self, event):
-            payload = self._pynix_payload
+            payload = self._uyava_payload
             data = json.dumps(
                 {
-                    "source_id": self._pynix_source_id,
+                    "source_id": self._uyava_source_id,
                     "kind": payload.kind,
                     "value": payload.value,
                     "operations": list(payload.operations),
@@ -176,13 +176,13 @@ def _objc_gui_drag_source_type():
             context,
         ):
             mask = 0
-            if "copy" in self._pynix_payload.operations:
+            if "copy" in self._uyava_payload.operations:
                 mask |= getattr(AppKit, "NSDragOperationCopy", 1)
-            if "move" in self._pynix_payload.operations:
+            if "move" in self._uyava_payload.operations:
                 mask |= getattr(AppKit, "NSDragOperationMove", 16)
             return mask
 
-    _OBJC_GUI_DRAG_SOURCE_TYPE = PynixGUIDragSourceView
+    _OBJC_GUI_DRAG_SOURCE_TYPE = UyavaGUIDragSourceView
     return _OBJC_GUI_DRAG_SOURCE_TYPE
 
 
@@ -194,33 +194,33 @@ def _objc_gui_drop_target_type():
 
     import AppKit
 
-    class PynixGUIDropTargetView(AppKit.NSView):
+    class UyavaGUIDropTargetView(AppKit.NSView):
         def draggingEntered_(self, info):
-            return self._pynix_backend._drop_operation_for_info(
+            return self._uyava_backend._drop_operation_for_info(
                 self,
                 info,
             )
 
         def draggingUpdated_(self, info):
-            return self._pynix_backend._drop_operation_for_info(
+            return self._uyava_backend._drop_operation_for_info(
                 self,
                 info,
             )
 
         def prepareForDragOperation_(self, info):
             return (
-                self._pynix_backend._drop_operation_for_info(self, info)
+                self._uyava_backend._drop_operation_for_info(self, info)
                 != getattr(AppKit, "NSDragOperationNone", 0)
             )
 
         def performDragOperation_(self, info):
-            return self._pynix_backend._queue_drop_from_info(
-                self._pynix_window,
+            return self._uyava_backend._queue_drop_from_info(
+                self._uyava_window,
                 self,
                 info,
             )
 
-    _OBJC_GUI_DROP_TARGET_TYPE = PynixGUIDropTargetView
+    _OBJC_GUI_DROP_TARGET_TYPE = UyavaGUIDropTargetView
     return _OBJC_GUI_DROP_TARGET_TYPE
 
 
@@ -232,31 +232,31 @@ def _objc_gui_canvas_type():
 
     import AppKit
 
-    class PynixGUICanvasView(AppKit.NSView):
+    class UyavaGUICanvasView(AppKit.NSView):
         def isFlipped(self):
             return True
 
         def drawRect_(self, dirty_rect):
-            self._pynix_backend._draw_canvas_native(self)
+            self._uyava_backend._draw_canvas_native(self)
 
         def mouseDown_(self, event):
             try:
                 point = self.convertPoint_fromView_(event.locationInWindow(), None)
             except Exception:
                 return
-            target = self._pynix_backend._canvas_hit_target(
-                self._pynix_scene,
+            target = self._uyava_backend._canvas_hit_target(
+                self._uyava_scene,
                 float(point.x),
                 float(point.y),
                 float(self.bounds().size.width),
                 float(self.bounds().size.height),
             )
             if target is not None:
-                self._pynix_backend._event_queue(
-                    self._pynix_window
+                self._uyava_backend._event_queue(
+                    self._uyava_window
                 ).append(GUIEvent("ACTIVATE", target=target))
 
-    _OBJC_GUI_CANVAS_TYPE = PynixGUICanvasView
+    _OBJC_GUI_CANVAS_TYPE = UyavaGUICanvasView
     return _OBJC_GUI_CANVAS_TYPE
 
 
@@ -268,7 +268,7 @@ def _objc_gui_event_bridge_type():
 
     import Foundation
 
-    class PynixGUIEventBridge(Foundation.NSObject):
+    class UyavaGUIEventBridge(Foundation.NSObject):
         def windowShouldClose_(self, sender):
             self._backend._queue_close(self._window)
             return False
@@ -301,7 +301,7 @@ def _objc_gui_event_bridge_type():
         def dialogAction_(self, sender):
             self._backend._queue_dialog_action(self._window, sender)
 
-    _OBJC_GUI_EVENT_BRIDGE_TYPE = PynixGUIEventBridge
+    _OBJC_GUI_EVENT_BRIDGE_TYPE = UyavaGUIEventBridge
     return _OBJC_GUI_EVENT_BRIDGE_TYPE
 
 
@@ -358,8 +358,8 @@ class MacOSGUIBackend(MacOSHostBackend):
             button.setTitle_(title)
             button.setTarget_(bridge)
             button.setAction_("controlChanged:")
-            button._pynix_backend = self
-            button._pynix_window = window
+            button._uyava_backend = self
+            button._uyava_window = window
         else:
             button = appkit.NSButton.buttonWithTitle_target_action_(
                 title,
@@ -381,10 +381,10 @@ class MacOSGUIBackend(MacOSHostBackend):
                 canvas_type.alloc()
                 .initWithFrame_(appkit.NSMakeRect(0, 0, 0, 0))
             )
-            native._pynix_backend = self
-            native._pynix_window = window
-            native._pynix_scene = scene
-            native._pynix_theme = theme
+            native._uyava_backend = self
+            native._uyava_window = window
+            native._uyava_scene = scene
+            native._uyava_theme = theme
             if hasattr(native, "setWantsLayer_"):
                 native.setWantsLayer_(True)
             return native
@@ -417,8 +417,8 @@ class MacOSGUIBackend(MacOSHostBackend):
         if appkit is None:
             return
 
-        scene = native._pynix_scene
-        theme = native._pynix_theme
+        scene = native._uyava_scene
+        theme = native._uyava_theme
         bounds = native.bounds()
         width = float(bounds.size.width)
         height = float(bounds.size.height)
@@ -434,7 +434,7 @@ class MacOSGUIBackend(MacOSHostBackend):
                 appkit,
                 scene.commands,
                 theme,
-                native._pynix_window,
+                native._uyava_window,
             )
         finally:
             appkit.NSGraphicsContext.restoreGraphicsState()
@@ -578,8 +578,8 @@ class MacOSGUIBackend(MacOSHostBackend):
                 source_type.alloc()
                 .initWithFrame_(appkit.NSMakeRect(0, 0, 0, 0))
             )
-            native._pynix_payload = view.drag_payload
-            native._pynix_source_id = view.drag_source_id
+            native._uyava_payload = view.drag_payload
+            native._uyava_source_id = view.drag_source_id
             return native
 
         return self._new_container(appkit)
@@ -591,14 +591,14 @@ class MacOSGUIBackend(MacOSHostBackend):
                 target_type.alloc()
                 .initWithFrame_(appkit.NSMakeRect(0, 0, 0, 0))
             )
-            native._pynix_backend = self
-            native._pynix_window = window
-            native._pynix_target_id = view.drop_target_id
-            native._pynix_accepted_kinds = tuple(view.accepted_kinds)
-            native._pynix_accepted_operations = tuple(
+            native._uyava_backend = self
+            native._uyava_window = window
+            native._uyava_target_id = view.drop_target_id
+            native._uyava_accepted_kinds = tuple(view.accepted_kinds)
+            native._uyava_accepted_operations = tuple(
                 view.accepted_operations
             )
-            native._pynix_dock_region = view.dock_region
+            native._uyava_dock_region = view.dock_region
             native.registerForDraggedTypes_([_DRAG_PASTEBOARD_TYPE])
             return native
 
@@ -645,11 +645,11 @@ class MacOSGUIBackend(MacOSHostBackend):
         if decoded is None:
             return getattr(appkit, "NSDragOperationNone", 0)
 
-        if decoded["kind"] not in native._pynix_accepted_kinds:
+        if decoded["kind"] not in native._uyava_accepted_kinds:
             return getattr(appkit, "NSDragOperationNone", 0)
 
         source_operations = tuple(decoded["operations"])
-        accepted = native._pynix_accepted_operations
+        accepted = native._uyava_accepted_operations
 
         if "move" in source_operations and "move" in accepted:
             return getattr(appkit, "NSDragOperationMove", 16)
@@ -673,23 +673,23 @@ class MacOSGUIBackend(MacOSHostBackend):
             else "copy"
         )
         if (
-            getattr(native, "_pynix_dock_region", None) is not None
+            getattr(native, "_uyava_dock_region", None) is not None
             and decoded["kind"] == "pynix/dock-panel"
             and operation == "move"
         ):
             self._event_queue(window).append(
                 GUIEvent(
                     "DOCK",
-                    target=native._pynix_target_id,
+                    target=native._uyava_target_id,
                     item_id=decoded["value"],
-                    region=native._pynix_dock_region,
+                    region=native._uyava_dock_region,
                 )
             )
         else:
             self._event_queue(window).append(
                 GUIEvent(
                     "DROP",
-                    target=native._pynix_target_id,
+                    target=native._uyava_target_id,
                     source_id=decoded["source_id"],
                     payload_kind=decoded["kind"],
                     payload_value=decoded["value"],
@@ -3515,7 +3515,7 @@ class MacOSGUIBackend(MacOSHostBackend):
                 # Only initialize the scroll position when a table instance
                 # is first laid out; never reset navigation during rerenders.
                 clip_view = native.contentView() if hasattr(native, "contentView") else None
-                if clip_view is not None and not getattr(native, "_pynix_table_initialized", False):
+                if clip_view is not None and not getattr(native, "_uyava_table_initialized", False):
                     try:
                         visible_height = float(clip_view.bounds().size.height)
                         clip_view.scrollToPoint_(
@@ -3524,7 +3524,7 @@ class MacOSGUIBackend(MacOSHostBackend):
                             )
                         )
                         native.reflectScrolledClipView_(clip_view)
-                        native._pynix_table_initialized = True
+                        native._uyava_table_initialized = True
                     except (AttributeError, TypeError):
                         pass
 

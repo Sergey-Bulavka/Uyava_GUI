@@ -212,7 +212,7 @@ def test_native_run_buttons_select_current_file_and_output_window():
     assert "window.uyavaTerminalDock?.showRun?.();" in preview
     assert "consoleTab?.click()" not in preview
     assert "runActions.hidden=!(scope==='other'&&selectedTool==='TERMINAL')" in dock
-    assert "document.querySelector('.pynix-stop-action')?.click()" in dock
+    assert "document.querySelector('.uyava-stop-action')?.click()" in dock
     assert "setRunState:running=>" in dock
     assert "['file','Current File']" in chrome
     assert "['run','Run Project']" in chrome

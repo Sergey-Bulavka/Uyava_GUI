@@ -22,7 +22,7 @@ def test_matching_brackets_update_on_caret_moves():
     assert "function matchingBracketPositions(value,caret)" in source
     assert "matching.has(part.start)" in source
     assert "recolorSource();" in source.split("editorInput.addEventListener('select'", 1)[1][:85]
-    assert ".pynix-edit-bracket-match{" in html
+    assert ".uyava-edit-bracket-match{" in html
 
 
 def test_comment_toggle_and_line_editing_shortcuts():
@@ -55,7 +55,7 @@ def test_preview_folding_keeps_original_editor_buffer():
     assert "if(i<=hiddenThrough)return;" in render
     assert "gutter.addEventListener('click'" in render
     assert "file.text.split" in render
-    assert ".pynix-fold-control{" in html
+    assert ".uyava-fold-control{" in html
 
 
 def test_vertical_multicarets_and_current_cursor_count():
@@ -70,10 +70,10 @@ def test_multiselection_visualization_and_pointer_exit():
     source = SCRIPT.read_text(encoding="utf-8")
     html = HTML.read_text(encoding="utf-8")
     assert "function decorateSegment(segment,at)" in source
-    assert "pynix-secondary-selection" in source
-    assert "pynix-secondary-caret" in source
+    assert "uyava-secondary-selection" in source
+    assert "uyava-secondary-caret" in source
     assert "file.extraSelections=[];" in source
-    assert ".workspace-mode .pynix-secondary-selection{" in html
+    assert ".workspace-mode .uyava-secondary-selection{" in html
 
 
 def test_multicaret_pair_insertion_keeps_caret_inside_each_pair():

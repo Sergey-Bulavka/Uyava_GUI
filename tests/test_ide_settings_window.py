@@ -86,12 +86,12 @@ def test_settings_page_route_whitelist():
 
 def test_settings_font_script_is_editor_scoped_without_changing_menu_font():
     js = editor_font_script(DEFAULTS)
-    assert "pynix-user-editor-font" in js
-    assert ".workspace-mode .pynix-source-input" in js
-    assert ".workspace-mode .pynix-edit-highlight" in js
-    assert ".workspace-mode .pynix-edit-gutter" in js
-    assert ".pynix-ide-gear-menu" not in js
-    assert ".pynix-services-options-menu" not in js
+    assert "uyava-user-editor-font" in js
+    assert ".workspace-mode .uyava-source-input" in js
+    assert ".workspace-mode .uyava-edit-highlight" in js
+    assert ".workspace-mode .uyava-edit-gutter" in js
+    assert ".uyava-ide-gear-menu" not in js
+    assert ".uyava-services-options-menu" not in js
     assert "s['editor.font_size']" in js
     assert "s['editor.line_height']" in js
 

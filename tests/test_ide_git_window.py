@@ -118,8 +118,8 @@ def test_new_git_tool_is_independent_of_legacy_project_rail():
     assert "const toggleGit=()=>{" in TERMINAL_DOCK_JS
     assert "activateToolView('GIT');" in TERMINAL_DOCK_JS
     assert "showGit,toggleGit" in TERMINAL_DOCK_JS
-    assert "pynix-git-active" in GIT_WINDOW_STYLE
-    assert ".workspace-mode.pynix-iconless .pynix-git-graph svg" in GIT_WINDOW_STYLE
+    assert "uyava-git-active" in GIT_WINDOW_STYLE
+    assert ".workspace-mode.uyava-iconless .uyava-git-graph svg" in GIT_WINDOW_STYLE
     assert "const graphLayouts=commits=>" in GIT_WINDOW_SCRIPT
     assert "const savedTabFilters=new Map" in GIT_WINDOW_SCRIPT
     assert "const lastRequests={};" in GIT_WINDOW_SCRIPT
@@ -140,11 +140,11 @@ def test_new_git_tool_is_independent_of_legacy_project_rail():
     assert "'Cherry-Pick','vcs/cherryPick',null,{disabled:true}" in GIT_WINDOW_SCRIPT
     assert "const regexButton=matchToggle('.*','regex');" in GIT_WINDOW_SCRIPT
     assert "const caseButton=matchToggle('Cc','matchCase');" in GIT_WINDOW_SCRIPT
-    assert "className='pynix-git-right-toolbar'" in GIT_WINDOW_SCRIPT
+    assert "className='uyava-git-right-toolbar'" in GIT_WINDOW_SCRIPT
     assert "'Show Diff','vcs/diff'" in GIT_WINDOW_SCRIPT
     assert "'View Options','general/show'" in GIT_WINDOW_SCRIPT
-    assert ".pynix-git-right-title[hidden]{display:none!important}" in GIT_WINDOW_STYLE
-    assert ".pynix-git-search-wrap:focus-within" in GIT_WINDOW_STYLE
+    assert ".uyava-git-right-title[hidden]{display:none!important}" in GIT_WINDOW_STYLE
+    assert ".uyava-git-search-wrap:focus-within" in GIT_WINDOW_STYLE
     assert "window.uyavaGitLogResult=receive;" in GIT_WINDOW_SCRIPT
     assert "new CustomEvent('pynix:terminal-change'" in TERMINAL_DOCK_JS
 
@@ -152,7 +152,7 @@ def test_new_git_tool_is_independent_of_legacy_project_rail():
 def test_log_ui_actions_operate_on_native_snapshots_and_escape_git_text(tmp_path):
     source="<html><body class='workspace-mode'></body></html>"
     output=apply_git_window(source)
-    assert 'id="pynix-git-window-controller"' in output
+    assert 'id="uyava-git-window-controller"' in output
     assert apply_git_window(output)==output
     assert "__UYAVA_GIT_ICONS__" not in output
     assert "general/moreVertical" in output
@@ -183,7 +183,7 @@ def test_log_ui_actions_operate_on_native_snapshots_and_escape_git_text(tmp_path
     assert "innerHTML=packet.data.diff" not in output
     node=shutil.which("node")
     if node:
-        js=GIT_WINDOW_SCRIPT.split('<script id="pynix-git-window-controller">',1)[1].split("</script>",1)[0]
+        js=GIT_WINDOW_SCRIPT.split('<script id="uyava-git-window-controller">',1)[1].split("</script>",1)[0]
         path=tmp_path/"git-window.js"
         path.write_text(js,encoding="utf-8")
         p=subprocess.run([node,"--check",str(path)],capture_output=True,

@@ -190,7 +190,7 @@ def test_editor_gutter_toggles_and_transmits_real_breakpoints():
 def test_native_debugger_marks_paused_line_and_structures_inspection():
     root = Path(__file__).resolve().parents[1]
     source = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
-    assert "pynix-debug-execution-line" in source
+    assert "uyava-debug-execution-line" in source
     assert "function updateDebugExecutionLine()" in source
     assert "debugLocation={source:location.source,line:location.line,column:location.column};" in source
     assert "if(debugState!=='paused')debugLocation=null;" in source
@@ -425,10 +425,10 @@ def test_debug_controls_are_kept_out_of_flat_top_toolbar():
     root = Path(__file__).resolve().parents[1]
     view = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     html = (root / "examples/icon_direction_preview.html").read_text(encoding="utf-8")
-    assert "debugMenu.className='pynix-debug-menu';" in view
+    assert "debugMenu.className='uyava-debug-menu';" in view
     assert "debugMenu.append(debugMenuLabel,debugToolbar);" in view
     assert "append(debugInfoButton);" in view
-    assert ".workspace-mode .pynix-debug-toolbar{position:absolute" in html
+    assert ".workspace-mode .uyava-debug-toolbar{position:absolute" in html
     assert "grid-template-columns:repeat(3,minmax(78px,1fr))" in html
 
 
@@ -436,24 +436,24 @@ def test_debug_start_remains_primary_visible_action_and_reports_state():
     root = Path(__file__).resolve().parents[1]
     js = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     css = (root / "examples/icon_direction_preview.html").read_text(encoding="utf-8")
-    assert "control.classList.add('pynix-debug-primary');" in js
+    assert "control.classList.add('uyava-debug-primary');" in js
     assert "document.querySelector('.workspace-toolbar')?.appendChild(control);" in js
     assert "debugToolbar.appendChild(control);" in js
     assert "for(const action of ['stack','variables']){" in js
     assert "debugInfoButton.textContent='● '" in js
     assert "debugInfoButton.title=packet?.message||'Debugger connection failed';" in js
-    assert ".workspace-mode .workspace-toolbar .pynix-debug-primary" in css
+    assert ".workspace-mode .workspace-toolbar .uyava-debug-primary" in css
 
 
 def test_secondary_workspace_commands_use_overflow_not_flat_toolbar():
     root = Path(__file__).resolve().parents[1]
     js = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     html = (root / "examples/icon_direction_preview.html").read_text(encoding="utf-8")
-    assert "toolsMenu.className='pynix-tools-menu';" in js
-    assert "toolsMenuItems.className='pynix-tools-menu-items';" in js
+    assert "toolsMenu.className='uyava-tools-menu';" in js
+    assert "toolsMenuItems.className='uyava-tools-menu-items';" in js
     assert "newSourceButton,renameFileButton,deleteFileButton" in js
     assert "toolsMenuItems.appendChild(action);" in js
-    assert ".workspace-mode .pynix-tools-menu-items{position:absolute" in html
+    assert ".workspace-mode .uyava-tools-menu-items{position:absolute" in html
     assert ".workspace-mode .workspace-toolbar>.run-control{display:none}" in html
 
 
@@ -497,22 +497,22 @@ def test_v5_docked_debugger_panel_keeps_controls_and_short_stack_paths():
     root = Path(__file__).resolve().parents[1]
     js = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     html = (root / "examples/icon_direction_preview.html").read_text(encoding="utf-8")
-    assert "debugPanelBar.className='pynix-debug-panel-toolbar';" in js
+    assert "debugPanelBar.className='uyava-debug-panel-toolbar';" in js
     assert "terminal?.prepend(debugPanelBar);" in js
     assert "['continue','pause','stepInto','stepOver','stepOut','stop']" in js
     assert "el.textContent.trim()==='DEBUG CONSOLE'" in js
     assert ".split('/').pop()" in js
-    assert ".workspace-mode .pynix-debug-panel-toolbar{display:flex" in html
+    assert ".workspace-mode .uyava-debug-panel-toolbar{display:flex" in html
 
 
 def test_v5_debug_inspector_has_separate_stack_and_locals_sections():
     root = Path(__file__).resolve().parents[1]
     view = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     html = (root / "examples/icon_direction_preview.html").read_text(encoding="utf-8")
-    assert "inspector.className='pynix-debug-inspector pynix-debug-inspector-docked';" in view
-    assert "section.className='pynix-debug-inspector-section';" in view
+    assert "inspector.className='uyava-debug-inspector uyava-debug-inspector-docked';" in view
+    assert "section.className='uyava-debug-inspector-section';" in view
     assert "if(inspector.childElementCount)panel.appendChild(inspector);" in view
-    assert ".workspace-mode .pynix-debug-inspector{display:grid;" in html
+    assert ".workspace-mode .uyava-debug-inspector{display:grid;" in html
 
 
 def test_v5_debug_dock_is_session_scoped_and_console_tab_is_selected():
@@ -522,7 +522,7 @@ def test_v5_debug_dock_is_session_scoped_and_console_tab_is_selected():
     assert "debugPanelBar.hidden=true;" in js
     assert "debugPanelBar.hidden=!debugActive;" in js
     assert "debugTab?.click();" in js
-    assert ".workspace-mode .pynix-debug-panel-toolbar[hidden]{display:none}" in css
+    assert ".workspace-mode .uyava-debug-panel-toolbar[hidden]{display:none}" in css
     assert ".workspace-mode .editor-tabs button.active" in css
 
 
@@ -545,9 +545,9 @@ def test_reference_dark_theme_matches_editor_gutter_and_debug_layers():
     assert "/* V5 reference shell: PyCharm New UI visual geometry" in html
     assert "--ide-base:#1e1f22" in html
     assert ".workspace-mode .rail{background:#2b2d30;width:42px" in html
-    assert ".workspace-mode .pynix-edit-layer .pynix-edit-gutter{background:#1e1f22!important" in html
-    assert ".workspace-mode .pynix-edit-layer .pynix-debug-execution-line{background:rgba(183,156,88,.18)" in html
-    assert ".workspace-mode .pynix-edit-keyword{color:#c49ddd!important}" in html
+    assert ".workspace-mode .uyava-edit-layer .uyava-edit-gutter{background:#1e1f22!important" in html
+    assert ".workspace-mode .uyava-edit-layer .uyava-debug-execution-line{background:rgba(183,156,88,.18)" in html
+    assert ".workspace-mode .uyava-edit-keyword{color:#c49ddd!important}" in html
 
 
 def test_reference_toolbar_keeps_run_debug_visible_and_moves_secondary_actions():
@@ -557,7 +557,7 @@ def test_reference_toolbar_keeps_run_debug_visible_and_moves_secondary_actions()
     assert "secondaryLabels=new Set(['Preview','Definition','References','Type','Restart'])" in js
     assert "toolsMenuItems.appendChild(button);" in js
     assert "window.addEventListener('load',()=>{" in js
-    assert "control.classList.add('pynix-debug-primary');" in js
+    assert "control.classList.add('uyava-debug-primary');" in js
 
 
 def test_reference_gutter_breakpoint_replaces_line_number():
@@ -565,18 +565,18 @@ def test_reference_gutter_breakpoint_replaces_line_number():
     root = Path(__file__).resolve().parents[1]
     source = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     html = (root / "examples/icon_direction_preview.html").read_text(encoding="utf-8")
-    assert "row.className=marked.has(i)?'pynix-gutter-breakpoint':'pynix-gutter-number';" in source
+    assert "row.className=marked.has(i)?'uyava-gutter-breakpoint':'uyava-gutter-number';" in source
     assert "row.textContent=marked.has(i)?'●':String(i);" in source
     assert "String(i).padStart(3,' ')" not in source
-    assert ".pynix-edit-gutter{width:48px!important" in html
+    assert ".uyava-edit-gutter{width:48px!important" in html
     assert "padding-left:60px!important" in html
 
 
 def test_reference_breakpoint_is_red_and_number_rows_match_line_height():
     from pathlib import Path
     html = (Path(__file__).resolve().parents[1] / "examples/icon_direction_preview.html").read_text(encoding="utf-8")
-    assert ".pynix-edit-gutter>span{display:block;height:19px;line-height:19px" in html
-    assert ".pynix-gutter-breakpoint{color:#e66b75!important" in html
+    assert ".uyava-edit-gutter>span{display:block;height:19px;line-height:19px" in html
+    assert ".uyava-gutter-breakpoint{color:#e66b75!important" in html
 
 
 def test_bottom_tool_window_can_collapse_and_restore_without_destroying_contents():
@@ -585,11 +585,11 @@ def test_bottom_tool_window_can_collapse_and_restore_without_destroying_contents
     js = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     html = (root / "examples/icon_direction_preview.html").read_text(encoding="utf-8")
     assert "function setToolWindowVisible(visible){" in js
-    assert "terminal.classList.toggle('pynix-tool-window-collapsed',!visible);" in js
+    assert "terminal.classList.toggle('uyava-tool-window-collapsed',!visible);" in js
     assert "dockToggle.addEventListener('click',()=>setToolWindowVisible(false));" in js
     assert "dockRestore.addEventListener('click',()=>setToolWindowVisible(true));" in js
     assert "terminalResizer.hidden=!visible;" in js
-    assert ".integrated-terminal.pynix-tool-window-collapsed{display:none!important}" in html
+    assert ".integrated-terminal.uyava-tool-window-collapsed{display:none!important}" in html
 
 
 def test_only_selected_bottom_tool_tab_has_active_reference_styling():
@@ -598,9 +598,9 @@ def test_only_selected_bottom_tool_tab_has_active_reference_styling():
     source = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     css = (root / "examples/icon_direction_preview.html").read_text(encoding="utf-8")
     assert "toolTabs?.addEventListener('click',event=>{" in source
-    assert "child.classList.remove('pynix-active-tab');" in source
-    assert "tab.classList.add('pynix-active-tab');" in source
-    assert ".terminal-tabs>strong:not(.pynix-active-tab)" in css
+    assert "child.classList.remove('uyava-active-tab');" in source
+    assert "tab.classList.add('uyava-active-tab');" in source
+    assert ".terminal-tabs>strong:not(.uyava-active-tab)" in css
 
 
 def test_tool_window_reopens_for_debug_run_and_diagnostics_results():
@@ -632,9 +632,9 @@ def test_workspace_reference_uses_one_toolbar_and_inset_tool_windows():
 def test_compact_toolbar_uses_vector_debug_and_run_actions():
     from pathlib import Path
     css = (Path(__file__).resolve().parents[1] / "examples/icon_direction_preview.html").read_text(encoding="utf-8")
-    assert ".workspace-mode .workspace-toolbar .pynix-debug-primary::before" in css
+    assert ".workspace-mode .workspace-toolbar .uyava-debug-primary::before" in css
     assert "data:image/svg+xml" in css
-    assert ".workspace-mode .workspace-toolbar .pynix-run-action::before" in css
+    assert ".workspace-mode .workspace-toolbar .uyava-run-action::before" in css
     assert "button:focus-visible" in css
 
 
@@ -643,12 +643,12 @@ def test_project_header_and_terminal_local_session_follow_tool_window_layout():
     root = Path(__file__).resolve().parents[1]
     js = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     css = (root / "examples/icon_direction_preview.html").read_text(encoding="utf-8")
-    assert "heading.className='tree-title pynix-project-header';" in js
+    assert "heading.className='tree-title uyava-project-header';" in js
     assert "projectTitle.textContent='Project';" in js
-    assert "terminalSession.className='pynix-terminal-session';" in js
+    assert "terminalSession.className='uyava-terminal-session';" in js
     assert "localTab.textContent='Local';" in js
     assert "terminalSession.hidden=name!=='TERMINAL';" in js
-    assert ".workspace-mode .pynix-terminal-session-tab{" in css
+    assert ".workspace-mode .uyava-terminal-session-tab{" in css
 
 
 def test_project_tool_window_collapse_action_preserves_root():
@@ -658,7 +658,7 @@ def test_project_tool_window_collapse_action_preserves_root():
     css = (root / "examples/icon_direction_preview.html").read_text(encoding="utf-8")
     assert "collapseFolders.setAttribute('aria-label','Collapse project folders');" in js
     assert "expanded.clear();\n     expanded.add('');\n     renderTree();" in js
-    assert ".workspace-mode .pynix-project-header-button{" in css
+    assert ".workspace-mode .uyava-project-header-button{" in css
 
 
 def test_project_tool_window_rail_toggle_is_accessible_and_restores_tree():
@@ -680,7 +680,7 @@ def test_keyboard_shortcuts_for_project_and_bottom_tool_windows():
     assert "modifier&&event.altKey&&event.key==='1'" in source
     assert "document.querySelectorAll('.rail-item')[0]?.click();" in source
     assert "modifier&&event.altKey&&event.key==='4'" in source
-    assert "setToolWindowVisible(terminal?.classList.contains('pynix-tool-window-collapsed'));" in source
+    assert "setToolWindowVisible(terminal?.classList.contains('uyava-tool-window-collapsed'));" in source
     assert "event.key==='Escape'" in source
     assert "const inDock=active&&(terminal?.contains(active)||active===dockRestore);" in source
 
@@ -713,7 +713,7 @@ def test_debug_frames_and_variables_stay_visible_in_docked_columns():
     source = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     html = (root / "examples/icon_direction_preview.html").read_text(encoding="utf-8")
     assert "empty.textContent='No data available';" in source
-    assert ".pynix-debug-inspector-docked{display:grid!important" in html
+    assert ".uyava-debug-inspector-docked{display:grid!important" in html
     assert "grid-template-columns:minmax(155px,35%) minmax(0,1fr)" in html
 
 
@@ -727,7 +727,7 @@ def test_pycharm_reference_shell_visual_density_and_project_context():
     assert ".workspace-mode .editor-tabs button.active{background:#2b2d30!important" in css
     assert ".workspace-mode .integrated-terminal{background:#1e1f22!important" in css
     assert "project_chevron + escaped_name" in source
-    assert 'class="pynix-project-dropdown-chevron"' in source
+    assert 'class="uyava-project-dropdown-chevron"' in source
 
 
 def test_project_toolbar_context_does_not_overlap_or_show_demo_read_only_label():
@@ -746,6 +746,6 @@ def test_reference_toolbar_keeps_unique_project_context_and_compact_run_group():
     root = Path(__file__).resolve().parents[1]
     css = (root / "examples/icon_direction_preview.html").read_text(encoding="utf-8")
     assert ".workspace-mode .workspace-toolbar>span:not(.current-branch):not(.toolbar-spacer){display:none!important}" in css
-    assert ".workspace-mode .workspace-toolbar .pynix-run-action{order:1!important}" in css
-    assert ".workspace-mode .workspace-toolbar .pynix-debug-primary{order:2!important}" in css
-    assert ".workspace-mode .workspace-toolbar .pynix-tools-menu{order:9!important" in css
+    assert ".workspace-mode .workspace-toolbar .uyava-run-action{order:1!important}" in css
+    assert ".workspace-mode .workspace-toolbar .uyava-debug-primary{order:2!important}" in css
+    assert ".workspace-mode .workspace-toolbar .uyava-tools-menu{order:9!important" in css

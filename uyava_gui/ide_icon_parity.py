@@ -21,15 +21,15 @@ BUNDLED_ICONS = Path(__file__).parent / "assets" / "jetbrains_new_ui"
 # Side rails are now owned exclusively by ide_edge_profile.py.
 # Keep these working action/status glyphs without painting old rail icons.
 ICON_BINDINGS = (
-    (".workspace-mode .workspace-toolbar .pynix-run-action", "run/run", False, False),
-    (".workspace-mode .workspace-toolbar .pynix-debug-primary", "run/debug", False, False),
+    (".workspace-mode .workspace-toolbar .uyava-run-action", "run/run", False, False),
+    (".workspace-mode .workspace-toolbar .uyava-debug-primary", "run/debug", False, False),
     (".workspace-mode .bottom > span:nth-of-type(1)", "nodes/ideaProject", False, False),
-    (".workspace-mode .pynix-debug-panel-toolbar [data-uyava-debug-action='continue']", "run/resume", False, False),
-    (".workspace-mode .pynix-debug-panel-toolbar [data-uyava-debug-action='pause']", "run/pause", False, False),
-    (".workspace-mode .pynix-debug-panel-toolbar [data-uyava-debug-action='stepInto']", "run/stepInto", False, False),
-    (".workspace-mode .pynix-debug-panel-toolbar [data-uyava-debug-action='stepOver']", "run/stepOver", False, False),
-    (".workspace-mode .pynix-debug-panel-toolbar [data-uyava-debug-action='stepOut']", "run/stepOut", False, False),
-    (".workspace-mode .pynix-debug-panel-toolbar [data-uyava-debug-action='stop']", "run/stop", False, False),
+    (".workspace-mode .uyava-debug-panel-toolbar [data-uyava-debug-action='continue']", "run/resume", False, False),
+    (".workspace-mode .uyava-debug-panel-toolbar [data-uyava-debug-action='pause']", "run/pause", False, False),
+    (".workspace-mode .uyava-debug-panel-toolbar [data-uyava-debug-action='stepInto']", "run/stepInto", False, False),
+    (".workspace-mode .uyava-debug-panel-toolbar [data-uyava-debug-action='stepOver']", "run/stepOver", False, False),
+    (".workspace-mode .uyava-debug-panel-toolbar [data-uyava-debug-action='stepOut']", "run/stepOut", False, False),
+    (".workspace-mode .uyava-debug-panel-toolbar [data-uyava-debug-action='stop']", "run/stop", False, False),
 )
 
 # Keep extensions distinct even when the IDE model groups them as 'code'
@@ -110,40 +110,40 @@ TREE_FILENAME_BINDINGS = (
     (".workspace-mode .project-glyph[data-uyava-semantic='generic'][data-file-name='makefile']", "fileTypes/config", False),
 )
 DYNAMIC_ICON_BINDINGS = TREE_ICON_BINDINGS + TREE_EXTENSION_BINDINGS + TREE_FILENAME_BINDINGS + (
-    (".workspace-mode .pynix-tab-file-glyph.file-json", "fileTypes/json", False),
-    (".workspace-mode .pynix-tab-file-glyph.file-markdown", "fileTypes/markdown", False),
-    (".workspace-mode .pynix-tab-file-glyph.file-text", "fileTypes/text", False),
+    (".workspace-mode .uyava-tab-file-glyph.file-json", "fileTypes/json", False),
+    (".workspace-mode .uyava-tab-file-glyph.file-markdown", "fileTypes/markdown", False),
+    (".workspace-mode .uyava-tab-file-glyph.file-text", "fileTypes/text", False),
 ) + tuple(
-    (f".workspace-mode .pynix-tab-file-glyph[data-extension='{extension}']", icon, False)
+    (f".workspace-mode .uyava-tab-file-glyph[data-extension='{extension}']", icon, False)
     for extension, icon in EXTENSION_ICON_NAMES
 )
 
 # Interaction styling is restricted to actual IDE controls, not decorative icons.
 # Original SVG colors and geometry are retained; the host gets the state surface.
-ICON_STATE_STYLE = """<style id="pynix-new-ui-icon-states">
+ICON_STATE_STYLE = """<style id="uyava-new-ui-icon-states">
 .workspace-mode .rail > .rail-item,
 .workspace-mode .right-tools > button,
 .workspace-mode .workspace-toolbar > button,
-.workspace-mode .pynix-debug-panel-toolbar [data-uyava-debug-action]{
+.workspace-mode .uyava-debug-panel-toolbar [data-uyava-debug-action]{
  transition:background-color 110ms ease,box-shadow 110ms ease;
  border-radius:6px;
 }
 .workspace-mode .rail > .rail-item:hover,
 .workspace-mode .right-tools > button:hover,
 .workspace-mode .workspace-toolbar > button:hover,
-.workspace-mode .pynix-debug-panel-toolbar [data-uyava-debug-action]:hover{
+.workspace-mode .uyava-debug-panel-toolbar [data-uyava-debug-action]:hover{
  background-color:#393b40!important;
 }
 .workspace-mode .rail > .rail-item.active,
 .workspace-mode .rail > .rail-item[aria-pressed="true"],
 .workspace-mode .right-tools > button[aria-pressed="true"],
-.workspace-mode .pynix-debug-panel-toolbar [data-uyava-debug-action][aria-pressed="true"]{
+.workspace-mode .uyava-debug-panel-toolbar [data-uyava-debug-action][aria-pressed="true"]{
  background-color:#43474e!important;
 }
 .workspace-mode .rail > .rail-item:focus-visible,
 .workspace-mode .right-tools > button:focus-visible,
 .workspace-mode .workspace-toolbar > button:focus-visible,
-.workspace-mode .pynix-debug-panel-toolbar [data-uyava-debug-action]:focus-visible{
+.workspace-mode .uyava-debug-panel-toolbar [data-uyava-debug-action]:focus-visible{
  outline:2px solid #80b8f4!important;
  outline-offset:-2px!important;
 }
@@ -153,37 +153,37 @@ ICON_STATE_STYLE = """<style id="pynix-new-ui-icon-states">
  display:flex!important;align-items:center!important;justify-content:center!important;
  box-sizing:border-box!important;
 }
-.workspace-mode .rail > .rail-item > .pynix-jetbrains-icon,
-.workspace-mode .right-tools > button > .pynix-jetbrains-icon{
+.workspace-mode .rail > .rail-item > .uyava-jetbrains-icon,
+.workspace-mode .right-tools > button > .uyava-jetbrains-icon{
  display:block!important;width:20px!important;height:20px!important;
  flex:0 0 20px!important;margin:0!important;
 }
-.workspace-mode .workspace-toolbar > button > .pynix-jetbrains-icon,
-.workspace-mode .pynix-tool-window-toggle > .pynix-jetbrains-icon,
-.workspace-mode .pynix-tool-window-restore > .pynix-jetbrains-icon{
+.workspace-mode .workspace-toolbar > button > .uyava-jetbrains-icon,
+.workspace-mode .uyava-tool-window-toggle > .uyava-jetbrains-icon,
+.workspace-mode .uyava-tool-window-restore > .uyava-jetbrains-icon{
  display:block!important;width:16px!important;height:16px!important;
  flex:0 0 16px!important;
 }
-.workspace-mode .pynix-tool-window-toggle:has(>.pynix-jetbrains-icon){
+.workspace-mode .uyava-tool-window-toggle:has(>.uyava-jetbrains-icon){
  display:inline-flex!important;align-items:center!important;justify-content:center!important;
  min-width:28px!important;min-height:26px!important;
 }
-.workspace-mode .pynix-tool-window-restore:has(>.pynix-jetbrains-icon){
+.workspace-mode .uyava-tool-window-restore:has(>.uyava-jetbrains-icon){
  display:inline-flex!important;align-items:center!important;gap:5px!important;
 }
 @media (prefers-reduced-motion:reduce){
  .workspace-mode .rail > .rail-item,
  .workspace-mode .right-tools > button,
  .workspace-mode .workspace-toolbar > button,
- .workspace-mode .pynix-debug-panel-toolbar [data-uyava-debug-action]{transition:none!important}
+ .workspace-mode .uyava-debug-panel-toolbar [data-uyava-debug-action]{transition:none!important}
 }
 </style>"""
 
 
 # Dock controls are created after the preview loads; observe their real hosts.
 DOCK_ICON_BINDINGS = (
-    (".workspace-mode .pynix-tool-window-toggle", "general/hide", True),
-    (".workspace-mode .pynix-tool-window-restore", "toolwindows/messages", False),
+    (".workspace-mode .uyava-tool-window-toggle", "general/hide", True),
+    (".workspace-mode .uyava-tool-window-restore", "toolwindows/messages", False),
 )
 
 
@@ -202,7 +202,7 @@ ICON_BRIDGE_SCRIPT = r"""<script>
      item.name==='fileTypes/text' &&
      item.selector.includes("[data-uyava-semantic='generic']") &&
      target.dataset.uyavaIcon && target.dataset.uyavaIcon!=='fileTypes/text')return;
-  if(target.dataset.uyavaIcon===item.name && target.querySelector(".pynix-jetbrains-icon"))return;
+  if(target.dataset.uyavaIcon===item.name && target.querySelector(".uyava-jetbrains-icon"))return;
   let source=parsed.get(item.name);
   if(!source){
    const xml=new DOMParser().parseFromString(item.svg,'image/svg+xml');
@@ -211,7 +211,7 @@ ICON_BRIDGE_SCRIPT = r"""<script>
    parsed.set(item.name,source);
   }
   const icon=document.importNode(source,true);
-  icon.classList.add('pynix-jetbrains-icon');
+  icon.classList.add('uyava-jetbrains-icon');
   icon.setAttribute('aria-hidden','true');
   icon.setAttribute('focusable','false');
   // Project nodes have exactly one authoritative icon.
@@ -237,7 +237,7 @@ ICON_BRIDGE_SCRIPT = r"""<script>
  // Toolbar and side-rail controls can mount after this bridge executes.
  for(const selector of [".workspace-mode .rail",".workspace-mode .right-tools",
                         ".workspace-mode .workspace-toolbar",
-                        ".workspace-mode .pynix-debug-panel-toolbar"]){
+                        ".workspace-mode .uyava-debug-panel-toolbar"]){
   const host=document.querySelector(selector);
   if(host&&items.length)
    new MutationObserver(syncStatic).observe(host,{childList:true,subtree:true});
@@ -291,8 +291,8 @@ def apply_new_ui_icons(
     the packed icon strings.
     """
     marker = (
-        'id="pynix-native-project-file-icons"' if tree_only
-        else 'id="pynix-new-ui-icon-states"'
+        'id="uyava-native-project-file-icons"' if tree_only
+        else 'id="uyava-new-ui-icon-states"'
     )
     if "</body>" not in document or marker in document:
         return document
@@ -338,7 +338,7 @@ def apply_new_ui_icons(
         "__DYNAMIC_ICON_DATA__", serialized_dynamic
     ).replace("__DOCK_ICON_DATA__", serialized_dock)
     marker_style = (
-        '<style id="pynix-native-project-file-icons"></style>'
+        '<style id="uyava-native-project-file-icons"></style>'
         if tree_only else ICON_STATE_STYLE
     )
     return document.replace("</body>", marker_style + script + "</body>", 1)

@@ -18,7 +18,7 @@ def test_explorer_uses_arrow_cursor_and_unsaved_dialog_is_visible():
     source = (ROOT / "examples" / "icon_direction_preview.html").read_text(encoding="utf-8")
     assert ".workspace-mode .tree *" in source
     assert "cursor:default!important" in source
-    assert ".workspace-mode .pynix-unsaved-overlay" in source
+    assert ".workspace-mode .uyava-unsaved-overlay" in source
     assert "z-index:100000" in source
 
 

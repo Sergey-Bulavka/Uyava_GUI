@@ -31,7 +31,7 @@ def test_recovery_click_is_delegated_before_late_native_indicator_insertion():
     preview = (ROOT / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
     native = (ROOT / "examples" / "ide_native_v4.py").read_text(encoding="utf-8")
     assert "document.addEventListener('click',event=>{" in preview
-    assert "event.target?.closest?.('.pynix-core-bridge-indicator')" in preview
+    assert "event.target?.closest?.('.uyava-core-bridge-indicator')" in preview
     assert "recoverCoreBuffers();" in preview
     assert "coreIndicator.addEventListener('click'" not in preview
     assert 'document.replace("</body>", indicator + "</body>", 1)' in native

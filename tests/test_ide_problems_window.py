@@ -26,15 +26,15 @@ def test_problems_is_a_separate_dock_tool_and_not_terminal_buffer():
     assert "activateToolView('PROBLEMS');" in TERMINAL_DOCK_JS
     assert "scope='other';" in TERMINAL_DOCK_JS
     assert "showProblems,toggleProblems" in TERMINAL_DOCK_JS
-    assert "pynix-problems-active" in PROBLEMS_CSS
-    assert ".workspace-mode.pynix-iconless .pynix-problems-rail-button>svg" in PROBLEMS_CSS
+    assert "uyava-problems-active" in PROBLEMS_CSS
+    assert ".workspace-mode.uyava-iconless .uyava-problems-rail-button>svg" in PROBLEMS_CSS
     assert "window.uyavaLiveDiagnosticsResult=receiveDiagnostics;" in PROBLEMS_JS
 
 
 def test_problems_installs_only_once_and_handles_missing_body():
     base="<html><body class='workspace-mode'><div>IDE</div></body></html>"
     result=apply_problems_window(base)
-    assert 'id="pynix-problems-controller"' in result
+    assert 'id="uyava-problems-controller"' in result
     assert apply_problems_window(result)==result
     assert "__UYAVA_PROBLEMS_ICONS__" not in result
     assert "general/inspections/inspectionsEye" in result
@@ -45,7 +45,7 @@ def test_problems_installs_only_once_and_handles_missing_body():
 def test_problems_js_is_valid_and_supports_file_project_and_navigation(tmp_path):
     node=shutil.which("node")
     if node:
-        source=PROBLEMS_JS.split("<script id=\"pynix-problems-controller\">",1)[1].split("</script>",1)[0]
+        source=PROBLEMS_JS.split("<script id=\"uyava-problems-controller\">",1)[1].split("</script>",1)[0]
         path=tmp_path/"problems.js"
         path.write_text(source,encoding="utf-8")
         checked=subprocess.run([node,"--check",str(path)],capture_output=True,

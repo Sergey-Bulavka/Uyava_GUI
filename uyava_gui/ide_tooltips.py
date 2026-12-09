@@ -26,8 +26,8 @@ TOOLTIP_SHORTCUTS = {
     "AI Chat": "⌥⇧1",
 }
 
-TOOLTIP_STYLE = """<style id="pynix-native-tooltips-style">
-.workspace-mode .pynix-native-tooltip{
+TOOLTIP_STYLE = """<style id="uyava-native-tooltips-style">
+.workspace-mode .uyava-native-tooltip{
  position:fixed!important;z-index:10000!important;
  display:flex;align-items:center;justify-content:space-between;gap:15px;
  max-width:min(370px,calc(100vw - 16px));width:max-content;
@@ -39,23 +39,23 @@ TOOLTIP_STYLE = """<style id="pynix-native-tooltips-style">
  white-space:nowrap;pointer-events:none!important;
  -webkit-user-select:none;user-select:none;
 }
-.workspace-mode .pynix-native-tooltip[hidden]{
+.workspace-mode .uyava-native-tooltip[hidden]{
  display:none!important;
 }
-.workspace-mode .pynix-native-tooltip-name{
+.workspace-mode .uyava-native-tooltip-name{
  min-width:0;overflow:hidden;text-overflow:ellipsis;
  white-space:pre-line;
 }
-.workspace-mode .pynix-native-tooltip-shortcut{
+.workspace-mode .uyava-native-tooltip-shortcut{
  flex:0 0 auto;white-space:nowrap;color:#afb2bb;
  font:13px/1.4 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;
 }
 @media(prefers-reduced-motion:reduce){
- .workspace-mode .pynix-native-tooltip{transition:none!important}
+ .workspace-mode .uyava-native-tooltip{transition:none!important}
 }
 </style>"""
 
-TOOLTIP_SCRIPT = r"""<script id="pynix-native-tooltips-script">
+TOOLTIP_SCRIPT = r"""<script id="uyava-native-tooltips-script">
 (() => {
  if(window.uyavaNativeTooltipsInstalled)return;
  window.uyavaNativeTooltipsInstalled=true;
@@ -63,30 +63,30 @@ TOOLTIP_SCRIPT = r"""<script id="pynix-native-tooltips-script">
  // Event delegation includes controls created later by the workspace,
  // PyCharm chrome, debugger or Project tree MutationObserver.
  const selectors=[
-  '.pynix-extra-tool',
-  '.pynix-tool-profile-more',
-  '.pynix-project-quick-button',
-  '.pynix-project-header-button',
-  '.pynix-project-more-menu>summary',
-  '.pynix-toolbar-project',
-  '.pynix-toolbar-branch',
-  '.pynix-pycharm-icon-button',
-  '.pynix-pycharm-center>.pynix-run-action',
-  '.pynix-pycharm-center>.pynix-debug-primary',
-  '.pynix-pycharm-center>.pynix-stop-action',
-  '.pynix-pycharm-center>.pynix-run-mode',
-  '.pynix-current-config',
-  '.pynix-config-options button',
-  '.pynix-run-with-params',
-  '.pynix-pycharm-center>.pynix-tools-menu>summary',
+  '.uyava-extra-tool',
+  '.uyava-tool-profile-more',
+  '.uyava-project-quick-button',
+  '.uyava-project-header-button',
+  '.uyava-project-more-menu>summary',
+  '.uyava-toolbar-project',
+  '.uyava-toolbar-branch',
+  '.uyava-pycharm-icon-button',
+  '.uyava-pycharm-center>.uyava-run-action',
+  '.uyava-pycharm-center>.uyava-debug-primary',
+  '.uyava-pycharm-center>.uyava-stop-action',
+  '.uyava-pycharm-center>.uyava-run-mode',
+  '.uyava-current-config',
+  '.uyava-config-options button',
+  '.uyava-run-with-params',
+  '.uyava-pycharm-center>.uyava-tools-menu>summary',
   '.workspace-toolbar button[title]',
-  '.pynix-tool-window-toggle',
-  '.pynix-tool-window-restore',
-  '.pynix-debug-panel-toolbar button[title]',
-  '.pynix-editor-tab button[title]',
-  '.pynix-editor-tab [title]',
-  '.pynix-tabs-action',
-  '.pynix-project-header-actions [title]',
+  '.uyava-tool-window-toggle',
+  '.uyava-tool-window-restore',
+  '.uyava-debug-panel-toolbar button[title]',
+  '.uyava-editor-tab button[title]',
+  '.uyava-editor-tab [title]',
+  '.uyava-tabs-action',
+  '.uyava-project-header-actions [title]',
  ].join(',');
  let tip=null,nameNode=null,shortcutNode=null;
  let hovered=null,focused=null,scheduled=0;
@@ -102,14 +102,14 @@ TOOLTIP_SCRIPT = r"""<script id="pynix-native-tooltips-script">
   const host=document.querySelector('.workspace-mode');
   if(!host)return false;
   tip=document.createElement('div');
-  tip.className='pynix-native-tooltip';
+  tip.className='uyava-native-tooltip';
   tip.hidden=true;
   tip.setAttribute('role','tooltip');
   tip.setAttribute('aria-live','off');
   nameNode=document.createElement('span');
-  nameNode.className='pynix-native-tooltip-name';
+  nameNode.className='uyava-native-tooltip-name';
   shortcutNode=document.createElement('span');
-  shortcutNode.className='pynix-native-tooltip-shortcut';
+  shortcutNode.className='uyava-native-tooltip-shortcut';
   tip.append(nameNode,shortcutNode);
   // The tooltip is a child of body, NOT the clipped/scrolling sidebar.
   document.body.appendChild(tip);
@@ -236,7 +236,7 @@ TOOLTIP_SCRIPT = r"""<script id="pynix-native-tooltips-script">
 
 def apply_native_tooltips(document: str) -> str:
     """Enable a single keyboard-accessible and pointer-accessible tooltip layer."""
-    if "</body>" not in document or 'id="pynix-native-tooltips-style"' in document:
+    if "</body>" not in document or 'id="uyava-native-tooltips-style"' in document:
         return document
     shortcuts = json.dumps(TOOLTIP_SHORTCUTS, ensure_ascii=True)
     script = TOOLTIP_SCRIPT.replace("__TOOLTIP_SHORTCUTS__", shortcuts)

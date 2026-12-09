@@ -180,7 +180,7 @@ def test_single_click_selects_and_double_click_opens_file(tmp_path):
 def test_native_editor_has_caret_save_and_dirty_tracking(tmp_path):
     (tmp_path / "main.pnx").write_text("main()")
     js = workspace_bootstrap(WorkspaceSession(tmp_path))
-    assert "pynix-source-input" in js
+    assert "uyava-source-input" in js
     assert "editorInput.addEventListener('input'" in js
     assert "file.dirty=file.text!==file.savedText" in js
     assert "window.webkit?.messageHandlers?.uyavaFileSave" in js
@@ -213,7 +213,7 @@ def test_editor_has_live_syntax_overlay(tmp_path):
     (tmp_path / "main.pnx").write_text("function main()")
     js = workspace_bootstrap(WorkspaceSession(tmp_path))
     assert "function recolorSource()" in js
-    assert "pynix-edit-highlight" in js
+    assert "uyava-edit-highlight" in js
     assert "recolorSource();" in js
     assert "caret" not in js or "editorInput" in js
 
@@ -230,7 +230,7 @@ def test_workspace_opens_in_edit_mode_with_compact_tree(tmp_path):
 def test_editable_gutter_and_cursor_are_kept_per_file(tmp_path):
     (tmp_path / "main.pnx").write_text("function main()\n    return 1\n")
     js = workspace_bootstrap(WorkspaceSession(tmp_path))
-    assert "pynix-edit-gutter" in js
+    assert "uyava-edit-gutter" in js
     assert "cursorStatus.textContent='Ln '" in js
     assert "file.cursorStart=editorInput.selectionStart" in js
     assert "file.scrollTop=editorInput.scrollTop" in js
@@ -257,7 +257,7 @@ def test_v418_indent_and_selected_line_shortcuts(tmp_path):
     assert "e.shiftKey" in js
     assert "e.key==='Enter'" in js
     assert "setRangeText(" in js
-    assert "pynix-active-line" in js
+    assert "uyava-active-line" in js
 
 
 def test_v418_refresh_diagnostics_only_after_save(tmp_path):
@@ -302,7 +302,7 @@ def test_v420_per_file_undo_redo_and_automatic_indents(tmp_path):
 def test_fixed_height_custom_caret_is_independent_of_native_webkit_caret(tmp_path):
     (tmp_path / "main.pnx").write_text("function main()")
     js = workspace_bootstrap(WorkspaceSession(tmp_path))
-    assert "pynix-custom-caret" in js
+    assert "uyava-custom-caret" in js
     assert "editorInput.wrap='off'" in js
     assert "customCaret.style.transform=" in js
     assert "document.activeElement!==editorInput" in js
@@ -313,7 +313,7 @@ def test_fixed_height_custom_caret_is_independent_of_native_webkit_caret(tmp_pat
 def test_v423_find_in_editor_shortcuts_and_navigation(tmp_path):
     (tmp_path / "main.pnx").write_text("function main()")
     js = workspace_bootstrap(WorkspaceSession(tmp_path))
-    assert "pynix-find-bar" in js
+    assert "uyava-find-bar" in js
     assert "function findMatches()" in js
     assert "function navigateFind(step=1,reset=false)" in js
     assert "function openFind()" in js
@@ -338,8 +338,8 @@ def test_find_matches_are_decorated_in_source_highlight_without_focus_change(tmp
     js = workspace_bootstrap(WorkspaceSession(tmp_path))
     assert "function decorateFindMatches()" in js
     assert "document.createTreeWalker(coloredSource,NodeFilter.SHOW_TEXT)" in js
-    assert "pynix-find-current" in js
-    assert "pynix-find-match" in js
+    assert "uyava-find-current" in js
+    assert "uyava-find-match" in js
     assert "recolorSource();" in js.split("function navigateFind(step=1,reset=false)", 1)[1].split("function openFind()", 1)[0]
     assert "editorInput.focus()" not in js.split("function navigateFind(step=1,reset=false)", 1)[1].split("function openFind()", 1)[0]
 
@@ -391,7 +391,7 @@ def test_editor_tabs_support_focus_preserving_arrow_navigation(tmp_path):
     (tmp_path / "one.pnx").write_text("one", encoding="utf-8")
     (tmp_path / "two.pnx").write_text("two", encoding="utf-8")
     js = workspace_bootstrap(WorkspaceSession(tmp_path))
-    assert "label.className='pynix-editor-tab-label';" in js
+    assert "label.className='uyava-editor-tab-label';" in js
     assert "['ArrowLeft','ArrowRight','Home','End'].includes(event.key)" in js
     assert "const target=event.key==='Home'?0:event.key==='End'?openTabs.length-1:" in js
     assert "if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;" in js
@@ -402,9 +402,9 @@ def test_editor_tabs_support_focus_preserving_arrow_navigation(tmp_path):
 def test_readonly_editor_uses_separate_gutter_and_code_scroll(tmp_path):
     (tmp_path / "long.pnx").write_text("x" * 300, encoding="utf-8")
     js = workspace_bootstrap(WorkspaceSession(tmp_path))
-    assert "viewport.className='pynix-editor-viewport'" in js
-    assert "gutterPane.className='pynix-editor-gutter'" in js
-    assert "codeScroll.className='pynix-editor-scroll'" in js
+    assert "viewport.className='uyava-editor-viewport'" in js
+    assert "gutterPane.className='uyava-editor-gutter'" in js
+    assert "codeScroll.className='uyava-editor-scroll'" in js
     assert "gutterInner.appendChild(gutter);" in js
     assert "codeInner.appendChild(row);" in js
     assert "gutterInner.style.transform='translateY('" in js
@@ -417,7 +417,7 @@ def test_project_dropdown_uses_crisp_svg_instead_of_font_chevron(tmp_path):
         '⑂ feature/icon-system-v4</span></body></html>'
     )
     output = attach_workspace(template, WorkspaceSession(tmp_path))
-    assert '<span class="pynix-project-dropdown-chevron" aria-hidden="true">' in output
+    assert '<span class="uyava-project-dropdown-chevron" aria-hidden="true">' in output
     assert '<svg viewBox="0 0 16 16"' in output
     assert 'stroke-linecap="round" stroke-linejoin="round"' in output
     assert "⌄ " not in output
@@ -444,7 +444,7 @@ def test_editor_line_numbers_have_no_fake_leading_spaces_and_folds_are_independe
     assert "marked.has(i+1)?'●':String(i+1)" in js
     assert "(marked.has(i+1)?'● ':'  ')" not in js
     assert "gutter.textContent=String(i+1);" in js
-    assert "foldMarker.className='pynix-gutter-fold-marker';" in js
+    assert "foldMarker.className='uyava-gutter-fold-marker';" in js
     assert "foldMarker.textContent=folded.has(i)?'▸':'▾';" in js
     assert "gutter.appendChild(foldMarker);" in js
     assert "gutter.textContent=(folded.has(i)?" not in js
@@ -460,7 +460,7 @@ def test_editor_tabs_reuse_known_file_types_without_changing_navigation(tmp_path
     (tmp_path / "main.pnx").write_text("let x=2", encoding="utf-8")
     js = workspace_bootstrap(WorkspaceSession(tmp_path))
     assert "const tabGlyph=document.createElement('span');" in js
-    assert "tabGlyph.className='pynix-tab-file-glyph file-'+tabFileType;" in js
+    assert "tabGlyph.className='uyava-tab-file-glyph file-'+tabFileType;" in js
     assert "tabGlyph.innerHTML=fileIconMarkup(tabFileType);" in js
     assert "tabGlyph.setAttribute('aria-hidden','true');" in js
     assert "label.prepend(tabGlyph);" in js
@@ -481,7 +481,7 @@ def test_workspace_status_strip_does_not_duplicate_sample_line_number(tmp_path):
     assert "<span>UTF-8 · LF</span>" in html
     assert "<span>main · UTF-8" not in html
     assert "Zunyite · UTF-8 · Ln 7" not in html
-    assert "pynix-cursor-status" in html
+    assert "uyava-cursor-status" in html
 
 
 def test_project_and_editor_tabs_expose_extensions_for_jetbrains_icons(tmp_path):

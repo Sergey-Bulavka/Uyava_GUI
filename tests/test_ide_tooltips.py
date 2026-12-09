@@ -30,8 +30,8 @@ def test_all_reference_shortcut_labels_are_explicit_and_order_independent():
 def test_one_tooltip_overlay_is_injected_with_no_original_workspace_changes():
     workspace = "<html><body class='workspace-mode'><button>Run</button></body></html>"
     final = apply_native_tooltips(workspace)
-    assert final.count('id="pynix-native-tooltips-style"') == 1
-    assert final.count('id="pynix-native-tooltips-script"') == 1
+    assert final.count('id="uyava-native-tooltips-style"') == 1
+    assert final.count('id="uyava-native-tooltips-script"') == 1
     assert 'const shortcuts={"Project":' in final
     assert r"\u23181" in final and r"\u2325F12" in final
     assert "<button>Run</button>" in final
@@ -41,19 +41,19 @@ def test_one_tooltip_overlay_is_injected_with_no_original_workspace_changes():
 
 def test_tooltips_cover_all_perimeter_and_project_buttons_via_delegation():
     for selector in (
-        ".pynix-extra-tool",
-        ".pynix-tool-profile-more",
-        ".pynix-project-quick-button",
-        ".pynix-project-header-button",
-        ".pynix-project-more-menu>summary",
-        ".pynix-toolbar-project",
-        ".pynix-toolbar-branch",
-        ".pynix-pycharm-icon-button",
-        ".pynix-pycharm-center>.pynix-run-action",
-        ".pynix-pycharm-center>.pynix-debug-primary",
-        ".pynix-pycharm-center>.pynix-tools-menu>summary",
-        ".pynix-tool-window-toggle",
-        ".pynix-tool-window-restore",
+        ".uyava-extra-tool",
+        ".uyava-tool-profile-more",
+        ".uyava-project-quick-button",
+        ".uyava-project-header-button",
+        ".uyava-project-more-menu>summary",
+        ".uyava-toolbar-project",
+        ".uyava-toolbar-branch",
+        ".uyava-pycharm-icon-button",
+        ".uyava-pycharm-center>.uyava-run-action",
+        ".uyava-pycharm-center>.uyava-debug-primary",
+        ".uyava-pycharm-center>.uyava-tools-menu>summary",
+        ".uyava-tool-window-toggle",
+        ".uyava-tool-window-restore",
     ):
         assert "'"+selector+"'" in TOOLTIP_SCRIPT
 
@@ -77,7 +77,7 @@ def test_disabled_feature_icons_still_receive_pointer_and_keyboard_focus():
     assert "button.setAttribute('aria-disabled',String(unavailable));" in EDGE_PROFILE_SCRIPT
     assert "if(!unavailable)button.addEventListener('click',()=>clickExisting(entry));" in EDGE_PROFILE_SCRIPT
     assert "button.disabled=entry.state==='unavailable'" not in EDGE_PROFILE_SCRIPT
-    assert '.pynix-extra-tool[aria-disabled="true"]' in EDGE_PROFILE_STYLE
+    assert '.uyava-extra-tool[aria-disabled="true"]' in EDGE_PROFILE_STYLE
     assert "button.dataset.toolWindow=entry.label;" in EDGE_PROFILE_SCRIPT
     assert "button.dataset.uyavaTooltip||button.dataset.toolWindow" in TOOLTIP_SCRIPT
 
@@ -90,7 +90,7 @@ def test_tooltip_owns_style_instead_of_late_native_title_popup():
     assert "background:#34353b;color:#d9dbe0" in TOOLTIP_STYLE
     assert "border:1px solid #70737b" in TOOLTIP_STYLE
     assert "pointer-events:none!important" in TOOLTIP_STYLE
-    assert '.pynix-native-tooltip[hidden]' in TOOLTIP_STYLE
+    assert '.uyava-native-tooltip[hidden]' in TOOLTIP_STYLE
     assert "nameNode.textContent=label;" in TOOLTIP_SCRIPT
     assert "shortcutNode.textContent=shortcut;" in TOOLTIP_SCRIPT
     assert "document.body.appendChild(tip);" in TOOLTIP_SCRIPT
@@ -114,10 +114,10 @@ def test_run_and_debug_use_dynamic_filenames_with_native_macos_shortcuts():
     assert "control.dataset.uyavaShortcut=shortcut;" in CHROME_SCRIPT
     assert "button.dataset.uyavaShortcut||shortcuts[label]||''" in TOOLTIP_SCRIPT
     assert "button.dataset.uyavaTooltip||button.dataset.toolWindow" in TOOLTIP_SCRIPT
-    assert "'.pynix-current-config'" in TOOLTIP_SCRIPT
-    assert "'.pynix-config-options button'" in TOOLTIP_SCRIPT
-    assert "'.pynix-run-with-params'" in TOOLTIP_SCRIPT
-    assert "'.pynix-pycharm-center>.pynix-run-action'" in TOOLTIP_SCRIPT
-    assert "'.pynix-pycharm-center>.pynix-debug-primary'" in TOOLTIP_SCRIPT
+    assert "'.uyava-current-config'" in TOOLTIP_SCRIPT
+    assert "'.uyava-config-options button'" in TOOLTIP_SCRIPT
+    assert "'.uyava-run-with-params'" in TOOLTIP_SCRIPT
+    assert "'.uyava-pycharm-center>.uyava-run-action'" in TOOLTIP_SCRIPT
+    assert "'.uyava-pycharm-center>.uyava-debug-primary'" in TOOLTIP_SCRIPT
     assert "nameNode.textContent=label;" in TOOLTIP_SCRIPT
     assert "shortcutNode.textContent=shortcut;" in TOOLTIP_SCRIPT

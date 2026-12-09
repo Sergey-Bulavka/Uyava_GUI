@@ -8,199 +8,199 @@ mutating Git operations, and no Git content is rendered as HTML.
 from __future__ import annotations
 
 GIT_WINDOW_STYLE = r"""
-<style id="pynix-git-window-style">
-.workspace-mode .integrated-terminal.pynix-git-active .pynix-terminal-dock-bar,
-.workspace-mode .integrated-terminal.pynix-git-active .pynix-debug-panel-bar{display:none!important}
-.workspace-mode .integrated-terminal.pynix-git-active .terminal-console{
+<style id="uyava-git-window-style">
+.workspace-mode .integrated-terminal.uyava-git-active .uyava-terminal-dock-bar,
+.workspace-mode .integrated-terminal.uyava-git-active .uyava-debug-panel-bar{display:none!important}
+.workspace-mode .integrated-terminal.uyava-git-active .terminal-console{
  padding:0!important;overflow:hidden!important;display:flex!important;
  flex-direction:column!important;background:#1e1f22!important;min-width:0;min-height:0}
-.pynix-git-window{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;
+.uyava-git-window{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;
  color:#c4c6cb;font:12px -apple-system,BlinkMacSystemFont,sans-serif}
-.pynix-git-head{height:36px;min-height:36px;display:flex;align-items:center;gap:7px;
+.uyava-git-head{height:36px;min-height:36px;display:flex;align-items:center;gap:7px;
  border-bottom:1px solid #34373b;padding:0 9px 0 12px;background:#24262a}
-.pynix-git-head strong{margin-right:12px;font-size:13px}
-.pynix-git-head button,.pynix-git-action,.pynix-git-filter{
+.uyava-git-head strong{margin-right:12px;font-size:13px}
+.uyava-git-head button,.uyava-git-action,.uyava-git-filter{
  background:transparent;border:0;border-radius:5px;color:#bfc2c8;
  font:inherit;cursor:pointer}
-.pynix-git-head button{padding:7px 10px}
-.pynix-git-head button:hover,.pynix-git-action:hover,.pynix-git-filter:hover{background:#363a40}
-.pynix-git-head button[aria-selected="true"]{background:#31486f;color:#e4edff;
+.uyava-git-head button{padding:7px 10px}
+.uyava-git-head button:hover,.uyava-git-action:hover,.uyava-git-filter:hover{background:#363a40}
+.uyava-git-head button[aria-selected="true"]{background:#31486f;color:#e4edff;
  outline:1px solid #46649a}
-.pynix-git-head button:disabled,.pynix-git-action:disabled{opacity:.42;cursor:default}
-.pynix-git-head .pynix-git-spacer{flex:1}
-.pynix-git-head .pynix-git-small{font-size:18px;padding:3px 8px}
-.pynix-git-head button>svg,.pynix-git-action>svg{width:16px;height:16px;display:block}
-.pynix-git-branch-pane[hidden]{display:none!important}
-.pynix-git-side-actions .pynix-git-action:disabled,
-.pynix-git-icon-action:disabled,.pynix-git-right-toolbar button:disabled{
+.uyava-git-head button:disabled,.uyava-git-action:disabled{opacity:.42;cursor:default}
+.uyava-git-head .uyava-git-spacer{flex:1}
+.uyava-git-head .uyava-git-small{font-size:18px;padding:3px 8px}
+.uyava-git-head button>svg,.uyava-git-action>svg{width:16px;height:16px;display:block}
+.uyava-git-branch-pane[hidden]{display:none!important}
+.uyava-git-side-actions .uyava-git-action:disabled,
+.uyava-git-icon-action:disabled,.uyava-git-right-toolbar button:disabled{
  opacity:.38!important;cursor:default!important;pointer-events:auto
 }
-.pynix-git-side-actions .pynix-git-action:disabled:hover,
-.pynix-git-icon-action:disabled:hover,.pynix-git-right-toolbar button:disabled:hover{
+.uyava-git-side-actions .uyava-git-action:disabled:hover,
+.uyava-git-icon-action:disabled:hover,.uyava-git-right-toolbar button:disabled:hover{
  background:transparent!important
 }
-.pynix-git-search-toggle{border:0;border-radius:4px;background:transparent;
+.uyava-git-search-toggle{border:0;border-radius:4px;background:transparent;
  color:#8e939d;font:12px -apple-system,BlinkMacSystemFont,sans-serif;
  height:23px;min-width:23px;padding:2px 3px;cursor:pointer;flex:0 0 auto}
-.pynix-git-search-toggle[aria-pressed="true"]{background:#364c70;color:#e5edff}
-.pynix-git-search-toggle:hover{background:#343941}
-.pynix-git-commit-toolbar .pynix-git-search-wrap .pynix-git-input{padding-right:0!important}
-.pynix-git-icon-action{display:inline-flex;align-items:center;justify-content:center;
+.uyava-git-search-toggle[aria-pressed="true"]{background:#364c70;color:#e5edff}
+.uyava-git-search-toggle:hover{background:#343941}
+.uyava-git-commit-toolbar .uyava-git-search-wrap .uyava-git-input{padding-right:0!important}
+.uyava-git-icon-action{display:inline-flex;align-items:center;justify-content:center;
  flex:0 0 26px;min-width:26px;width:26px;height:27px;padding:3px!important}
-.pynix-git-icon-action>svg{width:16px!important;height:16px!important}
-.pynix-git-commit-toolbar .pynix-git-filter{flex:0 0 auto}
-.pynix-git-toolbar-break{height:21px;width:1px;background:#3a3d44;margin:0 1px;
+.uyava-git-icon-action>svg{width:16px!important;height:16px!important}
+.uyava-git-commit-toolbar .uyava-git-filter{flex:0 0 auto}
+.uyava-git-toolbar-break{height:21px;width:1px;background:#3a3d44;margin:0 1px;
  flex:0 0 1px}
-.pynix-git-right-toolbar{display:flex;align-items:center;gap:4px;height:46px;
+.uyava-git-right-toolbar{display:flex;align-items:center;gap:4px;height:46px;
  min-height:46px;box-sizing:border-box;padding:5px 9px;
  border-bottom:1px solid #34373b}
-.pynix-git-right-toolbar button{display:flex;align-items:center;justify-content:center;
+.uyava-git-right-toolbar button{display:flex;align-items:center;justify-content:center;
  width:26px;height:27px;padding:3px;border:0;border-radius:4px;
  color:#c8cbd0;background:transparent;cursor:pointer}
-.pynix-git-right-toolbar button:not(:disabled):hover{background:#343941}
-.pynix-git-right-toolbar button svg{width:16px;height:16px}
-.pynix-git-right-spacer{flex:1}
-.pynix-git-right:not(.pynix-git-no-details) .pynix-git-details{display:flex}
-.pynix-git-right.pynix-git-no-details .pynix-git-details{display:none!important}
-.workspace-mode.pynix-iconless .pynix-git-right-toolbar button svg{
+.uyava-git-right-toolbar button:not(:disabled):hover{background:#343941}
+.uyava-git-right-toolbar button svg{width:16px;height:16px}
+.uyava-git-right-spacer{flex:1}
+.uyava-git-right:not(.uyava-git-no-details) .uyava-git-details{display:flex}
+.uyava-git-right.uyava-git-no-details .uyava-git-details{display:none!important}
+.workspace-mode.uyava-iconless .uyava-git-right-toolbar button svg{
  display:block!important;visibility:visible!important;opacity:1!important
 }
-.workspace-mode.pynix-iconless .pynix-git-head button>svg,
-.workspace-mode.pynix-iconless .pynix-git-action>svg{
+.workspace-mode.uyava-iconless .uyava-git-head button>svg,
+.workspace-mode.uyava-iconless .uyava-git-action>svg{
  display:block!important;visibility:visible!important;opacity:1!important;
  width:16px!important;height:16px!important;
  min-width:16px!important;min-height:16px!important
 }
-.pynix-git-content{display:flex;min-height:0;min-width:0;flex:1}
-.pynix-git-side-actions{display:flex;flex-direction:column;align-items:center;
+.uyava-git-content{display:flex;min-height:0;min-width:0;flex:1}
+.uyava-git-side-actions{display:flex;flex-direction:column;align-items:center;
  flex:0 0 40px;width:40px;gap:3px;padding:5px 3px;
  box-sizing:border-box;border-right:1px solid #34373b;background:#1e2023}
-.pynix-git-side-actions .pynix-git-action{display:flex;align-items:center;
+.uyava-git-side-actions .uyava-git-action{display:flex;align-items:center;
  justify-content:center;min-width:29px;width:29px;height:29px;padding:0;
  flex:0 0 29px;border-radius:4px}
-.pynix-git-side-actions .pynix-git-action>svg{width:16px;height:16px}
-.pynix-git-rail-divider{height:1px;background:#373a40;width:27px;margin:2px 0 4px}
-.pynix-git-search-wrap{position:relative;display:flex;align-items:center;
+.uyava-git-side-actions .uyava-git-action>svg{width:16px;height:16px}
+.uyava-git-rail-divider{height:1px;background:#373a40;width:27px;margin:2px 0 4px}
+.uyava-git-search-wrap{position:relative;display:flex;align-items:center;
  box-sizing:border-box;min-width:0;min-height:32px;height:32px;flex:1;
  border:1px solid #44484f;border-radius:5px;background:#202225}
-.pynix-git-search-wrap:focus-within{border-color:#5e84c4}
-.pynix-git-search-icon{position:absolute;left:9px;top:50%;transform:translateY(-50%);
+.uyava-git-search-wrap:focus-within{border-color:#5e84c4}
+.uyava-git-search-icon{position:absolute;left:9px;top:50%;transform:translateY(-50%);
  display:flex;align-items:center;justify-content:center;width:16px;height:16px;
  pointer-events:none}
-.pynix-git-search-icon>svg{width:16px;height:16px}
-.pynix-git-search-wrap .pynix-git-input{padding:0 8px 0 34px!important;
+.uyava-git-search-icon>svg{width:16px;height:16px}
+.uyava-git-search-wrap .uyava-git-input{padding:0 8px 0 34px!important;
  height:30px;min-height:30px;flex:1;max-width:none;width:100%;box-sizing:border-box;
  border:0!important;background:transparent!important;outline:0!important}
-.workspace-mode.pynix-iconless .pynix-git-window svg{
+.workspace-mode.uyava-iconless .uyava-git-window svg{
  display:block!important;visibility:visible!important;opacity:1!important
 }
-.workspace-mode.pynix-iconless .pynix-git-search-icon>svg{
+.workspace-mode.uyava-iconless .uyava-git-search-icon>svg{
  width:16px!important;height:16px!important
 }
-.pynix-git-branch-pane{width:30%;min-width:150px;max-width:50%;
+.uyava-git-branch-pane{width:30%;min-width:150px;max-width:50%;
  border-right:1px solid #35373c;display:flex;flex-direction:column;resize:horizontal;
  overflow:hidden;flex-shrink:0;background:#1e2023}
-.pynix-git-toolbar{height:46px;min-height:46px;box-sizing:border-box;display:flex;
+.uyava-git-toolbar{height:46px;min-height:46px;box-sizing:border-box;display:flex;
  align-items:center;gap:7px;padding:5px 8px;border-bottom:1px solid #323439;min-width:0}
-.pynix-git-input{background:#202225;border:1px solid #454950;border-radius:4px;
+.uyava-git-input{background:#202225;border:1px solid #454950;border-radius:4px;
  color:#d9dade;min-width:0;padding:7px 9px;font:12px -apple-system,BlinkMacSystemFont,sans-serif;
  outline:none}
-.pynix-git-input:focus{border-color:#5579bb}
-.pynix-git-branch-search{flex:1;width:90px}
-.pynix-git-branch-tree{flex:1;min-height:0;overflow:auto;padding:6px 6px 12px}
-.pynix-git-tree-row{border:0;color:#bdc0c5;background:transparent;text-align:left;
+.uyava-git-input:focus{border-color:#5579bb}
+.uyava-git-branch-search{flex:1;width:90px}
+.uyava-git-branch-tree{flex:1;min-height:0;overflow:auto;padding:6px 6px 12px}
+.uyava-git-tree-row{border:0;color:#bdc0c5;background:transparent;text-align:left;
  width:100%;padding:5px 6px;border-radius:4px;display:flex;align-items:center;gap:8px;
  cursor:pointer;font:inherit;white-space:nowrap}
-.pynix-git-tree-row:hover{background:#30343a}
-.pynix-git-tree-row[aria-selected="true"]{background:#31476e;color:#f0f3fa}
-.pynix-git-tree-caption{font-weight:600;font-size:12px;color:#dee0e4}
-.pynix-git-tree-mark{width:16px;flex:0 0 16px;text-align:center;color:#a4b8db;
+.uyava-git-tree-row:hover{background:#30343a}
+.uyava-git-tree-row[aria-selected="true"]{background:#31476e;color:#f0f3fa}
+.uyava-git-tree-caption{font-weight:600;font-size:12px;color:#dee0e4}
+.uyava-git-tree-mark{width:16px;flex:0 0 16px;text-align:center;color:#a4b8db;
  display:inline-flex;align-items:center;justify-content:center}
-.pynix-git-tree-mark svg{width:16px;height:16px}
-.pynix-git-tree-row .pynix-git-ref-name{overflow:hidden;text-overflow:ellipsis}
-.pynix-git-tree-arrow{font:11px -apple-system,sans-serif;color:#adb1bb}
-.pynix-git-tree-children{padding-left:16px}
-.pynix-git-commit-pane{flex:1;min-width:200px;display:flex;flex-direction:column;overflow:hidden}
-.pynix-git-commit-toolbar{display:flex;align-items:center;gap:7px;
+.uyava-git-tree-mark svg{width:16px;height:16px}
+.uyava-git-tree-row .uyava-git-ref-name{overflow:hidden;text-overflow:ellipsis}
+.uyava-git-tree-arrow{font:11px -apple-system,sans-serif;color:#adb1bb}
+.uyava-git-tree-children{padding-left:16px}
+.uyava-git-commit-pane{flex:1;min-width:200px;display:flex;flex-direction:column;overflow:hidden}
+.uyava-git-commit-toolbar{display:flex;align-items:center;gap:7px;
  border-bottom:1px solid #34373b;padding:5px 8px;height:46px;min-height:46px;
  box-sizing:border-box;flex-shrink:0;white-space:nowrap}
-.pynix-git-commit-toolbar .pynix-git-search-wrap{flex:1 1 230px;max-width:300px;
+.uyava-git-commit-toolbar .uyava-git-search-wrap{flex:1 1 230px;max-width:300px;
  min-width:118px}
-.pynix-git-query{width:100%;flex:1;max-width:none}
-.pynix-git-filter{display:inline-flex;align-items:center;gap:4px;
+.uyava-git-query{width:100%;flex:1;max-width:none}
+.uyava-git-filter{display:inline-flex;align-items:center;gap:4px;
  padding:6px 3px;white-space:nowrap;min-width:0}
-.pynix-git-filter svg{width:12px;height:12px;flex:none}
-.pynix-git-filter[aria-pressed="true"]{background:#344866;color:#e6eefc}
-.pynix-git-action{min-width:24px;min-height:24px;padding:4px 6px}
-.pynix-git-commit-list{flex:1;min-height:0;overflow:auto}
-.pynix-git-commit-row{display:flex;align-items:center;min-height:29px;gap:7px;
+.uyava-git-filter svg{width:12px;height:12px;flex:none}
+.uyava-git-filter[aria-pressed="true"]{background:#344866;color:#e6eefc}
+.uyava-git-action{min-width:24px;min-height:24px;padding:4px 6px}
+.uyava-git-commit-list{flex:1;min-height:0;overflow:auto}
+.uyava-git-commit-row{display:flex;align-items:center;min-height:29px;gap:7px;
  width:100%;font:inherit;text-align:left;padding:0 10px 0 5px;background:transparent;
  color:#cfd1d5;border:0;cursor:pointer;white-space:nowrap}
-.pynix-git-commit-row:hover{background:#30343b}
-.pynix-git-commit-row[aria-selected="true"]{background:#303d57}
-.pynix-git-graph{width:78px;flex:0 0 78px;display:flex;align-items:center;height:28px}
-.pynix-git-graph svg{width:78px;height:28px;display:block}
-.workspace-mode.pynix-iconless .pynix-git-graph svg{display:block!important;
+.uyava-git-commit-row:hover{background:#30343b}
+.uyava-git-commit-row[aria-selected="true"]{background:#303d57}
+.uyava-git-graph{width:78px;flex:0 0 78px;display:flex;align-items:center;height:28px}
+.uyava-git-graph svg{width:78px;height:28px;display:block}
+.workspace-mode.uyava-iconless .uyava-git-graph svg{display:block!important;
  visibility:visible!important;opacity:1!important}
-.pynix-git-subject{flex:1;overflow:hidden;text-overflow:ellipsis}
-.pynix-git-badges{font-size:10px;color:#9ac1ea;max-width:135px;
+.uyava-git-subject{flex:1;overflow:hidden;text-overflow:ellipsis}
+.uyava-git-badges{font-size:10px;color:#9ac1ea;max-width:135px;
  overflow:hidden;text-overflow:ellipsis}
-.pynix-git-author{width:98px;flex:0 0 98px;overflow:hidden;text-overflow:ellipsis}
-.pynix-git-date{width:118px;flex:0 0 118px;text-align:right;color:#a4a8af;font-variant-numeric:tabular-nums}
-.pynix-git-right{width:24%;min-width:180px;max-width:47%;flex-shrink:0;resize:horizontal;
+.uyava-git-author{width:98px;flex:0 0 98px;overflow:hidden;text-overflow:ellipsis}
+.uyava-git-date{width:118px;flex:0 0 118px;text-align:right;color:#a4a8af;font-variant-numeric:tabular-nums}
+.uyava-git-right{width:24%;min-width:180px;max-width:47%;flex-shrink:0;resize:horizontal;
  display:flex;flex-direction:column;border-left:1px solid #383a3e;overflow:hidden;
  background:#1c1e21}
-.pynix-git-files{flex:0 0 65%;box-sizing:border-box;min-height:0;overflow:auto;
+.uyava-git-files{flex:0 0 65%;box-sizing:border-box;min-height:0;overflow:auto;
  display:flex;flex-direction:column}
-.pynix-git-right-title{border-bottom:1px solid #34373b;padding:8px 11px;
+.uyava-git-right-title{border-bottom:1px solid #34373b;padding:8px 11px;
  font-weight:600;min-height:34px;box-sizing:border-box}
-.pynix-git-right-title[hidden]{display:none!important}
-.pynix-git-file{display:flex;gap:8px;align-items:center;width:100%;font:inherit;
+.uyava-git-right-title[hidden]{display:none!important}
+.uyava-git-file{display:flex;gap:8px;align-items:center;width:100%;font:inherit;
  border:0;text-align:left;color:#c5cad2;background:transparent;cursor:pointer;
  padding:6px 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pynix-git-file:hover{background:#30363e}
-.pynix-git-file[aria-selected="true"]{background:#34435b}
-.pynix-git-file-status{color:#81b68c;font-weight:bold;width:12px}
-.pynix-git-file-status[data-type="D"]{color:#cf7979}
-.pynix-git-file-status[data-type="M"]{color:#8facdc}
-.pynix-git-details{flex:1;min-height:0;border-top:1px solid #34373b;
+.uyava-git-file:hover{background:#30363e}
+.uyava-git-file[aria-selected="true"]{background:#34435b}
+.uyava-git-file-status{color:#81b68c;font-weight:bold;width:12px}
+.uyava-git-file-status[data-type="D"]{color:#cf7979}
+.uyava-git-file-status[data-type="M"]{color:#8facdc}
+.uyava-git-details{flex:1;min-height:0;border-top:1px solid #34373b;
  display:flex;flex-direction:column;overflow:auto}
-.pynix-git-details-content{padding:9px 12px;white-space:pre-wrap;word-break:break-word;
+.uyava-git-details-content{padding:9px 12px;white-space:pre-wrap;word-break:break-word;
  line-height:1.5;flex:1;min-height:0}
-.pynix-git-details-content:has(>.pynix-git-empty){display:flex;align-items:center;
+.uyava-git-details-content:has(>.uyava-git-empty){display:flex;align-items:center;
  justify-content:center}
-.pynix-git-diff{font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;
+.uyava-git-diff{font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;
  white-space:pre;overflow:auto;margin:0;padding:8px}
-.pynix-git-empty{color:#8c9097;font-size:13px;flex:1;display:flex;align-items:center;
+.uyava-git-empty{color:#8c9097;font-size:13px;flex:1;display:flex;align-items:center;
  justify-content:center;text-align:center;padding:18px;min-height:0}
-.pynix-git-status{font-size:11px;color:#8d949d;white-space:nowrap;
+.uyava-git-status{font-size:11px;color:#8d949d;white-space:nowrap;
  text-overflow:ellipsis;overflow:hidden;padding:4px 10px;border-top:1px solid #34373b}
-.pynix-git-worktrees{flex:1;min-height:0;overflow:auto;padding:12px 20px}
-.pynix-git-worktree{border-bottom:1px solid #3b3d42;display:flex;gap:14px;
+.uyava-git-worktrees{flex:1;min-height:0;overflow:auto;padding:12px 20px}
+.uyava-git-worktree{border-bottom:1px solid #3b3d42;display:flex;gap:14px;
  align-items:center;padding:12px 6px}
-.pynix-git-worktree-path{color:#a1b9e2;word-break:break-all}
-.pynix-git-worktree-meta{font-size:11px;color:#9ba1ad}
-.pynix-git-popover{position:fixed;z-index:11000;background:#2d3035;
+.uyava-git-worktree-path{color:#a1b9e2;word-break:break-all}
+.uyava-git-worktree-meta{font-size:11px;color:#9ba1ad}
+.uyava-git-popover{position:fixed;z-index:11000;background:#2d3035;
  border:1px solid #50545c;border-radius:6px;padding:9px;min-width:180px;
  box-shadow:0 8px 22px #0008}
-.pynix-git-popover[hidden]{display:none}
-.pynix-git-popover input{width:calc(100% - 20px)}
-.pynix-git-popover button{width:100%;padding:6px 8px;background:transparent;
+.uyava-git-popover[hidden]{display:none}
+.uyava-git-popover input{width:calc(100% - 20px)}
+.uyava-git-popover button{width:100%;padding:6px 8px;background:transparent;
  color:#d6dbe5;border:0;text-align:left;cursor:pointer;border-radius:4px}
-.pynix-git-popover button:hover{background:#3a5178}
+.uyava-git-popover button:hover{background:#3a5178}
 @media(max-width:1050px){
- .pynix-git-branch-pane{width:25%;min-width:135px}
- .pynix-git-right{width:27%;min-width:160px}
- .pynix-git-author{width:68px;flex-basis:68px}
- .pynix-git-date{width:78px;flex-basis:78px}
- .pynix-git-commit-toolbar{overflow-x:auto;scrollbar-width:thin}
- .pynix-git-side-actions{flex-basis:36px;width:36px}
+ .uyava-git-branch-pane{width:25%;min-width:135px}
+ .uyava-git-right{width:27%;min-width:160px}
+ .uyava-git-author{width:68px;flex-basis:68px}
+ .uyava-git-date{width:78px;flex-basis:78px}
+ .uyava-git-commit-toolbar{overflow-x:auto;scrollbar-width:thin}
+ .uyava-git-side-actions{flex-basis:36px;width:36px}
 }
 </style>
 """
 
 GIT_WINDOW_SCRIPT = r"""
-<script id="pynix-git-window-controller">
+<script id="uyava-git-window-controller">
 (() => {
  'use strict';
  const icons=__UYAVA_GIT_ICONS__;
@@ -222,38 +222,38 @@ GIT_WINDOW_SCRIPT = r"""
  const filters={branch:'',text:'',user:'',since:'',until:'',path:'',regex:false,matchCase:false};
  const savedTabFilters=new Map([['Log',{...filters}]]);
  const lastRequests={};
- const root=document.createElement('section');root.className='pynix-git-window';
+ const root=document.createElement('section');root.className='uyava-git-window';
  root.setAttribute('aria-label','Git');
- const head=document.createElement('div');head.className='pynix-git-head';
+ const head=document.createElement('div');head.className='uyava-git-head';
  const title=document.createElement('strong');title.textContent='Git';head.appendChild(title);
- const main=document.createElement('div');main.className='pynix-git-content';
- const status=document.createElement('div');status.className='pynix-git-status';
+ const main=document.createElement('div');main.className='uyava-git-content';
+ const status=document.createElement('div');status.className='uyava-git-status';
  root.append(head,main,status);
  const searchBox=input=>{
-  const wrap=document.createElement('div');wrap.className='pynix-git-search-wrap';
-  const glyph=document.createElement('span');glyph.className='pynix-git-search-icon';
+  const wrap=document.createElement('div');wrap.className='uyava-git-search-wrap';
+  const glyph=document.createElement('span');glyph.className='uyava-git-search-icon';
   const icon=vector('general/search');
   if(icon)glyph.appendChild(icon);
   wrap.append(glyph,input);return wrap;
  };
  const sideRail=document.createElement('div');
- sideRail.className='pynix-git-side-actions';sideRail.setAttribute('role','toolbar');
+ sideRail.className='uyava-git-side-actions';sideRail.setAttribute('role','toolbar');
  sideRail.setAttribute('aria-label','Git Log actions');
- const branchPane=document.createElement('div');branchPane.className='pynix-git-branch-pane';
- const branchesSearch=document.createElement('input');branchesSearch.className='pynix-git-input pynix-git-branch-search';
+ const branchPane=document.createElement('div');branchPane.className='uyava-git-branch-pane';
+ const branchesSearch=document.createElement('input');branchesSearch.className='uyava-git-input uyava-git-branch-search';
  branchesSearch.type='search';branchesSearch.placeholder='Branch or tag';branchesSearch.setAttribute('aria-label','Branch or tag');
- const branchToolbar=document.createElement('div');branchToolbar.className='pynix-git-toolbar';
+ const branchToolbar=document.createElement('div');branchToolbar.className='uyava-git-toolbar';
  branchToolbar.appendChild(searchBox(branchesSearch));branchPane.appendChild(branchToolbar);
- const branchTree=document.createElement('div');branchTree.className='pynix-git-branch-tree';
+ const branchTree=document.createElement('div');branchTree.className='uyava-git-branch-tree';
  branchPane.appendChild(branchTree);
- const commitPane=document.createElement('div');commitPane.className='pynix-git-commit-pane';
- const commitToolbar=document.createElement('div');commitToolbar.className='pynix-git-commit-toolbar';
- const query=document.createElement('input');query.className='pynix-git-input pynix-git-query';
+ const commitPane=document.createElement('div');commitPane.className='uyava-git-commit-pane';
+ const commitToolbar=document.createElement('div');commitToolbar.className='uyava-git-commit-toolbar';
+ const query=document.createElement('input');query.className='uyava-git-input uyava-git-query';
  query.type='search';query.placeholder='Text or hash';query.setAttribute('aria-label','Text or hash');
  const commitSearch=searchBox(query);commitToolbar.appendChild(commitSearch);
  const matchToggle=(label,key)=>{
   const b=document.createElement('button');
-  b.className='pynix-git-search-toggle';b.type='button';
+  b.className='uyava-git-search-toggle';b.type='button';
   b.textContent=label;b.title=key==='regex'?'Regex search':'Match case';
   b.setAttribute('aria-label',b.title);
   b.setAttribute('aria-pressed',String(filters[key]));
@@ -265,29 +265,29 @@ GIT_WINDOW_SCRIPT = r"""
  };
  const regexButton=matchToggle('.*','regex');
  const caseButton=matchToggle('Cc','matchCase');
- const list=document.createElement('div');list.className='pynix-git-commit-list';list.setAttribute('role','listbox');
+ const list=document.createElement('div');list.className='uyava-git-commit-list';list.setAttribute('role','listbox');
  list.setAttribute('aria-label','Git commits');
  commitPane.append(commitToolbar,list);
- const right=document.createElement('div');right.className='pynix-git-right';
+ const right=document.createElement('div');right.className='uyava-git-right';
  const rightToolbar=document.createElement('div');
- rightToolbar.className='pynix-git-right-toolbar';
+ rightToolbar.className='uyava-git-right-toolbar';
  rightToolbar.setAttribute('role','toolbar');
  rightToolbar.setAttribute('aria-label','Changed files toolbar');
- const filesTitle=document.createElement('div');filesTitle.className='pynix-git-right-title';
+ const filesTitle=document.createElement('div');filesTitle.className='uyava-git-right-title';
  filesTitle.textContent='Changed files';
- const files=document.createElement('div');files.className='pynix-git-files';
- const detailsPane=document.createElement('div');detailsPane.className='pynix-git-details';
- const detailsTitle=document.createElement('div');detailsTitle.className='pynix-git-right-title';
+ const files=document.createElement('div');files.className='uyava-git-files';
+ const detailsPane=document.createElement('div');detailsPane.className='uyava-git-details';
+ const detailsTitle=document.createElement('div');detailsTitle.className='uyava-git-right-title';
  detailsTitle.textContent='Commit details';
- const detailsText=document.createElement('div');detailsText.className='pynix-git-details-content';
+ const detailsText=document.createElement('div');detailsText.className='uyava-git-details-content';
  detailsPane.append(detailsTitle,detailsText);right.append(rightToolbar,filesTitle,files,detailsPane);
  main.append(sideRail,branchPane,commitPane,right);
- const worktreesPane=document.createElement('div');worktreesPane.className='pynix-git-worktrees';
- const popover=document.createElement('div');popover.className='pynix-git-popover';
+ const worktreesPane=document.createElement('div');worktreesPane.className='uyava-git-worktrees';
+ const popover=document.createElement('div');popover.className='uyava-git-popover';
  popover.hidden=true;document.body.appendChild(popover);
  const active=()=>{const state=window.uyavaTerminalDock?.state?.();
   return state?.visible&&state.scope==='other'&&state.tool==='GIT'};
- const button=(label,cb,cls='pynix-git-action')=>{
+ const button=(label,cb,cls='uyava-git-action')=>{
   const b=document.createElement('button');b.type='button';b.className=cls;
   const key={
    '↻':'general/refresh','+':'general/add','⋮':'general/moreVertical',
@@ -300,7 +300,7 @@ GIT_WINDOW_SCRIPT = r"""
  };
  const changedAction=(label,iconKey,callback,{disabled=false}={})=>{
   const b=button(label,callback||(()=>{}));
-  b.className='pynix-git-changed-action';
+  b.className='uyava-git-changed-action';
   b.title=disabled?label+' (not yet available)':label;
   b.disabled=disabled;
   const svg=vector(iconKey);if(svg)b.replaceChildren(svg);
@@ -320,7 +320,7 @@ GIT_WINDOW_SCRIPT = r"""
   popover.appendChild(button('Show Diff Preview (current view)',()=>clearPopover()));
   positionPopover(viewOptions);
  });
- const rightSpacer=document.createElement('span');rightSpacer.className='pynix-git-right-spacer';
+ const rightSpacer=document.createElement('span');rightSpacer.className='uyava-git-right-spacer';
  rightToolbar.appendChild(rightSpacer);
  changedAction('Expand All Files','general/expandAll',null,{disabled:true});
  changedAction('Collapse All Files','general/collapseAll',null,{disabled:true});
@@ -332,7 +332,7 @@ GIT_WINDOW_SCRIPT = r"""
   popover.hidden=false;
  };
  document.addEventListener('pointerdown',e=>{
-  if(!popover.hidden&&!popover.contains(e.target)&&!e.target.closest('.pynix-git-filter,.pynix-git-small'))clearPopover();
+  if(!popover.hidden&&!popover.contains(e.target)&&!e.target.closest('.uyava-git-filter,.uyava-git-small'))clearPopover();
  });
  window.addEventListener('resize',clearPopover);
  const post=(action,payload={})=>{
@@ -365,7 +365,7 @@ GIT_WINDOW_SCRIPT = r"""
  };
  railAction('Hide Git Branches','general/chevronLeft',toggleBranches)
    .dataset.gitBranchVisibility='true';
- const separator=document.createElement('div');separator.className='pynix-git-rail-divider';
+ const separator=document.createElement('div');separator.className='uyava-git-rail-divider';
  sideRail.appendChild(separator);
  // Match the *actual* JetBrains action semantics. Unsupported mutating
  // actions remain visible, with disabled controls, never wrong commands.
@@ -376,7 +376,7 @@ GIT_WINDOW_SCRIPT = r"""
  railAction('Show My Branches','general/search',null,{disabled:true});
  railAction('Fetch All Remotes','vcs/fetch',null,{disabled:true});
  const favorite=railAction('Mark / Unmark as Favorite','nodes/star',null,{disabled:true});
- favorite.classList.add('pynix-git-favorite-action');
+ favorite.classList.add('uyava-git-favorite-action');
  railAction('Navigate Log to Selected Branch Head','general/locate',()=>{
   list.scrollTop=0;
   if(log?.commits?.length)choose(log.commits[0]);
@@ -394,7 +394,7 @@ GIT_WINDOW_SCRIPT = r"""
   positionPopover(settings);
  });
  const lastSeparator=document.createElement('div');
- lastSeparator.className='pynix-git-rail-divider';sideRail.appendChild(lastSeparator);
+ lastSeparator.className='uyava-git-rail-divider';sideRail.appendChild(lastSeparator);
  railAction('Expand All','general/expandAll',()=>{
   closedGroups.clear();renderBranches();
  });
@@ -408,7 +408,7 @@ GIT_WINDOW_SCRIPT = r"""
   renderBranches();
  });
  const filterButton=(label,field)=>{
-  const b=button(label,()=>openFilter(field,b),'pynix-git-filter');
+  const b=button(label,()=>openFilter(field,b),'uyava-git-filter');
   const chevron=vector('general/chevronDown');
   if(chevron)b.appendChild(chevron);
   b.title='Filter by '+label.toLowerCase();
@@ -421,7 +421,7 @@ GIT_WINDOW_SCRIPT = r"""
  const pathFilter=filterButton('Paths','path');
  const gitToolbarIcon=(name,iconKey,callback,{disabled=false}={})=>{
   const b=button(name,callback||(()=>{}));
-  b.classList.add('pynix-git-icon-action');
+  b.classList.add('uyava-git-icon-action');
   const icon=vector(iconKey);
   if(icon)b.replaceChildren(icon);
   b.title=disabled?name+' (unavailable)':name;
@@ -449,7 +449,7 @@ GIT_WINDOW_SCRIPT = r"""
  gitToolbarIcon('Go to Hash/Branch/Tag','general/search',()=>{
   clearPopover();
   const input=document.createElement('input');
-  input.type='search';input.className='pynix-git-input';
+  input.type='search';input.className='uyava-git-input';
   input.placeholder='Full hash or branch name';
   const navigate=()=>{
    const value=input.value.trim();
@@ -478,7 +478,7 @@ GIT_WINDOW_SCRIPT = r"""
   clearPopover();
   const addInput=(name,placeholder,value)=>{
    const input=document.createElement('input');input.type='text';
-   input.className='pynix-git-input';input.placeholder=placeholder;input.value=value;
+   input.className='uyava-git-input';input.placeholder=placeholder;input.value=value;
    input.setAttribute('aria-label',name);popover.appendChild(input);return input;
   };
   if(field==='date'){
@@ -534,13 +534,13 @@ GIT_WINDOW_SCRIPT = r"""
   if(showWorktrees){
    addTab('Worktrees');
    const close=button('×',()=>{showWorktrees=false;if(activeTab==='Worktrees')activeTab='Log';render();},
-    'pynix-git-small');
+    'uyava-git-small');
    close.title='Close Worktrees tab';head.appendChild(close);
   }
   const plus=button('+',()=>{
    logSerial+=1;const name='Log '+logSerial;logTabs.push(name);
    savedTabFilters.set(name,{...filters});selectTab(name);
-  },'pynix-git-small');
+  },'uyava-git-small');
   plus.title='New Git Log tab';head.appendChild(plus);
   const menu=button('⌄',()=>{clearPopover();
    const item=(name,cb)=>popover.appendChild(button(name,()=>{clearPopover();cb();}));
@@ -548,9 +548,9 @@ GIT_WINDOW_SCRIPT = r"""
    item('Show Worktrees',()=>{showWorktrees=true;selectTab('Worktrees');});
    item('Refresh Git Log',refresh);
    positionPopover(menu);
-  },'pynix-git-small');
+  },'uyava-git-small');
   menu.title='Git tabs menu';head.appendChild(menu);
-  const spacer=document.createElement('span');spacer.className='pynix-git-spacer';head.appendChild(spacer);
+  const spacer=document.createElement('span');spacer.className='uyava-git-spacer';head.appendChild(spacer);
   const options=button('⋮',()=>{clearPopover();
    popover.appendChild(button('Refresh',()=>{clearPopover();refresh();}));
    popover.appendChild(button('Clear all filters',()=>{
@@ -558,19 +558,19 @@ GIT_WINDOW_SCRIPT = r"""
     clearPopover();refresh();
    }));
    positionPopover(options);
-  },'pynix-git-small');head.appendChild(options);
-  const hide=button('−',()=>window.uyavaTerminalDock?.hide?.(),'pynix-git-small');
+  },'uyava-git-small');head.appendChild(options);
+  const hide=button('−',()=>window.uyavaTerminalDock?.hide?.(),'uyava-git-small');
   hide.title='Hide Git tool window';head.appendChild(hide);
  };
  const makeEmpty=(target,message)=>{
   target.replaceChildren();
-  const el=document.createElement('div');el.className='pynix-git-empty';
+  const el=document.createElement('div');el.className='uyava-git-empty';
   el.textContent=message;target.appendChild(el);
  };
  const treeRow=(parent,name,marker,click,selected=false,caption=false)=>{
-  const row=button('',click,'pynix-git-tree-row');
+  const row=button('',click,'uyava-git-tree-row');
   row.setAttribute('aria-label',name);
-  const icon=document.createElement('span');icon.className='pynix-git-tree-mark';
+  const icon=document.createElement('span');icon.className='uyava-git-tree-mark';
   if(marker==='◇'||marker==='◆'){
    const svg=vector('nodes/tag');
    if(svg)icon.appendChild(svg);else icon.textContent=marker;
@@ -580,8 +580,8 @@ GIT_WINDOW_SCRIPT = r"""
    if(folder)row.appendChild(folder);
   }
   const text=document.createElement('span');text.textContent=name;
-  text.className='pynix-git-ref-name';
-  if(caption)text.className+=' pynix-git-tree-caption';
+  text.className='uyava-git-ref-name';
+  if(caption)text.className+=' uyava-git-tree-caption';
   row.append(icon,text);row.setAttribute('aria-selected',String(selected));
   parent.appendChild(row);return row;
  };
@@ -603,7 +603,7 @@ GIT_WINDOW_SCRIPT = r"""
     renderBranches();
    },false,true);headRow.setAttribute('aria-expanded',String(!collapsed));
    if(collapsed)continue;
-   const children=document.createElement('div');children.className='pynix-git-tree-children';
+   const children=document.createElement('div');children.className='uyava-git-tree-children';
    // Preserve the real ref names, but show slash-separated branch namespaces
    // as JetBrains Local > feature > branch, instead of one long flat list.
    const refTree={refs:[],dirs:new Map()};
@@ -634,7 +634,7 @@ GIT_WINDOW_SCRIPT = r"""
      },false,true);
      folder.setAttribute('aria-expanded',String(!hidden));
      if(!hidden){
-      const nested=document.createElement('div');nested.className='pynix-git-tree-children';
+      const nested=document.createElement('div');nested.className='uyava-git-tree-children';
       emit(child,nested,prefix+segment+'/');
       parent.appendChild(nested);
      }
@@ -679,7 +679,7 @@ GIT_WINDOW_SCRIPT = r"""
   return layouts;
  };
  const renderGraph=(commit,layout)=>{
-  const graph=document.createElement('span');graph.className='pynix-git-graph';
+  const graph=document.createElement('span');graph.className='uyava-git-graph';
   const ns='http://www.w3.org/2000/svg';
   const svg=document.createElementNS(ns,'svg');
   svg.setAttribute('viewBox','0 0 78 28');
@@ -726,26 +726,26 @@ GIT_WINDOW_SCRIPT = r"""
   if(!commits.length){makeEmpty(list,'No commits match the current filters');return;}
   const layouts=graphLayouts(commits);
   for(const commit of commits){
-   const row=button('',()=>choose(commit),'pynix-git-commit-row');
+   const row=button('',()=>choose(commit),'uyava-git-commit-row');
    row.setAttribute('role','option');row.dataset.sha=commit.sha;
    row.setAttribute('aria-selected',String(chosen?.sha===commit.sha));
    row.appendChild(renderGraph(commit,layouts.get(commit.sha)));
-   const subject=document.createElement('span');subject.className='pynix-git-subject';
+   const subject=document.createElement('span');subject.className='uyava-git-subject';
    subject.textContent=commit.subject;subject.title=commit.subject;
    row.appendChild(subject);
    if(commit.refs){
-    const refs=document.createElement('span');refs.className='pynix-git-badges';
+    const refs=document.createElement('span');refs.className='uyava-git-badges';
     refs.textContent=commit.refs;refs.title=commit.refs;row.appendChild(refs);
    }
-   const author=document.createElement('span');author.className='pynix-git-author';
+   const author=document.createElement('span');author.className='uyava-git-author';
    author.textContent=commit.author;author.title=commit.author;
-   const date=document.createElement('span');date.className='pynix-git-date';
+   const date=document.createElement('span');date.className='uyava-git-date';
    date.textContent=fmtDate(commit.date);
    row.append(author,date);
    row.addEventListener('dblclick',()=>choose(commit));
    row.addEventListener('keydown',e=>{
     if(e.key==='ArrowDown'||e.key==='ArrowUp'){
-     const rows=[...list.querySelectorAll('.pynix-git-commit-row')];
+     const rows=[...list.querySelectorAll('.uyava-git-commit-row')];
      const next=rows[rows.indexOf(row)+(e.key==='ArrowDown'?1:-1)];
      if(next){e.preventDefault();next.click();next.focus();}
     }
@@ -757,7 +757,7 @@ GIT_WINDOW_SCRIPT = r"""
  const choose=commit=>{
   chosen=commit;details=null;selectedFile='';
   // Keep selected row mounted so ArrowDown/ArrowUp keyboard focus survives.
-  for(const row of list.querySelectorAll('.pynix-git-commit-row'))
+  for(const row of list.querySelectorAll('.uyava-git-commit-row'))
    row.setAttribute('aria-selected',String(row.dataset.sha===commit.sha));
   renderDetail();post('commit',{sha:commit.sha});
  };
@@ -781,9 +781,9 @@ GIT_WINDOW_SCRIPT = r"""
   filesTitle.textContent='Changed files ('+changed.length+')';
   if(!changed.length){makeEmpty(files,'No changed files');return;}
   for(const file of changed){
-   const row=button('',()=>chooseFile(file),'pynix-git-file');
+   const row=button('',()=>chooseFile(file),'uyava-git-file');
    row.setAttribute('aria-selected',String(selectedFile===file.path));
-   const marker=document.createElement('span');marker.className='pynix-git-file-status';
+   const marker=document.createElement('span');marker.className='uyava-git-file-status';
    marker.textContent=file.status.slice(0,1);marker.dataset.type=file.status.slice(0,1);
    const name=document.createElement('span');name.textContent=file.path;
    row.append(marker,name);row.title=file.path;
@@ -795,7 +795,7 @@ GIT_WINDOW_SCRIPT = r"""
   if(!chosen||!details)return;
   selectedFile=file.path;
   showDiff.disabled=false;
-  for(const row of files.querySelectorAll('.pynix-git-file')){
+  for(const row of files.querySelectorAll('.uyava-git-file')){
    row.setAttribute('aria-selected',String(row.title===selectedFile));
   }
   detailsText.textContent='Loading diff for '+file.path+'…';
@@ -817,7 +817,7 @@ GIT_WINDOW_SCRIPT = r"""
    if(chosen?.sha===packet.data?.sha&&selectedFile===packet.data.path){
     detailsTitle.textContent='Diff · '+packet.data.path;
     detailsText.replaceChildren();
-    const pre=document.createElement('pre');pre.className='pynix-git-diff';
+    const pre=document.createElement('pre');pre.className='uyava-git-diff';
     pre.textContent=packet.data.error||packet.data.diff||'No textual changes';
     detailsText.appendChild(pre);
    }
@@ -830,11 +830,11 @@ GIT_WINDOW_SCRIPT = r"""
   if(error){const p=document.createElement('p');p.textContent=error;worktreesPane.appendChild(p);return;}
   if(!log){const p=document.createElement('p');p.textContent='Loading worktrees…';worktreesPane.appendChild(p);return;}
   for(const worktree of log.worktrees||[]){
-   const row=document.createElement('div');row.className='pynix-git-worktree';
+   const row=document.createElement('div');row.className='uyava-git-worktree';
    const left=document.createElement('div');
-   const name=document.createElement('div');name.className='pynix-git-worktree-path';
+   const name=document.createElement('div');name.className='uyava-git-worktree-path';
    name.textContent=worktree.path;
-   const meta=document.createElement('div');meta.className='pynix-git-worktree-meta';
+   const meta=document.createElement('div');meta.className='uyava-git-worktree-meta';
    meta.textContent=(worktree.branch||'(detached HEAD)')+' · '+String(worktree.sha||'').slice(0,8)+
     (worktree.locked?' · Locked':'')+(worktree.prunable?' · Prunable':'');
    left.append(name,meta);row.appendChild(left);worktreesPane.appendChild(row);
@@ -842,18 +842,18 @@ GIT_WINDOW_SCRIPT = r"""
   if(!log.worktrees?.length){
    const p=document.createElement('p');p.textContent='No worktrees found.';worktreesPane.appendChild(p);
   }
-  const note=document.createElement('p');note.className='pynix-git-worktree-meta';
+  const note=document.createElement('p');note.className='uyava-git-worktree-meta';
   note.textContent='Worktree list is live and read-only. Creation, removal and branch checkout require an explicit safe Git operation and are not enabled yet.';
   worktreesPane.appendChild(note);
  };
  function render(){
   if(!active())return;
   if(!panel.contains(root))panel.replaceChildren(root);
-  host.classList.add('pynix-git-active');
+  host.classList.add('uyava-git-active');
   renderHeader();
   regexButton.setAttribute('aria-pressed',String(filters.regex));
   caseButton.setAttribute('aria-pressed',String(filters.matchCase));
-  right.classList.toggle('pynix-git-no-details',!showDetails);
+  right.classList.toggle('uyava-git-no-details',!showDetails);
   if(activeTab==='Worktrees'){renderWorktrees();}
   else{
    main.replaceChildren(sideRail,branchPane,commitPane,right);
@@ -877,7 +877,7 @@ GIT_WINDOW_SCRIPT = r"""
  window.addEventListener('pynix:terminal-change',event=>{
   const value=event.detail||{};
   const visible=value.visible&&value.scope==='other'&&value.tool==='GIT';
-  host.classList.toggle('pynix-git-active',visible);
+  host.classList.toggle('uyava-git-active',visible);
   if(visible){render();if(!log&&!loading)refresh();}
   else clearPopover();
  });
@@ -890,7 +890,7 @@ def apply_git_window(html_source: str) -> str:
     """Install verified original JetBrains Git chrome glyphs with a live log."""
     if "</body>" not in html_source:
         raise ValueError("Missing HTML body")
-    if 'id="pynix-git-window-controller"' in html_source:
+    if 'id="uyava-git-window-controller"' in html_source:
         return html_source
     import json
     from .ide_icon_parity import BUNDLED_ICONS

@@ -14,21 +14,21 @@ def test_editor_theme_is_a_noninvasive_final_css_layer():
     source='<html><body class="workspace-mode"><main>Editor</main></body></html>'
     result=apply_editor_darcula(source)
     assert "Editor</main>" in result
-    assert result.count('id="pynix-v4-editor-darcula"')==1
+    assert result.count('id="uyava-v4-editor-darcula"')==1
     assert apply_editor_darcula(result)==result
     assert apply_editor_darcula("non html")=="non html"
     for style in (
         "#bcbec4", "#cf8e6d", "#6aab73", "#56a8f5",
         "#b3ae60", "#7a7e85",
-        ".pynix-edit-python-keyword", ".pynix-edit-python-definition",
-        ".pynix-edit-python-decorator", ".pynix-edit-python-comment",
-        ".pynix-edit-keyword", ".pynix-edit-string",
+        ".uyava-edit-python-keyword", ".uyava-edit-python-definition",
+        ".uyava-edit-python-decorator", ".uyava-edit-python-comment",
+        ".uyava-edit-keyword", ".uyava-edit-string",
         ".tree .project-entry .project-label",
-        ".pynix-edit-layer .pynix-edit-highlight",
+        ".uyava-edit-layer .uyava-edit-highlight",
     ):
         assert style in EDITOR_THEME_STYLE, style
-    for dangerous in (".pynix-source-input{", "padding-left:", "inset:",
-                      "font-size:", ".pynix-custom-caret{", "pointer-events:"):
+    for dangerous in (".uyava-source-input{", "padding-left:", "inset:",
+                      "font-size:", ".uyava-custom-caret{", "pointer-events:"):
         assert dangerous not in EDITOR_THEME_STYLE
 
 

@@ -61,7 +61,7 @@ def navigation_controls() -> str:
  const toolbar=document.querySelector('.workspace-toolbar');
  if(!code||!tabs||!output||!toolbar)return;
  const handler=window.webkit?.messageHandlers?.uyavaNavigation;
- const editor=document.querySelector('.pynix-source-input');
+ const editor=document.querySelector('.uyava-source-input');
  let source=window.uyavaActiveSource||null, line=1, column=1;
  let ready=!!code.querySelector('.source-line');
  document.addEventListener('pynix:file-opened', e=>{source=e.detail.source;line=1;column=1;ready=!!code.querySelector('.source-line')});

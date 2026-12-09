@@ -75,10 +75,10 @@ class WindowsGUIBackend:
         qt, app = self._app()
         backend = self
 
-        class PynixMainWindow(qt.QtWidgets.QMainWindow):
+        class UyavaMainWindow(qt.QtWidgets.QMainWindow):
             def __init__(self):
                 super().__init__()
-                self._pynix_allow_close = False
+                self._uyava_allow_close = False
 
             def resizeEvent(self, event):
                 super().resizeEvent(event)
@@ -92,13 +92,13 @@ class WindowsGUIBackend:
                     queue.append(GUIEvent("RESIZE", width=float(width), height=float(height)))
 
             def closeEvent(self, event):
-                if self._pynix_allow_close:
+                if self._uyava_allow_close:
                     event.accept()
                     return
                 backend._queue(self).append(GUIEvent("CLOSE"))
                 event.ignore()
 
-        window = PynixMainWindow()
+        window = UyavaMainWindow()
         window.setWindowTitle(title)
         window.resize(width, height)
         window.show()
@@ -115,7 +115,7 @@ class WindowsGUIBackend:
         return queue.popleft()
 
     def close(self, window):
-        window._pynix_allow_close = True
+        window._uyava_allow_close = True
         for dialog in tuple(self._dialogs.get(window, {}).values()):
             dialog.close()
         window.close()

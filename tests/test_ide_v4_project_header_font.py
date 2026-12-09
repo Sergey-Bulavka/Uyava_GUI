@@ -6,7 +6,7 @@ from uyava_gui.ide_pycharm_chrome import CHROME_STYLE, CHROME_SCRIPT, apply_pych
 
 
 def test_project_view_label_uses_13_px_without_resizing_icons_or_hitbox():
-    selector = ".workspace-mode .tree .pynix-project-view-switcher>summary"
+    selector = ".workspace-mode .tree .uyava-project-view-switcher>summary"
     assert selector in CHROME_STYLE
     matches = re.findall(
         re.escape(selector) + r"\s*\{([^}]*)\}",
@@ -23,13 +23,13 @@ def test_project_view_label_uses_13_px_without_resizing_icons_or_hitbox():
 
 
 def test_only_project_title_is_affected_not_buttons_or_explorer_rows():
-    assert "viewLabel.className='pynix-project-view-label'" in CHROME_SCRIPT
+    assert "viewLabel.className='uyava-project-view-label'" in CHROME_SCRIPT
     assert "viewLabel.textContent='Project'" in CHROME_SCRIPT
     assert ".workspace-mode .tree .project-entry .project-label," in CHROME_STYLE
-    assert ".workspace-mode .tree .project-entry .pynix-project-root-path{" in CHROME_STYLE
+    assert ".workspace-mode .tree .project-entry .uyava-project-root-path{" in CHROME_STYLE
     page = apply_pycharm_chrome(
         '<html><head></head><body class="workspace-mode"></body></html>',
         iconless=True,
     )
     assert "font-size:13px!important;font-weight:600!important" in page
-    assert ".workspace-mode .tree .pynix-project-view-switcher>summary{" in page
+    assert ".workspace-mode .tree .uyava-project-view-switcher>summary{" in page

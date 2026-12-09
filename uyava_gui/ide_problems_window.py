@@ -7,70 +7,70 @@ to provide unsaved-buffer inspections, quick fixes or AI reviews.
 """
 
 PROBLEMS_CSS = r"""
-<style id="pynix-problems-style">
-.workspace-mode .integrated-terminal.pynix-problems-active .pynix-terminal-dock-bar,
-.workspace-mode .integrated-terminal.pynix-problems-active .pynix-debug-panel-bar{
+<style id="uyava-problems-style">
+.workspace-mode .integrated-terminal.uyava-problems-active .uyava-terminal-dock-bar,
+.workspace-mode .integrated-terminal.uyava-problems-active .uyava-debug-panel-bar{
  display:none!important
 }
-.workspace-mode .integrated-terminal.pynix-problems-active .terminal-console{
+.workspace-mode .integrated-terminal.uyava-problems-active .terminal-console{
  padding:0!important;overflow:hidden!important;display:flex!important;
  min-width:0;min-height:0;background:#1c1d1f!important
 }
-.pynix-problems-window{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;color:#bbc0c8;font:13px -apple-system,BlinkMacSystemFont,sans-serif}
-.pynix-problems-header{display:flex;align-items:center;gap:7px;min-height:36px;padding:0 8px 0 12px;border-bottom:1px solid #33363a;background:#242629;flex-shrink:0}
-.pynix-problems-heading{font-size:13px;font-weight:650;color:#cdd0d5;margin-right:12px;white-space:nowrap}
-.pynix-problems-tab{font:inherit;color:#babec4;background:transparent;border:1px solid transparent;padding:5px 10px;border-radius:5px;cursor:pointer;white-space:nowrap}
-.pynix-problems-tab:hover{background:#393c41}
-.pynix-problems-tab[aria-selected="true"]{background:#2c446e;color:#e2ebff;border-color:#3b5c96}
-.pynix-problems-spacer{flex:1}
-.pynix-problems-header-action,.pynix-problems-rail-button{border:0;background:transparent;color:#b3b7bc;border-radius:5px;font:inherit;cursor:pointer;display:grid;place-items:center}
-.pynix-problems-header-action{width:27px;height:27px;font-size:18px}
-.pynix-problems-header-action svg,.pynix-problems-rail-button svg{width:16px;height:16px;flex-shrink:0;pointer-events:none}
+.uyava-problems-window{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;color:#bbc0c8;font:13px -apple-system,BlinkMacSystemFont,sans-serif}
+.uyava-problems-header{display:flex;align-items:center;gap:7px;min-height:36px;padding:0 8px 0 12px;border-bottom:1px solid #33363a;background:#242629;flex-shrink:0}
+.uyava-problems-heading{font-size:13px;font-weight:650;color:#cdd0d5;margin-right:12px;white-space:nowrap}
+.uyava-problems-tab{font:inherit;color:#babec4;background:transparent;border:1px solid transparent;padding:5px 10px;border-radius:5px;cursor:pointer;white-space:nowrap}
+.uyava-problems-tab:hover{background:#393c41}
+.uyava-problems-tab[aria-selected="true"]{background:#2c446e;color:#e2ebff;border-color:#3b5c96}
+.uyava-problems-spacer{flex:1}
+.uyava-problems-header-action,.uyava-problems-rail-button{border:0;background:transparent;color:#b3b7bc;border-radius:5px;font:inherit;cursor:pointer;display:grid;place-items:center}
+.uyava-problems-header-action{width:27px;height:27px;font-size:18px}
+.uyava-problems-header-action svg,.uyava-problems-rail-button svg{width:16px;height:16px;flex-shrink:0;pointer-events:none}
 /* Default native V4 suppresses legacy SVG globally. These original, licensed
    JetBrains Problems actions are explicitly exempt, like Packages/Services. */
-.workspace-mode.pynix-iconless .pynix-problems-header-action>svg,
-.workspace-mode.pynix-iconless .pynix-problems-rail-button>svg,
-.workspace-mode.pynix-iconless .pynix-problems-severity>svg{
+.workspace-mode.uyava-iconless .uyava-problems-header-action>svg,
+.workspace-mode.uyava-iconless .uyava-problems-rail-button>svg,
+.workspace-mode.uyava-iconless .uyava-problems-severity>svg{
  display:block!important;visibility:visible!important;opacity:1!important;
  width:16px!important;height:16px!important;min-width:16px!important;
  min-height:16px!important;max-width:16px!important;max-height:16px!important
 }
-.pynix-problems-header-action:hover,.pynix-problems-rail-button:hover{background:#3b3e42;color:#f3f3f3}
-.pynix-problems-main{display:flex;flex:1;min-width:0;min-height:0}
-.pynix-problems-rail{flex:0 0 36px;display:flex;flex-direction:column;gap:4px;padding:8px 4px;align-items:center}
-.pynix-problems-rail-button{width:29px;height:29px;font-size:16px}
-.pynix-problems-rail-button[aria-pressed="true"]{background:#354b71;color:#ddeaff}
-.pynix-problems-rail-button:disabled{opacity:.38;cursor:not-allowed}
-.pynix-problems-body{display:flex;flex:1;min-width:0;min-height:0;flex-direction:column}
-.pynix-problems-status{font-size:11px;color:#899099;padding:5px 12px;border-bottom:1px solid #292b2f;flex:0 0 auto}
-.pynix-problems-results{overflow:auto;flex:1;min-height:0;padding:5px 0}
-.pynix-problems-empty{height:100%;display:flex;align-items:center;justify-content:center;text-align:center;color:#81858d;font-size:13px;padding:20px}
-.pynix-problems-row{width:100%;border:0;background:transparent;color:#ced1d5;display:flex;align-items:baseline;gap:10px;text-align:left;font:inherit;cursor:pointer;padding:6px 12px}
-.pynix-problems-row:hover{background:#2b2e33}
-.pynix-problems-row[aria-selected="true"]{background:#33415b}
-.pynix-problems-severity{font-size:12px;color:#e98a7c;flex:0 0 14px}
-.pynix-problems-severity[data-level="warning"]{color:#d7af68}
-.pynix-problems-severity svg{width:14px;height:14px;vertical-align:middle}
-.pynix-problems-location{color:#8f9eb7;font-variant-numeric:tabular-nums;min-width:48px}
-.pynix-problems-message{flex:1;overflow-wrap:anywhere}
-.pynix-problems-code{color:#898c93;font-size:11px}
-.pynix-problems-group{display:flex;align-items:center;gap:8px;color:#bec4cb;background:transparent;border:0;width:100%;font:inherit;font-weight:600;text-align:left;padding:7px 12px;cursor:pointer}
-.pynix-problems-group:hover{background:#2d3035}
-.pynix-problems-group .pynix-count{margin-left:auto;font-size:11px;color:#8e959f}
-.pynix-problems-preview{flex:0 1 42%;min-width:0;border-top:1px solid #383b40;overflow:auto;background:#191b1e;padding:10px 12px}
-.pynix-problems-preview pre{margin:7px 0 0;white-space:pre-wrap;word-break:break-word;color:#c8ced5;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
-.pynix-problems-preview-note{font-size:11px;color:#9da5b1}
-.pynix-problems-menu{position:absolute;z-index:6000;background:#303238;border:1px solid #4b4e56;box-shadow:0 7px 22px #0009;border-radius:6px;min-width:210px;padding:5px}
-.pynix-problems-menu[hidden]{display:none}
-.pynix-problems-menu button{display:block;width:100%;padding:7px 10px;color:#dde0e5;background:transparent;border:0;text-align:left;border-radius:4px;font:12px -apple-system,sans-serif;cursor:pointer}
-.pynix-problems-menu button:hover{background:#405780}
-.pynix-problems-menu button:disabled{opacity:.5;cursor:default}
-.pynix-problems-menu button[aria-checked="true"]::before{content:"✓ ";color:#a9c1f8}
+.uyava-problems-header-action:hover,.uyava-problems-rail-button:hover{background:#3b3e42;color:#f3f3f3}
+.uyava-problems-main{display:flex;flex:1;min-width:0;min-height:0}
+.uyava-problems-rail{flex:0 0 36px;display:flex;flex-direction:column;gap:4px;padding:8px 4px;align-items:center}
+.uyava-problems-rail-button{width:29px;height:29px;font-size:16px}
+.uyava-problems-rail-button[aria-pressed="true"]{background:#354b71;color:#ddeaff}
+.uyava-problems-rail-button:disabled{opacity:.38;cursor:not-allowed}
+.uyava-problems-body{display:flex;flex:1;min-width:0;min-height:0;flex-direction:column}
+.uyava-problems-status{font-size:11px;color:#899099;padding:5px 12px;border-bottom:1px solid #292b2f;flex:0 0 auto}
+.uyava-problems-results{overflow:auto;flex:1;min-height:0;padding:5px 0}
+.uyava-problems-empty{height:100%;display:flex;align-items:center;justify-content:center;text-align:center;color:#81858d;font-size:13px;padding:20px}
+.uyava-problems-row{width:100%;border:0;background:transparent;color:#ced1d5;display:flex;align-items:baseline;gap:10px;text-align:left;font:inherit;cursor:pointer;padding:6px 12px}
+.uyava-problems-row:hover{background:#2b2e33}
+.uyava-problems-row[aria-selected="true"]{background:#33415b}
+.uyava-problems-severity{font-size:12px;color:#e98a7c;flex:0 0 14px}
+.uyava-problems-severity[data-level="warning"]{color:#d7af68}
+.uyava-problems-severity svg{width:14px;height:14px;vertical-align:middle}
+.uyava-problems-location{color:#8f9eb7;font-variant-numeric:tabular-nums;min-width:48px}
+.uyava-problems-message{flex:1;overflow-wrap:anywhere}
+.uyava-problems-code{color:#898c93;font-size:11px}
+.uyava-problems-group{display:flex;align-items:center;gap:8px;color:#bec4cb;background:transparent;border:0;width:100%;font:inherit;font-weight:600;text-align:left;padding:7px 12px;cursor:pointer}
+.uyava-problems-group:hover{background:#2d3035}
+.uyava-problems-group .uyava-count{margin-left:auto;font-size:11px;color:#8e959f}
+.uyava-problems-preview{flex:0 1 42%;min-width:0;border-top:1px solid #383b40;overflow:auto;background:#191b1e;padding:10px 12px}
+.uyava-problems-preview pre{margin:7px 0 0;white-space:pre-wrap;word-break:break-word;color:#c8ced5;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+.uyava-problems-preview-note{font-size:11px;color:#9da5b1}
+.uyava-problems-menu{position:absolute;z-index:6000;background:#303238;border:1px solid #4b4e56;box-shadow:0 7px 22px #0009;border-radius:6px;min-width:210px;padding:5px}
+.uyava-problems-menu[hidden]{display:none}
+.uyava-problems-menu button{display:block;width:100%;padding:7px 10px;color:#dde0e5;background:transparent;border:0;text-align:left;border-radius:4px;font:12px -apple-system,sans-serif;cursor:pointer}
+.uyava-problems-menu button:hover{background:#405780}
+.uyava-problems-menu button:disabled{opacity:.5;cursor:default}
+.uyava-problems-menu button[aria-checked="true"]::before{content:"✓ ";color:#a9c1f8}
 </style>
 """
 
 PROBLEMS_JS = r"""
-<script id="pynix-problems-controller">
+<script id="uyava-problems-controller">
 (() => {
  'use strict';
  const icons=__UYAVA_PROBLEMS_ICONS__;
@@ -87,17 +87,17 @@ PROBLEMS_JS = r"""
  const panel=host?.querySelector('.terminal-console');
  if(!host||!panel||window.uyavaProblems)return;
  const root=document.createElement('section');
- root.className='pynix-problems-window';
+ root.className='uyava-problems-window';
  root.setAttribute('aria-label','Problems');
  const header=document.createElement('div');
- header.className='pynix-problems-header';
- const heading=document.createElement('span');heading.className='pynix-problems-heading';heading.textContent='Problems';
+ header.className='uyava-problems-header';
+ const heading=document.createElement('span');heading.className='uyava-problems-heading';heading.textContent='Problems';
  const tabButtons=[];
  const tabs=['File','Project Errors','AI Self-Review'];
  let selectedTab='File',selected=null,previewVisible=false;
  let records=[],error='',loaded=false,loading=false,showWarnings=true,showErrors=true;
  let sortBySeverity=false,collapsed=new Set(),currentRows=[];
- const toolButton=(label,symbol,callback,cls='pynix-problems-header-action')=>{
+ const toolButton=(label,symbol,callback,cls='uyava-problems-header-action')=>{
   const b=document.createElement('button');b.type='button';b.className=cls;
   const iconName={
    'Refresh saved-project diagnostics':'general/refresh',
@@ -116,38 +116,38 @@ PROBLEMS_JS = r"""
  const getSource=()=>window.uyavaGetActiveSource?.()||null;
  const isActive=()=>window.uyavaTerminalDock?.state()?.tool==='PROBLEMS' &&
    window.uyavaTerminalDock?.state()?.scope==='other' &&
-   !host.classList.contains('pynix-tool-window-collapsed');
+   !host.classList.contains('uyava-tool-window-collapsed');
  const selectTab=name=>{selectedTab=name;selected=null;hideMenu();render();};
  const headingTabs=()=>{
   for(const name of tabs){
    const button=document.createElement('button');button.type='button';
-   button.className='pynix-problems-tab';button.textContent=name;button.setAttribute('role','tab');
+   button.className='uyava-problems-tab';button.textContent=name;button.setAttribute('role','tab');
    button.addEventListener('click',()=>selectTab(name));
    tabButtons.push(button);header.appendChild(button);
   }
  };
  header.appendChild(heading);headingTabs();
- const spacer=document.createElement('div');spacer.className='pynix-problems-spacer';header.appendChild(spacer);
+ const spacer=document.createElement('div');spacer.className='uyava-problems-spacer';header.appendChild(spacer);
  const refresh=toolButton('Refresh saved-project diagnostics','↻',()=>requestDiagnostics(true));
  const options=toolButton('More Options','⋮',()=>toggleMenu(options));
  const hide=toolButton('Hide Problems','−',()=>window.uyavaTerminalDock?.hide?.());
  header.append(refresh,options,hide);
- const main=document.createElement('div');main.className='pynix-problems-main';
- const rail=document.createElement('div');rail.className='pynix-problems-rail';rail.setAttribute('role','toolbar');
- const viewOptions=toolButton('View Options','◉',()=>toggleMenu(viewOptions),'pynix-problems-rail-button');
- const fixes=toolButton('Quick fixes unavailable: compiler tooling V1 does not supply fix actions','♢',()=>{},'pynix-problems-rail-button');
+ const main=document.createElement('div');main.className='uyava-problems-main';
+ const rail=document.createElement('div');rail.className='uyava-problems-rail';rail.setAttribute('role','toolbar');
+ const viewOptions=toolButton('View Options','◉',()=>toggleMenu(viewOptions),'uyava-problems-rail-button');
+ const fixes=toolButton('Quick fixes unavailable: compiler tooling V1 does not supply fix actions','♢',()=>{},'uyava-problems-rail-button');
  fixes.disabled=true;
  const preview=toolButton('Open Editor Preview','▤',()=>{
   previewVisible=!previewVisible;render();
- },'pynix-problems-rail-button');
+ },'uyava-problems-rail-button');
  rail.append(viewOptions,fixes,preview);
- const body=document.createElement('div');body.className='pynix-problems-body';
- const status=document.createElement('div');status.className='pynix-problems-status';
- const results=document.createElement('div');results.className='pynix-problems-results';
+ const body=document.createElement('div');body.className='uyava-problems-body';
+ const status=document.createElement('div');status.className='uyava-problems-status';
+ const results=document.createElement('div');results.className='uyava-problems-results';
  results.setAttribute('role','listbox');results.setAttribute('aria-label','Problems list');
- const previewPane=document.createElement('div');previewPane.className='pynix-problems-preview';
+ const previewPane=document.createElement('div');previewPane.className='uyava-problems-preview';
  body.append(status,results,previewPane);main.append(rail,body);root.append(header,main);
- const menu=document.createElement('div');menu.className='pynix-problems-menu';
+ const menu=document.createElement('div');menu.className='uyava-problems-menu';
  menu.hidden=true;menu.setAttribute('role','menu');document.body.appendChild(menu);
  const menuAction=(title,onClick,checked=null,disabled=false)=>{
   const b=document.createElement('button');b.type='button';b.textContent=title;
@@ -217,24 +217,24 @@ PROBLEMS_JS = r"""
  }
  const addRow=item=>{
   const row=document.createElement('button');row.type='button';
-  row.className='pynix-problems-row';row.setAttribute('role','option');
+  row.className='uyava-problems-row';row.setAttribute('role','option');
   row.setAttribute('aria-selected',String(selected!==null&&problemKey(selected)===problemKey(item)));
-  const level=document.createElement('span');level.className='pynix-problems-severity';
+  const level=document.createElement('span');level.className='uyava-problems-severity';
   level.dataset.level=item.severity;
   const levelIcon=nativeIcon(item.severity==='warning'?
    'general/inspections/inspectionsWarning':'general/inspections/inspectionsError');
   if(levelIcon)level.appendChild(levelIcon);
   else level.textContent=item.severity==='warning'?'▲':'●';
-  const place=document.createElement('span');place.className='pynix-problems-location';
+  const place=document.createElement('span');place.className='uyava-problems-location';
   place.textContent=item.line+':'+item.column;
-  const message=document.createElement('span');message.className='pynix-problems-message';message.textContent=item.message;
-  const code=document.createElement('span');code.className='pynix-problems-code';code.textContent=item.code;
+  const message=document.createElement('span');message.className='uyava-problems-message';message.textContent=item.message;
+  const code=document.createElement('span');code.className='uyava-problems-code';code.textContent=item.code;
   row.append(level,place,message,code);
   row.title=item.source+':'+item.line+':'+item.column+' — '+item.message;
   row.addEventListener('click',()=>{
    selected=item;
    // Keep this row in the DOM: F4, Enter, arrows and Cmd+C need keyboard focus.
-   for(const button of results.querySelectorAll('.pynix-problems-row')){
+   for(const button of results.querySelectorAll('.uyava-problems-row')){
     button.setAttribute('aria-selected',String(button===row));
    }
    renderPreview();
@@ -244,7 +244,7 @@ PROBLEMS_JS = r"""
    if(e.key==='F4'||e.key==='Enter'){e.preventDefault();jump(item);}
    if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='c'){e.preventDefault();copySelected();}
    if(e.key==='ArrowDown'||e.key==='ArrowUp'){
-    const items=[...results.querySelectorAll('.pynix-problems-row')];
+    const items=[...results.querySelectorAll('.uyava-problems-row')];
     const index=items.indexOf(row),next=items[index+(e.key==='ArrowDown'?1:-1)];
     if(next){e.preventDefault();next.focus();next.click();}
    }
@@ -257,7 +257,7 @@ PROBLEMS_JS = r"""
   previewPane.hidden=!previewVisible;
   if(!previewVisible)return;
   previewPane.replaceChildren();
-  const description=document.createElement('div');description.className='pynix-problems-preview-note';
+  const description=document.createElement('div');description.className='uyava-problems-preview-note';
   if(!selected){description.textContent='Select a problem to preview its source.';previewPane.append(description);return;}
   const source=window.uyavaGetProblemPreview?.(selected.source);
   description.textContent=selected.source+':'+selected.line+
@@ -275,7 +275,7 @@ PROBLEMS_JS = r"""
   previewPane.append(pre);
  };
  const empty=message=>{
-  const el=document.createElement('div');el.className='pynix-problems-empty';el.textContent=message;results.appendChild(el);
+  const el=document.createElement('div');el.className='uyava-problems-empty';el.textContent=message;results.appendChild(el);
  };
  function render(){
   tabButtons.forEach((button,i)=>button.setAttribute('aria-selected',String(tabs[i]===selectedTab)));
@@ -283,7 +283,7 @@ PROBLEMS_JS = r"""
   preview.setAttribute('aria-pressed',String(previewVisible));
   if(!isActive())return;
   if(!panel.contains(root))panel.replaceChildren(root);
-  host.classList.add('pynix-problems-active');
+  host.classList.add('uyava-problems-active');
   results.replaceChildren();
   const source=getSource(),list=selectedTab==='AI Self-Review'?[]:problemsForTab();
   currentRows=list;
@@ -312,9 +312,9 @@ PROBLEMS_JS = r"""
    }
    for(const [name,items] of groups){
     const group=document.createElement('button');group.type='button';
-    group.className='pynix-problems-group';
+    group.className='uyava-problems-group';
     group.textContent=(collapsed.has(name)?'▸ ':'▾ ')+name;
-    const count=document.createElement('span');count.className='pynix-count';count.textContent=String(items.length);
+    const count=document.createElement('span');count.className='uyava-count';count.textContent=String(items.length);
     group.appendChild(count);group.setAttribute('aria-expanded',String(!collapsed.has(name)));
     group.addEventListener('click',()=>{if(collapsed.has(name))collapsed.delete(name);else collapsed.add(name);render();});
     results.appendChild(group);
@@ -354,7 +354,7 @@ PROBLEMS_JS = r"""
  window.addEventListener('pynix:terminal-change',event=>{
   const detail=event.detail||{};
   const active=detail.scope==='other'&&detail.tool==='PROBLEMS'&&detail.visible;
-  host.classList.toggle('pynix-problems-active',active);
+  host.classList.toggle('uyava-problems-active',active);
   if(active){render();requestDiagnostics();}
   else hideMenu();
  });
@@ -377,7 +377,7 @@ def apply_problems_window(html_source: str) -> str:
     """Install Problems with verified licensed JetBrains toolbar artwork."""
     if "</body>" not in html_source:
         raise ValueError("Missing HTML body")
-    if 'id="pynix-problems-controller"' in html_source:
+    if 'id="uyava-problems-controller"' in html_source:
         return html_source
     import json
     from .ide_icon_parity import BUNDLED_ICONS

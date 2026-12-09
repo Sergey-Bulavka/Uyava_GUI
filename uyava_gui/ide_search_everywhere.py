@@ -6,7 +6,7 @@ The workspace provides the file/symbol catalog; this module only owns the
 search dialog and keyboard/navigation presentation, not a second file index.
 """
 
-SEARCH_SCRIPT = r"""<script id="pynix-search-everywhere-script">
+SEARCH_SCRIPT = r"""<script id="uyava-search-everywhere-script">
 (() => {
  if(window.uyavaSearchEverywhereInstalled)return;
  window.uyavaSearchEverywhereInstalled=true;
@@ -15,10 +15,10 @@ SEARCH_SCRIPT = r"""<script id="pynix-search-everywhere-script">
   ['Project',0],['Search',1],['Version Control',2],
  ];
  const actions=[
-  ['Run Current File','.pynix-pycharm-center>.pynix-run-action'],
-  ['Debug Current File','.pynix-pycharm-center>.pynix-debug-primary'],
-  ['Save Source','.pynix-save-action'],
-  ['More Actions','.pynix-pycharm-center>.pynix-tools-menu>summary'],
+  ['Run Current File','.uyava-pycharm-center>.uyava-run-action'],
+  ['Debug Current File','.uyava-pycharm-center>.uyava-debug-primary'],
+  ['Save Source','.uyava-save-action'],
+  ['More Actions','.uyava-pycharm-center>.uyava-tools-menu>summary'],
  ];
  const close=()=>{
   if(backdrop)backdrop.hidden=true;
@@ -40,7 +40,7 @@ SEARCH_SCRIPT = r"""<script id="pynix-search-everywhere-script">
   results.querySelectorAll('[role="option"]').forEach((node,i)=>
    node.setAttribute('aria-selected',String(i===chosen)));
   input.setAttribute('aria-activedescendant',
-   visible.length?'pynix-everywhere-option-'+chosen:'');
+   visible.length?'uyava-everywhere-option-'+chosen:'');
   if(visible.length)results.children[chosen]?.scrollIntoView({block:'nearest'});
  };
  const render=()=>{
@@ -53,23 +53,23 @@ SEARCH_SCRIPT = r"""<script id="pynix-search-everywhere-script">
   chosen=Math.max(0,Math.min(chosen,visible.length-1));
   if(!visible.length){
    const empty=document.createElement('div');
-   empty.className='pynix-search-everywhere-empty';
+   empty.className='uyava-search-everywhere-empty';
    empty.textContent='No results among indexed files and available commands';
    results.appendChild(empty);return;
   }
   visible.forEach((entry,index)=>{
    const button=document.createElement('button');
-   button.type='button';button.className='pynix-search-everywhere-result';
-   button.id='pynix-everywhere-option-'+index;button.setAttribute('role','option');
+   button.type='button';button.className='uyava-search-everywhere-result';
+   button.id='uyava-everywhere-option-'+index;button.setAttribute('role','option');
    button.setAttribute('aria-selected',String(index===chosen));
    const category=document.createElement('span');
-   category.className='pynix-search-everywhere-kind';category.textContent=entry.category;
+   category.className='uyava-search-everywhere-kind';category.textContent=entry.category;
    const name=document.createElement('span');
-   name.className='pynix-search-everywhere-name';name.textContent=entry.label;
+   name.className='uyava-search-everywhere-name';name.textContent=entry.label;
    button.append(category,name);
    if(entry.source&&entry.category!=='Files'){
     const source=document.createElement('span');
-    source.className='pynix-search-everywhere-path';
+    source.className='uyava-search-everywhere-path';
     source.textContent=entry.source+(entry.line?':'+entry.line:'');
     button.appendChild(source);
    }
@@ -85,23 +85,23 @@ SEARCH_SCRIPT = r"""<script id="pynix-search-everywhere-script">
  const ensure=()=>{
   if(backdrop)return;
   backdrop=document.createElement('div');
-  backdrop.className='pynix-search-everywhere-backdrop';backdrop.hidden=true;
+  backdrop.className='uyava-search-everywhere-backdrop';backdrop.hidden=true;
   const dialog=document.createElement('section');
-  dialog.className='pynix-search-everywhere-dialog';
+  dialog.className='uyava-search-everywhere-dialog';
   dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true');
   dialog.setAttribute('aria-label','Search Everywhere');
   const heading=document.createElement('div');
-  heading.className='pynix-search-everywhere-heading';
+  heading.className='uyava-search-everywhere-heading';
   heading.textContent='Search Everywhere';
   input=document.createElement('input');input.type='search';
-  input.className='pynix-search-everywhere-input';
+  input.className='uyava-search-everywhere-input';
   input.setAttribute('role','combobox');input.setAttribute('aria-label','Search Everywhere');
   input.setAttribute('aria-autocomplete','list');
-  input.setAttribute('aria-controls','pynix-everywhere-results');
+  input.setAttribute('aria-controls','uyava-everywhere-results');
   input.placeholder='Files, classes, symbols, tool windows, actions, settings';
   results=document.createElement('div');
-  results.id='pynix-everywhere-results';
-  results.className='pynix-search-everywhere-results';
+  results.id='uyava-everywhere-results';
+  results.className='uyava-search-everywhere-results';
   results.setAttribute('role','listbox');
   dialog.append(heading,input,results);backdrop.appendChild(dialog);
   document.body.appendChild(backdrop);
@@ -162,6 +162,6 @@ SEARCH_SCRIPT = r"""<script id="pynix-search-everywhere-script">
 
 def apply_search_everywhere(document: str) -> str:
     """Install the V4 palette without replacing existing search or run handlers."""
-    if "</body>" not in document or 'id="pynix-search-everywhere-script"' in document:
+    if "</body>" not in document or 'id="uyava-search-everywhere-script"' in document:
         return document
     return document.replace("</body>", SEARCH_SCRIPT + "</body>", 1)

@@ -3,7 +3,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from uyava_gui.ide_edge_profile import (
-    apply_edge_profile, PYNIX_BRANDED_TOOLS, PYNIX_BRAND_ICON_FILES,
+    apply_edge_profile, UYAVA_BRANDED_TOOLS, UYAVA_BRAND_ICON_FILES,
     BOTTOM_LEFT_ICONS, TOOL_WINDOW_PROFILE, EDGE_PROFILE_STYLE,
 )
 from uyava_gui.ide_iconless_mode import ICONLESS_STYLE
@@ -87,20 +87,20 @@ def test_pynix_packages_replaces_only_python_with_exact_approved_pynix_mark():
 
 
 def test_icon_profile_loads_our_two_monochrome_svgs_not_png_or_python():
-    assert PYNIX_BRANDED_TOOLS == frozenset(PYNIX_BRAND_ICON_FILES)
-    assert PYNIX_BRAND_ICON_FILES == {
+    assert UYAVA_BRANDED_TOOLS == frozenset(UYAVA_BRAND_ICON_FILES)
+    assert UYAVA_BRAND_ICON_FILES == {
         "Zunyite Terminal": "pynix-terminal.svg",
         "Zunyite Packages": "pynix-packages.svg",
     }
     label_icon = {label: icon for label, icon, _, _ in TOOL_WINDOW_PROFILE}
-    assert label_icon["Zunyite Terminal"] == "pynix/pynix-terminal"
-    assert label_icon["Zunyite Packages"] == "pynix/pynix-packages"
+    assert label_icon["Zunyite Terminal"] == "pynix/uyava-terminal"
+    assert label_icon["Zunyite Packages"] == "pynix/uyava-packages"
     html = apply_edge_profile(
         "<html><body class='workspace-mode'></body></html>", iconless=True)
     for word in ("Zunyite Terminal", "Zunyite Packages"):
         assert '"label": "' + word + '"' in html
     assert r"\u003csvg" in html
-    assert '"isPynixBrand": true' in html
+    assert '"isUyavaBrand": true' in html
     assert "data:image/png;base64" not in html
     # The provenance comment may name the source PNG; no raster is displayed.
     assert r"\u003cimage" not in html
@@ -109,10 +109,10 @@ def test_icon_profile_loads_our_two_monochrome_svgs_not_png_or_python():
 
 
 def test_svg_only_contract_stays_20px_dimmed_and_packaged():
-    assert '.pynix-extra-tools[data-edge="left-bottom"]' in ICONLESS_STYLE
-    assert '.pynix-extra-tool svg' in ICONLESS_STYLE
-    assert 'pynix-window-inactive' in EDGE_PROFILE_STYLE
-    assert ".pynix-extra-tool[data-uyava-brand]" in EDGE_PROFILE_STYLE
+    assert '.uyava-extra-tools[data-edge="left-bottom"]' in ICONLESS_STYLE
+    assert '.uyava-extra-tool svg' in ICONLESS_STYLE
+    assert 'uyava-window-inactive' in EDGE_PROFILE_STYLE
+    assert ".uyava-extra-tool[data-uyava-brand]" in EDGE_PROFILE_STYLE
     pyproject = (Path(__file__).resolve().parents[1] / "pyproject.toml").read_text(
         encoding="utf-8")
     assert '"assets/icons/*.svg"' in pyproject

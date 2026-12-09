@@ -218,10 +218,10 @@ def test_adv03_backend_normalizes_generic_drop_event():
     backend = MacOSGUIBackend(platform_name="test", appkit=object())
     window = object()
     target = SimpleNamespace(
-        _pynix_target_id="destination",
-        _pynix_accepted_kinds=("file",),
-        _pynix_accepted_operations=("move",),
-        _pynix_dock_region=None,
+        _uyava_target_id="destination",
+        _uyava_accepted_kinds=("file",),
+        _uyava_accepted_operations=("move",),
+        _uyava_dock_region=None,
     )
     info = FakeDragInfo(
         '{"source_id":"source","kind":"file","value":"main.pnx","operations":["move"]}'
@@ -242,10 +242,10 @@ def test_adv03_backend_normalizes_dock_drop_into_dock_event():
     backend = MacOSGUIBackend(platform_name="test", appkit=object())
     window = object()
     target = SimpleNamespace(
-        _pynix_target_id="workspace",
-        _pynix_accepted_kinds=("pynix/dock-panel",),
-        _pynix_accepted_operations=("move",),
-        _pynix_dock_region="bottom",
+        _uyava_target_id="workspace",
+        _uyava_accepted_kinds=("pynix/dock-panel",),
+        _uyava_accepted_operations=("move",),
+        _uyava_dock_region="bottom",
     )
     info = FakeDragInfo(
         '{"source_id":"dock-project","kind":"pynix/dock-panel","value":"project","operations":["move"]}'
@@ -263,8 +263,8 @@ def test_adv03_backend_normalizes_dock_drop_into_dock_event():
 def test_adv03_backend_rejects_unaccepted_payload_kind():
     backend = MacOSGUIBackend(platform_name="test", appkit=object())
     target = SimpleNamespace(
-        _pynix_accepted_kinds=("image",),
-        _pynix_accepted_operations=("copy",),
+        _uyava_accepted_kinds=("image",),
+        _uyava_accepted_operations=("copy",),
     )
     info = FakeDragInfo(
         '{"source_id":"source","kind":"file","value":"main.pnx","operations":["copy"]}'

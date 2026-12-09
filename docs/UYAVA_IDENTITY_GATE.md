@@ -67,3 +67,20 @@ payload is changed in this batch. The historical docs will be audited
 separately. Two static regression checks enforce the internal-name boundary
 and registered WebKit handler coverage. Native UI interaction and full
 local regression still require acceptance.
+
+## Visual and native identifiers (HIST-4D.4C.2)
+
+Implemented; local acceptance remains OPEN. First-party CSS selectors, DOM
+classes and style IDs use the `uyava-` prefix, including dynamically generated
+editor token classes. Private AppKit and Qt class/property names and the
+internal branded-tool identifiers use Uyava. Call sites and existing test
+expectations are updated together. A static regression check rejects retired
+visual selectors and native implementation names in first-party sources.
+
+The resource tree and public package export surface are unchanged. Asset
+filenames and SVG contents, external debugger/tooling protocol IDs, the
+terminal session scope/ID contract, native drag payload types, compiler CLI
+and source formats, persisted settings and external credentials are separate
+migration boundaries. A temporary IDE-read workspace prefix is also unified.
+Historical acceptance is not promoted to current native acceptance; full
+regression, live macOS UI checks and the remaining identity gates stay OPEN.

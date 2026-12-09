@@ -23,9 +23,9 @@ def test_root_shows_actual_local_project_path_with_safe_js_quoting(tmp_path):
     assert json.dumps(expected,ensure_ascii=False) in js
     assert "path.textContent=PROJECT_PATH;" in js
     assert "path.title=PROJECT_PATH;" in js
-    assert "label.classList.add('pynix-project-root-name');" in js
+    assert "label.classList.add('uyava-project-root-name');" in js
     for expected in ("min-width:0!important", "text-overflow:ellipsis!important",
-                     ".pynix-project-root-path", ".pynix-project-root-name"):
+                     ".uyava-project-root-path", ".uyava-project-root-name"):
         assert expected in CHROME_STYLE
     assert "innerHTML=PROJECT_PATH" not in js
 
@@ -34,12 +34,12 @@ def test_every_toolbar_action_has_correct_order_and_a_real_target():
     script=CHROME_SCRIPT
     for mark in (
         "viewLabel.textContent='Project'",
-        "menu('pynix-project-create-menu','New File or Directory…'",
-        "divider.className='pynix-project-header-separator'",
+        "menu('uyava-project-create-menu','New File or Directory…'",
+        "divider.className='uyava-project-header-separator'",
         "quick('Select Opened File','general/locate'",
         "quick('Expand Selected','general/expandAll'",
         "makeIcon('general/collapseAll')",
-        "menu('pynix-project-more-menu','Options','general/moreVertical'",
+        "menu('uyava-project-more-menu','Options','general/moreVertical'",
         "quick('Hide','general/hide'",
         "actions.replaceChildren(create,divider,locate,expand,collapseAction,more,hide);",
     ):
@@ -60,21 +60,21 @@ def test_every_toolbar_action_has_correct_order_and_a_real_target():
 
 def test_hover_reveals_toolbar_on_whole_tree_and_keyboard_focus():
     for rule in (
-        ".workspace-mode .tree:hover .pynix-project-header-actions",
-        ".workspace-mode .tree:focus-within .pynix-project-header-actions",
-        ".workspace-mode .tree .pynix-project-header-actions:has(details[open])",
+        ".workspace-mode .tree:hover .uyava-project-header-actions",
+        ".workspace-mode .tree:focus-within .uyava-project-header-actions",
+        ".workspace-mode .tree .uyava-project-header-actions:has(details[open])",
         "opacity:0!important;pointer-events:none!important;",
         "opacity:1!important;pointer-events:auto!important;",
-        ".pynix-project-quick-button:hover",
-        ".pynix-project-quick-button:focus-visible",
+        ".uyava-project-quick-button:hover",
+        ".uyava-project-quick-button:focus-visible",
         "background:#3a3d45!important;",
-        ".pynix-project-header-separator",
-        ".pynix-project-popup",
+        ".uyava-project-header-separator",
+        ".uyava-project-popup",
     ):
         assert rule in CHROME_STYLE,rule
     assert "new MutationObserver(initProjectHeader).observe(tree,{childList:true})" in CHROME_SCRIPT
     assert "if(!head||head.dataset.uyavaPyCharmHeader)return;" in CHROME_SCRIPT
-    assert "document.querySelectorAll('.tree .pynix-project-header details[open]').forEach" in CHROME_SCRIPT
+    assert "document.querySelectorAll('.tree .uyava-project-header details[open]').forEach" in CHROME_SCRIPT
     assert "if(!details.contains(event.target))details.open=false;" in CHROME_SCRIPT
 
 
@@ -86,8 +86,8 @@ def test_project_toolbar_glyphs_work_in_default_and_full_icon_modes():
                     "general/collapseAll", "general/moreVertical", "general/hide",
                     "general/chevronDown"):
             assert f'"{key}"' in page
-    assert ".pynix-project-header .pynix-project-quick-button>svg" in ICONLESS_STYLE
-    assert ".pynix-project-header .pynix-project-header-button>svg" in ICONLESS_STYLE
+    assert ".uyava-project-header .uyava-project-quick-button>svg" in ICONLESS_STYLE
+    assert ".uyava-project-header .uyava-project-header-button>svg" in ICONLESS_STYLE
 
 
 def test_native_creates_file_and_directory_through_safe_workspace_api(tmp_path):
@@ -126,8 +126,8 @@ def test_tooltips_are_delegated_and_shortcuts_preserved():
     assert "locate.dataset.uyavaShortcut='⌥F1, 1'" in CHROME_SCRIPT
     assert "expand.dataset.uyavaTooltip='Expand Selected\\nPress ⇧⌘+ to expand all nodes'" in CHROME_SCRIPT
     assert "hide.dataset.uyavaShortcut='⇧⎋'" in CHROME_SCRIPT
-    assert "'.pynix-project-quick-button'" in TOOLTIP_SCRIPT
-    assert "'.pynix-project-header-button'" in TOOLTIP_SCRIPT
+    assert "'.uyava-project-quick-button'" in TOOLTIP_SCRIPT
+    assert "'.uyava-project-header-button'" in TOOLTIP_SCRIPT
     assert "event.key==='+'||event.key==='='" in CHROME_SCRIPT
     assert "event.key==='-'" in CHROME_SCRIPT
 

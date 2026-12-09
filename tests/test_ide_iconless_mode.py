@@ -11,8 +11,8 @@ def test_iconless_document_style_is_reversible_and_idempotent():
     result = apply_iconless_mode(original)
     assert result != original
     assert result == apply_iconless_mode(result)
-    assert '<body class="workspace-mode pynix-iconless">' in result
-    assert result.count('id="pynix-iconless-style"') == 1
+    assert '<body class="workspace-mode uyava-iconless">' in result
+    assert result.count('id="uyava-iconless-style"') == 1
     assert "hello" in result
     assert apply_iconless_mode("ordinary text") == "ordinary text"
 
@@ -22,9 +22,9 @@ def test_iconless_css_removes_entire_icon_visual_system():
         ".workspace-mode svg", ".workspace-mode img",
         ".workspace-mode .project-glyph",
         ".workspace-mode .project-chevron",
-        ".workspace-mode .pynix-tab-file-glyph",
+        ".workspace-mode .uyava-tab-file-glyph",
         ".workspace-mode .file-mark",
-        ".workspace-mode .pynix-project-dropdown-chevron",
+        ".workspace-mode .uyava-project-dropdown-chevron",
         "display:none!important",
     ):
         assert key in ICONLESS_STYLE
@@ -73,19 +73,19 @@ def test_native_ide_defaults_to_iconless_and_retains_opt_in_catalog():
 
 
 def test_iconless_workspace_keeps_original_svg_for_left_top_more_only():
-    assert '.pynix-tool-profile-popover[data-edge="left-top"]' in ICONLESS_STYLE
-    assert ".pynix-more-item .pynix-menu-icon svg" in ICONLESS_STYLE
+    assert '.uyava-tool-profile-popover[data-edge="left-top"]' in ICONLESS_STYLE
+    assert ".uyava-more-item .uyava-menu-icon svg" in ICONLESS_STYLE
     assert "display:block!important" in ICONLESS_STYLE
     assert ".workspace-mode svg" in ICONLESS_STYLE
 
 
 def test_iconless_toolbar_restores_jetbrains_current_file_run_debug_and_more():
     for selector in (
-        '.pynix-current-config>svg',
-        '.pynix-pycharm-center>.pynix-run-action>svg',
-        '.pynix-pycharm-center>.pynix-debug-primary>svg',
-        '.pynix-pycharm-center>.pynix-tools-menu>summary>svg',
-        '.pynix-pycharm-center .pynix-run-with-params>svg',
+        '.uyava-current-config>svg',
+        '.uyava-pycharm-center>.uyava-run-action>svg',
+        '.uyava-pycharm-center>.uyava-debug-primary>svg',
+        '.uyava-pycharm-center>.uyava-tools-menu>summary>svg',
+        '.uyava-pycharm-center .uyava-run-with-params>svg',
     ):
         assert selector in ICONLESS_STYLE, selector
     assert 'width:19px!important;height:19px!important' in ICONLESS_STYLE
@@ -101,11 +101,11 @@ def test_default_iconless_v4_preserves_perimeter_but_restores_pycharmlike_tree_i
         "document = apply_new_ui_icons(document, tree_only=True)"
     )
     for selector in (
-        ".workspace-mode.pynix-iconless .tree .project-glyph",
-        ".workspace-mode.pynix-iconless .tree .project-chevron",
-        ".workspace-mode.pynix-iconless .tree .project-glyph>svg",
-        ".workspace-mode.pynix-iconless .tree .project-chevron>svg",
-        ".workspace-mode.pynix-iconless .tree .project-glyph>.file-mark",
+        ".workspace-mode.uyava-iconless .tree .project-glyph",
+        ".workspace-mode.uyava-iconless .tree .project-chevron",
+        ".workspace-mode.uyava-iconless .tree .project-glyph>svg",
+        ".workspace-mode.uyava-iconless .tree .project-chevron>svg",
+        ".workspace-mode.uyava-iconless .tree .project-glyph>.file-mark",
     ):
         assert selector in ICONLESS_STYLE
     assert "width:16px!important;height:16px!important" in ICONLESS_STYLE

@@ -29,8 +29,8 @@ TOOLBAR_DRAG_SCRIPT = """<script>
     if(bar.width<1||bar.height<25)return;
     // The chrome controls are added on load. Do not temporarily overlay
     // an uninitialized toolbar before their real hit targets exist.
-    if(!toolbar.querySelector('.pynix-pycharm-center')||
-       !toolbar.querySelector('.pynix-toolbar-identity')){
+    if(!toolbar.querySelector('.uyava-pycharm-center')||
+       !toolbar.querySelector('.uyava-toolbar-identity')){
       if(previous!=='[]'){
         previous='[]';
         window.webkit?.messageHandlers?.uyavaToolbarDragRegion?.postMessage([]);
@@ -402,7 +402,7 @@ def main() -> None:
         except (CoreSnapshotError, OSError) as exc:
             core_reader = None
             core_status = "IDE Core: " + str(exc)[:180]
-        indicator = '<div class="pynix-core-bridge-indicator" role="status" style="position:fixed;right:16px;bottom:30px;z-index:9000;background:#1c2939;color:#e5effc;border:1px solid #496782;padding:5px 10px;border-radius:6px;font:12px system-ui">' + escape(core_status) + '</div>'
+        indicator = '<div class="uyava-core-bridge-indicator" role="status" style="position:fixed;right:16px;bottom:30px;z-index:9000;background:#1c2939;color:#e5effc;border:1px solid #496782;padding:5px 10px;border-radius:6px;font:12px system-ui">' + escape(core_status) + '</div>'
         document = document.replace("</body>", indicator + "</body>", 1)
     from uyava_gui.ide_tooling_navigation import query_navigation
     compiler_python = args.compiler_python or (session.root / ".venv" / "bin" / "python")

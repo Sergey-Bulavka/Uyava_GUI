@@ -1,9 +1,9 @@
 """Regression: a more-specific legacy !important rule pinned Project to 31px.
 
 Old selector:
-.workspace-mode .tree .tree-title.pynix-project-header (4 classes)
+.workspace-mode .tree .tree-title.uyava-project-header (4 classes)
 Newer (ineffective) selector:
-.workspace-mode .tree .pynix-project-header (3 classes)
+.workspace-mode .tree .uyava-project-header (3 classes)
 CSS cascade compares specificity BEFORE source order, even for !important.
 """
 
@@ -33,11 +33,11 @@ def _declarations(css, property_name):
 def test_no_legacy_project_title_height_can_override_the_final_rule():
     rules = _declarations(CHROME_STYLE, "height")
     root = [(selector, value) for selector, value in rules
-            if ".tree" in selector and ".pynix-project-header" in selector]
+            if ".tree" in selector and ".uyava-project-header" in selector]
     assert root
     assert not any("31px" in value for _, value in root), root
     assert any(
-        ".workspace-mode .tree .tree-title.pynix-project-header" in selector
+        ".workspace-mode .tree .tree-title.uyava-project-header" in selector
         and value == "43px!important"
         for selector, value in root
     ), root
@@ -49,15 +49,15 @@ def test_no_legacy_project_title_height_can_override_the_final_rule():
 
 
 def test_runtime_alignment_rule_matches_original_full_selector_specificity():
-    selector = ".workspace-mode .tree .tree-title.pynix-project-header"
+    selector = ".workspace-mode .tree .tree-title.uyava-project-header"
     assert selector in CHROME_STYLE
     assert selector in PROJECT_HEADER_SYNC_STYLE
     assert (
-        "height:var(--pynix-project-header-height,43px)!important"
+        "height:var(--uyava-project-header-height,43px)!important"
         in PROJECT_HEADER_SYNC_STYLE
     )
     assert (
-        "min-height:var(--pynix-project-header-height,43px)!important"
+        "min-height:var(--uyava-project-header-height,43px)!important"
         in PROJECT_HEADER_SYNC_STYLE
     )
     # Both layers have >=4 classes. A later rule of the same specificity
@@ -66,8 +66,8 @@ def test_runtime_alignment_rule_matches_original_full_selector_specificity():
     full = apply_project_header_alignment(apply_pycharm_chrome(
         '<html><body class="workspace-mode"></body></html>', iconless=True
     ))
-    assert full.index('id="pynix-project-header-alignment"') > full.index(
-        'id="pynix-pycharm-chrome"'
+    assert full.index('id="uyava-project-header-alignment"') > full.index(
+        'id="uyava-pycharm-chrome"'
     )
 
 
@@ -82,7 +82,7 @@ def test_project_header_height_does_not_change_when_rebuilding_tree():
         root = Path(folder)
         (root / "main.pnx").write_text("function main()\n", encoding="utf-8")
         js = workspace_bootstrap(WorkspaceSession(root))
-        assert "heading.className='tree-title pynix-project-header';" in js
+        assert "heading.className='tree-title uyava-project-header';" in js
         assert "tree.replaceChildren();" in js
-        assert ".pynix-project-header" in CHROME_STYLE
-        assert ".tree-title.pynix-project-header" in PROJECT_HEADER_SYNC_STYLE
+        assert ".uyava-project-header" in CHROME_STYLE
+        assert ".tree-title.uyava-project-header" in PROJECT_HEADER_SYNC_STYLE

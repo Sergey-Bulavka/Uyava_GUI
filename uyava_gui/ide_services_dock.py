@@ -46,30 +46,30 @@ def services_jetbrains_icons_json() -> str:
 
 SERVICES_DOCK_JS = r"""
   const servicesPane=document.createElement('section');
-  servicesPane.className='pynix-services-pane';
+  servicesPane.className='uyava-services-pane';
   servicesPane.hidden=true;
   servicesPane.innerHTML=`
-   <header class="pynix-services-header">
-    <strong>Services</strong><span class="pynix-services-fill"></span>
+   <header class="uyava-services-header">
+    <strong>Services</strong><span class="uyava-services-fill"></span>
     <button data-sv="refresh" title="Select Active Service" aria-label="Select Active Service"></button>
     <button data-sv="options" title="Options"></button>
-    <div data-sv="optionsMenu" class="pynix-services-options-menu" role="menu" hidden></div>
+    <div data-sv="optionsMenu" class="uyava-services-options-menu" role="menu" hidden></div>
     <button data-sv="hide" title="Hide Services"></button></header>
-   <div class="pynix-services-content">
-    <div class="pynix-services-sidebar"><nav class="pynix-services-toolbar" data-sv="toolbar">
+   <div class="uyava-services-content">
+    <div class="uyava-services-sidebar"><nav class="uyava-services-toolbar" data-sv="toolbar">
      <button data-sv="add" title="Add Service"></button>
      <button data-sv="group" title="Group by Type"></button>
      <button data-sv="newMcp" title="Add MCP SSE Connection" aria-label="Add MCP SSE Connection"></button>
-     <span class="pynix-services-toolbar-separator" aria-hidden="true"></span>
+     <span class="uyava-services-toolbar-separator" aria-hidden="true"></span>
      <button data-sv="expand" title="Expand All" aria-label="Expand All"></button>
      <button data-sv="collapse" title="Collapse All" aria-label="Collapse All"></button>
-     <div data-sv="menu" class="pynix-services-menu" role="menu" hidden></div>
-    </nav><div data-sv="tree" class="pynix-services-tree" role="tree"></div></div>
-    <div class="pynix-services-main"><nav class="pynix-services-tabs">
+     <div data-sv="menu" class="uyava-services-menu" role="menu" hidden></div>
+    </nav><div data-sv="tree" class="uyava-services-tree" role="tree"></div></div>
+    <div class="uyava-services-main"><nav class="uyava-services-tabs">
      <button data-sv="sessionTab" class="active" aria-selected="true">Session</button>
      <button data-sv="callsTab" aria-selected="false">Tool Calls</button>
-    </nav><div class="pynix-services-details">
-     <div data-sv="empty" class="pynix-services-empty">Select a service to view its session</div>
+    </nav><div class="uyava-services-details">
+     <div data-sv="empty" class="uyava-services-empty">Select a service to view its session</div>
      <div data-sv="session" hidden></div><div data-sv="calls" hidden></div>
     </div></div>
    </div>`;
@@ -84,7 +84,7 @@ SERVICES_DOCK_JS = r"""
    const parsed=new DOMParser().parseFromString(source,'image/svg+xml');
    if(parsed.documentElement.localName!=='svg'||parsed.querySelector('parsererror'))return null;
    const svg=document.importNode(parsed.documentElement,true);
-   svg.classList.add('pynix-services-jb-icon');
+   svg.classList.add('uyava-services-jb-icon');
    svg.setAttribute('aria-hidden','true');
    svg.setAttribute('focusable','false');
    return svg;
@@ -98,7 +98,7 @@ SERVICES_DOCK_JS = r"""
   for(const key of ['add','group']){
    const dropdown=svIcon('dropdown');
    if(dropdown){
-    dropdown.classList.add('pynix-services-dropdown');
+    dropdown.classList.add('uyava-services-dropdown');
     sv(key).appendChild(dropdown);
    }
   }
@@ -137,11 +137,11 @@ SERVICES_DOCK_JS = r"""
   };
   svApplyPreferences();
   const svcSelectedActive=()=>{
-   sv('tree').querySelector('.pynix-services-item[aria-selected="true"]')?.scrollIntoView({block:'nearest'});
+   sv('tree').querySelector('.uyava-services-item[aria-selected="true"]')?.scrollIntoView({block:'nearest'});
   };
   const svSelectItem=id=>{
    svSelected=id;
-   for(const item of sv('tree').querySelectorAll('.pynix-services-item'))
+   for(const item of sv('tree').querySelectorAll('.uyava-services-item'))
     item.setAttribute('aria-selected',String(item.dataset.serviceId===id));
    svDetail();
   };
@@ -152,11 +152,11 @@ SERVICES_DOCK_JS = r"""
   };
   const svRefresh=()=>svSend('list');
   const svRunConfiguration=mode=>{
-   const select=document.querySelector('.pynix-run-mode');
+   const select=document.querySelector('.uyava-run-mode');
    if(!select)return;
    select.value=mode;
    select.dispatchEvent(new Event('change',{bubbles:true}));
-   document.querySelector('.pynix-run-action')?.click();
+   document.querySelector('.uyava-run-action')?.click();
   };
   const svItems=()=>[
    ...Object.keys(svNames).filter(id=>svIncluded.has(id)).map(id=>({
@@ -172,14 +172,14 @@ SERVICES_DOCK_JS = r"""
     mins?mins+' m':null,count+' s'].filter(Boolean).join(' ');
   };
   const svField=(host,key,value)=>{
-   const row=document.createElement('div');row.className='pynix-services-field';
+   const row=document.createElement('div');row.className='uyava-services-field';
    const k=document.createElement('span');k.textContent=key;
    const v=document.createElement('span');v.textContent=String(value??'—');
    row.append(k,v);host.appendChild(row);
   };
   const svAction=(host,text,handler,disabled=false)=>{
    const button=document.createElement('button');button.type='button';
-   button.className='pynix-services-action';button.textContent=text;
+   button.className='uyava-services-action';button.textContent=text;
    button.disabled=disabled;button.addEventListener('click',handler);
    host.appendChild(button);
   };
@@ -201,10 +201,10 @@ SERVICES_DOCK_JS = r"""
     svField(session,'Status',run.state);
     if(run.since&&run.state==='running')
      svField(session,'Duration',svDuration((Date.now()-run.since)/1000));
-    const actions=document.createElement('div');actions.className='pynix-services-actions';
+    const actions=document.createElement('div');actions.className='uyava-services-actions';
     svAction(actions,'Run',()=>svRunConfiguration(item.id.slice(4)),
      run.state==='running');
-    svAction(actions,'Stop',()=>document.querySelector('.pynix-stop-action')?.click(),run.state!=='running');
+    svAction(actions,'Stop',()=>document.querySelector('.uyava-stop-action')?.click(),run.state!=='running');
     svAction(actions,'Open Run',()=>window.uyavaTerminalDock?.showRun?.());
     svAction(actions,'Remove from Services',()=>{
      svIncluded.delete(item.id.slice(4));svSave();svSelected='';svDraw();
@@ -222,7 +222,7 @@ SERVICES_DOCK_JS = r"""
    if(item.error)svField(session,'Error',item.error);
    svField(session,'Discovered tools',(item.tools||[]).length);
    if(item.tools?.length)svField(session,'Available',item.tools.join(', '));
-   const actions=document.createElement('div');actions.className='pynix-services-actions';
+   const actions=document.createElement('div');actions.className='uyava-services-actions';
    svAction(actions,'Connect',()=>svSend('connect',{id:item.id}),['connected','connecting'].includes(item.state));
    svAction(actions,'Disconnect',()=>svSend('disconnect',{id:item.id}),!['connected','connecting'].includes(item.state));
    svAction(actions,'Remove',()=>{
@@ -230,7 +230,7 @@ SERVICES_DOCK_JS = r"""
    });
    session.appendChild(actions);
    for(const event of item.events||[]){
-    const row=document.createElement('div');row.className='pynix-services-call';
+    const row=document.createElement('div');row.className='uyava-services-call';
     const time=document.createElement('time');time.textContent=new Date(event.time*1000).toLocaleTimeString();
     const kind=document.createElement('strong');kind.textContent=event.type;
     const text=document.createElement('span');text.textContent=event.detail;
@@ -245,7 +245,7 @@ SERVICES_DOCK_JS = r"""
    if(svSelected&&!items.some(x=>x.id===svSelected))svSelected='';
    if(!svSelected&&items.length)svSelected=items[0].id;
    if(!items.length){
-    const hint=document.createElement('div');hint.className='pynix-services-muted';
+    const hint=document.createElement('div');hint.className='uyava-services-muted';
     hint.textContent='No services. Click + to add a Run configuration or MCP SSE connection.';
     tree.appendChild(hint);
    }
@@ -256,7 +256,7 @@ SERVICES_DOCK_JS = r"""
     if(!group.length)continue;
     if(svGrouped){
      const title=document.createElement('button');
-     title.type='button';title.className='pynix-services-group';
+     title.type='button';title.className='uyava-services-group';
      title.textContent=(svCollapsed.has(label)?'▸ ':'▾ ')+label;
      title.setAttribute('aria-expanded',String(!svCollapsed.has(label)));
      title.addEventListener('click',()=>{
@@ -269,15 +269,15 @@ SERVICES_DOCK_JS = r"""
     }
     for(const item of group){
      const button=document.createElement('button');button.type='button';
-     button.className='pynix-services-item';
+     button.className='uyava-services-item';
      button.setAttribute('role','treeitem');
      button.dataset.serviceId=item.id;
      button.setAttribute('aria-selected',String(item.id===svSelected));
-     const icon=document.createElement('span');icon.className='pynix-services-item-icon';
+     const icon=document.createElement('span');icon.className='uyava-services-item-icon';
      const typeIcon=svIcon(item.type==='run'?'run':'mcp');
      if(typeIcon)icon.appendChild(typeIcon);
      const name=document.createElement('span');name.textContent=item.name;
-     const state=document.createElement('span');state.className='pynix-services-status';
+     const state=document.createElement('span');state.className='uyava-services-status';
      state.textContent=['connected','running'].includes(item.state)?'●':
       item.state==='connecting'?'◌':item.state==='error'?'!':'';
      state.title=item.state||'';
@@ -322,22 +322,22 @@ SERVICES_DOCK_JS = r"""
   optionsMenu.setAttribute('aria-label','Services Options');
   const svDivider=()=>{
    const divider=document.createElement('div');
-   divider.className='pynix-services-options-divider';
+   divider.className='uyava-services-options-divider';
    divider.setAttribute('role','separator');
    optionsMenu.appendChild(divider);
   };
   const svOption=(label,callback,config={})=>{
    const parent=config.parent||optionsMenu;
-   const row=document.createElement('div');row.className='pynix-services-option-wrap';
+   const row=document.createElement('div');row.className='uyava-services-option-wrap';
    const button=document.createElement('button');
-   button.type='button';button.className='pynix-services-option';
+   button.type='button';button.className='uyava-services-option';
    button.setAttribute('role',config.key?'menuitemcheckbox':'menuitem');
    button.disabled=!!config.disabled;
    if(config.disabled){
     button.title=config.reason||'Not supported in this version of Zunyite IDE';
     button.setAttribute('aria-disabled','true');
    }
-   const mark=document.createElement('span');mark.className='pynix-services-option-mark';
+   const mark=document.createElement('span');mark.className='uyava-services-option-mark';
    if(config.icon){
     const svg=svIcon(config.icon);
     if(svg)mark.appendChild(svg);
@@ -348,19 +348,19 @@ SERVICES_DOCK_JS = r"""
     button.setAttribute('aria-checked','true');
    }else if(config.key)button.setAttribute('aria-checked','false');
    const text=document.createElement('span');
-   text.className='pynix-services-option-label';text.textContent=label;
+   text.className='uyava-services-option-label';text.textContent=label;
    button.append(mark,text);
    if(config.shortcut){
-    const hint=document.createElement('span');hint.className='pynix-services-option-shortcut';
+    const hint=document.createElement('span');hint.className='uyava-services-option-shortcut';
     if(config.shortcut==='⇧⌘T'){
      // These are macOS keyboard modifiers, not toolbar SVG icons.
      // Isolate each glyph so JetBrains-like metrics don't depend on
      // WebKit kerning a mixed-symbol text run as a single font fallback.
-     hint.classList.add('pynix-services-shortcut-keys');
+     hint.classList.add('uyava-services-shortcut-keys');
      hint.setAttribute('aria-label','Shift Command T');
      for(const [key,glyph] of [['shift','⇧'],['command','⌘'],['letter','T']]){
       const part=document.createElement('span');
-      part.className='pynix-services-shortcut-key pynix-services-shortcut-'+key;
+      part.className='uyava-services-shortcut-key uyava-services-shortcut-'+key;
       part.textContent=glyph;
       part.setAttribute('aria-hidden','true');
       hint.appendChild(part);
@@ -371,12 +371,12 @@ SERVICES_DOCK_JS = r"""
    if(config.submenu){
     row.classList.add('has-submenu');
     const arrow=svIcon('chevronRight');
-    if(arrow){arrow.classList.add('pynix-services-option-arrow');button.appendChild(arrow);}
+    if(arrow){arrow.classList.add('uyava-services-option-arrow');button.appendChild(arrow);}
    }
    row.appendChild(button);parent.appendChild(row);
    if(config.submenu){
     const children=document.createElement('div');
-    children.className='pynix-services-submenu';
+    children.className='uyava-services-submenu';
     children.setAttribute('role','menu');row.appendChild(children);
     config.submenu(children);
     button.setAttribute('aria-haspopup','menu');

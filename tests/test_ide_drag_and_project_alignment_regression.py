@@ -61,16 +61,16 @@ def test_appkit_handler_uses_bridge_normalizer():
 def test_project_header_style_is_dynamic_and_idempotent():
     html="<html><body><div class='workspace-mode'></div></body></html>"
     output=apply_project_header_alignment(html)
-    assert output.count('id="pynix-project-header-measure"')==1
-    assert output.count('id="pynix-project-header-alignment"')==1
+    assert output.count('id="uyava-project-header-measure"')==1
+    assert output.count('id="uyava-project-header-alignment"')==1
     assert apply_project_header_alignment(output)==output
     assert apply_project_header_alignment("no body")== "no body"
     for required in (
         "position:sticky!important;top:0!important",
-        "height:var(--pynix-project-header-height,43px)!important",
-        "min-height:var(--pynix-project-header-height,43px)!important",
-        "max-height:var(--pynix-project-header-height,43px)!important",
-        "scroll-padding-top:var(--pynix-project-header-height,43px)!important",
+        "height:var(--uyava-project-header-height,43px)!important",
+        "min-height:var(--uyava-project-header-height,43px)!important",
+        "max-height:var(--uyava-project-header-height,43px)!important",
+        "scroll-padding-top:var(--uyava-project-header-height,43px)!important",
         "right.bottom-left.top",
         "observer.observe(tree);",
         "observer.observe(tabs);",
@@ -105,7 +105,7 @@ global.ResizeObserver=class{
 global.requestAnimationFrame=(fn)=>fn();
 """
     verification=r"""
-if(assigned[0][0]!=='--pynix-project-header-height'||assigned[0][1]!=='85px')
+if(assigned[0][0]!=='--uyava-project-header-height'||assigned[0][1]!=='85px')
  throw Error('Unexpected alignment '+JSON.stringify(assigned));
 right.bottom=115;right.height=101;
 callback();

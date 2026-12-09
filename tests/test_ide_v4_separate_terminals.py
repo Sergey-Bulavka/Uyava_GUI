@@ -31,7 +31,7 @@ def test_pynix_and_system_terminal_have_distinct_commands_and_selection():
 
 def test_shell_tabs_and_menu_are_real_not_disabled_or_shared_output():
     for value in (
-        "pynix-terminal-shell-chevron",
+        "uyava-terminal-shell-chevron",
         '<svg viewBox="0 0 16 16"',
         "function createShell(shell){",  # prefer function if implementation changes
         "scope:'shell',action:'create'",
@@ -42,11 +42,11 @@ def test_shell_tabs_and_menu_are_real_not_disabled_or_shared_output():
         "menuButton(popup,'Settings'",
         "shellTabs.size===0?'Local':'Local '+serial",
         "const shellTabs=new Map()",
-        "const pynix=makePanel('pynix-language-terminal'",
+        "const pynix=makePanel('uyava-language-terminal'",
         "pynix.input.addEventListener('keydown'",
         "scope:'pynix',action:'execute'",
-        "pynix-terminal-new",
-        "pynix-terminal-shell-dropdown",
+        "uyava-terminal-new",
+        "uyava-terminal-shell-dropdown",
     ):
         assert value in TERMINAL_DOCK_JS, value
     assert "newSession.disabled=true" not in TERMINAL_DOCK_JS
@@ -140,7 +140,7 @@ const shellTabs=new Map(),uyavaTabs=new Map();
 let defaultShell='zsh';
 const isVisible=()=>open;
 const createShell=()=>{spawnCount++;};
-const createPynixTab=()=>{uyavaTabs.set('pynix-1',{});};
+const createUyavaTab=()=>{uyavaTabs.set('pynix-1',{});};
 const packagesOnShow=()=>{};
 const servicesOnShow=()=>{};
 const setToolWindowVisible=value=>{

@@ -118,7 +118,7 @@ def test_packages_ui_is_isolated_from_project_tree_and_run():
     native = (root / "examples/ide_native_v4.py").read_text(encoding="utf-8")
 
     assert '"Zunyite Packages": "packages-window"' in edge
-    assert '("Zunyite Packages", "pynix/pynix-packages", "left-bottom", "existing")' in edge
+    assert '("Zunyite Packages", "pynix/uyava-packages", "left-bottom", "existing")' in edge
     assert "window.uyavaTerminalDock?.togglePackages?.()" in edge
     assert "const togglePackages=()=>select('packages');" in dock
     assert "packagesPane.hidden=!(visible&&scope==='packages');" in dock
@@ -132,7 +132,7 @@ def test_packages_ui_is_isolated_from_project_tree_and_run():
     assert "controller.addScriptMessageHandler_name_(packages_handler, \"uyavaPackages\")" in native
     assert "run_threading.Thread(target=perform, daemon=True).start()" in native
     assert "packages_lock.acquire(blocking=False)" in native
-    assert ".pynix-packages-pane[hidden]" in chrome
+    assert ".uyava-packages-pane[hidden]" in chrome
     assert "setExplorerVisible(" not in package_ui
     assert "document.querySelectorAll('.rail-item')" not in package_ui
 
@@ -153,11 +153,11 @@ def test_packages_icons_match_pycharm_search_install_and_package_list():
     chrome = (root / "uyava_gui/ide_pycharm_chrome.py").read_text(encoding="utf-8")
 
     # Replace platform-dependent Unicode glyphs with stable SVG geometry.
-    assert '<label class="pynix-packages-searchbox">' in ui
-    assert 'class="pynix-packages-search-icon"' in ui
+    assert '<label class="uyava-packages-searchbox">' in ui
+    assert 'class="uyava-packages-search-icon"' in ui
     assert '<circle cx="6.8" cy="6.8" r="4.6"></circle>' in ui
     assert 'placeholder="Search for more packages"' in ui
-    assert 'class="pynix-packages-pypi"' in ui
+    assert 'class="uyava-packages-pypi"' in ui
     # JetBrains-style: open right/bottom cube and separate bright-blue plus.
     assert 'M2.5 5.1 9.3 1.7l6.8 3.4-6.8 3.5z' in ui
     assert 'M9.3 8.6v3.6M16.1 5.1v4.6' in ui
@@ -170,10 +170,10 @@ def test_packages_icons_match_pycharm_search_install_and_package_list():
     assert '>PyPI ↗</button>' not in ui
 
     # Search box has a single focus frame; all three SVGs are centered.
-    assert ".pynix-packages-searchbox:focus-within{" in chrome
-    assert ".pynix-packages-search-icon svg," in chrome
-    assert ".pynix-packages-pypi svg," in chrome
-    assert ".pynix-packages-cube svg{" in chrome
+    assert ".uyava-packages-searchbox:focus-within{" in chrome
+    assert ".uyava-packages-search-icon svg," in chrome
+    assert ".uyava-packages-pypi svg," in chrome
+    assert ".uyava-packages-cube svg{" in chrome
     assert "width:16px;height:16px;flex:0 0 16px;color:#4f8fff" in chrome
 
 
@@ -189,12 +189,12 @@ def test_native_iconless_mode_restores_packages_svg_glyphs():
     assert ".workspace-mode svg," in ICONLESS_STYLE
     assert "display:none!important;" in ICONLESS_STYLE
     selectors = (
-        ".pynix-packages-search-icon>svg",
-        ".pynix-packages-pypi>svg",
-        ".pynix-packages-cube>svg",
+        ".uyava-packages-search-icon>svg",
+        ".uyava-packages-pypi>svg",
+        ".uyava-packages-cube>svg",
     )
     for selector in selectors:
-        full = ".workspace-mode.pynix-iconless .pynix-packages-pane " + selector
+        full = ".workspace-mode.uyava-iconless .uyava-packages-pane " + selector
         assert full in ICONLESS_STYLE
         assert selector.removeprefix(".").replace(">svg", "") in PACKAGES_DOCK_JS
     # The explicit, !important restore rule beats .workspace-mode svg.
@@ -205,7 +205,7 @@ def test_native_iconless_mode_restores_packages_svg_glyphs():
     assert "width:16px!important;height:16px!important" in override
     assert "width:20px!important;height:20px!important" in override
     page = apply_iconless_mode('<body class="workspace-mode"></body>')
-    assert '<body class="workspace-mode pynix-iconless">' in page
+    assert '<body class="workspace-mode uyava-iconless">' in page
     assert override in page
 
 
@@ -253,11 +253,11 @@ def test_packages_rows_compact_and_updates_conditional():
     assert "padding:3px 8px" in chrome
     assert "min-height:26px" in chrome
     assert "font:13px/18px" in chrome
-    assert "row.className='pynix-packages-item'" in ui
+    assert "row.className='uyava-packages-item'" in ui
     assert "const row=document.createElement('div');row.tabIndex=0;" in ui
     assert "const update=packageUpdates.get(packageKey(item.name));" in ui
     assert "if(update){" in ui
-    assert "button.className='pynix-packages-update'" in ui
+    assert "button.className='uyava-packages-update'" in ui
     assert "button.title='Update '+item.name" in ui
     assert "event.stopPropagation();" in ui
     assert "packageChange('upgrade',item.name);" in ui
@@ -268,8 +268,8 @@ def test_packages_rows_compact_and_updates_conditional():
     assert "packageUpdates.set(packageKey(item.name),item);" in ui
     assert '"outdated"' in native
     assert "packages_manager.list_outdated()" in native
-    assert ".pynix-packages-update>svg" in iconless
-    assert ".pynix-packages-update>svg" in chrome
+    assert ".uyava-packages-update>svg" in iconless
+    assert ".uyava-packages-update>svg" in chrome
 
 
 def test_packages_update_icons_appear_only_for_outdated_installed_items():

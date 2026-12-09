@@ -9,7 +9,7 @@ def test_search_palette_is_injected_once_and_preserves_document():
     source='<html><body class="workspace-mode"><div id="workspace"></div></body></html>'
     result=apply_search_everywhere(source)
     assert result != source
-    assert result.count('id="pynix-search-everywhere-script"') == 1
+    assert result.count('id="uyava-search-everywhere-script"') == 1
     assert 'id="workspace"' in result
     assert apply_search_everywhere(result) == result
     assert apply_search_everywhere("not html") == "not html"

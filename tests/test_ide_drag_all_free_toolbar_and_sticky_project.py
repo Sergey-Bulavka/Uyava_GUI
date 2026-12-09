@@ -48,7 +48,7 @@ const buttons=rectangles.map((r)=>({getBoundingClientRect:()=>box(...r)}));
 const toolbar={
  getBoundingClientRect:()=>({left:0,right:1200,top:0,bottom:44,width:1200,height:44}),
  querySelectorAll:()=>buttons,
- querySelector:(q)=>q==='.pynix-pycharm-center'||q==='.pynix-toolbar-identity'?{}:null
+ querySelector:(q)=>q==='.uyava-pycharm-center'||q==='.uyava-toolbar-identity'?{}:null
 };
 global.window={
  webkit:{messageHandlers:{uyavaToolbarDragRegion:{postMessage:(areas)=>delivered.push(areas)}}},
@@ -85,7 +85,7 @@ console.log(JSON.stringify({count:areas.length,refreshed:delivered.length}));
 
 
 def test_uninitialized_toolbar_never_exposes_a_full_width_drag_overlay():
-    assert "if(!toolbar.querySelector('.pynix-pycharm-center')||" in TOOLBAR_DRAG_SCRIPT
+    assert "if(!toolbar.querySelector('.uyava-pycharm-center')||" in TOOLBAR_DRAG_SCRIPT
     assert "uyavaToolbarDragRegion?.postMessage([])" in TOOLBAR_DRAG_SCRIPT
     assert "mutation.observe(toolbar,{childList:true,subtree:true})" in TOOLBAR_DRAG_SCRIPT
     assert "window.addEventListener('load',update,{once:true})" in TOOLBAR_DRAG_SCRIPT

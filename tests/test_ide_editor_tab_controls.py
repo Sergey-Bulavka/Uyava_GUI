@@ -94,15 +94,15 @@ def test_menu_matches_reference_but_unimplemented_actions_are_disabled():
 
 def test_chrome_does_not_allow_popups_to_be_clipped_or_overflow_button_to_show_when_hidden():
     for rule in (
-        ".editor-tabs .pynix-tabs-strip",
-        ".editor-tabs .pynix-tabs-actions",
-        ".editor-tabs .pynix-tabs-action[hidden]",
-        ".editor-tabs .pynix-editor-tab[hidden]",
-        ".workspace-mode>.pynix-tabs-popup",
-        ".workspace-mode>.pynix-tabs-popup[hidden]",
-        ".pynix-tabs-menu-row.active",
-        ".pynix-tabs-menu-item:disabled",
-        ".pynix-tabs-menu-shortcut",
+        ".editor-tabs .uyava-tabs-strip",
+        ".editor-tabs .uyava-tabs-actions",
+        ".editor-tabs .uyava-tabs-action[hidden]",
+        ".editor-tabs .uyava-editor-tab[hidden]",
+        ".workspace-mode>.uyava-tabs-popup",
+        ".workspace-mode>.uyava-tabs-popup[hidden]",
+        ".uyava-tabs-menu-row.active",
+        ".uyava-tabs-menu-item:disabled",
+        ".uyava-tabs-menu-shortcut",
     ):
         assert rule in CHROME_STYLE,rule
     assert "position:fixed;z-index:11000" in CHROME_STYLE

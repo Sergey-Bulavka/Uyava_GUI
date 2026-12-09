@@ -54,7 +54,7 @@ def test_icon_injection_preserves_actions_and_replaces_only_glyph_nodes():
     output = apply_new_ui_icons(text)
     assert output.startswith("<html><body class='workspace-mode'>")
     assert output.endswith("</body></html>")
-    assert "pynix-jetbrains-icon" in output
+    assert "uyava-jetbrains-icon" in output
     assert "old.replaceWith(icon);" in output
     assert "target.replaceChildren(icon);" in output
     assert "target.dataset.uyavaIcon=item.name;" in output
@@ -96,8 +96,8 @@ def test_action_icon_bridge_does_not_compete_with_the_visible_edge_renderer():
     from uyava_gui.ide_icon_parity import ICON_BINDINGS
 
     bindings = {selector: name for selector, name, _, _ in ICON_BINDINGS}
-    assert bindings[".workspace-mode .workspace-toolbar .pynix-run-action"] == "run/run"
-    assert bindings[".workspace-mode .workspace-toolbar .pynix-debug-primary"] == "run/debug"
+    assert bindings[".workspace-mode .workspace-toolbar .uyava-run-action"] == "run/run"
+    assert bindings[".workspace-mode .workspace-toolbar .uyava-debug-primary"] == "run/debug"
     assert all(".rail > .rail-item" not in selector for selector in bindings)
     assert all(".right-tools" not in selector for selector in bindings)
     # The only visible rail painter is now the dedicated New UI edge profile.
@@ -130,7 +130,7 @@ def test_project_tree_icons_use_original_new_ui_nodes_and_file_types():
                     or (dark and resolved.svg_path == light.svg_path))
     assert "new MutationObserver(synchronize).observe(tree,{childList:true,subtree:true})" in ICON_BRIDGE_SCRIPT
     assert "const tree=document.querySelector('.workspace-mode .tree')" in ICON_BRIDGE_SCRIPT
-    assert 'if(target.dataset.uyavaIcon===item.name && target.querySelector(".pynix-jetbrains-icon"))return;' in ICON_BRIDGE_SCRIPT
+    assert 'if(target.dataset.uyavaIcon===item.name && target.querySelector(".uyava-jetbrains-icon"))return;' in ICON_BRIDGE_SCRIPT
     assert "for(const target of tree.querySelectorAll(item.selector))activate(target,item)" in ICON_BRIDGE_SCRIPT
     assert "new DOMParser()" in ICON_BRIDGE_SCRIPT
     assert "old.replaceWith(icon)" in ICON_BRIDGE_SCRIPT
@@ -156,21 +156,21 @@ def test_editor_tabs_and_status_strip_are_native_icon_targets():
     static = {selector: name for selector, name, _, _ in ICON_BINDINGS}
     dynamic = {selector: name for selector, name, _ in DYNAMIC_ICON_BINDINGS}
     assert static[".workspace-mode .bottom > span:nth-of-type(1)"] == "nodes/ideaProject"
-    assert dynamic[".workspace-mode .pynix-tab-file-glyph.file-json"] == "fileTypes/json"
-    assert dynamic[".workspace-mode .pynix-tab-file-glyph.file-markdown"] == "fileTypes/markdown"
-    assert dynamic[".workspace-mode .pynix-tab-file-glyph.file-text"] == "fileTypes/text"
+    assert dynamic[".workspace-mode .uyava-tab-file-glyph.file-json"] == "fileTypes/json"
+    assert dynamic[".workspace-mode .uyava-tab-file-glyph.file-markdown"] == "fileTypes/markdown"
+    assert dynamic[".workspace-mode .uyava-tab-file-glyph.file-text"] == "fileTypes/text"
     assert not any("file-python" in selector or "file-pynix" in selector
                    for selector in dynamic)
     assert "const editorTabs=document.querySelector('.workspace-mode .editor-tabs')" in ICON_BRIDGE_SCRIPT
     assert "new MutationObserver(synchronizeTabs).observe(editorTabs,{childList:true,subtree:true})" in ICON_BRIDGE_SCRIPT
-    assert 'if(target.dataset.uyavaIcon===item.name && target.querySelector(".pynix-jetbrains-icon"))return;' in ICON_BRIDGE_SCRIPT
+    assert 'if(target.dataset.uyavaIcon===item.name && target.querySelector(".uyava-jetbrains-icon"))return;' in ICON_BRIDGE_SCRIPT
 
     native_css = (Path(__file__).resolve().parents[1] / "examples" /
                   "icon_direction_preview.html").read_text(encoding="utf-8")
     assert "/* V5.26: PyCharm-style file icons" in native_css
-    assert ".workspace-mode .pynix-tab-file-glyph svg" in native_css
-    assert ".workspace-mode .bottom .pynix-cursor-status" in native_css
-    assert ".workspace-mode .bottom > span:nth-of-type(1) > .pynix-jetbrains-icon" in native_css
+    assert ".workspace-mode .uyava-tab-file-glyph svg" in native_css
+    assert ".workspace-mode .bottom .uyava-cursor-status" in native_css
+    assert ".workspace-mode .bottom > span:nth-of-type(1) > .uyava-jetbrains-icon" in native_css
 
 
 def test_original_icon_source_for_status_and_tabs_is_available():
@@ -196,7 +196,7 @@ def test_extended_file_extension_catalog_bindings_are_correct_and_licensed():
         assert role_by_extension[extension] == name
     for extension, name in EXTENSION_ICON_NAMES:
         assert catalog.resolve(name, dark=True) is not None, (extension, name)
-        selector = f".workspace-mode .pynix-tab-file-glyph[data-extension='{extension}']"
+        selector = f".workspace-mode .uyava-tab-file-glyph[data-extension='{extension}']"
         assert (selector, name, False) in DYNAMIC_ICON_BINDINGS
         # Explorer gets the same extension-specific glyphs as editor tabs.
         tree_selector = (
@@ -221,7 +221,7 @@ def test_native_debugger_toolbar_uses_official_step_icons_and_accessible_buttons
     catalog = JetBrainsIconCatalog(BUNDLED_ICONS)
     for action, icon_name in actions.items():
         selector = (
-            ".workspace-mode .pynix-debug-panel-toolbar "
+            ".workspace-mode .uyava-debug-panel-toolbar "
             f"[data-uyava-debug-action='{action}']"
         )
         assert names[selector] == icon_name
@@ -236,9 +236,9 @@ def test_native_debugger_toolbar_uses_official_step_icons_and_accessible_buttons
     html = (Path(__file__).resolve().parents[1] / "examples" /
             "icon_direction_preview.html").read_text(encoding="utf-8")
     assert "/* V5.27: original JetBrains debugger glyphs" in html
-    assert ".pynix-debug-icon-action .pynix-jetbrains-icon" in html
+    assert ".uyava-debug-icon-action .uyava-jetbrains-icon" in html
     assert "font-size:0!important" in html
-    assert ".pynix-run-action:has(.pynix-jetbrains-icon)::before" in html
+    assert ".uyava-run-action:has(.uyava-jetbrains-icon)::before" in html
 
 
 def test_new_ui_interaction_states_are_scoped_and_keyboard_accessible():
@@ -246,15 +246,15 @@ def test_new_ui_interaction_states_are_scoped_and_keyboard_accessible():
 
     document = "<html><body class='workspace-mode'></body></html>"
     output = apply_new_ui_icons(document)
-    assert output.count('id="pynix-new-ui-icon-states"') == 1
-    assert output.index('id="pynix-new-ui-icon-states"') < output.index("pynix-jetbrains-icon")
+    assert output.count('id="uyava-new-ui-icon-states"') == 1
+    assert output.index('id="uyava-new-ui-icon-states"') < output.index("uyava-jetbrains-icon")
     for selector in (
         ".workspace-mode .rail > .rail-item:hover",
         ".workspace-mode .right-tools > button:hover",
         ".workspace-mode .workspace-toolbar > button:hover",
         ".workspace-mode .rail > .rail-item.active",
         ".workspace-mode .right-tools > button[aria-pressed=\"true\"]",
-        ".workspace-mode .pynix-debug-panel-toolbar [data-uyava-debug-action]:focus-visible",
+        ".workspace-mode .uyava-debug-panel-toolbar [data-uyava-debug-action]:focus-visible",
     ):
         assert selector in ICON_STATE_STYLE
     assert "outline:2px solid #80b8f4!important" in ICON_STATE_STYLE
@@ -266,8 +266,8 @@ def test_new_ui_interaction_states_are_scoped_and_keyboard_accessible():
 def test_bottom_dock_icons_bind_after_dynamic_controls_mount():
     from uyava_gui.ide_icon_parity import DOCK_ICON_BINDINGS, ICON_BRIDGE_SCRIPT
     names = {selector: (name, replace) for selector, name, replace in DOCK_ICON_BINDINGS}
-    assert names[".workspace-mode .pynix-tool-window-toggle"] == ("general/hide", True)
-    assert names[".workspace-mode .pynix-tool-window-restore"] == ("toolwindows/messages", False)
+    assert names[".workspace-mode .uyava-tool-window-toggle"] == ("general/hide", True)
+    assert names[".workspace-mode .uyava-tool-window-restore"] == ("toolwindows/messages", False)
     catalog = JetBrainsIconCatalog(BUNDLED_ICONS)
     for _, name, _ in DOCK_ICON_BINDINGS:
         assert catalog.resolve(name, dark=True) is not None
@@ -285,14 +285,14 @@ def test_perimeter_icon_geometry_has_consistent_scales_without_click_overlays():
     from uyava_gui.ide_icon_parity import ICON_STATE_STYLE
     style = ICON_STATE_STYLE
     for selector in (
-        ".workspace-mode .rail > .rail-item > .pynix-jetbrains-icon",
-        ".workspace-mode .right-tools > button > .pynix-jetbrains-icon",
+        ".workspace-mode .rail > .rail-item > .uyava-jetbrains-icon",
+        ".workspace-mode .right-tools > button > .uyava-jetbrains-icon",
     ):
         assert selector in style
     assert "width:20px!important;height:20px!important" in style
     assert "width:16px!important;height:16px!important" in style
-    assert ".workspace-mode .pynix-tool-window-toggle:has(>.pynix-jetbrains-icon)" in style
-    assert ".workspace-mode .pynix-tool-window-restore:has(>.pynix-jetbrains-icon)" in style
+    assert ".workspace-mode .uyava-tool-window-toggle:has(>.uyava-jetbrains-icon)" in style
+    assert ".workspace-mode .uyava-tool-window-restore:has(>.uyava-jetbrains-icon)" in style
     assert "pointer-events:none" not in style
     assert "position:absolute" not in style
 
@@ -302,7 +302,7 @@ def test_icon_bridge_reapplication_is_idempotent_and_repairs_removed_icons():
     document = "<html><body class='workspace-mode'></body></html>"
     first = apply_new_ui_icons(document)
     assert apply_new_ui_icons(first) == first
-    assert 'target.querySelector(".pynix-jetbrains-icon")' in ICON_BRIDGE_SCRIPT
+    assert 'target.querySelector(".uyava-jetbrains-icon")' in ICON_BRIDGE_SCRIPT
     assert 'for(const target of document.querySelectorAll(item.selector))activate(target,item)' in ICON_BRIDGE_SCRIPT
     assert 'new MutationObserver(syncStatic).observe(host,{childList:true,subtree:true})' in ICON_BRIDGE_SCRIPT
     assert 'const shell=document.querySelector' not in ICON_BRIDGE_SCRIPT
@@ -351,7 +351,7 @@ def test_default_mode_tree_only_bridge_does_not_take_over_perimeter_icons():
     source="<html><body class='workspace-mode'></body></html>"
     output=apply_new_ui_icons(source,tree_only=True)
     assert output!=source
-    assert output.count('id="pynix-native-project-file-icons"')==1
+    assert output.count('id="uyava-native-project-file-icons"')==1
     assert apply_new_ui_icons(output,tree_only=True)==output
     assert "nodes/folder" in output and "fileTypes/json" in output
     assert '"selector": ".workspace-mode .project-glyph' in output

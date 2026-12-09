@@ -20,8 +20,8 @@ def test_menu_geometry_does_not_regress_to_oversized_blank_rows():
     assert "font:500 13.5px/20px" in css
     assert "width:18px!important;height:18px!important" in css
     assert "width:17px!important;height:17px!important" in css
-    assert ".pynix-tabs-menu-row:is(" in css
-    assert ":hover,:focus-within,.pynix-keyboard-selected" in css
+    assert ".uyava-tabs-menu-row:is(" in css
+    assert ":hover,:focus-within,.uyava-keyboard-selected" in css
     assert "background:#304d7b!important" in css
     assert "background:transparent!important;color:#f0f2f7!important" in css
     assert "const items=[...popup.querySelectorAll" in TAB_CONTROL_JS
@@ -88,8 +88,8 @@ def test_minimap_renders_current_buffer_and_supports_interactive_scrolling():
         "const toggleMinimap=()=>setMinimap(!pref.minimap)",
     ):
         assert part in TAB_ADVANCED_JS, part
-    for style in (".workspace-mode .pynix-editor-minimap{",
-                  ".workspace-mode .pynix-editor-minimap[hidden]",
+    for style in (".workspace-mode .uyava-editor-minimap{",
+                  ".workspace-mode .uyava-editor-minimap[hidden]",
                   "position:absolute!important;z-index:21!important"):
         assert style in CHROME_STYLE
 

@@ -34,7 +34,7 @@ def test_profile_is_idempotent_and_never_pretends_disabled_tools_work():
     assert "More tool windows" in EDGE_PROFILE_SCRIPT
     assert "place('left-top'" in EDGE_PROFILE_SCRIPT
     assert "place('right-bottom'" in EDGE_PROFILE_SCRIPT
-    assert 'pynix-extra-tool[aria-disabled="true"]' in EDGE_PROFILE_STYLE
+    assert 'uyava-extra-tool[aria-disabled="true"]' in EDGE_PROFILE_STYLE
     assert "<svg" not in result
 
 
@@ -52,9 +52,9 @@ def test_new_ui_rail_placement_keeps_existing_buttons_and_bottom_anchors():
     style = EDGE_PROFILE_STYLE
     for expected in (
         '.workspace-mode .ide>.rail>.rail-item{display:none!important}',
-        '.workspace-mode .ide>.rail>.pynix-extra-tools[data-edge="left-top"]',
-        '.workspace-mode .ide>.rail>.pynix-extra-tools[data-edge="left-bottom"]',
-        '.workspace-mode .right-tools>.pynix-extra-tools[data-edge="right-top"]',
+        '.workspace-mode .ide>.rail>.uyava-extra-tools[data-edge="left-top"]',
+        '.workspace-mode .ide>.rail>.uyava-extra-tools[data-edge="left-bottom"]',
+        '.workspace-mode .right-tools>.uyava-extra-tools[data-edge="right-top"]',
         'margin-top:auto!important',
         'overflow-y:auto!important',
     ):
@@ -84,7 +84,7 @@ def test_screenshot_pins_only_reference_icons_and_keeps_extra_tools_in_menu():
 def test_more_tool_windows_tracks_expansion_and_closes_on_escape():
     script = EDGE_PROFILE_SCRIPT
     assert "more.setAttribute('aria-expanded','false')" in script
-    assert "more.setAttribute('aria-controls','pynix-more-'+edge)" in script
+    assert "more.setAttribute('aria-controls','uyava-more-'+edge)" in script
     assert "popover.hidden=!open;" in script
     assert "if(event.key==='Escape'){setOpen(false);more.focus();}" in script
     assert "if(!container.contains(event.target))setOpen(false);" in script
@@ -113,12 +113,12 @@ def test_exact_requested_six_items_in_the_top_left():
     assert visible == ["Project", "Commit", "Pull Requests", "Structure"]
     assert TOP_LEFT_ICONS == frozenset(visible)
     assert "entry.label==='Pull Requests'" in EDGE_PROFILE_SCRIPT
-    assert "separator.className='pynix-extra-separator';" in EDGE_PROFILE_SCRIPT
+    assert "separator.className='uyava-extra-separator';" in EDGE_PROFILE_SCRIPT
     assert "separator.setAttribute('role','separator');" in EDGE_PROFILE_SCRIPT
     assert "const moreIcon=__MORE_ICON_DATA__;" in EDGE_PROFILE_SCRIPT
     assert "more.appendChild(node);" in EDGE_PROFILE_SCRIPT
     assert "more.textContent=edge==='left-top'?'•••'" not in EDGE_PROFILE_SCRIPT
-    assert '[data-edge="left-top"] .pynix-extra-tool' in EDGE_PROFILE_STYLE
+    assert '[data-edge="left-top"] .uyava-extra-tool' in EDGE_PROFILE_STYLE
     assert "width:36px!important;height:36px!important" in EDGE_PROFILE_STYLE
 
 
@@ -144,9 +144,9 @@ def test_window_focus_changes_brightness_not_original_svg_variants():
     assert "window.uyavaSetWindowActive=setWindowActive;" in EDGE_PROFILE_SCRIPT
     assert "window.addEventListener('focus',()=>setWindowActive(true));" in EDGE_PROFILE_SCRIPT
     assert "window.addEventListener('blur',()=>setWindowActive(false));" in EDGE_PROFILE_SCRIPT
-    assert "workspace.classList.toggle('pynix-window-inactive',!active);" in EDGE_PROFILE_SCRIPT
+    assert "workspace.classList.toggle('uyava-window-inactive',!active);" in EDGE_PROFILE_SCRIPT
     assert "setWindowActive(document.hasFocus());" in EDGE_PROFILE_SCRIPT
-    assert ".workspace-mode.pynix-window-inactive" in EDGE_PROFILE_STYLE
+    assert ".workspace-mode.uyava-window-inactive" in EDGE_PROFILE_STYLE
     assert "opacity:.48!important" in EDGE_PROFILE_STYLE
     assert "background:#3a3b41!important" in EDGE_PROFILE_STYLE
     assert "@media(prefers-reduced-motion:reduce)" in EDGE_PROFILE_STYLE
@@ -183,7 +183,7 @@ def test_left_top_more_popup_matches_pycharm_reference_in_exact_order():
     assert MORE_TOOL_WINDOWS[-1][3] == "services-window"
     assert "const leftTopMore=__MORE_WINDOW_DATA__;" in EDGE_PROFILE_SCRIPT
     assert "if(edge==='left-top'){" in EDGE_PROFILE_SCRIPT
-    assert "row.className='pynix-more-item';" in EDGE_PROFILE_SCRIPT
+    assert "row.className='uyava-more-item';" in EDGE_PROFILE_SCRIPT
     assert "shortcut.textContent=entry.shortcut;" in EDGE_PROFILE_SCRIPT
     assert "if(entry.label==='Bookmarks')row.classList.add('is-highlighted');" in EDGE_PROFILE_SCRIPT
     assert "row.disabled=!entry.action;" in EDGE_PROFILE_SCRIPT
@@ -219,14 +219,14 @@ def test_left_top_more_icons_are_verifiable_jetbrains_art_not_drawn_fallbacks():
 
 def test_left_top_more_popup_visual_scope_and_overflow_placement():
     from uyava_gui.ide_edge_profile import EDGE_PROFILE_STYLE, EDGE_PROFILE_SCRIPT
-    assert '.pynix-tool-profile-popover[data-edge="left-top"]' in EDGE_PROFILE_STYLE
+    assert '.uyava-tool-profile-popover[data-edge="left-top"]' in EDGE_PROFILE_STYLE
     assert "width:296px!important" in EDGE_PROFILE_STYLE
     # PyCharm's screenshot has ~24 CSS px per row, not our old 36 px.
     assert "min-height:24px!important;height:24px!important" in EDGE_PROFILE_STYLE
     assert "padding:2px 10px!important" in EDGE_PROFILE_STYLE
     assert "popover.childElementCount*(edge==='left-top'?24:30)+18" in EDGE_PROFILE_SCRIPT
     assert "font:13px/1.25 system-ui" in EDGE_PROFILE_STYLE
-    assert ".pynix-more-shortcut" in EDGE_PROFILE_STYLE
+    assert ".uyava-more-shortcut" in EDGE_PROFILE_STYLE
     assert "const width=edge==='left-top'?296:220;" in EDGE_PROFILE_SCRIPT
     assert "popover.dataset.edge=edge;" in EDGE_PROFILE_SCRIPT
     assert "popover.hidden=!open;" in EDGE_PROFILE_SCRIPT
@@ -274,23 +274,23 @@ def test_bottom_left_matches_seven_pycharm_reference_tools_without_more_button()
 
 def test_lower_left_icons_are_exact_upstream_jetbrains_art_and_native_pynix_brand():
     from uyava_gui.ide_edge_profile import (
-        BOTTOM_LEFT_ICONS, PYNIX_BRANDED_TOOLS,
+        BOTTOM_LEFT_ICONS, UYAVA_BRANDED_TOOLS,
     )
     catalog = JetBrainsIconCatalog(BUNDLED_ICONS)
-    assert PYNIX_BRANDED_TOOLS == {"Zunyite Terminal", "Zunyite Packages"}
+    assert UYAVA_BRANDED_TOOLS == {"Zunyite Terminal", "Zunyite Packages"}
     names = {label: icon for label, icon, edge, _ in TOOL_WINDOW_PROFILE
              if edge == "left-bottom" and label in BOTTOM_LEFT_ICONS}
     assert names == {
         "Run": "toolwindows/run",
-        "Zunyite Terminal": "pynix/pynix-terminal",
-        "Zunyite Packages": "pynix/pynix-packages",
+        "Zunyite Terminal": "pynix/uyava-terminal",
+        "Zunyite Packages": "pynix/uyava-packages",
         "Services": "toolwindows/services",
         "Terminal": "terminal/terminal",
         "Problems": "toolwindows/problems",
         "Git": "toolwindows/vcs",
     }
     for name, icon in names.items():
-        if name in PYNIX_BRANDED_TOOLS:
+        if name in UYAVA_BRANDED_TOOLS:
             continue  # Our own Zunyite marks are not in the JetBrains catalog.
         for dark in (True, False):
             resolved = catalog.resolve(icon, dark=dark, tool_window=True)
@@ -305,21 +305,21 @@ def test_lower_left_icons_are_exact_upstream_jetbrains_art_and_native_pynix_bran
     assert "data:image/png;base64" not in html
     assert '"label": "Zunyite Terminal"' in html
     assert '"label": "Zunyite Packages"' in html
-    assert '"isPynixBrand": true' in html
+    assert '"isUyavaBrand": true' in html
     assert "entry.brand" not in EDGE_PROFILE_SCRIPT
     assert "const visual=(iconless&&!pictogram)?null:entry.svg;" in EDGE_PROFILE_SCRIPT
 
 
 def test_lower_left_icons_visible_in_iconless_mode_and_dim_on_blur():
     from uyava_gui.ide_iconless_mode import ICONLESS_STYLE
-    assert '.pynix-extra-tools[data-edge="left-bottom"]' in EDGE_PROFILE_STYLE
+    assert '.uyava-extra-tools[data-edge="left-bottom"]' in EDGE_PROFILE_STYLE
     assert "gap:7px!important;padding-bottom:7px!important" in EDGE_PROFILE_STYLE
     assert "width:36px!important;height:36px!important" in EDGE_PROFILE_STYLE
-    assert ".pynix-brand-package" not in EDGE_PROFILE_STYLE
-    assert ".pynix-brand-terminal" not in EDGE_PROFILE_STYLE
-    assert '.pynix-extra-tools[data-edge="left-bottom"] .pynix-extra-tool svg' in ICONLESS_STYLE
-    assert '.pynix-extra-tools[data-edge="left-bottom"] .pynix-extra-tool img' not in ICONLESS_STYLE
-    assert ".workspace-mode.pynix-window-inactive" in EDGE_PROFILE_STYLE
+    assert ".uyava-brand-package" not in EDGE_PROFILE_STYLE
+    assert ".uyava-brand-terminal" not in EDGE_PROFILE_STYLE
+    assert '.uyava-extra-tools[data-edge="left-bottom"] .uyava-extra-tool svg' in ICONLESS_STYLE
+    assert '.uyava-extra-tools[data-edge="left-bottom"] .uyava-extra-tool img' not in ICONLESS_STYLE
+    assert ".workspace-mode.uyava-window-inactive" in EDGE_PROFILE_STYLE
 
 
 def test_right_top_uses_exact_jetbrains_notifications_and_chat_icons():
@@ -367,7 +367,7 @@ def test_right_top_buttons_keep_source_svg_and_state_dot_separate():
     assert "stroke:#9498a3" in EDGE_PROFILE_STYLE
     assert "fill:#9498a3" in EDGE_PROFILE_STYLE
     assert "opacity:.48!important" in EDGE_PROFILE_STYLE
-    assert 'data-edge="right-top"] .pynix-extra-tool svg' in ICONLESS_STYLE
+    assert 'data-edge="right-top"] .uyava-extra-tool svg' in ICONLESS_STYLE
 
 
 def test_right_top_no_more_menu_and_no_fake_ready_status():

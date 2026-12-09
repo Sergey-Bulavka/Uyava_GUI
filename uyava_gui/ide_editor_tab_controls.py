@@ -15,21 +15,21 @@ TAB_CONTROL_JS = r"""
  };
  window.uyavaPlanTabOverflow=planTabOverflow;
  const tabControls=(()=>{
-  const strip=document.createElement('div');strip.className='pynix-tabs-strip';
-  const actions=document.createElement('div');actions.className='pynix-tabs-actions';
+  const strip=document.createElement('div');strip.className='uyava-tabs-strip';
+  const actions=document.createElement('div');actions.className='uyava-tabs-actions';
   const button=(cls,label,svg)=>{
    const el=document.createElement('button');el.type='button';
-   el.className='pynix-tabs-action '+cls;el.dataset.uyavaTooltip=label;
+   el.className='uyava-tabs-action '+cls;el.dataset.uyavaTooltip=label;
    el.setAttribute('aria-label',label);el.setAttribute('aria-haspopup','menu');
    el.setAttribute('aria-expanded','false');el.innerHTML=svg;return el;
   };
-  const hiddenButton=button('pynix-tabs-hidden','Show Hidden Tabs',
+  const hiddenButton=button('uyava-tabs-hidden','Show Hidden Tabs',
     '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7 5 5 5-5" stroke="currentColor" fill="none" stroke-width="1.6"/></svg>');
-  const moreButton=button('pynix-tabs-more','Recent Files, Tab Actions, and More',
+  const moreButton=button('uyava-tabs-more','Recent Files, Tab Actions, and More',
     '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="4" r="1.5" fill="currentColor"/><circle cx="10" cy="10" r="1.5" fill="currentColor"/><circle cx="10" cy="16" r="1.5" fill="currentColor"/></svg>');
   hiddenButton.hidden=true;actions.append(hiddenButton,moreButton);
   tabs.replaceChildren(strip,actions);
-  const popup=document.createElement('div');popup.className='pynix-tabs-popup';
+  const popup=document.createElement('div');popup.className='uyava-tabs-popup';
   popup.setAttribute('role','menu');popup.hidden=true;document.body.appendChild(popup);
   const recent=[],closed=[],locations=[];let hidden=[],menu=null,frame=0,bulk=[];
   const recordLocation=()=>{
@@ -59,30 +59,30 @@ TAB_CONTROL_JS = r"""
     document.documentElement.clientHeight-popup.offsetHeight-5))+'px';
   };
   const divider=()=>{
-   const line=document.createElement('div');line.className='pynix-tabs-divider';
+   const line=document.createElement('div');line.className='uyava-tabs-divider';
    line.setAttribute('role','separator');popup.appendChild(line);
   };
   const row=(label,run,{disabled=false,shortcut='',icon='',active=false}={})=>{
    const host=document.createElement('div');
-   host.className='pynix-tabs-menu-row'+(active?' active':'');
+   host.className='uyava-tabs-menu-row'+(active?' active':'');
    const el=document.createElement('button');el.type='button';
-   el.className='pynix-tabs-menu-item';el.setAttribute('role','menuitem');
+   el.className='uyava-tabs-menu-item';el.setAttribute('role','menuitem');
    el.disabled=disabled;if(disabled)el.title='Not yet implemented';
    if(icon){
-    const img=document.createElement('span');img.className='pynix-tab-file-glyph file-'+icon;
+    const img=document.createElement('span');img.className='uyava-tab-file-glyph file-'+icon;
     img.innerHTML=fileIconMarkup(icon);img.setAttribute('aria-hidden','true');el.appendChild(img);
    }
-   const name=document.createElement('span');name.className='pynix-tabs-menu-label';
+   const name=document.createElement('span');name.className='uyava-tabs-menu-label';
    name.textContent=label;el.appendChild(name);
    if(shortcut){
-    const hint=document.createElement('span');hint.className='pynix-tabs-menu-shortcut';
+    const hint=document.createElement('span');hint.className='uyava-tabs-menu-shortcut';
     hint.textContent=shortcut;el.appendChild(hint);
    }
    el.addEventListener('click',()=>{if(disabled)return;dismiss();run?.();});
    for(const type of ['pointerenter','focus'])el.addEventListener(type,()=>{
-    popup.querySelectorAll('.pynix-tabs-menu-row.pynix-keyboard-selected')
-      .forEach(other=>other.classList.remove('pynix-keyboard-selected'));
-    host.classList.add('pynix-keyboard-selected');
+    popup.querySelectorAll('.uyava-tabs-menu-row.uyava-keyboard-selected')
+      .forEach(other=>other.classList.remove('uyava-keyboard-selected'));
+    host.classList.add('uyava-keyboard-selected');
    });
    host.appendChild(el);popup.appendChild(host);return host;
   };
@@ -101,7 +101,7 @@ TAB_CONTROL_JS = r"""
        {icon:file?.icon||'file',active:name===current});
      item.firstChild.title=name;
      const close=document.createElement('button');close.type='button';
-     close.className='pynix-tabs-menu-close';close.textContent='×';
+     close.className='uyava-tabs-menu-close';close.textContent='×';
      close.setAttribute('aria-label','Close '+name);
      close.addEventListener('click',()=>{dismiss();requestCloseTab(name);});
      item.appendChild(close);
@@ -150,7 +150,7 @@ TAB_CONTROL_JS = r"""
    menu=kind;paint();popup.hidden=false;
    hiddenButton.setAttribute('aria-expanded',String(kind==='hidden'));
    moreButton.setAttribute('aria-expanded',String(kind!=='hidden'));
-   position();popup.querySelector('.pynix-tabs-menu-item:not(:disabled)')?.focus();
+   position();popup.querySelector('.uyava-tabs-menu-item:not(:disabled)')?.focus();
   };
   hiddenButton.addEventListener('click',()=>menu==='hidden'?dismiss():openMenu('hidden'));
   moreButton.addEventListener('click',()=>menu==='actions'?dismiss():openMenu('actions'));
@@ -173,7 +173,7 @@ TAB_CONTROL_JS = r"""
     }
    }
    if(!menu||!popup.contains(document.activeElement))return;
-   const items=[...popup.querySelectorAll('.pynix-tabs-menu-item:not(:disabled)')];
+   const items=[...popup.querySelectorAll('.uyava-tabs-menu-item:not(:disabled)')];
    if(!items.length)return;
    if(['ArrowDown','ArrowUp','Home','End'].includes(event.key)){
     event.preventDefault();const index=items.indexOf(document.activeElement);

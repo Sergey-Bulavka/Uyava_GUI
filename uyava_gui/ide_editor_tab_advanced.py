@@ -59,7 +59,7 @@ TAB_ADVANCED_JS = r"""
     const item=row(entry.name+' ('+entry.files.length+')',
       ()=>restoreBookmarks(entry));
     const erase=document.createElement('button');
-    erase.type='button';erase.className='pynix-tabs-menu-close';
+    erase.type='button';erase.className='uyava-tabs-menu-close';
     erase.setAttribute('aria-label','Delete bookmarked group '+entry.name);
     erase.textContent='×';
     erase.addEventListener('click',event=>{
@@ -84,7 +84,7 @@ TAB_ADVANCED_JS = r"""
   // Draw compressed line glyphs (not a second editor) and a viewport marker.
   const editorHost=code.parentElement;
   const mini=document.createElement('div');
-  mini.className='pynix-editor-minimap';
+  mini.className='uyava-editor-minimap';
   mini.setAttribute('role','region');
   mini.setAttribute('aria-label','Code minimap');
   const miniCanvas=document.createElement('canvas');
@@ -96,7 +96,7 @@ TAB_ADVANCED_JS = r"""
   editorHost.appendChild(mini);
   let minimapFrame=0;
   const scrollHost=()=>editing&&!editorInput.hidden?editorInput:
-    code.querySelector('.pynix-editor-scroll');
+    code.querySelector('.uyava-editor-scroll');
   const drawMinimap=()=>{
    minimapFrame=0;
    mini.hidden=!pref.minimap;

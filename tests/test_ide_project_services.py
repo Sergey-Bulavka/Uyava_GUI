@@ -130,7 +130,7 @@ def test_services_sidebar_and_dock_are_isolated_from_project_and_packages():
     assert "window.uyavaServicesRunEvent?.(packet,lastRunRequest);" in workspace
     assert "controller.addScriptMessageHandler_name_(services_handler, \"uyavaServices\")" in native
     assert "services_registry.close()" in native
-    assert ".pynix-services-pane[hidden]" in chrome
+    assert ".uyava-services-pane[hidden]" in chrome
     assert "window.uyavaServicesResult=result=>" in ui
     assert "Run Configuration → " in ui
     assert "MCP SSE Connection" in ui
@@ -163,7 +163,7 @@ def test_services_tree_and_options_actions_are_real_not_inert():
     assert "title.addEventListener('click',()=>{" in ui
     assert "svGrouped=!svGrouped;svDraw();" in ui
     assert "servicesPane.classList.toggle('hide-tree',!svPreferences.showTree)" in ui
-    assert ".pynix-services-pane.hide-tree .pynix-services-sidebar" in css
+    assert ".uyava-services-pane.hide-tree .uyava-services-sidebar" in css
     assert "sv('toolbar').contains(event.target)" in ui
     assert '"version": "0.1.0"' in backend
     assert "svField(session,'Version',item.version||'—')" in ui
@@ -185,14 +185,14 @@ def test_services_header_is_inside_rounded_dock_with_13px_regular_text():
     chrome = (root / "uyava_gui/ide_pycharm_chrome.py").read_text(encoding="utf-8")
     style = chrome.split("/* Services: split-tree tool window")[1].split("</style>")[0]
 
-    assert ".workspace-mode .integrated-terminal .pynix-services-pane{" in style
+    assert ".workspace-mode .integrated-terminal .uyava-services-pane{" in style
     assert "width:100%!important;height:100%!important;min-width:0" in style
     assert "border-radius:9px!important;overflow:hidden!important" in style
-    assert ".workspace-mode .integrated-terminal .pynix-services-header{" in style
+    assert ".workspace-mode .integrated-terminal .uyava-services-header{" in style
     assert "height:41px!important;min-height:41px!important;flex:0 0 41px!important" in style
     assert "background:#1b1c1f!important;border-bottom:1px solid #36383e!important" in style
     assert "border-radius:9px 9px 0 0!important" in style
-    assert ".workspace-mode .integrated-terminal .pynix-services-header strong{" in style
+    assert ".workspace-mode .integrated-terminal .uyava-services-header strong{" in style
     assert "font:400 13px/18px" in style
     assert "font-size:15px" not in style
     assert "font-size:12px" not in style
@@ -236,11 +236,11 @@ def test_services_uses_exact_bundled_jetbrains_svg_assets():
         assert "Copyright" in source and "Apache 2.0" in source
     assert "const svIcons=__UYAVA_SERVICES_JETBRAINS_ICONS__;" in SERVICES_DOCK_JS
     assert "new DOMParser().parseFromString(source,'image/svg+xml')" in SERVICES_DOCK_JS
-    assert "svg.classList.add('pynix-services-jb-icon');" in SERVICES_DOCK_JS
+    assert "svg.classList.add('uyava-services-jb-icon');" in SERVICES_DOCK_JS
     assert "sv(key).replaceChildren(vector);" in SERVICES_DOCK_JS
     assert "const dropdown=svIcon('dropdown');" in SERVICES_DOCK_JS
     assert "icon.appendChild(typeIcon);" in SERVICES_DOCK_JS
-    assert 'class="pynix-services-toolbar-separator"' in SERVICES_DOCK_JS
+    assert 'class="uyava-services-toolbar-separator"' in SERVICES_DOCK_JS
     assert 'data-sv="newMcp"' in SERVICES_DOCK_JS
     assert "sv('newMcp').addEventListener('click',svAddMcp);" in SERVICES_DOCK_JS
     assert "menuAction('MCP SSE Connection…',svAddMcp);" in SERVICES_DOCK_JS
@@ -251,17 +251,17 @@ def test_services_jetbrains_icons_keep_native_16px_size_in_mac_theme():
     root = Path(__file__).resolve().parents[1]
     chrome = (root / "uyava_gui/ide_pycharm_chrome.py").read_text(encoding="utf-8")
     iconless = (root / "uyava_gui/ide_iconless_mode.py").read_text(encoding="utf-8")
-    assert ".workspace-mode .pynix-services-header button>svg," in chrome
-    assert ".workspace-mode .pynix-services-toolbar>button>svg," in chrome
+    assert ".workspace-mode .uyava-services-header button>svg," in chrome
+    assert ".workspace-mode .uyava-services-toolbar>button>svg," in chrome
     assert "width:16px!important;height:16px!important" in chrome
-    assert ".pynix-services-toolbar .pynix-services-dropdown{" in chrome
-    assert ".pynix-services-toolbar-separator{" in chrome
+    assert ".uyava-services-toolbar .uyava-services-dropdown{" in chrome
+    assert ".uyava-services-toolbar-separator{" in chrome
     for selector in (
-        ".pynix-services-header button>svg",
-        ".pynix-services-toolbar>button>svg",
-        ".pynix-services-item-icon>svg",
+        ".uyava-services-header button>svg",
+        ".uyava-services-toolbar>button>svg",
+        ".uyava-services-item-icon>svg",
     ):
-        assert ".workspace-mode.pynix-iconless .pynix-services-pane " + selector in iconless
+        assert ".workspace-mode.uyava-iconless .uyava-services-pane " + selector in iconless
     assert "display:block!important" in iconless
     assert "width:16px!important;height:16px!important" in iconless
 
@@ -284,7 +284,7 @@ def test_services_right_actions_match_pycharm_and_only_appear_on_hover():
         assert 'button[data-sv="' + action + '"]' in css
     assert "opacity:0!important;visibility:hidden!important" in css
     assert "pointer-events:none!important" in css
-    assert ".pynix-services-pane:hover .pynix-services-header>button" in css
+    assert ".uyava-services-pane:hover .uyava-services-header>button" in css
     assert 'button:focus-visible' in css
 
 
@@ -320,8 +320,8 @@ def test_services_sidebar_can_be_restored_through_more_tool_windows():
     edge = (root / "uyava_gui/ide_edge_profile.py").read_text(encoding="utf-8")
     assert '("Services", "toolwindows/services", "", "services-window")' in edge
     assert "window.addEventListener('pynix:services-pin',syncPin);" in edge
-    assert "button.classList.toggle('pynix-services-unpinned',!pinned)" in edge
-    assert ".pynix-extra-tool.pynix-services-unpinned{display:none!important}" in edge
+    assert "button.classList.toggle('uyava-services-unpinned',!pinned)" in edge
+    assert ".uyava-extra-tool.uyava-services-unpinned{display:none!important}" in edge
 
 
 def test_services_option_submenus_can_float_outside_dock():
@@ -330,8 +330,8 @@ def test_services_option_submenus_can_float_outside_dock():
     iconless = (root / "uyava_gui/ide_iconless_mode.py").read_text(encoding="utf-8")
     assert "position:fixed!important;top:0;left:0;" in css
     assert "overflow:visible!important" in css
-    assert ".pynix-services-option-wrap.has-submenu:hover>.pynix-services-submenu" in css
-    assert ".pynix-services-options-menu .pynix-services-option-mark>svg" in iconless
+    assert ".uyava-services-option-wrap.has-submenu:hover>.uyava-services-submenu" in css
+    assert ".uyava-services-options-menu .uyava-services-option-mark>svg" in iconless
 
 
 def test_services_options_use_original_jetbrains_icons_at_pycharm_visual_sizes():
@@ -347,7 +347,7 @@ def test_services_options_use_original_jetbrains_icons_at_pycharm_visual_sizes()
     assert "height:36px!important" not in menu
     assert "font:400 13px/18px" in menu
     assert "width:322px!important" in menu
-    shortcut = menu.split(".workspace-mode .pynix-services-option-shortcut{")[1].split("}")[0]
+    shortcut = menu.split(".workspace-mode .uyava-services-option-shortcut{")[1].split("}")[0]
     assert "margin-left:auto;flex:0 0 auto;color:#888c96;" in shortcut
     assert "font:400 13px/16px" in shortcut
     assert "padding:4px!important;display:flex!important" in menu
@@ -355,14 +355,14 @@ def test_services_options_use_original_jetbrains_icons_at_pycharm_visual_sizes()
 
     # Original asset viewBoxes remain 16px. The provided screenshot shows
     # PYNIX check/settings/help ~25/32/18 physical pixels vs PyCharm ~20/26/15.
-    mark = menu.split(".workspace-mode .pynix-services-option-mark{")[1].split("}")[0]
+    mark = menu.split(".workspace-mode .uyava-services-option-mark{")[1].split("}")[0]
     assert "width:20px!important;height:20px!important" in mark
     assert "font-size:13px!important" in mark
     ordinary_icons = menu.split(
-        ".workspace-mode .pynix-services-option-mark>svg{"
+        ".workspace-mode .uyava-services-option-mark>svg{"
     )[1].split("}")[0]
     submenu_arrows = menu.split(
-        ".workspace-mode .pynix-services-option-arrow{"
+        ".workspace-mode .uyava-services-option-arrow{"
     )[1].split("}")[0]
     for rule, pixels in ((ordinary_icons, 13), (submenu_arrows, 14)):
         assert f"width:{pixels}px!important;height:{pixels}px!important" in rule
@@ -373,8 +373,8 @@ def test_services_options_use_original_jetbrains_icons_at_pycharm_visual_sizes()
         "/* Options popup lives outside the dock."
     )[1].split("/* Only the perimeter")[0]
     for selector, pixels in (
-        (".pynix-services-option-mark>svg{", 13),
-        (".pynix-services-option-arrow{", 14),
+        (".uyava-services-option-mark>svg{", 13),
+        (".uyava-services-option-arrow{", 14),
     ):
         rule = theme.split(selector)[1].split("}")[0]
         assert f"width:{pixels}px!important;height:{pixels}px!important" in rule
@@ -406,7 +406,7 @@ def test_services_options_labels_remain_13px_with_calibrated_jetbrains_svg_sizes
     full = chrome.split("/* Services: split-tree tool window")[1].split("</style>")[0]
     menu = full.split("/* JetBrains Services Options is portaled")[1].split(
         "/* Header actions are contextual")[0]
-    header = full.split(".workspace-mode .integrated-terminal .pynix-services-header strong{")[1].split("}")[0]
+    header = full.split(".workspace-mode .integrated-terminal .uyava-services-header strong{")[1].split("}")[0]
 
     assert "font:400 13px/18px" in menu
     assert "font:400 18px/24px" not in menu
@@ -427,7 +427,7 @@ def test_services_tree_shortcut_uses_mac_key_glyphs_not_one_font_fallback_run():
 
     # It is a native Mac keyboard shortcut, not a JetBrains SVG toolbar icon.
     assert "if(config.shortcut==='⇧⌘T'){" in ui
-    assert "hint.classList.add('pynix-services-shortcut-keys');" in ui
+    assert "hint.classList.add('uyava-services-shortcut-keys');" in ui
     assert "hint.setAttribute('aria-label','Shift Command T');" in ui
     assert "[['shift','⇧'],['command','⌘'],['letter','T']]" in ui
     assert "part.textContent=glyph;" in ui
@@ -437,7 +437,7 @@ def test_services_tree_shortcut_uses_mac_key_glyphs_not_one_font_fallback_run():
 
     # JetBrains-like fixed macOS metrics, with a shared baseline and tighter gap.
     assert "font:400 13px/16px -apple-system" in menu
-    assert ".pynix-services-option-shortcut.pynix-services-shortcut-keys{" in menu
+    assert ".uyava-services-option-shortcut.uyava-services-shortcut-keys{" in menu
     assert "width:34px!important;height:16px!important" in menu
     assert "align-items:center!important" in menu
     for selector, width, size in (
@@ -446,7 +446,7 @@ def test_services_tree_shortcut_uses_mac_key_glyphs_not_one_font_fallback_run():
         ("letter", 9, 13),
     ):
         block = menu.split(
-            ".workspace-mode .pynix-services-shortcut-" + selector + "{"
+            ".workspace-mode .uyava-services-shortcut-" + selector + "{"
         )[1].split("}")[0]
         assert f"width:{width}px!important" in block
         assert f"font-size:{size}px!important" in block

@@ -18,9 +18,9 @@ def test_toolbar_uses_one_continuous_flex_layout_at_all_window_widths():
     assert ".workspace-mode .workspace-toolbar>.toolbar-spacer{" in layout
     assert "flex:1 1 0px!important;min-width:0!important" in layout
     for selector in (
-        ".pynix-toolbar-identity{",
-        ".pynix-pycharm-center{",
-        ".pynix-pycharm-right{",
+        ".uyava-toolbar-identity{",
+        ".uyava-pycharm-center{",
+        ".uyava-pycharm-right{",
     ):
         assert selector in layout
     for declaration in (
@@ -56,7 +56,7 @@ def test_group_shrink_does_not_destroy_button_hitboxes_or_beta_information():
     assert "beta.dataset.compact='β · __IDE_VERSION__';" in CHROME_SCRIPT
     assert "beta.textContent='Beta Version · __IDE_VERSION__';" in CHROME_SCRIPT
     assert "right.append(search,settings,beta);" in CHROME_SCRIPT
-    assert "trailingSpacer.className='toolbar-spacer pynix-pycharm-trailing-spacer';" in CHROME_SCRIPT
+    assert "trailingSpacer.className='toolbar-spacer uyava-pycharm-trailing-spacer';" in CHROME_SCRIPT
     assert "toolbar.append(center,trailingSpacer,right);" in CHROME_SCRIPT
     assert "trailingSpacer.setAttribute('aria-hidden','true');" in CHROME_SCRIPT
     assert "const left=document.createElement('div');" in CHROME_SCRIPT
@@ -67,7 +67,7 @@ def test_default_and_icon_enabled_modes_use_the_same_geometry_rules():
     source='<html><body class="workspace-mode"><div class="workspace-toolbar"></div></body></html>'
     for iconless in (True,False):
         html=apply_pycharm_chrome(source,iconless=iconless)
-        assert html.count('id="pynix-pycharm-chrome"')==1
+        assert html.count('id="uyava-pycharm-chrome"')==1
         assert "V4 live window-resize invariant" in html
         assert "position:relative!important;left:auto!important;top:auto!important;" in html
         assert "beta.dataset.compact='β · 1.1.26-dev';" in html

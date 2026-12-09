@@ -89,22 +89,22 @@ __UYAVA_DISPLAY_LEXER__
  let selectedPath = null;
  // Native editor uses a textarea for real caret, selection, IME and Undo/Redo.
  const editorInput=document.createElement('textarea');
- editorInput.className='pynix-source-input';
+ editorInput.className='uyava-source-input';
  editorInput.spellcheck=false;
  editorInput.wrap='off';
  editorInput.setAttribute('aria-label','Zunyite source editor');
  editorInput.hidden=true;
  const editLayer=document.createElement('div');
- editLayer.className='pynix-edit-layer';
+ editLayer.className='uyava-edit-layer';
  const coloredSource=document.createElement('pre');
- coloredSource.className='pynix-edit-highlight';
+ coloredSource.className='uyava-edit-highlight';
  coloredSource.setAttribute('aria-hidden','true');
  const breakpoints=new Map();
  const gutter=document.createElement('pre');
- gutter.className='pynix-edit-gutter';
+ gutter.className='uyava-edit-gutter';
  gutter.setAttribute('aria-hidden','true');
  const debugExecutionLine=document.createElement('div');
- debugExecutionLine.className='pynix-debug-execution-line';
+ debugExecutionLine.className='uyava-debug-execution-line';
  debugExecutionLine.hidden=true;
  debugExecutionLine.style.cssText='position:absolute;left:0;right:0;pointer-events:none;background:rgba(245,190,61,.19);border-left:3px solid #e4a52d;z-index:1';
  let debugLocation=null;
@@ -121,17 +121,17 @@ __UYAVA_DISPLAY_LEXER__
    debugExecutionLine.style.transform='translateY('+(top+(debugLocation.line-1)*height-editorInput.scrollTop)+'px)';
  }
  const activeLine=document.createElement('div');
- activeLine.className='pynix-active-line';
+ activeLine.className='uyava-active-line';
  const customCaret=document.createElement('div');
- customCaret.className='pynix-custom-caret';
+ customCaret.className='uyava-custom-caret';
  customCaret.setAttribute('aria-hidden','true');
  const inlineHint=document.createElement('span');
- inlineHint.className='pynix-inline-completion';
+ inlineHint.className='uyava-inline-completion';
  inlineHint.hidden=true;
  inlineHint.setAttribute('aria-hidden','true');
  editLayer.append(gutter,activeLine,debugExecutionLine,coloredSource,editorInput,customCaret,inlineHint);
  const cursorStatus=document.createElement('span');
- cursorStatus.className='pynix-cursor-status';
+ cursorStatus.className='uyava-cursor-status';
  document.querySelector('.bottom')?.appendChild(cursorStatus);
  function updateCursor(){
    if(!current)return;
@@ -164,9 +164,9 @@ __UYAVA_DISPLAY_LEXER__
    const top=topPadding+(line-1)*lineHeight-editorInput.scrollTop;
    customCaret.style.height=lineHeight+'px';
    customCaret.style.transform='translate('+left+'px,'+top+'px)';
-   customCaret.classList.remove('pynix-caret-blink');
+   customCaret.classList.remove('uyava-caret-blink');
    void customCaret.offsetWidth;
-   customCaret.classList.add('pynix-caret-blink');
+   customCaret.classList.add('uyava-caret-blink');
    inlineHint.style.transform=customCaret.style.transform;
    customCaret.hidden=restoringEditor||editorInput.selectionStart!==editorInput.selectionEnd||document.activeElement!==editorInput;
 
@@ -253,12 +253,12 @@ __UYAVA_DISPLAY_LEXER__
      for(let i=0;i<edges.length;i++){
        const left=edges[i];
        if(secondary.some(range=>range.start===left&&range.end===left))
-         result+='<span class="pynix-secondary-caret"></span>';
+         result+='<span class="uyava-secondary-caret"></span>';
        if(i+1>=edges.length)break;
        const right=edges[i+1];
        const selected=secondary.some(range=>range.start<=left&&range.end>=right&&range.end>range.start);
        const text=escapeCode(value.slice(left,right));
-       result+=selected?'<span class="pynix-secondary-selection">'+text+'</span>':text;
+       result+=selected?'<span class="uyava-secondary-selection">'+text+'</span>':text;
      }
      return result;
    }
@@ -267,7 +267,7 @@ __UYAVA_DISPLAY_LEXER__
      html+=decorateSegment(value.slice(last,part.start),last);
      const kind=part.kind==='bracket'?
        (matching.has(part.start)?'bracket-match':'plain'):part.kind;
-     html+='<span class="pynix-edit-'+kind+'">'+
+     html+='<span class="uyava-edit-'+kind+'">'+
        decorateSegment(value.slice(part.start,part.end),part.start)+'</span>';
      last=part.end;
    }
@@ -279,7 +279,7 @@ __UYAVA_DISPLAY_LEXER__
    const fragment=document.createDocumentFragment();
    for(let i=1;i<=count;i++){
      const row=document.createElement('span');
-     row.className=marked.has(i)?'pynix-gutter-breakpoint':'pynix-gutter-number';
+     row.className=marked.has(i)?'uyava-gutter-breakpoint':'uyava-gutter-number';
      // Align all numbers on the gutter's left edge, without padded spaces.
      row.textContent=marked.has(i)?'●':String(i);
      fragment.appendChild(row);
@@ -323,13 +323,13 @@ __UYAVA_DISPLAY_LEXER__
  const editButton=document.createElement('button');
  editButton.type='button';
  editButton.textContent='Edit';
- editButton.className='nav-action pynix-edit-toggle';
+ editButton.className='nav-action uyava-edit-toggle';
  document.querySelector('.workspace-toolbar')?.appendChild(editButton);
  const foldButton=document.createElement('button');
- foldButton.type='button';foldButton.className='nav-action pynix-fold-action';
+ foldButton.type='button';foldButton.className='nav-action uyava-fold-action';
  foldButton.textContent='Fold';
  const unfoldButton=document.createElement('button');
- unfoldButton.type='button';unfoldButton.className='nav-action pynix-unfold-action';
+ unfoldButton.type='button';unfoldButton.className='nav-action uyava-unfold-action';
  unfoldButton.textContent='Unfold';
  document.querySelector('.workspace-toolbar')?.append(foldButton,unfoldButton);
  foldButton.addEventListener('click',()=>{
@@ -352,17 +352,17 @@ __UYAVA_DISPLAY_LEXER__
  });
  const saveButton=document.createElement('button');
  saveButton.type='button';saveButton.textContent='Save';
- saveButton.className='nav-action pynix-save-action';
+ saveButton.className='nav-action uyava-save-action';
  document.querySelector('.workspace-toolbar')?.appendChild(saveButton);
  const searchBar=document.createElement('div');
- searchBar.className='pynix-find-bar';
+ searchBar.className='uyava-find-bar';
  searchBar.hidden=true;
  const findInput=document.createElement('input');
  findInput.type='search';
  findInput.placeholder='Find in file';
  findInput.setAttribute('aria-label','Find in current file');
  const findCount=document.createElement('span');
- findCount.className='pynix-find-count';
+ findCount.className='uyava-find-count';
  const findPrevious=document.createElement('button');
  findPrevious.type='button';findPrevious.textContent='↑';findPrevious.title='Previous match (Shift+Enter)';
  const findNext=document.createElement('button');
@@ -413,7 +413,7 @@ __UYAVA_DISPLAY_LEXER__
      for(const item of overlaps){
        if(item.start>pos)fragment.appendChild(document.createTextNode(original.slice(pos,item.start)));
        const mark=document.createElement('span');
-       mark.className=item.active?'pynix-find-current':'pynix-find-match';
+       mark.className=item.active?'uyava-find-current':'uyava-find-match';
        mark.textContent=original.slice(item.start,item.end);
        fragment.appendChild(mark);
        pos=item.end;
@@ -481,7 +481,7 @@ __UYAVA_DISPLAY_LEXER__
    }
  });
  const replaceBar=document.createElement('div');
- replaceBar.className='pynix-find-bar pynix-replace-bar';
+ replaceBar.className='uyava-find-bar uyava-replace-bar';
  replaceBar.hidden=true;
  const replaceInput=document.createElement('input');
  replaceInput.placeholder='Replace with';
@@ -524,7 +524,7 @@ __UYAVA_DISPLAY_LEXER__
  replaceOne.addEventListener('click',replaceCurrent);
  replaceAll.addEventListener('click',replaceEvery);
  const goBar=document.createElement('div');
- goBar.className='pynix-find-bar pynix-go-bar';goBar.hidden=true;
+ goBar.className='uyava-find-bar uyava-go-bar';goBar.hidden=true;
  const goInput=document.createElement('input');
  goInput.type='number';goInput.min='1';goInput.placeholder='Go to line';
  const goButton=document.createElement('button');
@@ -552,7 +552,7 @@ __UYAVA_DISPLAY_LEXER__
    else if(key==='l'&&!e.shiftKey){e.preventDefault();goBar.hidden=false;goInput.focus();goInput.select();}
  });
  const projectFindBar=document.createElement('div');
- projectFindBar.className='pynix-find-bar pynix-project-find-bar';
+ projectFindBar.className='uyava-find-bar uyava-project-find-bar';
  projectFindBar.hidden=true;
  const projectFindInput=document.createElement('input');
  projectFindInput.type='search';projectFindInput.placeholder='Search entire project';
@@ -563,7 +563,7 @@ __UYAVA_DISPLAY_LEXER__
  projectFindBar.append(projectFindInput,projectFindButton,projectFindClose);
  document.querySelector('.workspace-toolbar')?.appendChild(projectFindBar);
  const projectResults=document.createElement('div');
- projectResults.className='pynix-project-results';
+ projectResults.className='uyava-project-results';
  projectResults.hidden=true;
  document.body.appendChild(projectResults);
  function positionProjectResults(){
@@ -612,12 +612,12 @@ __UYAVA_DISPLAY_LEXER__
    projectResults.replaceChildren();
    if(payload.error){projectResults.textContent=payload.error;return;}
    const head=document.createElement('div');
-   head.className='pynix-project-result-head';
+   head.className='uyava-project-result-head';
    head.textContent=(payload.matches||[]).length+' results'+(payload.truncated?' (first 300)':'');
    projectResults.appendChild(head);
    for(const item of payload.matches||[]){
      const entry=document.createElement('button');
-     entry.type='button';entry.className='pynix-project-result';
+     entry.type='button';entry.className='uyava-project-result';
      entry.textContent=item.source+':'+item.line+'  '+item.preview;
      entry.addEventListener('click',()=>{
        projectResults.hidden=true;projectFindBar.hidden=true;
@@ -627,9 +627,9 @@ __UYAVA_DISPLAY_LEXER__
    }
  };
  const debugToolbar=document.createElement('div');
- debugToolbar.className='pynix-debug-toolbar';
+ debugToolbar.className='uyava-debug-toolbar';
  const debugMenu=document.createElement('details');
- debugMenu.className='pynix-debug-menu';
+ debugMenu.className='uyava-debug-menu';
  const debugMenuLabel=document.createElement('summary');
  debugMenuLabel.textContent='Steps ▾';
  debugMenuLabel.title='Open debugger controls';
@@ -647,7 +647,7 @@ __UYAVA_DISPLAY_LEXER__
  let debugOutput=[];
  let debugStatusTimer=null;
  const debugInfoButton=document.createElement('button');
- debugInfoButton.type='button';debugInfoButton.className='nav-action pynix-debug-status';
+ debugInfoButton.type='button';debugInfoButton.className='nav-action uyava-debug-status';
  debugInfoButton.title='Experimental Zunyite interpreter debugger; stepping is not release-verified';
  debugInfoButton.addEventListener('click',()=>{
    window.alert('Experimental Zunyite debugger. Run/Check are independent. Interactive stepping and source mapping have not passed release acceptance.');
@@ -709,7 +709,7 @@ __UYAVA_DISPLAY_LEXER__
    });
    debugControls.set(action,control);
    if(action==='launch'){
-     control.classList.add('pynix-debug-primary');
+     control.classList.add('uyava-debug-primary');
      document.querySelector('.workspace-toolbar')?.appendChild(control);
    }else{
      debugToolbar.appendChild(control);
@@ -718,7 +718,7 @@ __UYAVA_DISPLAY_LEXER__
  document.querySelector('.workspace-toolbar')?.append(debugInfoButton);
  // During debugging keep execution controls in the dedicated lower tool window.
  const debugPanelBar=document.createElement('div');
- debugPanelBar.className='pynix-debug-panel-toolbar';
+ debugPanelBar.className='uyava-debug-panel-toolbar';
  const debugPanelLabel=document.createElement('strong');
  debugPanelLabel.textContent='DEBUG';
  debugPanelBar.appendChild(debugPanelLabel);
@@ -726,7 +726,7 @@ __UYAVA_DISPLAY_LEXER__
    const control=debugControls.get(action);
    if(control){
      control.title=control.textContent;
-     control.classList.add('pynix-debug-icon-action');
+     control.classList.add('uyava-debug-icon-action');
      debugPanelBar.appendChild(control);
    }
  }
@@ -762,13 +762,13 @@ __UYAVA_DISPLAY_LEXER__
  }
 
  const terminalSession=document.createElement('div');
- terminalSession.className='pynix-terminal-session';
+ terminalSession.className='uyava-terminal-session';
  terminalSession.hidden=true;
  const localTab=document.createElement('span');
- localTab.className='pynix-terminal-session-tab';
+ localTab.className='uyava-terminal-session-tab';
  localTab.textContent='Local';
  const terminalSessionIcon=document.createElement('span');
- terminalSessionIcon.className='pynix-terminal-session-icon';
+ terminalSessionIcon.className='uyava-terminal-session-icon';
  terminalSessionIcon.textContent='⌄';
  terminalSession.append(localTab,terminalSessionIcon);
  toolTabs?.after(terminalSession);
@@ -782,13 +782,13 @@ __UYAVA_DISPLAY_LEXER__
  selectTerminalSession('TERMINAL');
  const dockToggle=document.createElement('button');
  dockToggle.type='button';
- dockToggle.className='pynix-tool-window-toggle';
+ dockToggle.className='uyava-tool-window-toggle';
  dockToggle.textContent='−';
  dockToggle.title='Hide bottom tool window (Esc when focused)';
  dockToggle.setAttribute('aria-label','Hide bottom tool window');
  const dockRestore=document.createElement('button');
  dockRestore.type='button';
- dockRestore.className='pynix-tool-window-restore';
+ dockRestore.className='uyava-tool-window-restore';
  dockRestore.textContent='Tool Windows ↑';
  dockRestore.title='Show bottom tool window';
  dockRestore.hidden=true;
@@ -797,7 +797,7 @@ __UYAVA_DISPLAY_LEXER__
  toolTabs?.appendChild(dockToggle);
  function setToolWindowVisible(visible){
    if(!terminal)return;
-   terminal.classList.toggle('pynix-tool-window-collapsed',!visible);
+   terminal.classList.toggle('uyava-tool-window-collapsed',!visible);
    if(terminalResizer)terminalResizer.hidden=!visible;
    dockRestore.hidden=visible;
    dockToggle.setAttribute('aria-expanded',String(visible));
@@ -814,11 +814,11 @@ __UYAVA_DISPLAY_LEXER__
      document.querySelectorAll('.rail-item')[0]?.click();
    }else if(modifier&&event.altKey&&event.key==='4'){
      event.preventDefault();
-     setToolWindowVisible(terminal?.classList.contains('pynix-tool-window-collapsed'));
+     setToolWindowVisible(terminal?.classList.contains('uyava-tool-window-collapsed'));
    }else if(event.key==='Escape'&&!event.metaKey&&!event.ctrlKey&&!event.altKey){
      const active=document.activeElement;
      const inDock=active&&(terminal?.contains(active)||active===dockRestore);
-     if(inDock&&terminal&&!terminal.classList.contains('pynix-tool-window-collapsed')){
+     if(inDock&&terminal&&!terminal.classList.contains('uyava-tool-window-collapsed')){
        event.preventDefault();
        setToolWindowVisible(false);
      }
@@ -842,8 +842,8 @@ __UYAVA_DISPLAY_LEXER__
    const tab=event.target.closest('strong,span');
    if(!tab||tab.classList.contains('term-spacer'))return;
    for(const child of toolTabs.children)
-     child.classList.remove('pynix-active-tab');
-   tab.classList.add('pynix-active-tab');
+     child.classList.remove('uyava-active-tab');
+   tab.classList.add('uyava-active-tab');
    if(['TERMINAL','PROBLEMS','OUTPUT','DEBUG CONSOLE'].includes(tab.textContent.trim())){
      activateToolView(tab.textContent.trim());
      if(tab.textContent.trim()==='PROBLEMS')window.uyavaTerminalDock?.showProblems?.();
@@ -959,24 +959,24 @@ __UYAVA_DISPLAY_LEXER__
    header.textContent='Zunyite Debug (experimental) · '+(state||event||'unknown');
    panel.appendChild(header);
    const inspector=document.createElement('div');
-   inspector.className='pynix-debug-inspector pynix-debug-inspector-docked';
+   inspector.className='uyava-debug-inspector uyava-debug-inspector-docked';
    const renderSection=(heading,items,format)=>{
      if(!Array.isArray(items))items=[];
      const section=document.createElement('section');
-     section.className='pynix-debug-inspector-section';
+     section.className='uyava-debug-inspector-section';
      const title=document.createElement('div');title.textContent=heading;
-     title.className='pynix-debug-inspector-heading';
+     title.className='uyava-debug-inspector-heading';
      section.appendChild(title);
      if(!items.length){
        const empty=document.createElement('div');
-       empty.className='pynix-debug-inspector-empty';
+       empty.className='uyava-debug-inspector-empty';
        empty.textContent='No data available';
        section.appendChild(empty);
      }
      for(const item of items.slice(0,100)){
        const row=document.createElement('div');
        row.textContent=format(item);
-       row.className='pynix-debug-inspector-row';
+       row.className='uyava-debug-inspector-row';
        section.appendChild(row);
      }
      inspector.appendChild(section);
@@ -1008,14 +1008,14 @@ __UYAVA_DISPLAY_LEXER__
    }
  };
  const runButton=document.createElement('button');
- runButton.type='button';runButton.className='nav-action pynix-run-action';
+ runButton.type='button';runButton.className='nav-action uyava-run-action';
  runButton.textContent='Run';
  const stopButton=document.createElement('button');
- stopButton.type='button';stopButton.className='nav-action pynix-stop-action';
+ stopButton.type='button';stopButton.className='nav-action uyava-stop-action';
  stopButton.textContent='Stop';stopButton.disabled=true;
  document.querySelector('.workspace-toolbar')?.append(runButton,stopButton);
  const runModeSelect=document.createElement('select');
- runModeSelect.className='pynix-run-mode';
+ runModeSelect.className='uyava-run-mode';
  runModeSelect.setAttribute('aria-label','Zunyite run configuration');
  for(const [value,label] of [['file','Current File'],['run','Run project'],['check','Check project']]){
    const option=document.createElement('option');
@@ -1063,7 +1063,7 @@ __UYAVA_DISPLAY_LEXER__
    }
  }
  const restartButton=document.createElement('button');
- restartButton.type='button';restartButton.className='nav-action pynix-restart-action';
+ restartButton.type='button';restartButton.className='nav-action uyava-restart-action';
  restartButton.textContent='Restart';
  restartButton.title='Stop the current run and start the saved project again';
  document.querySelector('.workspace-toolbar')?.appendChild(restartButton);
@@ -1075,14 +1075,14 @@ __UYAVA_DISPLAY_LEXER__
    const known=window.uyavaIndexedSources||[];
    for(const line of String(output||'').split('\\n').slice(0,4000)){
      const row=document.createElement('div');
-     row.className='pynix-run-output-line';
+     row.className='uyava-run-output-line';
      const match=line.match(/([^\\s:()]+\\.(?:uny|pnx|py)):(\\d+)(?::(\\d+))?/) ||
        line.match(/File ["']([^"']+\\.py)["'], line (\\d+)/);
      const source=match&&(known.includes(match[1])?match[1]:
        known.find(item=>match[1].endsWith('/'+item)));
      if(source){
        const jump=document.createElement('button');
-       jump.type='button';jump.className='nav-location pynix-run-source-link';
+       jump.type='button';jump.className='nav-location uyava-run-source-link';
        jump.textContent=line;
        jump.addEventListener('click',()=>document.dispatchEvent(
          new CustomEvent('pynix:navigate',{detail:{
@@ -1125,7 +1125,7 @@ __UYAVA_DISPLAY_LEXER__
  };
  const diagnosticsButton=document.createElement('button');
  diagnosticsButton.type='button';
- diagnosticsButton.className='nav-action pynix-diagnostics-action';
+ diagnosticsButton.className='nav-action uyava-diagnostics-action';
  diagnosticsButton.textContent='Problems';
  diagnosticsButton.title='Run saved-project compiler diagnostics';
  document.querySelector('.workspace-toolbar')?.appendChild(diagnosticsButton);
@@ -1136,14 +1136,14 @@ __UYAVA_DISPLAY_LEXER__
     return;
    }
    const bridge=window.webkit?.messageHandlers?.uyavaDiagnostics;
-   const status=document.querySelector('.pynix-diagnostics-status');
+   const status=document.querySelector('.uyava-diagnostics-status');
    if(status)status.textContent='Checking saved project…';
    if(bridge)bridge.postMessage({});
    else if(status)status.textContent='Compiler diagnostics require native IDE';
  });
  window.uyavaLiveDiagnosticsResult=payload=>{
    setToolWindowVisible(true);
-   const status=document.querySelector('.pynix-diagnostics-status');
+   const status=document.querySelector('.uyava-diagnostics-status');
    const tabs=document.querySelector('.terminal-tabs');
    const panel=document.querySelector('.terminal-console');
    const problems=Array.isArray(payload?.problems)?payload.problems:[];
@@ -1166,7 +1166,7 @@ __UYAVA_DISPLAY_LEXER__
    }
  };
  const diagnosticsStatus=document.createElement('span');
- diagnosticsStatus.className='pynix-diagnostics-status';
+ diagnosticsStatus.className='uyava-diagnostics-status';
  document.querySelector('.bottom')?.appendChild(diagnosticsStatus);
  let editing=true;
  let restoringEditor=false;
@@ -1241,7 +1241,7 @@ __UYAVA_DISPLAY_LEXER__
  let applyingHistory=false;
  const completionButton=document.createElement('button');
  completionButton.type='button';
- completionButton.className='nav-action pynix-completion-action';
+ completionButton.className='nav-action uyava-completion-action';
  completionButton.textContent='Complete';
  completionButton.title='Suggest keywords and identifiers in the current source (Ctrl+Space)';
  document.querySelector('.workspace-toolbar')?.appendChild(completionButton);
@@ -1252,7 +1252,7 @@ __UYAVA_DISPLAY_LEXER__
    offerCompletion();
  });
  const completionBox=document.createElement('div');
- completionBox.className='pynix-completion-popup';
+ completionBox.className='uyava-completion-popup';
  completionBox.hidden=true;
  completionBox.setAttribute('role','listbox');
  editLayer.appendChild(completionBox);
@@ -1293,7 +1293,7 @@ __UYAVA_DISPLAY_LEXER__
    completionChoices.forEach((word,i)=>{
      const item=document.createElement('button');
      item.type='button';
-     item.className='pynix-completion-option'+(i===completionIndex?' selected':'');
+     item.className='uyava-completion-option'+(i===completionIndex?' selected':'');
      const kind=compilerSymbolKinds.get(word)||
        (completionKeywords.includes(word)?'keyword':'local');
      item.textContent=word+'  ·  '+kind;
@@ -1388,7 +1388,7 @@ editorInput.addEventListener('keydown',event=>{
  editorInput.addEventListener('select',refreshInlineCompletion);
  editorInput.addEventListener('blur',()=>{closeCompletion();inlineHint.hidden=true;inlineSuggestion=null;});
  const renameButton=document.createElement('button');
- renameButton.type='button';renameButton.className='nav-action pynix-rename-action';
+ renameButton.type='button';renameButton.className='nav-action uyava-rename-action';
  renameButton.textContent='Rename Local';
  document.querySelector('.workspace-toolbar')?.appendChild(renameButton);
  function selectedIdentifier(){
@@ -1429,7 +1429,7 @@ editorInput.addEventListener('keydown',event=>{
  });
  const semanticRenameButton=document.createElement('button');
  semanticRenameButton.type='button';
- semanticRenameButton.className='nav-action pynix-semantic-rename';
+ semanticRenameButton.className='nav-action uyava-semantic-rename';
  semanticRenameButton.textContent='Rename Symbol';
  semanticRenameButton.title='Compiler-verified cross-file rename (F2); review unsaved buffers before saving';
  document.querySelector('.workspace-toolbar')?.appendChild(semanticRenameButton);
@@ -1814,7 +1814,7 @@ editorInput.addEventListener('keydown',event=>{
    if(typeof source!=='string'||!Number.isInteger(revision))return;
    if(!byName.has(source)||!openTabs.includes(source))return;
    if(revision!==(coreRevisions.get(source)||0))return;
-   const status=document.querySelector('.pynix-core-bridge-indicator');
+   const status=document.querySelector('.uyava-core-bridge-indicator');
    if(!status)return;
    if(reply.ok){
      coreConfirmedRevisions.set(source,revision);
@@ -1852,7 +1852,7 @@ editorInput.addEventListener('keydown',event=>{
    }
    coreRecovering=true;
    coreRecoverySnapshot=buffers;
-   const status=document.querySelector('.pynix-core-bridge-indicator');
+   const status=document.querySelector('.uyava-core-bridge-indicator');
    if(status)status.textContent='IDE Core: restoring '+buffers.length+' buffers...';
    bridge.postMessage({buffers});
  }
@@ -1860,7 +1860,7 @@ editorInput.addEventListener('keydown',event=>{
    const replay=coreRecoverySnapshot||[];
    coreRecoverySnapshot=null;
    coreRecovering=false;
-   const status=document.querySelector('.pynix-core-bridge-indicator');
+   const status=document.querySelector('.uyava-core-bridge-indicator');
    if(reply?.ok){
      // Mark only exactly replayed versions as confirmed. An edit during
      // recovery must always be sent again, even for an inactive tab.
@@ -1893,7 +1893,7 @@ editorInput.addEventListener('keydown',event=>{
  // The native host injects this indicator after the workspace script.
  // Delegate from document so recovery works independently of insertion order.
  document.addEventListener('click',event=>{
-   if(event.target?.closest?.('.pynix-core-bridge-indicator'))recoverCoreBuffers();
+   if(event.target?.closest?.('.uyava-core-bridge-indicator'))recoverCoreBuffers();
  });
  function scheduleCoreBufferSync(){
    if(!current||!current.match(/\\.(?:uny|pnx)$/))return;
@@ -1983,7 +1983,7 @@ editorInput.addEventListener('keydown',event=>{
      tabControls.stopBulk();
      // Never discard a dirty buffer or silently close the tab on save failure.
      file.coreSyncError=String(payload.error);
-     const indicator=document.querySelector('.pynix-core-bridge-indicator');
+     const indicator=document.querySelector('.uyava-core-bridge-indicator');
      if(indicator)indicator.textContent='IDE Core: save failed — '+String(payload.error);
      window.alert('Save failed: '+payload.error);
      return;
@@ -2058,17 +2058,17 @@ editorInput.addEventListener('keydown',event=>{
    if(rails[2]?.classList.contains('active'))return;
    tree.replaceChildren();
    const heading=document.createElement('div');
-   heading.className='tree-title pynix-project-header';
+   heading.className='tree-title uyava-project-header';
    const projectTitle=document.createElement('span');
    projectTitle.textContent='Project';
    const projectActions=document.createElement('span');
-   projectActions.className='pynix-project-header-actions';
+   projectActions.className='uyava-project-header-actions';
    const projectCount=document.createElement('span');
    projectCount.textContent=files.length+' files';
    projectActions.appendChild(projectCount);
    const collapseFolders=document.createElement('button');
    collapseFolders.type='button';
-   collapseFolders.className='pynix-project-header-button';
+   collapseFolders.className='uyava-project-header-button';
    collapseFolders.textContent='⌃';
    collapseFolders.title='Collapse project folders';
    collapseFolders.setAttribute('aria-label','Collapse project folders');
@@ -2118,9 +2118,9 @@ editorInput.addEventListener('keydown',event=>{
      label.className='project-label';
      label.textContent=entry.name;
      if(isRoot){
-       label.classList.add('pynix-project-root-name');
+       label.classList.add('uyava-project-root-name');
        const path=document.createElement('span');
-       path.className='pynix-project-root-path';
+       path.className='uyava-project-root-path';
        path.textContent=PROJECT_PATH;
        path.title=PROJECT_PATH;
        line.title=PROJECT_PATH;
@@ -2193,16 +2193,16 @@ editorInput.addEventListener('keydown',event=>{
    code.scrollTop=0;
    code.replaceChildren();
    const viewport=document.createElement('div');
-   viewport.className='pynix-editor-viewport';
+   viewport.className='uyava-editor-viewport';
    const gutterPane=document.createElement('div');
-   gutterPane.className='pynix-editor-gutter';
+   gutterPane.className='uyava-editor-gutter';
    const gutterInner=document.createElement('div');
-   gutterInner.className='pynix-editor-gutter-inner';
+   gutterInner.className='uyava-editor-gutter-inner';
    gutterPane.appendChild(gutterInner);
    const codeScroll=document.createElement('div');
-   codeScroll.className='pynix-editor-scroll';
+   codeScroll.className='uyava-editor-scroll';
    const codeInner=document.createElement('div');
-   codeInner.className='pynix-editor-code';
+   codeInner.className='uyava-editor-code';
    codeScroll.appendChild(codeInner);
    viewport.append(gutterPane,codeScroll);
    code.appendChild(viewport);
@@ -2218,16 +2218,16 @@ editorInput.addEventListener('keydown',event=>{
      if(i<=hiddenThrough)return;
      if(folded.has(i)&&foldable.has(i))hiddenThrough=foldable.get(i);
      const gutter=document.createElement('div');
-     gutter.className='pynix-gutter-line ln';
+     gutter.className='uyava-gutter-line ln';
      gutter.dataset.line=String(i+1);
      gutter.textContent=String(i+1);
      if(foldable.has(i)){
-       gutter.classList.add('pynix-fold-control');
+       gutter.classList.add('uyava-fold-control');
        gutter.title=folded.has(i)?'Expand block':'Collapse block';
        // Keep the line number at the same left offset on folding lines.
        // The disclosure arrow occupies the unused right side of the gutter.
        const foldMarker=document.createElement('span');
-       foldMarker.className='pynix-gutter-fold-marker';
+       foldMarker.className='uyava-gutter-fold-marker';
        foldMarker.textContent=folded.has(i)?'▸':'▾';
        foldMarker.setAttribute('aria-hidden','true');
        gutter.appendChild(foldMarker);
@@ -2237,7 +2237,7 @@ editorInput.addEventListener('keydown',event=>{
        });
      }
      const row=document.createElement('div');
-     row.className='source-line pynix-code-line';
+     row.className='source-line uyava-code-line';
      row.dataset.line=String(i+1);
      const content=document.createElement('span');
      content.className='source-text';
@@ -2245,7 +2245,7 @@ editorInput.addEventListener('keydown',event=>{
      if(file.tokens&&file.tokens[i]){
        for(const token of file.tokens[i]){
          const span=document.createElement('span');
-         span.className='pnx-token pnx-'+token.kind;
+         span.className='uyava-token uyava-'+token.kind;
          span.textContent=token.text;
          content.appendChild(span);
        }
@@ -2259,7 +2259,7 @@ editorInput.addEventListener('keydown',event=>{
          if(from>at)content.appendChild(document.createTextNode(file.text.slice(at,from)));
          if(to>from){
            const span=document.createElement('span');
-           span.className='pynix-edit-'+(token.kind==='bracket'?'plain':token.kind);
+           span.className='uyava-edit-'+(token.kind==='bracket'?'plain':token.kind);
            span.textContent=file.text.slice(from,to);
            content.appendChild(span);at=to;
          }
@@ -2335,18 +2335,18 @@ editorInput.addEventListener('keydown',event=>{
    persistBuffer();
    const file=byName.get(name);
    if(!file?.dirty){closeTabNow(name);return;}
-   if(document.querySelector('.pynix-unsaved-overlay'))return;
+   if(document.querySelector('.uyava-unsaved-overlay'))return;
    const overlay=document.createElement('div');
-   overlay.className='pynix-unsaved-overlay';
+   overlay.className='uyava-unsaved-overlay';
    const dialog=document.createElement('div');
-   dialog.className='pynix-unsaved-dialog';
+   dialog.className='uyava-unsaved-dialog';
    dialog.setAttribute('role','dialog');
    dialog.setAttribute('aria-modal','true');
    dialog.setAttribute('aria-label','Unsaved changes');
    const prompt=document.createElement('p');
    prompt.textContent='Save changes to '+name+' before closing?';
    const actions=document.createElement('div');
-   actions.className='pynix-unsaved-actions';
+   actions.className='uyava-unsaved-actions';
    const dismiss=()=>overlay.remove();
    const button=(text,handler)=>{
      const item=document.createElement('button');
@@ -2380,16 +2380,16 @@ editorInput.addEventListener('keydown',event=>{
    for(const fileName of openTabs){
      const file=byName.get(fileName);
      const wrap=document.createElement('div');
-     wrap.className='pynix-editor-tab'+(fileName===current?' active':'');
+     wrap.className='uyava-editor-tab'+(fileName===current?' active':'');
      const label=document.createElement('button');
      label.type='button';
-     label.className='pynix-editor-tab-label';
+     label.className='uyava-editor-tab-label';
      label.textContent=fileName.split('/').pop()+(file?.dirty?' *':'');
      // Preserve the native Zunyite/Python/file-type icon in editor tabs; the
      // licensed New UI bridge substitutes known generic file glyphs in place.
      const tabGlyph=document.createElement('span');
      const tabFileType=file?.icon||'file';
-     tabGlyph.className='pynix-tab-file-glyph file-'+tabFileType;
+     tabGlyph.className='uyava-tab-file-glyph file-'+tabFileType;
      tabGlyph.dataset.extension=fileName.split('.').pop().toLowerCase();
      tabGlyph.setAttribute('aria-hidden','true');
      tabGlyph.innerHTML=fileIconMarkup(tabFileType);
@@ -2410,7 +2410,7 @@ editorInput.addEventListener('keydown',event=>{
          (index+direction+openTabs.length)%openTabs.length;
        const neighbor=openTabs[target];
        show(neighbor);
-       const nextLabels=[...tabs.querySelectorAll('.pynix-editor-tab-label')];
+       const nextLabels=[...tabs.querySelectorAll('.uyava-editor-tab-label')];
        nextLabels[openTabs.indexOf(neighbor)]?.focus();
      });
      // Middle-click follows IDE tab conventions; dirty documents still use the
@@ -2423,7 +2423,7 @@ editorInput.addEventListener('keydown',event=>{
      const close=document.createElement('button');
      close.type='button';
      close.innerHTML='<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
-     close.className='pynix-editor-tab-close';
+     close.className='uyava-editor-tab-close';
      close.setAttribute('aria-label','Close '+fileName);
      close.addEventListener('click',()=>requestCloseTab(fileName));
      wrap.append(label,close);
@@ -2535,7 +2535,7 @@ editorInput.addEventListener('keydown',event=>{
  });
  const newSourceButton=document.createElement('button');
  newSourceButton.type='button';
- newSourceButton.className='nav-action pynix-new-source';
+ newSourceButton.className='nav-action uyava-new-source';
  newSourceButton.textContent='New .uny';
  newSourceButton.title='Create a new Zunyite file inside the current project';
  document.querySelector('.workspace-toolbar')?.appendChild(newSourceButton);
@@ -2635,11 +2635,11 @@ editorInput.addEventListener('keydown',event=>{
  document.querySelector('.workspace-toolbar')?.append(renameFileButton,deleteFileButton);
  // Secondary actions live in one explicit menu, not a 30-button toolbar.
  const toolsMenu=document.createElement('details');
- toolsMenu.className='pynix-tools-menu';
+ toolsMenu.className='uyava-tools-menu';
  const toolsMenuLabel=document.createElement('summary');
  toolsMenuLabel.textContent='Tools ▾';
  const toolsMenuItems=document.createElement('div');
- toolsMenuItems.className='pynix-tools-menu-items';
+ toolsMenuItems.className='uyava-tools-menu-items';
  for(const action of [foldButton,unfoldButton,diagnosticsButton,
                       completionButton,renameButton,semanticRenameButton,
                       newSourceButton,renameFileButton,deleteFileButton]){
@@ -2777,7 +2777,7 @@ def attach_workspace(html_source: str, session: WorkspaceSession) -> str:
     html_source = html_source.replace("Zunyite</b> / Icon System",
                                       "Zunyite</b> / " + escaped_name, 1)
     project_chevron = (
-        '<span class="pynix-project-dropdown-chevron" aria-hidden="true">'
+        '<span class="uyava-project-dropdown-chevron" aria-hidden="true">'
         '<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">'
         '<path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.6"'
         ' stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
