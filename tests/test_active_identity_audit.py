@@ -14,6 +14,11 @@ SUFFIXES = {".py", ".html", ".js", ".css", ".sh", ".ps1", ".yml", ".yaml", ".tom
 # Historical license notices, vendor assets, docs and negative tests are
 # outside the active source scope.
 ALLOWED = {
+    "uyava_gui/_webkit_preferences_export.py": (
+        "(?:uyava|pynix)",
+        "(?:uyava|pynix)",
+        'for brand in ("uyava", "pynix")',
+    ),
     ".github/workflows/uyava-debugger-external.yml": (
         "secrets.PYNIX_CI_READ_TOKEN",
     ),

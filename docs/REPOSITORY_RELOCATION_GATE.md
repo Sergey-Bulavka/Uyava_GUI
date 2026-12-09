@@ -27,3 +27,12 @@ Status: plan only; no local move, repository rename, settings write or deletion 
 - Post-move full-stack smoke and actual UI/storage checks; verify Git origins, clean trees and exact accepted source lineage.
 
 The native Rust compiler and native Linux/Windows platform acceptance are not established by this historical migration.
+
+
+## H.2 owner preflight and read-only WebKit probe
+
+Owner macOS preflight at GUI `eb8bc70625d28e262e0dd23207262f186bd2000a`, IDE `a8739300d7d54a1260472b40bccad5f17aff1e27`, Legacy `31857e81484793bc6e1b6fe4c821d581f3294d7b`: clean worktrees, both target directories absent, no service profiles at any of the old/new project-root hashes in the three brands. Both GUI and IDE old checkout venv directories exist; GUI and Legacy Python report 3.14.4. IDE venv interpreter and dependency inventory still need checking.
+
+Use the optional native preview argument `--export-webkit-preferences /path/to/new-private-backup.json` with a new destination in a private directory. It uses the same workspace WKWebView instance and base URL as normal launch, but a blank document without the workspace's mutating startup scripts. It reads only the known current and historical preference keys (including all project-scoped tab keys), records origin/document URL and count of other keys, writes an exclusive mode-0600 JSON backup and exits before starting the compiler or IDE Core. No values are printed. An unavailable store, timeout or existing destination is a failure, not an empty successful export. Unknown keys are counted, not exported. A successful empty result alone does not prove prior storage was empty: compare with the live workspace if there is any doubt. Do not restore or move until actual storage continuity is established. No native WebKit probe acceptance is claimed from Python unit tests.
+
+The preflight and documented checkpoints do not authorize deleting the old checkout, original venv, local user files or WebKit data. Final distribution and manual UI acceptance remain OPEN.

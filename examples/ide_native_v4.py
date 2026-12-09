@@ -357,7 +357,14 @@ def main() -> None:
     parser.add_argument("--nav-source", help="Relative .uy path for navigation")
     parser.add_argument("--nav-line", type=int, default=1)
     parser.add_argument("--nav-column", type=int, default=1)
+    parser.add_argument("--export-webkit-preferences", type=Path,
+                        help="Export existing workspace storage to a new private JSON file and exit")
     args = parser.parse_args()
+    if args.export_webkit_preferences is not None:
+        from uyava_gui._webkit_preferences_export import export_preferences
+        export_preferences(view, url.URLByDeletingLastPathComponent(),
+                           args.export_webkit_preferences)
+        return
     from uyava_gui._legacy_provider import select_legacy_python
     candidate_root = PREVIEW_PATH.resolve().parents[2]
     compiler_python = select_legacy_python(candidate_root, args.compiler_python)
