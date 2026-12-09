@@ -44,10 +44,10 @@ def test_native_run_stop_wiring_and_dirty_buffer_guard():
     root = Path(__file__).resolve().parents[1]
     native = (root / "examples/ide_native_v4.py").read_text(encoding="utf-8")
     preview = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
-    assert 'controller.addScriptMessageHandler_name_(project_run_handler, "pynixProjectRun")' in native
+    assert 'controller.addScriptMessageHandler_name_(project_run_handler, "uyavaProjectRun")' in native
     assert "project_runner.close()" in native
     assert "run_threading.Thread(target=worker, daemon=True).start()" in native
-    assert "window.pynixProjectRunResult=packet=>" in preview
+    assert "window.uyavaProjectRunResult=packet=>" in preview
     assert "file=>file.dirty" in preview
     assert "renderRunOutputLinks(consolePanel,(packet.output||'')" in preview
 
@@ -80,7 +80,7 @@ def test_run_error_locations_are_clickable_and_bounded():
     root = Path(__file__).resolve().parents[1]
     source = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     assert "function renderRunOutputLinks(panel,output)" in source
-    assert "window.pynixIndexedSources||[]" in source
+    assert "window.uyavaIndexedSources||[]" in source
     assert "split('\\\\n').slice(0,4000)" in source
     assert "jump.addEventListener('click'" in source
     assert "new CustomEvent('pynix:navigate'" in source
@@ -208,8 +208,8 @@ def test_native_run_buttons_select_current_file_and_output_window():
     chrome = (root / "uyava_gui/ide_pycharm_chrome.py").read_text(encoding="utf-8")
     assert 'source not in available_sources' in native
     assert 'start_project_run(mode, source)' in native
-    assert "window.pynixProjectRunResult=packet=>" in preview
-    assert "window.pynixTerminalDock?.showRun?.();" in preview
+    assert "window.uyavaProjectRunResult=packet=>" in preview
+    assert "window.uyavaTerminalDock?.showRun?.();" in preview
     assert "consoleTab?.click()" not in preview
     assert "runActions.hidden=!(scope==='other'&&selectedTool==='TERMINAL')" in dock
     assert "document.querySelector('.pynix-stop-action')?.click()" in dock
@@ -237,7 +237,7 @@ def test_run_sidebar_does_not_switch_project_tree():
 
     assert '"Run": "run-window"' in edge
     assert "if(command==='run-window')" in edge
-    assert "window.pynixTerminalDock?.toggleRun?.();" in edge
+    assert "window.uyavaTerminalDock?.toggleRun?.();" in edge
     assert '"Run": "rail:3"' not in edge
 
     assert "showRun,toggleRun" in dock
@@ -246,11 +246,11 @@ def test_run_sidebar_does_not_switch_project_tree():
     assert "const detail={scope,tool:selectedTool,visible:isVisible()};" in dock
     assert "state.tool==='TERMINAL'" in edge
 
-    assert "window.pynixTerminalDock?.showRun?.();" in preview
+    assert "window.uyavaTerminalDock?.showRun?.();" in preview
     assert "consoleTab?.click()" not in preview
     assert "setToolWindowVisible(true);\n   consoleTab?.click();" not in preview
     assert "if(i===3&&document.body.classList.contains('workspace-mode'))" in html
-    assert "window.pynixTerminalDock?.toggleRun?.();return;" in html
+    assert "window.uyavaTerminalDock?.toggleRun?.();return;" in html
 
 
 def test_current_file_regex_has_valid_python_string_escape():

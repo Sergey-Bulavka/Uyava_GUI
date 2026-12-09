@@ -73,7 +73,7 @@ PROBLEMS_JS = r"""
 <script id="pynix-problems-controller">
 (() => {
  'use strict';
- const icons=__PYNIX_PROBLEMS_ICONS__;
+ const icons=__UYAVA_PROBLEMS_ICONS__;
  const nativeIcon=key=>{
   const xml=icons[key];
   if(!xml)return null;
@@ -85,7 +85,7 @@ PROBLEMS_JS = r"""
  };
  const host=document.querySelector('.workspace-mode .integrated-terminal');
  const panel=host?.querySelector('.terminal-console');
- if(!host||!panel||window.pynixProblems)return;
+ if(!host||!panel||window.uyavaProblems)return;
  const root=document.createElement('section');
  root.className='pynix-problems-window';
  root.setAttribute('aria-label','Problems');
@@ -113,9 +113,9 @@ PROBLEMS_JS = r"""
   b.addEventListener('click',callback);return b;
  };
  const hideMenu=()=>{menu.hidden=true;};
- const getSource=()=>window.pynixGetActiveSource?.()||null;
- const isActive=()=>window.pynixTerminalDock?.state()?.tool==='PROBLEMS' &&
-   window.pynixTerminalDock?.state()?.scope==='other' &&
+ const getSource=()=>window.uyavaGetActiveSource?.()||null;
+ const isActive=()=>window.uyavaTerminalDock?.state()?.tool==='PROBLEMS' &&
+   window.uyavaTerminalDock?.state()?.scope==='other' &&
    !host.classList.contains('pynix-tool-window-collapsed');
  const selectTab=name=>{selectedTab=name;selected=null;hideMenu();render();};
  const headingTabs=()=>{
@@ -130,7 +130,7 @@ PROBLEMS_JS = r"""
  const spacer=document.createElement('div');spacer.className='pynix-problems-spacer';header.appendChild(spacer);
  const refresh=toolButton('Refresh saved-project diagnostics','↻',()=>requestDiagnostics(true));
  const options=toolButton('More Options','⋮',()=>toggleMenu(options));
- const hide=toolButton('Hide Problems','−',()=>window.pynixTerminalDock?.hide?.());
+ const hide=toolButton('Hide Problems','−',()=>window.uyavaTerminalDock?.hide?.());
  header.append(refresh,options,hide);
  const main=document.createElement('div');main.className='pynix-problems-main';
  const rail=document.createElement('div');rail.className='pynix-problems-rail';rail.setAttribute('role','toolbar');
@@ -259,7 +259,7 @@ PROBLEMS_JS = r"""
   previewPane.replaceChildren();
   const description=document.createElement('div');description.className='pynix-problems-preview-note';
   if(!selected){description.textContent='Select a problem to preview its source.';previewPane.append(description);return;}
-  const source=window.pynixGetProblemPreview?.(selected.source);
+  const source=window.uyavaGetProblemPreview?.(selected.source);
   description.textContent=selected.source+':'+selected.line+
    ' · Read-only preview (edit in main editor)'+(source?.dirty?' · Unsaved changes':'');
   previewPane.appendChild(description);
@@ -326,7 +326,7 @@ PROBLEMS_JS = r"""
  function requestDiagnostics(force=false){
   if(loading)return;
   if(loaded&&!force)return;
-  const bridge=window.webkit?.messageHandlers?.pynixDiagnostics;
+  const bridge=window.webkit?.messageHandlers?.uyavaDiagnostics;
   if(!bridge){
    error='Compiler diagnostics require the native Zunyite IDE on macOS.';
    loaded=true;render();return;
@@ -344,11 +344,11 @@ PROBLEMS_JS = r"""
  };
  // Replace the legacy "print diagnostics into Terminal" handler: every
  // result now belongs to Problems even if Terminal/Run is currently active.
- window.pynixLiveDiagnosticsResult=receiveDiagnostics;
- window.pynixProblems={
+ window.uyavaLiveDiagnosticsResult=receiveDiagnostics;
+ window.uyavaProblems={
   refresh:()=>requestDiagnostics(true),receiveDiagnostics,
-  open:()=>window.pynixTerminalDock?.showProblems?.(),
-  toggle:()=>window.pynixTerminalDock?.toggleProblems?.(),
+  open:()=>window.uyavaTerminalDock?.showProblems?.(),
+  toggle:()=>window.uyavaTerminalDock?.toggleProblems?.(),
   state:()=>({tab:selectedTab,loaded,loading,count:records.length,source:getSource()})
  };
  window.addEventListener('pynix:terminal-change',event=>{
@@ -393,5 +393,5 @@ def apply_problems_window(html_source: str) -> str:
         ) if (icon := catalog.svg(name, dark=True)) is not None
     }
     payload = json.dumps(icons, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
-    script = PROBLEMS_JS.replace("__PYNIX_PROBLEMS_ICONS__", payload)
+    script = PROBLEMS_JS.replace("__UYAVA_PROBLEMS_ICONS__", payload)
     return html_source.replace("</body>", PROBLEMS_CSS + script + "</body>", 1)

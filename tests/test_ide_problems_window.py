@@ -20,7 +20,7 @@ from uyava_gui.ide_tooling_diagnostics import Problem, read_diagnostics
 
 
 def test_problems_is_a_separate_dock_tool_and_not_terminal_buffer():
-    assert "window.pynixTerminalDock?.toggleProblems?.();" in EDGE_PROFILE_SCRIPT
+    assert "window.uyavaTerminalDock?.toggleProblems?.();" in EDGE_PROFILE_SCRIPT
     assert "const showProblems=()=>{" in TERMINAL_DOCK_JS
     assert "const toggleProblems=()=>{" in TERMINAL_DOCK_JS
     assert "activateToolView('PROBLEMS');" in TERMINAL_DOCK_JS
@@ -28,7 +28,7 @@ def test_problems_is_a_separate_dock_tool_and_not_terminal_buffer():
     assert "showProblems,toggleProblems" in TERMINAL_DOCK_JS
     assert "pynix-problems-active" in PROBLEMS_CSS
     assert ".workspace-mode.pynix-iconless .pynix-problems-rail-button>svg" in PROBLEMS_CSS
-    assert "window.pynixLiveDiagnosticsResult=receiveDiagnostics;" in PROBLEMS_JS
+    assert "window.uyavaLiveDiagnosticsResult=receiveDiagnostics;" in PROBLEMS_JS
 
 
 def test_problems_installs_only_once_and_handles_missing_body():
@@ -36,7 +36,7 @@ def test_problems_installs_only_once_and_handles_missing_body():
     result=apply_problems_window(base)
     assert 'id="pynix-problems-controller"' in result
     assert apply_problems_window(result)==result
-    assert "__PYNIX_PROBLEMS_ICONS__" not in result
+    assert "__UYAVA_PROBLEMS_ICONS__" not in result
     assert "general/inspections/inspectionsEye" in result
     with pytest.raises(ValueError, match="HTML body"):
         apply_problems_window("<html><head></head></html>")
@@ -53,8 +53,8 @@ def test_problems_js_is_valid_and_supports_file_project_and_navigation(tmp_path)
         assert checked.returncode==0,checked.stderr
     for marker in (
         "const tabs=['File','Project Errors','AI Self-Review']",
-        "window.pynixGetActiveSource?.()",
-        "pynixGetProblemPreview",
+        "window.uyavaGetActiveSource?.()",
+        "uyavaGetProblemPreview",
         "e.key==='F4'",
         "e.key==='ArrowDown'",
         "pynix:navigate",
@@ -73,12 +73,12 @@ def test_problems_js_is_valid_and_supports_file_project_and_navigation(tmp_path)
 def test_workspace_connects_file_switch_save_and_preview(tmp_path):
     (tmp_path/"main.pnx").write_text("function main()\n",encoding="utf-8")
     markup=workspace_bootstrap(WorkspaceSession(tmp_path))
-    assert "window.pynixGetActiveSource=()=>current;" in markup
-    assert "window.pynixGetProblemPreview=source=>" in markup
+    assert "window.uyavaGetActiveSource=()=>current;" in markup
+    assert "window.uyavaGetProblemPreview=source=>" in markup
     assert "new CustomEvent('pynix:file-opened'" in markup
-    assert "window.pynixProblems?.receiveDiagnostics?.({" in markup
+    assert "window.uyavaProblems?.receiveDiagnostics?.({" in markup
     assert "Saved diagnostics belong exclusively to Problems" in markup
-    assert "panel.replaceChildren();" not in markup.split("window.pynixSaveResult=payload=>",1)[1].split("const expanded =",1)[0]
+    assert "panel.replaceChildren();" not in markup.split("window.uyavaSaveResult=payload=>",1)[1].split("const expanded =",1)[0]
 
 
 def test_native_installs_problems_after_chrome_and_runs_diagnostics_async():

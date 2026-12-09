@@ -19,19 +19,19 @@ def test_search_palette_uses_authoritative_buffers_and_safe_targets():
     source=(Path(__file__).resolve().parents[1] /
             "uyava_gui/ide_workspace_preview.py").read_text("utf-8")
     for contract in (
-        "window.pynixSearchEverywhereCatalog=()=>{",
+        "window.uyavaSearchEverywhereCatalog=()=>{",
         "persistBuffer();",
         "category:'Files'",
         "category:definition[1]==='class'?'Classes':'Symbols'",
         "if(file.unloaded||typeof file.text!=='string')continue;",
-        "window.pynixOpenSourceFromSearch=(source,line=1)=>{",
+        "window.uyavaOpenSourceFromSearch=(source,line=1)=>{",
         "if(!byName.has(source))return false;",
         "show(source);",
         "selectNavigationLocation({source,line,column:1})",
     ):
         assert contract in source, contract
-    assert "window.pynixSearchEverywhereCatalog?.()" in SEARCH_SCRIPT
-    assert "window.pynixOpenSourceFromSearch?.(entry.source,entry.line||1);" in SEARCH_SCRIPT
+    assert "window.uyavaSearchEverywhereCatalog?.()" in SEARCH_SCRIPT
+    assert "window.uyavaOpenSourceFromSearch?.(entry.source,entry.line||1);" in SEARCH_SCRIPT
 
 
 def test_search_over_available_actions_and_settings_not_an_unconnected_mock():
@@ -45,7 +45,7 @@ def test_search_over_available_actions_and_settings_not_an_unconnected_mock():
     ):
         assert contract in SEARCH_SCRIPT, contract
     assert "if(entry.settings){" in SEARCH_SCRIPT
-    assert "window.pynixOpenSettingsWindow?.('Editor');" in SEARCH_SCRIPT
+    assert "window.uyavaOpenSettingsWindow?.('Editor');" in SEARCH_SCRIPT
     assert "catalog.push({category:'Settings',label:'Settings',settings:true});" in SEARCH_SCRIPT
     assert "['Settings',5]" not in SEARCH_SCRIPT
     assert "document.body.appendChild(backdrop);" in SEARCH_SCRIPT

@@ -156,7 +156,7 @@ SETTINGS_JS = r"""
  const nav=document.getElementById('nav'),body=document.getElementById('content');
  const path=document.getElementById('pagePath'),apply=document.getElementById('apply');
  const restore=document.getElementById('restore'),ok=document.getElementById('ok');
- const send=(data)=>window.webkit?.messageHandlers?.pynixSettings?.postMessage(data);
+ const send=(data)=>window.webkit?.messageHandlers?.uyavaSettings?.postMessage(data);
  const esc=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
  const groups=new Map(categories);
  let expanded=new Set(['Editor']);
@@ -259,7 +259,7 @@ SETTINGS_JS = r"""
   if(dirty)send({action:'save',values:draft,close:true});
   else send({action:'close'});
  });
- window.pynixSettingsSaved=result=>{
+ window.uyavaSettingsSaved=result=>{
   if(result?.error){
    document.getElementById('error').textContent=result.error;return;
   }
@@ -272,7 +272,7 @@ SETTINGS_JS = r"""
   if(e.key==='Enter'&&e.metaKey&&!document.getElementById('ok').disabled)
    document.getElementById('ok').click();
  });
- window.pynixSettingsNavigate=page=>{
+ window.uyavaSettingsNavigate=page=>{
   if(groups.has(page)||isChild(page))showPage(page);
  };
  showPage('Editor');

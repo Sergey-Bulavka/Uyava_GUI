@@ -31,7 +31,7 @@ def test_tab_strips_and_actions_retain_pycharm_spacing():
 def test_overflow_menu_uses_session_map_not_scroll_coordinates():
     for expected in (
         "for(const item of items)item.hidden=false;",
-        "const tabs=[...(scope==='pynix'?pynixTabs:shellTabs).entries()]",
+        "const tabs=[...(scope==='pynix'?uyavaTabs:shellTabs).entries()]",
         "const activeIndex=Math.max(0,tabs.findIndex(",
         "item.hidden=!shown.has(i);",
         "if(item.hidden)hidden.push(i);",
@@ -72,7 +72,7 @@ def test_overflow_reserves_permanent_27px_slot_next_to_options():
 
 def test_active_tab_remains_visible_and_hidden_tab_is_selectable():
     assert "include(activeIndex);" in TERMINAL_DOCK_JS
-    assert "pynixId=id;paintSessions();paintPynix();" in TERMINAL_DOCK_JS
+    assert "uyavaId=id;paintSessions();paintPynix();" in TERMINAL_DOCK_JS
     assert "activeId=id;paintSessions();paintShell();" in TERMINAL_DOCK_JS
     assert "requestAnimationFrame(updateOverflow)" in TERMINAL_DOCK_JS
     assert "tabLayout:()=>({...tabOverflowDebug})" in TERMINAL_DOCK_JS
@@ -80,8 +80,8 @@ def test_active_tab_remains_visible_and_hidden_tab_is_selectable():
 
 def test_both_panels_keep_independent_local_tabs():
     assert "const shellTabs=new Map();" in TERMINAL_DOCK_JS
-    assert "const pynixTabs=new Map();" in TERMINAL_DOCK_JS
-    assert "label:pynixTabs.size===0?'Local'" in TERMINAL_DOCK_JS
+    assert "const uyavaTabs=new Map();" in TERMINAL_DOCK_JS
+    assert "label:uyavaTabs.size===0?'Local'" in TERMINAL_DOCK_JS
     assert "label:shellTabs.size===0?'Local'" in TERMINAL_DOCK_JS
 
 

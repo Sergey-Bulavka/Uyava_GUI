@@ -48,7 +48,7 @@ PACKAGES_DOCK_JS = r"""
   let packageUpdates=new Map();
   const packageKey=name=>String(name||'').toLowerCase().replace(/[-_.]+/g,'-');
   const packageSend=(action,name,version)=>{
-    const native=window.webkit?.messageHandlers?.pynixPackages;
+    const native=window.webkit?.messageHandlers?.uyavaPackages;
     if(!native){
       packageStatus.textContent='Package management requires native Zunyite IDE.';
       return false;
@@ -157,7 +157,7 @@ PACKAGES_DOCK_JS = r"""
   };
   for(const action of ['install','upgrade','uninstall'])
     packagePart(action).addEventListener('click',()=>packageChange(action));
-  window.pynixPackagesResult=result=>{
+  window.uyavaPackagesResult=result=>{
     if(!result||typeof result!=='object')return;
     if(result.action==='list'){
       if(result.error){packageStatus.textContent='List failed: '+result.error;return;}

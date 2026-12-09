@@ -13,7 +13,7 @@ EDITOR_LEXER_JS = r"""(() => {
   'global','if','import','in','is','lambda','nonlocal','not','or','pass',
   'raise','return','try','while','with','yield','match','case'
  ]);
- const ZUNYITE_KEYWORDS = new Set([
+ const UYAVA_KEYWORDS = new Set([
   'function','module','import','from','as','let','var','const','if','else',
   'elif','while','for','in','return','break','continue','and','or','not',
   'class','interface','type','enum','match','case','try','catch','finally',
@@ -40,7 +40,7 @@ EDITOR_LEXER_JS = r"""(() => {
    if(/^\s*\(/.test(after))return 'python-call';
    return 'python-plain';
   }
-  if(ZUNYITE_KEYWORDS.has(text))return 'keyword';
+  if(UYAVA_KEYWORDS.has(text))return 'keyword';
   if(/\b(function|class|interface|type|enum)\s+$/.test(before))return 'definition';
   if(['true','false','none','null'].includes(text))return 'constant';
   if(TYPES.has(text))return 'type';
@@ -63,8 +63,8 @@ EDITOR_LEXER_JS = r"""(() => {
  const tokenize=(value,filename)=>{
   if(typeof value!=='string')return [];
   const isPython=/\.pyi?$/i.test(filename||'');
-  const isPynix=/\.(?:uny|pnx)$/i.test(filename||'');
-  if(!isPython&&!isPynix)return [];
+  const isUyava=/\.(?:uny|pnx)$/i.test(filename||'');
+  if(!isPython&&!isUyava)return [];
   const result=[];
   const push=(start,end,kind)=>{
    if(end>start)result.push({start,end,kind});
@@ -72,7 +72,7 @@ EDITOR_LEXER_JS = r"""(() => {
   let i=0;
   while(i<value.length){
    const start=i;
-   if(value[i]==='#'||(isPynix&&value.startsWith('//',i))){
+   if(value[i]==='#'||(isUyava&&value.startsWith('//',i))){
     i=value.indexOf('\n',i);
     if(i<0)i=value.length;
     push(start,i,isPython?'python-comment':'comment');continue;
@@ -112,6 +112,6 @@ EDITOR_LEXER_JS = r"""(() => {
   }
   return result;
  };
- window.pynixHighlightTokens=tokenize;
+ window.uyavaHighlightTokens=tokenize;
 })();
 """

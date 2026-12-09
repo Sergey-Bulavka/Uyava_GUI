@@ -112,7 +112,7 @@ def test_svg_only_contract_stays_20px_dimmed_and_packaged():
     assert '.pynix-extra-tools[data-edge="left-bottom"]' in ICONLESS_STYLE
     assert '.pynix-extra-tool svg' in ICONLESS_STYLE
     assert 'pynix-window-inactive' in EDGE_PROFILE_STYLE
-    assert ".pynix-extra-tool[data-pynix-brand]" in EDGE_PROFILE_STYLE
+    assert ".pynix-extra-tool[data-uyava-brand]" in EDGE_PROFILE_STYLE
     pyproject = (Path(__file__).resolve().parents[1] / "pyproject.toml").read_text(
         encoding="utf-8")
     assert '"assets/icons/*.svg"' in pyproject

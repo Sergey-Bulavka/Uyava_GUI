@@ -17,11 +17,11 @@ def test_native_debug_bridge_uses_background_worker_and_safe_ui():
     root = Path(__file__).resolve().parents[1]
     native = (root / "examples/ide_native_v4.py").read_text(encoding="utf-8")
     view = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
-    assert 'controller.addScriptMessageHandler_name_(debug_command_handler, "pynixDebugCommand")' in native
+    assert 'controller.addScriptMessageHandler_name_(debug_command_handler, "uyavaDebugCommand")' in native
     assert 'run_threading.Thread(target=job, daemon=True).start()' in native
     assert 'debug_client.close()' in native
-    assert 'window.pynixDebugResult=packet=>' in view
-    assert "window.webkit?.messageHandlers?.pynixDebugCommand" in view
+    assert 'window.uyavaDebugResult=packet=>' in view
+    assert "window.webkit?.messageHandlers?.uyavaDebugCommand" in view
 
 
 def test_worker_reads_multiple_packets_without_losing_prefetched_bytes():
@@ -606,8 +606,8 @@ def test_only_selected_bottom_tool_tab_has_active_reference_styling():
 def test_tool_window_reopens_for_debug_run_and_diagnostics_results():
     from pathlib import Path
     src = (Path(__file__).resolve().parents[1] / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
-    assert "window.pynixDebugResult=packet=>{\n   setToolWindowVisible(true);" in src
-    assert "window.pynixLiveDiagnosticsResult=payload=>{\n   setToolWindowVisible(true);" in src
+    assert "window.uyavaDebugResult=packet=>{\n   setToolWindowVisible(true);" in src
+    assert "window.uyavaLiveDiagnosticsResult=payload=>{\n   setToolWindowVisible(true);" in src
     assert "dockRestore.textContent='Tool Windows ↑';" in src
 
 

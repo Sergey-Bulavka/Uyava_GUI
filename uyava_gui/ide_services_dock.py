@@ -77,7 +77,7 @@ SERVICES_DOCK_JS = r"""
   const sv=key=>servicesPane.querySelector('[data-sv="'+key+'"]');
   // Exact licensed JetBrains New UI assets, inserted by the Python workspace
   // bootstrap after SHA-256 verification by JetBrainsIconCatalog.
-  const svIcons=__PYNIX_SERVICES_JETBRAINS_ICONS__;
+  const svIcons=__UYAVA_SERVICES_JETBRAINS_ICONS__;
   const svIcon=key=>{
    const source=svIcons[key];
    if(typeof source!=='string')return null;
@@ -146,7 +146,7 @@ SERVICES_DOCK_JS = r"""
    svDetail();
   };
   const svSend=(action,extra={})=>{
-   const bridge=window.webkit?.messageHandlers?.pynixServices;
+   const bridge=window.webkit?.messageHandlers?.uyavaServices;
    if(!bridge){sv('empty').textContent='Services requires native Zunyite IDE.';return false;}
    bridge.postMessage({action,...extra});return true;
   };
@@ -205,7 +205,7 @@ SERVICES_DOCK_JS = r"""
     svAction(actions,'Run',()=>svRunConfiguration(item.id.slice(4)),
      run.state==='running');
     svAction(actions,'Stop',()=>document.querySelector('.pynix-stop-action')?.click(),run.state!=='running');
-    svAction(actions,'Open Run',()=>window.pynixTerminalDock?.showRun?.());
+    svAction(actions,'Open Run',()=>window.uyavaTerminalDock?.showRun?.());
     svAction(actions,'Remove from Services',()=>{
      svIncluded.delete(item.id.slice(4));svSave();svSelected='';svDraw();
     });
@@ -496,7 +496,7 @@ SERVICES_DOCK_JS = r"""
     sv('options').setAttribute('aria-expanded','false');
    }
   });
-  window.pynixServicesResult=result=>{
+  window.uyavaServicesResult=result=>{
    if(result?.error){
     sv('empty').textContent='Services error: '+String(result.error);
     sv('empty').hidden=false;return;
@@ -510,7 +510,7 @@ SERVICES_DOCK_JS = r"""
     svDraw();
    }
   };
-  window.pynixServicesRunEvent=(packet,request)=>{
+  window.uyavaServicesRunEvent=(packet,request)=>{
    const state=packet?.state;
    const key=request?.source?'file':request?.mode;
    if(!['file','run','check'].includes(key))return;

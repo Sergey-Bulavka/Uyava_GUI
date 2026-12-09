@@ -20,13 +20,13 @@ from uyava_gui.ide_workspace_session import WorkspaceSession
 def test_pynix_and_system_terminal_have_distinct_commands_and_selection():
     assert EXISTING_ACTIONS["Terminal"] == "terminal:system"
     assert EXISTING_ACTIONS["Zunyite Terminal"] == "terminal:pynix"
-    assert "window.pynixTerminalDock?.select(command.slice(9))" in EDGE_PROFILE_SCRIPT
+    assert "window.uyavaTerminalDock?.select(command.slice(9))" in EDGE_PROFILE_SCRIPT
     assert "window.addEventListener('pynix:terminal-change',sync)" in EDGE_PROFILE_SCRIPT
     assert "state.visible&&state.scope===scope" in EDGE_PROFILE_SCRIPT
     assert "const select=id=>{" in TERMINAL_DOCK_JS
     assert "scope===id&&isVisible()" in TERMINAL_DOCK_JS
     assert "setToolWindowVisible(false)" in TERMINAL_DOCK_JS
-    assert "window.pynixTerminalDock={" in TERMINAL_DOCK_JS
+    assert "window.uyavaTerminalDock={" in TERMINAL_DOCK_JS
 
 
 def test_shell_tabs_and_menu_are_real_not_disabled_or_shared_output():
@@ -63,8 +63,8 @@ def test_embedded_workspace_script_is_valid_javascript(tmp_path):
     result=subprocess.run([node,"--check"],text=True,encoding="utf-8",
                           input=script,capture_output=True,timeout=20)
     assert result.returncode == 0, result.stderr
-    assert "__PYNIX_TERMINAL_DOCK__" not in document
-    assert "window.pynixTerminalNativeEvent=event=>" in document
+    assert "__UYAVA_TERMINAL_DOCK__" not in document
+    assert "window.uyavaTerminalNativeEvent=event=>" in document
 
 
 def test_compiler_console_commands_are_isolated_and_validate_project_paths(tmp_path):
@@ -116,8 +116,8 @@ def test_native_backend_bridge_is_registered_without_pretending_to_support_windo
     for name in (
         "LocalTerminalSessions(session.root)",
         "PynixCommandConsole(session.root, command_python)",
-        'terminal_session_handler, "pynixTerminalSession"',
-        "window.pynixTerminalNativeEvent?.(",
+        'terminal_session_handler, "uyavaTerminalSession"',
+        "window.uyavaTerminalNativeEvent?.(",
         'native_shells.create(str(request.get("shell", "")))',
         'native_shells.poll(str(request.get("id", "")))',
         "run_threading.Thread(target=worker, daemon=True).start()",
@@ -131,16 +131,16 @@ def test_terminal_scope_switches_without_activating_both_tools():
     if not node:
         pytest.skip("Node not available")
     start=TERMINAL_DOCK_JS.index("  const select=id=>{")
-    end=TERMINAL_DOCK_JS.index("  window.pynixTerminalDock={",start)
+    end=TERMINAL_DOCK_JS.index("  window.uyavaTerminalDock={",start)
     select_source=TERMINAL_DOCK_JS[start:end]
     setup=r"""
 let scope='other',open=false,spawnCount=0,events=[];
 const system={input:{focus(){}}},pynix={input:{focus(){}}};
-const shellTabs=new Map(),pynixTabs=new Map();
+const shellTabs=new Map(),uyavaTabs=new Map();
 let defaultShell='zsh';
 const isVisible=()=>open;
 const createShell=()=>{spawnCount++;};
-const createPynixTab=()=>{pynixTabs.set('pynix-1',{});};
+const createPynixTab=()=>{uyavaTabs.set('pynix-1',{});};
 const packagesOnShow=()=>{};
 const servicesOnShow=()=>{};
 const setToolWindowVisible=value=>{

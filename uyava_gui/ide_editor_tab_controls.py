@@ -13,13 +13,13 @@ TAB_CONTROL_JS = r"""
   }
   return widths.map((_,i)=>i).filter(i=>!keep.has(i));
  };
- window.pynixPlanTabOverflow=planTabOverflow;
+ window.uyavaPlanTabOverflow=planTabOverflow;
  const tabControls=(()=>{
   const strip=document.createElement('div');strip.className='pynix-tabs-strip';
   const actions=document.createElement('div');actions.className='pynix-tabs-actions';
   const button=(cls,label,svg)=>{
    const el=document.createElement('button');el.type='button';
-   el.className='pynix-tabs-action '+cls;el.dataset.pynixTooltip=label;
+   el.className='pynix-tabs-action '+cls;el.dataset.uyavaTooltip=label;
    el.setAttribute('aria-label',label);el.setAttribute('aria-haspopup','menu');
    el.setAttribute('aria-expanded','false');el.innerHTML=svg;return el;
   };
@@ -91,7 +91,7 @@ TAB_CONTROL_JS = r"""
    if(bulk.length)requestCloseTab(bulk.shift());
   };
   const startBulk=names=>{bulk=names.filter(x=>openTabs.includes(x));nextBulk();};
-  __PYNIX_ADVANCED_TABS__
+  __UYAVA_ADVANCED_TABS__
   const paint=()=>{
    popup.replaceChildren();
    if(menu==='hidden'){
@@ -130,7 +130,7 @@ TAB_CONTROL_JS = r"""
    }
    row('Recent Files',()=>openMenu('recent'),{shortcut:'⌘E'});
    row('Recent Locations',()=>openMenu('locations'),{shortcut:'⇧⌘E'});
-   row('Go to File...',()=>window.pynixOpenSearchEverywhere?.(),{shortcut:'⇧⌘O'});
+   row('Go to File...',()=>window.uyavaOpenSearchEverywhere?.(),{shortcut:'⇧⌘O'});
    divider();
    row('Close All Tabs',()=>startBulk([...openTabs]),{disabled:!openTabs.length});
    row('Close Unmodified Tabs',()=>startBulk(openTabs.filter(x=>!byName.get(x)?.dirty)),
@@ -169,7 +169,7 @@ TAB_CONTROL_JS = r"""
      event.preventDefault();openMenu(event.shiftKey?'locations':'recent');return;
     }
     if(key==='o'&&event.shiftKey){
-     event.preventDefault();dismiss();window.pynixOpenSearchEverywhere?.();return;
+     event.preventDefault();dismiss();window.uyavaOpenSearchEverywhere?.();return;
     }
    }
    if(!menu||!popup.contains(document.activeElement))return;
@@ -208,4 +208,4 @@ TAB_CONTROL_JS = r"""
   return {strip,schedule,visited,recordLocation,tabDidClose,
    updateMinimap:scheduleMinimap,stopBulk:()=>{bulk=[];}};
  })();
-""".replace("__PYNIX_ADVANCED_TABS__", TAB_ADVANCED_JS)
+""".replace("__UYAVA_ADVANCED_TABS__", TAB_ADVANCED_JS)

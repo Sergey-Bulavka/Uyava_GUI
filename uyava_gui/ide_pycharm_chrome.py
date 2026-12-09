@@ -742,13 +742,13 @@ CHROME_STYLE = """<style id="pynix-pycharm-chrome">
  max-height:17px!important;display:block!important
 }
 /* Real project-scoped editor tab preferences */
-.workspace-mode .editor-tabs[data-pynix-icons="false"] .pynix-tab-file-glyph{
+.workspace-mode .editor-tabs[data-uyava-icons="false"] .pynix-tab-file-glyph{
  display:none!important
 }
-.workspace-mode .editor-tabs[data-pynix-close="true"] .pynix-editor-tab .pynix-editor-tab-close{
+.workspace-mode .editor-tabs[data-uyava-close="true"] .pynix-editor-tab .pynix-editor-tab-close{
  visibility:visible!important;pointer-events:auto!important
 }
-.workspace-mode .editor-tabs[data-pynix-compact="true"] .pynix-editor-tab{
+.workspace-mode .editor-tabs[data-uyava-compact="true"] .pynix-editor-tab{
  height:26px!important;min-height:26px!important;max-height:26px!important;
  padding:0 4px!important;gap:3px!important
 }
@@ -1524,7 +1524,7 @@ CHROME_SCRIPT = r"""<script>
    const button=document.createElement('button');
    button.type='button';button.className=className;
    button.title=label;button.setAttribute('aria-label',aria);
-   button.dataset.pynixTooltip=label;
+   button.dataset.uyavaTooltip=label;
    button.addEventListener('click',action);
    return button;
   };
@@ -1546,7 +1546,7 @@ CHROME_SCRIPT = r"""<script>
    project.appendChild(projectArrow);
   }
   // Actual branch name is read from the existing read-only Git snapshot.
-  const snapshot=window.pynixGitSnapshot;
+  const snapshot=window.uyavaGitSnapshot;
   const branchName=snapshot?.available&&snapshot.branch?
                    snapshot.branch:'';
   const branchLabel=branchName||'Git';
@@ -1582,7 +1582,7 @@ CHROME_SCRIPT = r"""<script>
   const button=document.createElement('button');
   button.type='button';
   button.className='pynix-current-config';
-  button.dataset.pynixTooltip='Run configuration: Current File';
+  button.dataset.uyavaTooltip='Run configuration: Current File';
   button.setAttribute('aria-label','Run configuration: Current File');
   button.setAttribute('aria-expanded','false');
   button.setAttribute('aria-haspopup','menu');
@@ -1614,8 +1614,8 @@ CHROME_SCRIPT = r"""<script>
    const value=select.value;
    name.textContent=value==='check'?'Check Project':
     value==='run'?'Run Project':'Current File';
-   button.dataset.pynixTooltip='Run configuration: '+name.textContent;
-   button.setAttribute('aria-label',button.dataset.pynixTooltip);
+   button.dataset.uyavaTooltip='Run configuration: '+name.textContent;
+   button.setAttribute('aria-label',button.dataset.uyavaTooltip);
    for(const item of popup.children)
     item.setAttribute('aria-checked',String(item.dataset.mode===value));
   };
@@ -1667,8 +1667,8 @@ CHROME_SCRIPT = r"""<script>
    // Labels follow PyCharm, but the real Zunyite run handler still launches
    // the workspace project. Never replace it with a fake file runner.
    const text=name?verb+" '"+name+"'":verb+' project';
-   control.dataset.pynixTooltip=text;
-   control.dataset.pynixShortcut=shortcut;
+   control.dataset.uyavaTooltip=text;
+   control.dataset.uyavaShortcut=shortcut;
    control.setAttribute('aria-label',text);
    control.removeAttribute('title');
   }
@@ -1702,7 +1702,7 @@ CHROME_SCRIPT = r"""<script>
     summary.replaceChildren(makeIcon('general/moreVertical')||
       document.createTextNode('⋮'));
     summary.title='More Actions';
-    summary.dataset.pynixTooltip='More Actions';
+    summary.dataset.uyavaTooltip='More Actions';
     summary.setAttribute('aria-label','More Actions');
    }
    const items=tools.querySelector('.pynix-tools-menu-items');
@@ -1718,7 +1718,7 @@ CHROME_SCRIPT = r"""<script>
     if(edit)params.prepend(edit);
     params.setAttribute('aria-disabled','true');
     params.setAttribute('aria-label','Run with Parameters (not yet supported)');
-    params.dataset.pynixTooltip='Run with Parameters (not yet supported by Zunyite)';
+    params.dataset.uyavaTooltip='Run with Parameters (not yet supported by Zunyite)';
     params.setAttribute('tabindex','0');
     // Do not use HTML disabled: allow hover and keyboard focus for the
     // explanatory tooltip. No click listener means no fake run command.
@@ -1728,10 +1728,10 @@ CHROME_SCRIPT = r"""<script>
    if(items&&debugStatus)items.appendChild(debugStatus);
   }
   const search=toolButton('Search Everywhere','general/search',()=>{
-   window.pynixOpenSearchEverywhere?.();
+   window.uyavaOpenSearchEverywhere?.();
   });
   search.classList.add('pynix-ide-search');
-  search.dataset.pynixTooltip=[
+  search.dataset.uyavaTooltip=[
    'Search Everywhere ⇧ ⇧','Searches for:',
    '- Classes','- Files','- Tool Windows','- Actions','- Settings'
   ].join('\n');
@@ -1746,11 +1746,11 @@ CHROME_SCRIPT = r"""<script>
   gearMenu.hidden=true;
   document.body.appendChild(gearMenu);
   const openSettings=(page='Editor')=>{
-   const bridge=window.webkit?.messageHandlers?.pynixIDEWindow;
+   const bridge=window.webkit?.messageHandlers?.uyavaIDEWindow;
    if(bridge){bridge.postMessage({action:'open-settings',page});}
    else window.alert('Settings window requires the native Zunyite IDE on macOS.');
   };
-  window.pynixOpenSettingsWindow=openSettings;
+  window.uyavaOpenSettingsWindow=openSettings;
   const gearItem=(label,callback,{icon,shortcut,disabled}={})=>{
    const button=document.createElement('button');
    button.type='button';button.className='pynix-ide-gear-item';
@@ -1779,7 +1779,7 @@ CHROME_SCRIPT = r"""<script>
   };
   gearItem('Zunyite IDE · __IDE_VERSION__',null,{disabled:true});
   gearDivider();
-  gearItem('Run Anything…',()=>window.pynixOpenSearchEverywhere?.());
+  gearItem('Run Anything…',()=>window.uyavaOpenSearchEverywhere?.());
   gearDivider();
   gearItem('Settings…',()=>openSettings('Editor'),{
    icon:'general/settings',shortcut:'⌘,'
@@ -1838,11 +1838,11 @@ CHROME_SCRIPT = r"""<script>
   },true);
   const updateSettingsIndicator=()=>{
    // The signal is false until a real update service explicitly sets it.
-   const available=window.pynixIDEUpdatesAvailable===true;
+   const available=window.uyavaIDEUpdatesAvailable===true;
    settings.dataset.updatesAvailable=String(available);
-   settings.dataset.pynixTooltip=available?
+   settings.dataset.uyavaTooltip=available?
     'Updates available. IDE and Project Settings':'IDE and Project Settings';
-   settings.setAttribute('aria-label',settings.dataset.pynixTooltip);
+   settings.setAttribute('aria-label',settings.dataset.uyavaTooltip);
   };
   updateSettingsIndicator();
   document.addEventListener('pynix:updates-available',updateSettingsIndicator);
@@ -1902,8 +1902,8 @@ CHROME_SCRIPT = r"""<script>
  });
  const initProjectHeader=()=>{
   const head=document.querySelector('.workspace-mode .tree .pynix-project-header');
-  if(!head||head.dataset.pynixPyCharmHeader)return;
-  head.dataset.pynixPyCharmHeader='1';
+  if(!head||head.dataset.uyavaPyCharmHeader)return;
+  head.dataset.uyavaPyCharmHeader='1';
   const title=head.querySelector(':scope>span:first-child');
   const actions=head.querySelector('.pynix-project-header-actions');
   if(!actions)return;
@@ -1916,36 +1916,36 @@ CHROME_SCRIPT = r"""<script>
   view.querySelector('summary').prepend(viewLabel);
   if(title)title.replaceWith(view);
   const create=menu('pynix-project-create-menu','New File or Directory…','general/add',[
-   ['New File…',()=>window.pynixCreateProjectEntry?.('file')],
-   ['New Directory…',()=>window.pynixCreateProjectEntry?.('directory')],
+   ['New File…',()=>window.uyavaCreateProjectEntry?.('file')],
+   ['New Directory…',()=>window.uyavaCreateProjectEntry?.('directory')],
   ]);
   const divider=document.createElement('span');
   divider.className='pynix-project-header-separator';
   divider.setAttribute('role','separator');divider.setAttribute('aria-orientation','vertical');
   const locate=quick('Select Opened File','general/locate',()=>{
-   window.pynixProjectSelectOpenedFile?.();
+   window.uyavaProjectSelectOpenedFile?.();
   });
-  locate.dataset.pynixShortcut='⌥F1, 1';
+  locate.dataset.uyavaShortcut='⌥F1, 1';
   const expand=quick('Expand Selected','general/expandAll',()=>{
-   window.pynixProjectExpandSelected?.();
+   window.uyavaProjectExpandSelected?.();
   });
-  expand.dataset.pynixTooltip='Expand Selected\nPress ⇧⌘+ to expand all nodes';
+  expand.dataset.uyavaTooltip='Expand Selected\nPress ⇧⌘+ to expand all nodes';
   const collapseAction=collapse||quick('Collapse All','general/collapseAll',()=>{
-   window.pynixProjectCollapseAll?.();
+   window.uyavaProjectCollapseAll?.();
   });
   collapseAction.replaceChildren(makeIcon('general/collapseAll')||
    document.createTextNode('Collapse'));
   collapseAction.title='Collapse All';
   collapseAction.setAttribute('aria-label','Collapse All');
   const more=menu('pynix-project-more-menu','Options','general/moreVertical',[
-   ['Select Opened File',()=>window.pynixProjectSelectOpenedFile?.()],
-   ['Expand All',()=>window.pynixProjectExpandSelected?.(true)],
-   ['Collapse All',()=>window.pynixProjectCollapseAll?.()],
+   ['Select Opened File',()=>window.uyavaProjectSelectOpenedFile?.()],
+   ['Expand All',()=>window.uyavaProjectExpandSelected?.(true)],
+   ['Collapse All',()=>window.uyavaProjectCollapseAll?.()],
   ]);
   const hide=quick('Hide','general/hide',()=>{
    document.querySelectorAll('.workspace-mode .rail>.rail-item')[0]?.click();
   });
-  hide.dataset.pynixShortcut='⇧⎋';
+  hide.dataset.uyavaShortcut='⇧⎋';
   actions.replaceChildren(create,divider,locate,expand,collapseAction,more,hide);
  };
  let selectFileChordUntil=0;
@@ -1956,14 +1956,14 @@ CHROME_SCRIPT = r"""<script>
   if(event.key==='1'&&!event.metaKey&&!event.altKey&&!event.ctrlKey&&
      performance.now()<selectFileChordUntil){
    selectFileChordUntil=0;event.preventDefault();
-   window.pynixProjectSelectOpenedFile?.();return;
+   window.uyavaProjectSelectOpenedFile?.();return;
   }
   if(event.metaKey&&!event.altKey&&!event.ctrlKey){
    if(event.shiftKey&&(event.key==='+'||event.key==='=')){
-    event.preventDefault();window.pynixProjectExpandSelected?.(true);return;
+    event.preventDefault();window.uyavaProjectExpandSelected?.(true);return;
    }
    if(!event.shiftKey&&event.key==='-'){
-    event.preventDefault();window.pynixProjectCollapseAll?.();return;
+    event.preventDefault();window.uyavaProjectCollapseAll?.();return;
    }
   }
   if(event.shiftKey&&event.key==='Escape'){

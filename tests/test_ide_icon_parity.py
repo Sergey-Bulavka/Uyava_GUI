@@ -57,9 +57,9 @@ def test_icon_injection_preserves_actions_and_replaces_only_glyph_nodes():
     assert "pynix-jetbrains-icon" in output
     assert "old.replaceWith(icon);" in output
     assert "target.replaceChildren(icon);" in output
-    assert "target.dataset.pynixIcon=item.name;" in output
+    assert "target.dataset.uyavaIcon=item.name;" in output
     assert "target.addEventListener" not in output
-    assert "pynixToolbarDragRegion" not in output
+    assert "uyavaToolbarDragRegion" not in output
     # The source SVG header and icon theme colors remain intact.
     assert "Apache 2.0 license" in output
     assert "nodes/folder" in output
@@ -113,8 +113,8 @@ def test_project_tree_icons_use_original_new_ui_nodes_and_file_types():
     from uyava_gui.ide_icon_parity import DYNAMIC_ICON_BINDINGS, ICON_BRIDGE_SCRIPT
 
     bindings = {selector: name for selector, name, _ in DYNAMIC_ICON_BINDINGS}
-    assert bindings[".workspace-mode .project-glyph[data-pynix-semantic='folder']"] == "nodes/folder"
-    assert bindings[".workspace-mode .project-glyph[data-pynix-semantic='generic']"] == "fileTypes/text"
+    assert bindings[".workspace-mode .project-glyph[data-uyava-semantic='folder']"] == "nodes/folder"
+    assert bindings[".workspace-mode .project-glyph[data-uyava-semantic='generic']"] == "fileTypes/text"
     assert bindings[".workspace-mode .project-chevron.folder-disclosure"] == "general/chevronDown"
     assert not any(".project-glyph.file-" in selector for selector in bindings)
     assert "target.replaceChildren(icon);" in ICON_BRIDGE_SCRIPT
@@ -130,7 +130,7 @@ def test_project_tree_icons_use_original_new_ui_nodes_and_file_types():
                     or (dark and resolved.svg_path == light.svg_path))
     assert "new MutationObserver(synchronize).observe(tree,{childList:true,subtree:true})" in ICON_BRIDGE_SCRIPT
     assert "const tree=document.querySelector('.workspace-mode .tree')" in ICON_BRIDGE_SCRIPT
-    assert 'if(target.dataset.pynixIcon===item.name && target.querySelector(".pynix-jetbrains-icon"))return;' in ICON_BRIDGE_SCRIPT
+    assert 'if(target.dataset.uyavaIcon===item.name && target.querySelector(".pynix-jetbrains-icon"))return;' in ICON_BRIDGE_SCRIPT
     assert "for(const target of tree.querySelectorAll(item.selector))activate(target,item)" in ICON_BRIDGE_SCRIPT
     assert "new DOMParser()" in ICON_BRIDGE_SCRIPT
     assert "old.replaceWith(icon)" in ICON_BRIDGE_SCRIPT
@@ -163,7 +163,7 @@ def test_editor_tabs_and_status_strip_are_native_icon_targets():
                    for selector in dynamic)
     assert "const editorTabs=document.querySelector('.workspace-mode .editor-tabs')" in ICON_BRIDGE_SCRIPT
     assert "new MutationObserver(synchronizeTabs).observe(editorTabs,{childList:true,subtree:true})" in ICON_BRIDGE_SCRIPT
-    assert 'if(target.dataset.pynixIcon===item.name && target.querySelector(".pynix-jetbrains-icon"))return;' in ICON_BRIDGE_SCRIPT
+    assert 'if(target.dataset.uyavaIcon===item.name && target.querySelector(".pynix-jetbrains-icon"))return;' in ICON_BRIDGE_SCRIPT
 
     native_css = (Path(__file__).resolve().parents[1] / "examples" /
                   "icon_direction_preview.html").read_text(encoding="utf-8")
@@ -201,7 +201,7 @@ def test_extended_file_extension_catalog_bindings_are_correct_and_licensed():
         # Explorer gets the same extension-specific glyphs as editor tabs.
         tree_selector = (
             f".workspace-mode .project-glyph"
-            f"[data-pynix-semantic='generic'][data-extension='{extension}']"
+            f"[data-uyava-semantic='generic'][data-extension='{extension}']"
         )
         assert (tree_selector, name, False) in DYNAMIC_ICON_BINDINGS
     assert len({key for key, _, _ in DYNAMIC_ICON_BINDINGS}) == len(DYNAMIC_ICON_BINDINGS)
@@ -222,14 +222,14 @@ def test_native_debugger_toolbar_uses_official_step_icons_and_accessible_buttons
     for action, icon_name in actions.items():
         selector = (
             ".workspace-mode .pynix-debug-panel-toolbar "
-            f"[data-pynix-debug-action='{action}']"
+            f"[data-uyava-debug-action='{action}']"
         )
         assert names[selector] == icon_name
         assert catalog.resolve(icon_name, dark=True) is not None
 
     source = (Path(__file__).resolve().parents[1] /
               "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
-    assert "control.dataset.pynixDebugAction=action;" in source
+    assert "control.dataset.uyavaDebugAction=action;" in source
     assert "control.setAttribute('aria-label',label);" in source
     assert "control.addEventListener('click',()=>{" in source
 
@@ -254,7 +254,7 @@ def test_new_ui_interaction_states_are_scoped_and_keyboard_accessible():
         ".workspace-mode .workspace-toolbar > button:hover",
         ".workspace-mode .rail > .rail-item.active",
         ".workspace-mode .right-tools > button[aria-pressed=\"true\"]",
-        ".workspace-mode .pynix-debug-panel-toolbar [data-pynix-debug-action]:focus-visible",
+        ".workspace-mode .pynix-debug-panel-toolbar [data-uyava-debug-action]:focus-visible",
     ):
         assert selector in ICON_STATE_STYLE
     assert "outline:2px solid #80b8f4!important" in ICON_STATE_STYLE
@@ -334,7 +334,7 @@ def test_project_tree_icons_are_extension_specific_with_safe_generic_fallback():
         assert specialized[extension]==key
         selector=(
             ".workspace-mode .project-glyph"
-            f"[data-pynix-semantic='generic'][data-extension='{extension}']"
+            f"[data-uyava-semantic='generic'][data-extension='{extension}']"
         )
         assert (selector,key,False) in TREE_EXTENSION_BINDINGS
         assert catalog.resolve(key,dark=True) is not None
@@ -343,7 +343,7 @@ def test_project_tree_icons_are_extension_specific_with_safe_generic_fallback():
     assert any("data-file-name='.gitignore'" in selector
                for selector,_,_ in TREE_FILENAME_BINDINGS)
     assert "item.name==='fileTypes/text'" in ICON_BRIDGE_SCRIPT
-    assert "target.dataset.pynixIcon && target.dataset.pynixIcon!=='fileTypes/text'" in ICON_BRIDGE_SCRIPT
+    assert "target.dataset.uyavaIcon && target.dataset.uyavaIcon!=='fileTypes/text'" in ICON_BRIDGE_SCRIPT
     assert len({s for s,_,_ in DYNAMIC_ICON_BINDINGS})==len(DYNAMIC_ICON_BINDINGS)
 
 

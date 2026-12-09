@@ -43,7 +43,7 @@ def test_runtime_uses_real_tab_identity_and_native_close_safety(tmp_path):
     script=workspace_bootstrap(WorkspaceSession(tmp_path))
     for text in (
         "const planTabOverflow=",
-        "window.pynixPlanTabOverflow=planTabOverflow",
+        "window.uyavaPlanTabOverflow=planTabOverflow",
         "const tabControls=(()=>{",
         "tabControls.strip.replaceChildren();",
         "tabControls.strip.appendChild(wrap);",
@@ -59,7 +59,7 @@ def test_runtime_uses_real_tab_identity_and_native_close_safety(tmp_path):
         "new ResizeObserver(schedule).observe(tabs);",
     ):
         assert text in script,text
-    assert "__PYNIX_TAB_CONTROLS__" not in script
+    assert "__UYAVA_TAB_CONTROLS__" not in script
     assert "tabs.replaceChildren(strip,actions);" in TAB_CONTROL_JS
     assert "tabs.replaceChildren();" not in script[script.index(" function renderTabs(){"):
                                                       script.index(" function show(name)")]
@@ -87,7 +87,7 @@ def test_menu_matches_reference_but_unimplemented_actions_are_disabled():
     assert "row('Bookmark Open Tabs...',bookmarkOpenTabs,{disabled:!openTabs.length})" in TAB_CONTROL_JS
     assert "row('Configure Editor Tabs...',()=>openMenu('preferences'))" in TAB_CONTROL_JS
     assert "row(pref.minimap?'Hide Minimap':'Show Minimap',toggleMinimap)" in TAB_CONTROL_JS
-    assert "window.pynixOpenSearchEverywhere?.()" in TAB_CONTROL_JS
+    assert "window.uyavaOpenSearchEverywhere?.()" in TAB_CONTROL_JS
     assert "popup.setAttribute('role','menu')" in TAB_CONTROL_JS
     assert "button.setAttribute('aria-label'" not in TAB_CONTROL_JS
 

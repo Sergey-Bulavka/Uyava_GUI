@@ -48,7 +48,7 @@ def result_script(result: dict, command: str) -> str:
     """Use JSON serialization, never splice raw diagnostic text into JS."""
     payload = json.dumps({"command": command, "result": result}, ensure_ascii=False)
     payload = payload.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
-    return "window.pynixNavigationResult(" + payload + ");"
+    return "window.uyavaNavigationResult(" + payload + ");"
 
 
 def navigation_controls() -> str:
@@ -60,9 +60,9 @@ def navigation_controls() -> str:
  const output=document.querySelector('.terminal-console');
  const toolbar=document.querySelector('.workspace-toolbar');
  if(!code||!tabs||!output||!toolbar)return;
- const handler=window.webkit?.messageHandlers?.pynixNavigation;
+ const handler=window.webkit?.messageHandlers?.uyavaNavigation;
  const editor=document.querySelector('.pynix-source-input');
- let source=window.pynixActiveSource||null, line=1, column=1;
+ let source=window.uyavaActiveSource||null, line=1, column=1;
  let ready=!!code.querySelector('.source-line');
  document.addEventListener('pynix:file-opened', e=>{source=e.detail.source;line=1;column=1;ready=!!code.querySelector('.source-line')});
  document.addEventListener('pynix:file-ready', e=>{if(source===e.detail.source){ready=true;line=1;column=1}});
@@ -91,7 +91,7 @@ def navigation_controls() -> str:
    button.textContent=label;
    button.title='Query compiler at selected file and code position';
    button.addEventListener('click',()=>{
-     const live=window.pynixActiveSource||source;
+     const live=window.uyavaActiveSource||source;
      if(editor&&!editor.hidden&&live&&live.match(/\\.(?:uny|pnx)$/)){
        source=live;
        const before=editor.value.slice(0,editor.selectionStart);
@@ -100,25 +100,25 @@ def navigation_controls() -> str:
        ready=true;
      }
      if(!source || !source.match(/\\.(?:uny|pnx)$/)) {
-       window.pynixNavigationResult({command,result:{error:'Open a Zunyite source file first'}});
+       window.uyavaNavigationResult({command,result:{error:'Open a Zunyite source file first'}});
        return;
      }
-     if(!ready){window.pynixNavigationResult({command,result:{error:'Wait for the source file to finish loading, then click a symbol.'}});return;}
-     if(window.pynixHasUnsavedSource?.(source)){
-       window.pynixNavigationResult({command,result:{error:'Save changes before querying compiler navigation (compiler reads saved files).'}});
+     if(!ready){window.uyavaNavigationResult({command,result:{error:'Wait for the source file to finish loading, then click a symbol.'}});return;}
+     if(window.uyavaHasUnsavedSource?.(source)){
+       window.uyavaNavigationResult({command,result:{error:'Save changes before querying compiler navigation (compiler reads saved files).'}});
        return;
      }
-     if(!handler){window.pynixNavigationResult({command,result:{error:'Native navigation bridge unavailable'}});return;}
+     if(!handler){window.uyavaNavigationResult({command,result:{error:'Native navigation bridge unavailable'}});return;}
      handler.postMessage({command,source,line,column});
    });
    toolbar.appendChild(button);
  }
  const outputTab=[...tabs.children].find(el=>el.textContent.trim()==='OUTPUT');
- window.pynixNavigationResult=packet=>{
+ window.uyavaNavigationResult=packet=>{
    const result=packet.result||{};
    const normalizeSource=value=>{
      if(typeof value!=='string')return '';
-     const names=window.pynixIndexedSources||[];
+     const names=window.uyavaIndexedSources||[];
      if(names.includes(value))return value;
      return names.find(item=>value.endsWith('/'+item))||value;
    };

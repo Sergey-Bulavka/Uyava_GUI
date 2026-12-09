@@ -37,7 +37,7 @@ def test_all_reference_menu_commands_route_to_real_editor_implementations():
         "if(menu==='bookmarks'){paintBookmarks();return;}",
         "if(menu==='preferences'){paintPreferences();return;}",
         "openMenu(event.shiftKey?'locations':'recent')",
-        "window.pynixOpenSearchEverywhere?.()",
+        "window.uyavaOpenSearchEverywhere?.()",
     ):
         assert expected in TAB_CONTROL_JS,expected
     for absent in ("row('Bookmark Open Tabs...',null",
@@ -64,12 +64,12 @@ def test_bookmark_sets_persist_and_restore_through_real_open_file_path():
 def test_tab_preferences_are_actual_visual_controls():
     for name in ("compact", "icons", "closeAlways"):
         assert "'"+name+"'" in TAB_ADVANCED_JS
-    assert "tabs.dataset.pynixCompact=String(pref.compact)" in TAB_ADVANCED_JS
-    assert "tabs.dataset.pynixIcons=String(pref.icons)" in TAB_ADVANCED_JS
-    assert "tabs.dataset.pynixClose=String(pref.closeAlways)" in TAB_ADVANCED_JS
-    for selector in ('[data-pynix-icons="false"]',
-                     '[data-pynix-close="true"]',
-                     '[data-pynix-compact="true"]'):
+    assert "tabs.dataset.uyavaCompact=String(pref.compact)" in TAB_ADVANCED_JS
+    assert "tabs.dataset.uyavaIcons=String(pref.icons)" in TAB_ADVANCED_JS
+    assert "tabs.dataset.uyavaClose=String(pref.closeAlways)" in TAB_ADVANCED_JS
+    for selector in ('[data-uyava-icons="false"]',
+                     '[data-uyava-close="true"]',
+                     '[data-uyava-compact="true"]'):
         assert selector in CHROME_STYLE
 
 
@@ -100,7 +100,7 @@ def test_integrated_workspace_javascript_parses_under_node(tmp_path):
         pytest.skip("Node.js unavailable")
     (tmp_path/"main.pnx").write_text("function main()\n",encoding="utf-8")
     js=workspace_bootstrap(WorkspaceSession(tmp_path))
-    assert "__PYNIX_ADVANCED_TABS__" not in js
+    assert "__UYAVA_ADVANCED_TABS__" not in js
     assert "const bookmarked=" not in js  # declared with let for deletion/reordering
     assert "let bookmarked=Array.isArray(" in js
     script=js.split("<script>",1)[1].split("</script>",1)[0]

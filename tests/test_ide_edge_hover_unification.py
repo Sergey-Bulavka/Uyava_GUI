@@ -64,7 +64,7 @@ def test_unavailable_controls_are_hoverable_but_never_execute_action():
     script = EDGE_PROFILE_SCRIPT
     assert "const unavailable=entry.state==='unavailable';" in script
     assert "button.setAttribute('aria-disabled',String(unavailable));" in script
-    assert "button.dataset.pynixTooltip=entry.label+" in script
+    assert "button.dataset.uyavaTooltip=entry.label+" in script
     assert "(unavailable?' (not available yet)':'')" in script
     assert "if(!unavailable)button.addEventListener('click',()=>clickExisting(entry));" in script
     assert "button.disabled=unavailable" not in script

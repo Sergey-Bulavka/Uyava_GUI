@@ -1485,7 +1485,7 @@ body.workspace-mode{background:#1e1f22!important;color:#c9cbd0!important;font-fa
   const activate=()=>{
    // The gallery-only Run selector must not rewrite the real Project tree.
    if(i===3&&document.body.classList.contains('workspace-mode')){
-    window.pynixTerminalDock?.toggleRun?.();return;
+    window.uyavaTerminalDock?.toggleRun?.();return;
    }
    select(i);
   };
@@ -1561,7 +1561,7 @@ body.workspace-mode{background:#1e1f22!important;color:#c9cbd0!important;font-fa
   });
   return result;
  }
- window.pynixVisualMetrics=snapshot;
+ window.uyavaVisualMetrics=snapshot;
  document.addEventListener('keydown',event=>{
   if(!(event.ctrlKey&&event.altKey&&event.shiftKey&&event.code==='KeyM'))return;
   event.preventDefault();

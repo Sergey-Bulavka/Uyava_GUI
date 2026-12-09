@@ -16,7 +16,7 @@ from .ide_jetbrains_icons import JetBrainsIconCatalog
 BUNDLED_ICONS = Path(__file__).parent / "assets" / "jetbrains_new_ui"
 
 # The current V4 workspace rail has fixed semantic positions; future native
-# UI controls should declare semantic data-pynix-icon attributes directly.
+# UI controls should declare semantic data-uyava-icon attributes directly.
 # Do not add icons for tools that do not yet have an actual control/action.
 # Side rails are now owned exclusively by ide_edge_profile.py.
 # Keep these working action/status glyphs without painting old rail icons.
@@ -24,12 +24,12 @@ ICON_BINDINGS = (
     (".workspace-mode .workspace-toolbar .pynix-run-action", "run/run", False, False),
     (".workspace-mode .workspace-toolbar .pynix-debug-primary", "run/debug", False, False),
     (".workspace-mode .bottom > span:nth-of-type(1)", "nodes/ideaProject", False, False),
-    (".workspace-mode .pynix-debug-panel-toolbar [data-pynix-debug-action='continue']", "run/resume", False, False),
-    (".workspace-mode .pynix-debug-panel-toolbar [data-pynix-debug-action='pause']", "run/pause", False, False),
-    (".workspace-mode .pynix-debug-panel-toolbar [data-pynix-debug-action='stepInto']", "run/stepInto", False, False),
-    (".workspace-mode .pynix-debug-panel-toolbar [data-pynix-debug-action='stepOver']", "run/stepOver", False, False),
-    (".workspace-mode .pynix-debug-panel-toolbar [data-pynix-debug-action='stepOut']", "run/stepOut", False, False),
-    (".workspace-mode .pynix-debug-panel-toolbar [data-pynix-debug-action='stop']", "run/stop", False, False),
+    (".workspace-mode .pynix-debug-panel-toolbar [data-uyava-debug-action='continue']", "run/resume", False, False),
+    (".workspace-mode .pynix-debug-panel-toolbar [data-uyava-debug-action='pause']", "run/pause", False, False),
+    (".workspace-mode .pynix-debug-panel-toolbar [data-uyava-debug-action='stepInto']", "run/stepInto", False, False),
+    (".workspace-mode .pynix-debug-panel-toolbar [data-uyava-debug-action='stepOver']", "run/stepOver", False, False),
+    (".workspace-mode .pynix-debug-panel-toolbar [data-uyava-debug-action='stepOut']", "run/stepOut", False, False),
+    (".workspace-mode .pynix-debug-panel-toolbar [data-uyava-debug-action='stop']", "run/stop", False, False),
 )
 
 # Keep extensions distinct even when the IDE model groups them as 'code'
@@ -90,24 +90,24 @@ EXTENSION_ICON_NAMES = (
 # Python and Zunyite marks stay dedicated: neither is in licensed JetBrains pack.
 TREE_ICON_BINDINGS = (
     (".workspace-mode .project-chevron.folder-disclosure", "general/chevronDown", True),
-    (".workspace-mode .project-glyph[data-pynix-semantic='folder']", "nodes/folder", True),
-    (".workspace-mode .project-glyph[data-pynix-semantic='generic']", "fileTypes/text", True),
+    (".workspace-mode .project-glyph[data-uyava-semantic='folder']", "nodes/folder", True),
+    (".workspace-mode .project-glyph[data-uyava-semantic='generic']", "fileTypes/text", True),
 )
 # Extension-specific icons are painted in both the Project tree and tabs.
 # Do not replace Zunyite (.uny and legacy .pnx) or Python (.py/.pyi) identity marks.
 # Bind generic fallback before specific extensions, and do not overwrite a
 # previously matched specific glyph on the next MutationObserver pass.
 TREE_EXTENSION_BINDINGS = tuple(
-    (f".workspace-mode .project-glyph[data-pynix-semantic='generic'][data-extension='{extension}']", icon, False)
+    (f".workspace-mode .project-glyph[data-uyava-semantic='generic'][data-extension='{extension}']", icon, False)
     for extension, icon in EXTENSION_ICON_NAMES
 )
 TREE_FILENAME_BINDINGS = (
-    (".workspace-mode .project-glyph[data-pynix-semantic='generic'][data-file-name='dockerfile']", "fileTypes/docker", False),
-    (".workspace-mode .project-glyph[data-pynix-semantic='generic'][data-file-name='.gitignore']", "fileTypes/gitignore", False),
-    (".workspace-mode .project-glyph[data-pynix-semantic='generic'][data-file-name='.gitattributes']", "fileTypes/gitignore", False),
-    (".workspace-mode .project-glyph[data-pynix-semantic='generic'][data-file-name='.dockerignore']", "fileTypes/docker", False),
-    (".workspace-mode .project-glyph[data-pynix-semantic='generic'][data-file-name='.editorconfig']", "fileTypes/editorConfig", False),
-    (".workspace-mode .project-glyph[data-pynix-semantic='generic'][data-file-name='makefile']", "fileTypes/config", False),
+    (".workspace-mode .project-glyph[data-uyava-semantic='generic'][data-file-name='dockerfile']", "fileTypes/docker", False),
+    (".workspace-mode .project-glyph[data-uyava-semantic='generic'][data-file-name='.gitignore']", "fileTypes/gitignore", False),
+    (".workspace-mode .project-glyph[data-uyava-semantic='generic'][data-file-name='.gitattributes']", "fileTypes/gitignore", False),
+    (".workspace-mode .project-glyph[data-uyava-semantic='generic'][data-file-name='.dockerignore']", "fileTypes/docker", False),
+    (".workspace-mode .project-glyph[data-uyava-semantic='generic'][data-file-name='.editorconfig']", "fileTypes/editorConfig", False),
+    (".workspace-mode .project-glyph[data-uyava-semantic='generic'][data-file-name='makefile']", "fileTypes/config", False),
 )
 DYNAMIC_ICON_BINDINGS = TREE_ICON_BINDINGS + TREE_EXTENSION_BINDINGS + TREE_FILENAME_BINDINGS + (
     (".workspace-mode .pynix-tab-file-glyph.file-json", "fileTypes/json", False),
@@ -124,26 +124,26 @@ ICON_STATE_STYLE = """<style id="pynix-new-ui-icon-states">
 .workspace-mode .rail > .rail-item,
 .workspace-mode .right-tools > button,
 .workspace-mode .workspace-toolbar > button,
-.workspace-mode .pynix-debug-panel-toolbar [data-pynix-debug-action]{
+.workspace-mode .pynix-debug-panel-toolbar [data-uyava-debug-action]{
  transition:background-color 110ms ease,box-shadow 110ms ease;
  border-radius:6px;
 }
 .workspace-mode .rail > .rail-item:hover,
 .workspace-mode .right-tools > button:hover,
 .workspace-mode .workspace-toolbar > button:hover,
-.workspace-mode .pynix-debug-panel-toolbar [data-pynix-debug-action]:hover{
+.workspace-mode .pynix-debug-panel-toolbar [data-uyava-debug-action]:hover{
  background-color:#393b40!important;
 }
 .workspace-mode .rail > .rail-item.active,
 .workspace-mode .rail > .rail-item[aria-pressed="true"],
 .workspace-mode .right-tools > button[aria-pressed="true"],
-.workspace-mode .pynix-debug-panel-toolbar [data-pynix-debug-action][aria-pressed="true"]{
+.workspace-mode .pynix-debug-panel-toolbar [data-uyava-debug-action][aria-pressed="true"]{
  background-color:#43474e!important;
 }
 .workspace-mode .rail > .rail-item:focus-visible,
 .workspace-mode .right-tools > button:focus-visible,
 .workspace-mode .workspace-toolbar > button:focus-visible,
-.workspace-mode .pynix-debug-panel-toolbar [data-pynix-debug-action]:focus-visible{
+.workspace-mode .pynix-debug-panel-toolbar [data-uyava-debug-action]:focus-visible{
  outline:2px solid #80b8f4!important;
  outline-offset:-2px!important;
 }
@@ -175,7 +175,7 @@ ICON_STATE_STYLE = """<style id="pynix-new-ui-icon-states">
  .workspace-mode .rail > .rail-item,
  .workspace-mode .right-tools > button,
  .workspace-mode .workspace-toolbar > button,
- .workspace-mode .pynix-debug-panel-toolbar [data-pynix-debug-action]{transition:none!important}
+ .workspace-mode .pynix-debug-panel-toolbar [data-uyava-debug-action]{transition:none!important}
 }
 </style>"""
 
@@ -200,9 +200,9 @@ ICON_BRIDGE_SCRIPT = r"""<script>
   // extension-specific icon. Prevent observer-driven generic/specific loops.
   if(target.classList.contains('project-glyph') &&
      item.name==='fileTypes/text' &&
-     item.selector.includes("[data-pynix-semantic='generic']") &&
-     target.dataset.pynixIcon && target.dataset.pynixIcon!=='fileTypes/text')return;
-  if(target.dataset.pynixIcon===item.name && target.querySelector(".pynix-jetbrains-icon"))return;
+     item.selector.includes("[data-uyava-semantic='generic']") &&
+     target.dataset.uyavaIcon && target.dataset.uyavaIcon!=='fileTypes/text')return;
+  if(target.dataset.uyavaIcon===item.name && target.querySelector(".pynix-jetbrains-icon"))return;
   let source=parsed.get(item.name);
   if(!source){
    const xml=new DOMParser().parseFromString(item.svg,'image/svg+xml');
@@ -217,7 +217,7 @@ ICON_BRIDGE_SCRIPT = r"""<script>
   // Project nodes have exactly one authoritative icon.
   if(target.classList.contains('project-glyph')){
    target.replaceChildren(icon);
-   target.dataset.pynixIcon=item.name;
+   target.dataset.uyavaIcon=item.name;
    return;
   }
   const old=target.querySelector('svg');
@@ -229,7 +229,7 @@ ICON_BRIDGE_SCRIPT = r"""<script>
   }else{
    target.prepend(icon);
   }
-  target.dataset.pynixIcon=item.name;
+  target.dataset.uyavaIcon=item.name;
  }
  const syncStatic=()=>{for(const item of items)
   for(const target of document.querySelectorAll(item.selector))activate(target,item);};

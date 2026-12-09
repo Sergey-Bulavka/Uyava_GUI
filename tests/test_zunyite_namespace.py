@@ -293,9 +293,9 @@ def test_editor_lexer_and_preview_highlighting_use_canonical_exports():
     assert Token.__module__ == "uyava_gui.ide_syntax_highlight"
     assert highlight_document.__module__ == "uyava_gui.ide_syntax_highlight"
 
-    assert "ZUNYITE_KEYWORDS" in EDITOR_LEXER_JS
+    assert "UYAVA_KEYWORDS" in EDITOR_LEXER_JS
     assert "PYNIX_KEYWORDS" not in EDITOR_LEXER_JS
-    assert "window.pynixHighlightTokens=tokenize;" in EDITOR_LEXER_JS
+    assert "window.uyavaHighlightTokens=tokenize;" in EDITOR_LEXER_JS
 
     preview_source = (
         Path(__file__).resolve().parents[1]

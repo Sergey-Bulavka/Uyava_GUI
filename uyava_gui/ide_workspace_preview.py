@@ -63,7 +63,7 @@ def workspace_bootstrap(session: WorkspaceSession, *, max_files: int = 120,
     # This script is appended after the gallery's own scripts, so the initial
     # design preview retains its independent, self-contained state.
     return """<script>
-__PYNIX_DISPLAY_LEXER__
+__UYAVA_DISPLAY_LEXER__
 (() => {
  const files = PAYLOAD;
  const PROJECT_NAME = PROJECT_NAME_PAYLOAD;
@@ -77,11 +77,11 @@ __PYNIX_DISPLAY_LEXER__
  if (!tree || !tabs || !code) return;
  const original = tree.innerHTML;
  const byName = new Map(files.map(file => [file.name, file]));
- window.pynixIndexedSources=files.map(file=>file.name);
+ window.uyavaIndexedSources=files.map(file=>file.name);
  const openTabs = [];
  let current = null;
- window.pynixGetActiveSource=()=>current;
- window.pynixGetProblemPreview=source=>{
+ window.uyavaGetActiveSource=()=>current;
+ window.uyavaGetProblemPreview=source=>{
   const file=byName.get(source);
   if(!file||file.unloaded||file.nonText)return null;
   return {text:file.text,dirty:!!file.dirty};
@@ -238,7 +238,7 @@ __PYNIX_DISPLAY_LEXER__
  function recolorSource(){
    const value=editorInput.value;
    // The display lexer preserves every character in the source textarea.
-   const lexical=window.pynixHighlightTokens(value,current||'');
+   const lexical=window.uyavaHighlightTokens(value,current||'');
    const matching=matchingBracketPositions(value,editorInput.selectionStart);
    const secondary=byName.get(current)?.extraSelections||[];
    function decorateSegment(segment,at){
@@ -590,7 +590,7 @@ __PYNIX_DISPLAY_LEXER__
    positionProjectResults();
    projectResults.hidden=false;
    projectResults.textContent='Searching project…';
-   const bridge=window.webkit?.messageHandlers?.pynixProjectSearch;
+   const bridge=window.webkit?.messageHandlers?.uyavaProjectSearch;
    if(bridge)bridge.postMessage({query});
    else projectResults.textContent='Project search requires the macOS native IDE';
  }
@@ -606,7 +606,7 @@ __PYNIX_DISPLAY_LEXER__
      positionProjectResults();
    }
  });
- window.pynixProjectSearchResult=payload=>{
+ window.uyavaProjectSearchResult=payload=>{
    if(projectFindBar.hidden)return;
    positionProjectResults();
    projectResults.replaceChildren();
@@ -667,11 +667,11 @@ __PYNIX_DISPLAY_LEXER__
    const control=document.createElement('button');
    control.type='button';control.className='nav-action';
    control.textContent=label;
-   control.dataset.pynixDebugAction=action;
+   control.dataset.uyavaDebugAction=action;
    control.setAttribute('aria-label',label);
    control.addEventListener('click',()=>{
      if(control.disabled)return;
-     const bridge=window.webkit?.messageHandlers?.pynixDebugCommand;
+     const bridge=window.webkit?.messageHandlers?.uyavaDebugCommand;
      if(!bridge){window.alert('Native Zunyite debugger unavailable');return;}
      if(action==='launch'){
        persistBuffer();
@@ -801,7 +801,7 @@ __PYNIX_DISPLAY_LEXER__
    if(terminalResizer)terminalResizer.hidden=!visible;
    dockRestore.hidden=visible;
    dockToggle.setAttribute('aria-expanded',String(visible));
-   window.pynixTerminalDock?.sync();
+   window.uyavaTerminalDock?.sync();
  }
  dockToggle.addEventListener('click',()=>setToolWindowVisible(false));
  dockRestore.addEventListener('click',()=>setToolWindowVisible(true));
@@ -846,7 +846,7 @@ __PYNIX_DISPLAY_LEXER__
    tab.classList.add('pynix-active-tab');
    if(['TERMINAL','PROBLEMS','OUTPUT','DEBUG CONSOLE'].includes(tab.textContent.trim())){
      activateToolView(tab.textContent.trim());
-     if(tab.textContent.trim()==='PROBLEMS')window.pynixTerminalDock?.showProblems?.();
+     if(tab.textContent.trim()==='PROBLEMS')window.uyavaTerminalDock?.showProblems?.();
      else setToolWindowVisible(true);
      for(const child of toolTabs.children){
        if(child.getAttribute('role')==='tab')
@@ -855,10 +855,10 @@ __PYNIX_DISPLAY_LEXER__
      debugPanelBar.hidden=tab.textContent.trim()!=='DEBUG CONSOLE'||!debugActive;
    }
  });
- __PYNIX_TERMINAL_DOCK__
+ __UYAVA_TERMINAL_DOCK__
  debugPanelBar.hidden=true;
  refreshDebugControls();
- window.pynixDebugResult=packet=>{
+ window.uyavaDebugResult=packet=>{
    setToolWindowVisible(true);
    debugBusy=false;
    const event=packet?.event||'';
@@ -875,7 +875,7 @@ __PYNIX_DISPLAY_LEXER__
      if(debugActive){
        const entries=collectBreakpoints();
        if(entries.length){
-         const bridge=window.webkit?.messageHandlers?.pynixDebugCommand;
+         const bridge=window.webkit?.messageHandlers?.uyavaDebugCommand;
          if(bridge){
            debugBusy=true;
            bridge.postMessage({action:'setBreakpoints',breakpoints:entries});
@@ -906,7 +906,7 @@ __PYNIX_DISPLAY_LEXER__
      debugVariables=Array.isArray(packet.variables)?packet.variables:[];
      debugInspectPhase=null;
    }
-   const bridge=window.webkit?.messageHandlers?.pynixDebugCommand;
+   const bridge=window.webkit?.messageHandlers?.uyavaDebugCommand;
    if(debugState==='paused'&&debugActive&&!debugBusy&&event!=='error'){
      if(debugInspectPhase==='variables'){
        debugBusy=true;bridge?.postMessage({action:'variables',source:current});
@@ -922,7 +922,7 @@ __PYNIX_DISPLAY_LEXER__
        debugStatusTimer=null;
        if(debugBusy||!debugActive||
           (debugState!=='running'&&debugState!=='pause-requested'))return;
-       const pollingBridge=window.webkit?.messageHandlers?.pynixDebugCommand;
+       const pollingBridge=window.webkit?.messageHandlers?.uyavaDebugCommand;
        if(!pollingBridge)return;
        debugBusy=true;
        refreshDebugControls();
@@ -1026,7 +1026,7 @@ __PYNIX_DISPLAY_LEXER__
  let isProjectRunning=false;
  let lastRunRequest=null;
  function runProjectAction(action){
-   const bridge=window.webkit?.messageHandlers?.pynixProjectRun;
+   const bridge=window.webkit?.messageHandlers?.uyavaProjectRun;
    if(!bridge){window.alert('Run/Stop requires native Zunyite IDE');return;}
    if(action==='stop'){
      bridge.postMessage({action:'stop'});
@@ -1072,7 +1072,7 @@ __PYNIX_DISPLAY_LEXER__
  stopButton.addEventListener('click',()=>runProjectAction('stop'));
  function renderRunOutputLinks(panel,output){
    panel.replaceChildren();
-   const known=window.pynixIndexedSources||[];
+   const known=window.uyavaIndexedSources||[];
    for(const line of String(output||'').split('\\n').slice(0,4000)){
      const row=document.createElement('div');
      row.className='pynix-run-output-line';
@@ -1092,20 +1092,20 @@ __PYNIX_DISPLAY_LEXER__
      panel.appendChild(row);
    }
  }
- window.pynixProjectRunResult=packet=>{
+ window.uyavaProjectRunResult=packet=>{
    const state=packet?.state||'error';
    if(state==='running')isProjectRunning=true;
    if(state==='finished'||state==='error'||state==='idle')isProjectRunning=false;
-   window.pynixTerminalDock?.setRunState?.(isProjectRunning);
+   window.uyavaTerminalDock?.setRunState?.(isProjectRunning);
    runButton.disabled=isProjectRunning;
    restartButton.disabled=state==='stopping';
    stopButton.disabled=!isProjectRunning;
    // PyCharm Run output belongs to the bottom Run tool window.
    // Selecting the legacy TERMINAL tab by synthetic click could activate
    // gallery handlers and rewrite the Project explorer's contents.
-   window.pynixServicesRunEvent?.(packet,lastRunRequest);
-   if(window.pynixTerminalDock?.state?.()?.scope!=='services')
-    window.pynixTerminalDock?.showRun?.();
+   window.uyavaServicesRunEvent?.(packet,lastRunRequest);
+   if(window.uyavaTerminalDock?.state?.()?.scope!=='services')
+    window.uyavaTerminalDock?.showRun?.();
    const consolePanel=document.querySelector('.terminal-console');
    if(!consolePanel)return;
    if(state==='running')consolePanel.textContent=
@@ -1130,18 +1130,18 @@ __PYNIX_DISPLAY_LEXER__
  diagnosticsButton.title='Run saved-project compiler diagnostics';
  document.querySelector('.workspace-toolbar')?.appendChild(diagnosticsButton);
  diagnosticsButton.addEventListener('click',()=>{
-   window.pynixTerminalDock?.showProblems?.();
-   if(window.pynixProblems){
-    window.pynixProblems.refresh();
+   window.uyavaTerminalDock?.showProblems?.();
+   if(window.uyavaProblems){
+    window.uyavaProblems.refresh();
     return;
    }
-   const bridge=window.webkit?.messageHandlers?.pynixDiagnostics;
+   const bridge=window.webkit?.messageHandlers?.uyavaDiagnostics;
    const status=document.querySelector('.pynix-diagnostics-status');
    if(status)status.textContent='Checking saved project…';
    if(bridge)bridge.postMessage({});
    else if(status)status.textContent='Compiler diagnostics require native IDE';
  });
- window.pynixLiveDiagnosticsResult=payload=>{
+ window.uyavaLiveDiagnosticsResult=payload=>{
    setToolWindowVisible(true);
    const status=document.querySelector('.pynix-diagnostics-status');
    const tabs=document.querySelector('.terminal-tabs');
@@ -1171,7 +1171,7 @@ __PYNIX_DISPLAY_LEXER__
  let editing=true;
  let restoringEditor=false;
  let editorRestoreEpoch=0;
- window.pynixHasUnsavedSource=source=>{
+ window.uyavaHasUnsavedSource=source=>{
    const file=byName.get(source);
    if(!file)return false;
    if(source===current&&editing&&!editorInput.hidden)
@@ -1248,7 +1248,7 @@ __PYNIX_DISPLAY_LEXER__
  completionButton.addEventListener('click',()=>{
    if(!current||!editing||editorInput.hidden)return;
    editorInput.focus();
-   window.webkit?.messageHandlers?.pynixProjectSymbols?.postMessage({});
+   window.webkit?.messageHandlers?.uyavaProjectSymbols?.postMessage({});
    offerCompletion();
  });
  const completionBox=document.createElement('div');
@@ -1258,7 +1258,7 @@ __PYNIX_DISPLAY_LEXER__
  editLayer.appendChild(completionBox);
  let compilerSymbols=[];
  const compilerSymbolKinds=new Map();
- window.pynixProjectSymbolsResult=packet=>{
+ window.uyavaProjectSymbolsResult=packet=>{
    if(Array.isArray(packet?.symbols)){
      compilerSymbolKinds.clear();
      compilerSymbols=packet.symbols.filter(item=>item&&typeof item.name==='string')
@@ -1365,7 +1365,7 @@ __PYNIX_DISPLAY_LEXER__
 editorInput.addEventListener('keydown',event=>{
    if(event.ctrlKey&&!event.metaKey&&event.code==='Space'&&!event.altKey){
      event.preventDefault();
-     window.webkit?.messageHandlers?.pynixProjectSymbols?.postMessage({});
+     window.webkit?.messageHandlers?.uyavaProjectSymbols?.postMessage({});
      offerCompletion();return;
    }
    if(completionBox.hidden)return;
@@ -1449,14 +1449,14 @@ editorInput.addEventListener('keydown',event=>{
    if(!/^[A-Za-z_][A-Za-z_0-9]*$/.test(newName)){
      window.alert('New name must be a Zunyite identifier');return;
    }
-   const bridge=window.webkit?.messageHandlers?.pynixSemanticRename;
+   const bridge=window.webkit?.messageHandlers?.uyavaSemanticRename;
    if(!bridge){window.alert('Compiler rename requires the native IDE');return;}
    const before=editorInput.value.slice(0,editorInput.selectionStart);
    const line=before.split('\\n').length;
    const column=before.length-before.lastIndexOf('\\n');
    bridge.postMessage({source:current,line,column,newName});
  }
- window.pynixSemanticRenamePlan=packet=>{
+ window.uyavaSemanticRenamePlan=packet=>{
    if(packet?.error){window.alert('Rename unavailable: '+packet.error);return;}
    const changes=packet?.files;
    if(!Array.isArray(changes)||!changes.length||changes.length>100)return;
@@ -1470,7 +1470,7 @@ editorInput.addEventListener('keydown',event=>{
    })){
      window.alert('Rename aborted: open all affected sources and save changes, then retry.');return;
    }
-   const bridge=window.webkit?.messageHandlers?.pynixCoreBuffer;
+   const bridge=window.webkit?.messageHandlers?.uyavaCoreBuffer;
    if(!bridge||coreRecovering){
      window.alert('Rename requires an available IDE Core buffer bridge.');return;
    }
@@ -1808,7 +1808,7 @@ editorInput.addEventListener('keydown',event=>{
  const coreSyncTimers=new Map();
  const coreRevisions=new Map();
  const coreConfirmedRevisions=new Map();
- window.pynixCoreBufferResult=reply=>{
+ window.uyavaCoreBufferResult=reply=>{
    const source=reply?.source;
    const revision=reply?.revision;
    if(typeof source!=='string'||!Number.isInteger(revision))return;
@@ -1830,11 +1830,11 @@ editorInput.addEventListener('keydown',event=>{
  let coreRecovering=false;
  let coreRecoverySnapshot=null;
  function sendCoreRevision(source,content,revision){
-   const bridge=window.webkit?.messageHandlers?.pynixCoreBuffer;
+   const bridge=window.webkit?.messageHandlers?.uyavaCoreBuffer;
    if(bridge)bridge.postMessage({source,text:content,revision});
  }
  function recoverCoreBuffers(){
-   const bridge=window.webkit?.messageHandlers?.pynixCoreRecover;
+   const bridge=window.webkit?.messageHandlers?.uyavaCoreRecover;
    if(!bridge||coreRecovering)return;
    if(pendingNativeSaves.size||pendingCoreClose.size){
      window.alert('Wait for pending Save or Close before restoring IDE Core');
@@ -1856,7 +1856,7 @@ editorInput.addEventListener('keydown',event=>{
    if(status)status.textContent='IDE Core: restoring '+buffers.length+' buffers...';
    bridge.postMessage({buffers});
  }
- window.pynixCoreRecoveryResult=reply=>{
+ window.uyavaCoreRecoveryResult=reply=>{
    const replay=coreRecoverySnapshot||[];
    coreRecoverySnapshot=null;
    coreRecovering=false;
@@ -1899,7 +1899,7 @@ editorInput.addEventListener('keydown',event=>{
    if(!current||!current.match(/\\.(?:uny|pnx)$/))return;
    const source=current;
    const content=editorInput.value;
-   const bridge=window.webkit?.messageHandlers?.pynixCoreBuffer;
+   const bridge=window.webkit?.messageHandlers?.uyavaCoreBuffer;
    if(!bridge)return;
    if(coreSyncTimers.has(source))clearTimeout(coreSyncTimers.get(source));
    const revision=(coreRevisions.get(source)||0)+1;
@@ -1938,14 +1938,14 @@ editorInput.addEventListener('keydown',event=>{
    persistBuffer();
    const file=current?byName.get(current):null;
    if(!file||file.unloaded||!file.dirty)return;
-   const bridge=window.webkit?.messageHandlers?.pynixFileSave;
+   const bridge=window.webkit?.messageHandlers?.uyavaFileSave;
    if(!bridge){window.alert('Native file saving is unavailable');return;}
    const request=prepareNativeSave(current,file.text);
    if(request)bridge.postMessage(request);
  }
  saveButton.addEventListener('click',saveSource);
  // Native menu forwards to the same handlers used by toolbar and keyboard.
- window.pynixMenuCommand=command=>{
+ window.uyavaMenuCommand=command=>{
    const nav=label=>[...document.querySelectorAll('.workspace-toolbar .nav-action')]
      .find(button=>button.textContent.trim()===label)?.click();
    switch(command){
@@ -1970,7 +1970,7 @@ editorInput.addEventListener('keydown',event=>{
    if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='s'){e.preventDefault();saveSource()}
  });
  const pendingNativeSaves=new Map();
- window.pynixSaveResult=payload=>{
+ window.uyavaSaveResult=payload=>{
    const source=payload?.source;
    const pending=pendingNativeSaves.get(source);
    if(!pending)return;
@@ -1989,7 +1989,7 @@ editorInput.addEventListener('keydown',event=>{
      return;
    }
    if(payload.saved){
-     window.pynixProblems?.receiveDiagnostics?.({
+     window.uyavaProblems?.receiveDiagnostics?.({
       error:payload.diagnostic_error||'',problems:payload.diagnostics||[]
      });
      file.savedText=typeof payload.savedText==='string'?payload.savedText:pending.text;
@@ -2036,7 +2036,7 @@ editorInput.addEventListener('keydown',event=>{
  }
  // Reuse the same Python brand mark in Project and the Python Console tool
  // window; this is a distinct file-type identity, not a UI chrome vector.
- window.pynixPythonFileIcon=()=>fileIconMarkup('python');
+ window.uyavaPythonFileIcon=()=>fileIconMarkup('python');
  function buildTree() {
    const root = {children: new Map(), path:'', folder:true};
    for(const path of [...folders, ...files.map(file=>file.name)]) {
@@ -2109,9 +2109,9 @@ editorInput.addEventListener('keydown',event=>{
      // Project rows. Do not paint the legacy Lucide/file-type icons first.
      // The Python and native Zunyite identities remain intentional exceptions:
      // neither appears in the eligible licensed JetBrains SVG catalog.
-     glyph.dataset.pynixSemantic=entry.folder?'folder':
+     glyph.dataset.uyavaSemantic=entry.folder?'folder':
        (fileType==='python'?'python':fileType==='pynix'?'pynix':'generic');
-     if(glyph.dataset.pynixSemantic==='python'||glyph.dataset.pynixSemantic==='pynix')
+     if(glyph.dataset.uyavaSemantic==='python'||glyph.dataset.uyavaSemantic==='pynix')
        glyph.innerHTML=fileIconMarkup(fileType);
      line.appendChild(glyph);
      const label=document.createElement('span');
@@ -2210,7 +2210,7 @@ editorInput.addEventListener('keydown',event=>{
    const folded=file.foldedLines||(file.foldedLines=new Set());
    let hiddenThrough=-1;
    // Read-only Python preview uses the same lexical categories as edit mode.
-   const previewTokens=file.tokens?[]:window.pynixHighlightTokens(file.text,file.name);
+   const previewTokens=file.tokens?[]:window.uyavaHighlightTokens(file.text,file.name);
    let documentOffset=0,previewCursor=0;
    file.text.split('\\n').forEach((line,i)=>{
      const lineStart=documentOffset,lineEnd=lineStart+line.length;
@@ -2289,7 +2289,7 @@ editorInput.addEventListener('keydown',event=>{
    if(coreRecovering){window.alert('Wait for IDE Core recovery before closing a tab');return;}
    if(!openTabs.includes(name)||pendingCoreClose.has(name))return;
    cancelCoreBufferSync(name);
-   const bridge=window.webkit?.messageHandlers?.pynixCoreClose;
+   const bridge=window.webkit?.messageHandlers?.uyavaCoreClose;
    if(name.match(/\\.(?:uny|pnx)$/)&&bridge){
      const file=byName.get(name);
      pendingCoreClose.set(name,{discard,revision:coreRevisions.get(name)||0,text:file?.text});
@@ -2298,7 +2298,7 @@ editorInput.addEventListener('keydown',event=>{
    }
    finishTabClose(name);
  }
- window.pynixCoreCloseResult=reply=>{
+ window.uyavaCoreCloseResult=reply=>{
    const source=reply?.source;
    const pending=pendingCoreClose.get(source);
    if(!pending)return;
@@ -2362,7 +2362,7 @@ editorInput.addEventListener('keydown',event=>{
      if(current!==name){dismiss();show(name);}
      const selected=byName.get(name);
      if(!selected?.dirty){closeTabNow(name);return;}
-     const bridge=window.webkit?.messageHandlers?.pynixFileSave;
+     const bridge=window.webkit?.messageHandlers?.uyavaFileSave;
      if(!bridge){window.alert('Native file saving is unavailable');return;}
      pendingCloseAfterSave=name;
      dismiss();
@@ -2374,7 +2374,7 @@ editorInput.addEventListener('keydown',event=>{
    document.body.appendChild(overlay);cancel.focus();
    overlay.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();dismiss();}});
  }
- __PYNIX_TAB_CONTROLS__
+ __UYAVA_TAB_CONTROLS__
  function renderTabs(){
    tabControls.strip.replaceChildren();
    for(const fileName of openTabs){
@@ -2440,7 +2440,7 @@ editorInput.addEventListener('keydown',event=>{
      if(coreSyncTimers.has(source)){
        clearTimeout(coreSyncTimers.get(source));
        coreSyncTimers.delete(source);
-       const bridge=window.webkit?.messageHandlers?.pynixCoreBuffer;
+       const bridge=window.webkit?.messageHandlers?.uyavaCoreBuffer;
        const revision=coreRevisions.get(source);
        if(bridge&&revision)bridge.postMessage({source,text:byName.get(source).text,revision});
      }
@@ -2466,7 +2466,7 @@ editorInput.addEventListener('keydown',event=>{
       'Loading '+name+'...';
      code.appendChild(info);
      if(!file.nonText){
-       const bridge=window.webkit?.messageHandlers?.pynixFileOpen;
+       const bridge=window.webkit?.messageHandlers?.uyavaFileOpen;
        if(bridge)bridge.postMessage({source:name});
        else info.textContent='File contents unavailable outside the native IDE.';
      }
@@ -2490,7 +2490,7 @@ editorInput.addEventListener('keydown',event=>{
    editorInput.scrollTop=Math.max(0,(line-1)*rowHeight-editorInput.clientHeight/2);
    updateCursor();
  }
- window.pynixReceiveFile=function(payload){
+ window.uyavaReceiveFile=function(payload){
    if(!payload || !byName.has(payload.source)||!openTabs.includes(payload.source))return;
    const file=byName.get(payload.source);
    if(!file.unloaded||file.dirty)return;
@@ -2547,11 +2547,11 @@ editorInput.addEventListener('keydown',event=>{
    if(!/^[A-Za-z0-9_./-]+\\.(?:uny|pnx)$/.test(proposed)){
      window.alert('Use a project-relative .uny or .pnx path without spaces');return;
    }
-   const bridge=window.webkit?.messageHandlers?.pynixProjectCreate;
+   const bridge=window.webkit?.messageHandlers?.uyavaProjectCreate;
    if(!bridge){window.alert('File creation requires native macOS workspace');return;}
    bridge.postMessage({source:proposed});
  });
- window.pynixProjectCreateResult=result=>{
+ window.uyavaProjectCreateResult=result=>{
    if(!result?.ok){window.alert('Create file failed: '+String(result?.error||'unknown error'));return;}
    const name=result.source;
    if(result.kind==='directory'){
@@ -2569,7 +2569,7 @@ editorInput.addEventListener('keydown',event=>{
    files.push(file);
    files.sort((a,b)=>a.name.localeCompare(b.name));
    byName.set(name,file);
-   window.pynixIndexedSources=files.map(entry=>entry.name);
+   window.uyavaIndexedSources=files.map(entry=>entry.name);
    const parts=name.split('/');
    for(let i=1;i<parts.length;i++){
      const folder=parts.slice(0,i).join('/');
@@ -2580,7 +2580,7 @@ editorInput.addEventListener('keydown',event=>{
    show(name);
  };
  // Project toolbar sends validated requests to the existing native creation bridge.
- window.pynixCreateProjectEntry=kind=>{
+ window.uyavaCreateProjectEntry=kind=>{
    if(kind!=='file'&&kind!=='directory')return;
    const selected=selectedPath===null?(current||''):selectedPath;
    const base=selected&&folders.includes(selected)?selected+'/':
@@ -2593,11 +2593,11 @@ editorInput.addEventListener('keydown',event=>{
      part=>!part||part==='.'||part==='..')){
      window.alert('Use a safe project-relative path');return;
    }
-   const bridge=window.webkit?.messageHandlers?.pynixProjectCreate;
+   const bridge=window.webkit?.messageHandlers?.uyavaProjectCreate;
    if(!bridge){window.alert('Creation requires the native macOS workspace');return;}
    bridge.postMessage({kind,source:proposed});
  };
- window.pynixProjectSelectOpenedFile=()=>{
+ window.uyavaProjectSelectOpenedFile=()=>{
    if(!current)return;
    selectedPath=current;
    const parts=current.split('/');
@@ -2610,7 +2610,7 @@ editorInput.addEventListener('keydown',event=>{
      row?.scrollIntoView({block:'nearest'});
    });
  };
- window.pynixProjectExpandSelected=(all=false)=>{
+ window.uyavaProjectExpandSelected=(all=false)=>{
    const target=selectedPath===null?(current||''):selectedPath;
    const folder=folders.includes(target)?target:
      (target.includes('/')?target.slice(0,target.lastIndexOf('/')):'');
@@ -2625,7 +2625,7 @@ editorInput.addEventListener('keydown',event=>{
    }
    renderTree();
  };
- window.pynixProjectCollapseAll=()=>{expanded.clear();expanded.add('');renderTree();};
+ window.uyavaProjectCollapseAll=()=>{expanded.clear();expanded.add('');renderTree();};
  const renameFileButton=document.createElement('button');
  renameFileButton.type='button';renameFileButton.className='nav-action';
  renameFileButton.textContent='Rename File';
@@ -2670,7 +2670,7 @@ editorInput.addEventListener('keydown',event=>{
    if(file?.dirty){
      window.alert('Save changes before modifying the project file.');return;
    }
-   const bridge=window.webkit?.messageHandlers?.pynixProjectFileAction;
+   const bridge=window.webkit?.messageHandlers?.uyavaProjectFileAction;
    if(!bridge){window.alert('Project file actions require native macOS workspace');return;}
    if(action==='rename'){
      const destination=window.prompt('Rename project file:',source);
@@ -2686,7 +2686,7 @@ editorInput.addEventListener('keydown',event=>{
  }
  renameFileButton.addEventListener('click',()=>requestProjectFileAction('rename'));
  deleteFileButton.addEventListener('click',()=>requestProjectFileAction('delete'));
- window.pynixProjectFileActionResult=result=>{
+ window.uyavaProjectFileActionResult=result=>{
    if(!result?.ok){window.alert('Project file operation failed: '+String(result?.error||'unknown error'));return;}
    const source=result.source;
    const file=byName.get(source);
@@ -2700,7 +2700,7 @@ editorInput.addEventListener('keydown',event=>{
      files.push(file);
      files.sort((a,b)=>a.name.localeCompare(b.name));
    }
-   window.pynixIndexedSources=files.map(entry=>entry.name);
+   window.uyavaIndexedSources=files.map(entry=>entry.name);
    selectedPath=result.action==='rename'?result.destination:null;
    renderTree();
  };
@@ -2731,7 +2731,7 @@ editorInput.addEventListener('keydown',event=>{
    // Source Control remains the visual-only demonstration mode.
  });
  // Search Everywhere reads actual in-memory project buffers, including unsaved text.
- window.pynixSearchEverywhereCatalog=()=>{
+ window.uyavaSearchEverywhereCatalog=()=>{
    persistBuffer();
    const matches=[];
    for(const file of files){
@@ -2751,7 +2751,7 @@ editorInput.addEventListener('keydown',event=>{
    }
    return matches;
  };
- window.pynixOpenSourceFromSearch=(source,line=1)=>{
+ window.uyavaOpenSourceFromSearch=(source,line=1)=>{
    if(!byName.has(source))return false;
    show(source);
    if(Number.isInteger(line)&&line>0){
@@ -2766,7 +2766,7 @@ editorInput.addEventListener('keydown',event=>{
    files.find(file=>!file.nonText)||files[0];
  show(initial.name);
 })();
-</script>""".replace("__PYNIX_DISPLAY_LEXER__", EDITOR_LEXER_JS).replace("__PYNIX_TAB_CONTROLS__", TAB_CONTROL_JS).replace("__PYNIX_TERMINAL_DOCK__", TERMINAL_DOCK_JS.replace("__PYNIX_PACKAGES_DOCK__", PACKAGES_DOCK_JS).replace("__PYNIX_SERVICES_DOCK__", SERVICES_DOCK_JS.replace("__PYNIX_SERVICES_JETBRAINS_ICONS__", services_jetbrains_icons_json()))).replace("PROJECT_NAME_PAYLOAD", json.dumps(session.root.name, ensure_ascii=False)).replace("PROJECT_PATH_PAYLOAD", json.dumps("~/" + session.root.relative_to(Path.home()).as_posix() if session.root.is_relative_to(Path.home()) else str(session.root), ensure_ascii=False)).replace("FOLDER_PAYLOAD", folder_payload).replace("PAYLOAD", payload)
+</script>""".replace("__UYAVA_DISPLAY_LEXER__", EDITOR_LEXER_JS).replace("__UYAVA_TAB_CONTROLS__", TAB_CONTROL_JS).replace("__UYAVA_TERMINAL_DOCK__", TERMINAL_DOCK_JS.replace("__UYAVA_PACKAGES_DOCK__", PACKAGES_DOCK_JS).replace("__UYAVA_SERVICES_DOCK__", SERVICES_DOCK_JS.replace("__UYAVA_SERVICES_JETBRAINS_ICONS__", services_jetbrains_icons_json()))).replace("PROJECT_NAME_PAYLOAD", json.dumps(session.root.name, ensure_ascii=False)).replace("PROJECT_PATH_PAYLOAD", json.dumps("~/" + session.root.relative_to(Path.home()).as_posix() if session.root.is_relative_to(Path.home()) else str(session.root), ensure_ascii=False)).replace("FOLDER_PAYLOAD", folder_payload).replace("PAYLOAD", payload)
 
 
 def attach_workspace(html_source: str, session: WorkspaceSession) -> str:
@@ -2807,7 +2807,7 @@ def attach_git_snapshot(html_source: str, snapshot) -> str:
  if (!document.body.classList.contains('workspace-mode')) return;
  // The top toolbar must reflect the actual repository branch, not a static
  // preview or the project name. The snapshot remains read-only.
- window.pynixGitSnapshot={
+ window.uyavaGitSnapshot={
   available:!!data.available,
   branch:String(data.branch||'')
  };

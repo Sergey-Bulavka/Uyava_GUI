@@ -41,11 +41,11 @@ def install_native_workspace_menu(app, webview, appkit):
             command = str(sender.representedObject())
             if command == "ide.settings":
                 webview.evaluateJavaScript_completionHandler_(
-                    "window.pynixOpenSettingsWindow?.('Editor');", None)
+                    "window.uyavaOpenSettingsWindow?.('Editor');", None)
                 return
             if command not in command_ids():
                 return
-            script = "window.pynixMenuCommand && window.pynixMenuCommand(" + json.dumps(command) + ");"
+            script = "window.uyavaMenuCommand && window.uyavaMenuCommand(" + json.dumps(command) + ");"
             webview.evaluateJavaScript_completionHandler_(script, None)
 
     dispatcher = MenuDispatcher.alloc().init()

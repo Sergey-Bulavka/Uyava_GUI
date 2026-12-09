@@ -42,7 +42,7 @@ def test_top_toolbar_moves_existing_run_debug_and_tools_controls():
         assert name in CHROME_SCRIPT
     assert "center.appendChild(el)" in CHROME_SCRIPT
     assert "items.prepend(save);" in CHROME_SCRIPT
-    assert "window.pynixOpenSearchEverywhere?.();" in CHROME_SCRIPT
+    assert "window.uyavaOpenSearchEverywhere?.();" in CHROME_SCRIPT
     # Settings is a separate native macOS window, not the former sidebar pane.
     assert "document.querySelectorAll('.workspace-mode .rail>.rail-item')[5]?.click();" not in CHROME_SCRIPT
     assert "gearItem('Settings…',()=>openSettings('Editor')" in CHROME_SCRIPT
@@ -55,11 +55,11 @@ def test_top_toolbar_moves_existing_run_debug_and_tools_controls():
 def test_project_title_actions_bind_to_real_tree_and_new_file_handlers():
     for expected in (
         "viewLabel.textContent='Project'",
-        "window.pynixCreateProjectEntry?.('file')",
-        "window.pynixCreateProjectEntry?.('directory')",
-        "window.pynixProjectSelectOpenedFile?.()",
-        "window.pynixProjectExpandSelected?.()",
-        "window.pynixProjectCollapseAll?.()",
+        "window.uyavaCreateProjectEntry?.('file')",
+        "window.uyavaCreateProjectEntry?.('directory')",
+        "window.uyavaProjectSelectOpenedFile?.()",
+        "window.uyavaProjectExpandSelected?.()",
+        "window.uyavaProjectCollapseAll?.()",
         "document.querySelectorAll('.workspace-mode .rail>.rail-item')[0]?.click();",
         "new MutationObserver(initProjectHeader).observe(tree,{childList:true})",
     ):
@@ -86,7 +86,7 @@ def test_native_toolbar_drag_overlay_excludes_centered_working_controls():
     assert "const blocked=[];" in TOOLBAR_DRAG_SCRIPT
     assert "rect.left-5" in TOOLBAR_DRAG_SCRIPT
     assert "rect.right+5" in TOOLBAR_DRAG_SCRIPT
-    assert "pynixToolbarDragRegion?.postMessage(areas)" in TOOLBAR_DRAG_SCRIPT
+    assert "uyavaToolbarDragRegion?.postMessage(areas)" in TOOLBAR_DRAG_SCRIPT
 
 
 def test_project_logo_name_chevron_form_one_button_and_not_three_elements():
@@ -110,7 +110,7 @@ def test_git_branch_uses_live_snapshot_not_project_caption_or_hardcoded_main():
     from uyava_gui.ide_pycharm_chrome import CHROME_SCRIPT, CHROME_STYLE
     from uyava_gui.ide_workspace_preview import attach_git_snapshot
     from uyava_gui.ide_git_snapshot import GitSnapshot
-    assert "const snapshot=window.pynixGitSnapshot;" in CHROME_SCRIPT
+    assert "const snapshot=window.uyavaGitSnapshot;" in CHROME_SCRIPT
     assert "snapshot?.available&&snapshot.branch?" in CHROME_SCRIPT
     assert "branchTitle=branchName?'Git Branch: '+branchName:" in CHROME_SCRIPT
     assert "branchIcon=makeIcon('toolwindows/vcs');" in CHROME_SCRIPT
@@ -121,7 +121,7 @@ def test_git_branch_uses_live_snapshot_not_project_caption_or_hardcoded_main():
     assert "branchName='main'" not in CHROME_SCRIPT
     source = "<html><body class='workspace-mode'></body></html>"
     rendered = attach_git_snapshot(source, GitSnapshot("feature/live-branch",(),()))
-    assert "window.pynixGitSnapshot" in rendered
+    assert "window.uyavaGitSnapshot" in rendered
     assert '"feature/live-branch"' in rendered
     assert "available:!!data.available" in rendered
     assert ".workspace-toolbar .pynix-toolbar-branch-icon" in CHROME_STYLE
@@ -182,8 +182,8 @@ def test_run_and_debug_keep_original_clicks_and_follow_active_tab_tooltips():
         "querySelector('.pynix-editor-tab-label')",
         "const text=name?verb+\" '\"+name+\"'\"",
         "const actions=[[run,'Run','⌃R'],[debug,'Debug','⌃D']];",
-        "control.dataset.pynixTooltip=text;",
-        "control.dataset.pynixShortcut=shortcut;",
+        "control.dataset.uyavaTooltip=text;",
+        "control.dataset.uyavaShortcut=shortcut;",
         "updateRunActionTooltips();",
         "new MutationObserver(()=>{",
         "updateBreadcrumb();",
@@ -204,7 +204,7 @@ def test_more_actions_is_native_icon_menu_and_preserves_existing_buttons():
         "const tools=toolbar.querySelector('.pynix-tools-menu');",
         "summary.replaceChildren(makeIcon('general/moreVertical')",
         "summary.title='More Actions';",
-        "summary.dataset.pynixTooltip='More Actions';",
+        "summary.dataset.uyavaTooltip='More Actions';",
         "summary.setAttribute('aria-label','More Actions');",
         "const items=tools.querySelector('.pynix-tools-menu-items');",
         "if(items&&save)items.prepend(save);",
@@ -212,7 +212,7 @@ def test_more_actions_is_native_icon_menu_and_preserves_existing_buttons():
         "params.textContent='Run with Parameters...';",
         "const edit=makeIcon('general/edit');",
         "params.setAttribute('aria-disabled','true');",
-        "params.dataset.pynixTooltip='Run with Parameters (not yet supported by Zunyite)';",
+        "params.dataset.uyavaTooltip='Run with Parameters (not yet supported by Zunyite)';",
         "items.prepend(params);",
         "if(items&&debugStatus)items.appendChild(debugStatus);",
     ):
@@ -243,12 +243,12 @@ def test_actual_v4_toolbar_has_search_settings_update_contract_and_beta_version(
     assert IDE_BETA_VERSION == "1.1.26-dev"
     for expected in (
         "const search=toolButton('Search Everywhere','general/search'",
-        "window.pynixOpenSearchEverywhere?.();",
-        "search.dataset.pynixTooltip=[",
+        "window.uyavaOpenSearchEverywhere?.();",
+        "search.dataset.uyavaTooltip=[",
         "'Search Everywhere ⇧ ⇧'",
         "'- Classes','- Files','- Tool Windows','- Actions','- Settings'",
         "const settings=toolButton('IDE and Project Settings','general/settings'",
-        "const available=window.pynixIDEUpdatesAvailable===true;",
+        "const available=window.uyavaIDEUpdatesAvailable===true;",
         "settings.dataset.updatesAvailable=String(available);",
         "'Updates available. IDE and Project Settings'",
         "document.addEventListener('pynix:updates-available',updateSettingsIndicator)",

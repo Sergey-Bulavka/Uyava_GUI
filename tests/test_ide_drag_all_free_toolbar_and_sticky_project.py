@@ -51,7 +51,7 @@ const toolbar={
  querySelector:(q)=>q==='.pynix-pycharm-center'||q==='.pynix-toolbar-identity'?{}:null
 };
 global.window={
- webkit:{messageHandlers:{pynixToolbarDragRegion:{postMessage:(areas)=>delivered.push(areas)}}},
+ webkit:{messageHandlers:{uyavaToolbarDragRegion:{postMessage:(areas)=>delivered.push(areas)}}},
  addEventListener:(name,fn)=>{events[name]=fn;}
 };
 global.document={querySelector:()=>toolbar};
@@ -86,7 +86,7 @@ console.log(JSON.stringify({count:areas.length,refreshed:delivered.length}));
 
 def test_uninitialized_toolbar_never_exposes_a_full_width_drag_overlay():
     assert "if(!toolbar.querySelector('.pynix-pycharm-center')||" in TOOLBAR_DRAG_SCRIPT
-    assert "pynixToolbarDragRegion?.postMessage([])" in TOOLBAR_DRAG_SCRIPT
+    assert "uyavaToolbarDragRegion?.postMessage([])" in TOOLBAR_DRAG_SCRIPT
     assert "mutation.observe(toolbar,{childList:true,subtree:true})" in TOOLBAR_DRAG_SCRIPT
     assert "window.addEventListener('load',update,{once:true})" in TOOLBAR_DRAG_SCRIPT
     native=(Path(__file__).resolve().parents[1]/

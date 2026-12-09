@@ -57,8 +57,8 @@ TOOLTIP_STYLE = """<style id="pynix-native-tooltips-style">
 
 TOOLTIP_SCRIPT = r"""<script id="pynix-native-tooltips-script">
 (() => {
- if(window.pynixNativeTooltipsInstalled)return;
- window.pynixNativeTooltipsInstalled=true;
+ if(window.uyavaNativeTooltipsInstalled)return;
+ window.uyavaNativeTooltipsInstalled=true;
  const shortcuts=__TOOLTIP_SHORTCUTS__;
  // Event delegation includes controls created later by the workspace,
  // PyCharm chrome, debugger or Project tree MutationObserver.
@@ -117,7 +117,7 @@ TOOLTIP_SCRIPT = r"""<script id="pynix-native-tooltips-script">
  };
  const getLabel=button=>{
   if(!button)return '';
-  let text=button.dataset.pynixTooltip||button.dataset.toolWindow||
+  let text=button.dataset.uyavaTooltip||button.dataset.toolWindow||
    button.getAttribute('title')||button.getAttribute('aria-label')||'';
   text=text.replace(/\s*— not implemented in Zunyite IDE\s*$/,'').trim();
   if(!text)text=(button.textContent||'').trim();
@@ -159,7 +159,7 @@ TOOLTIP_SCRIPT = r"""<script id="pynix-native-tooltips-script">
   const label=getLabel(button);
   if(!label)return;
   nameNode.textContent=label;
-  const shortcut=button.dataset.pynixShortcut||shortcuts[label]||'';
+  const shortcut=button.dataset.uyavaShortcut||shortcuts[label]||'';
   shortcutNode.textContent=shortcut;
   shortcutNode.hidden=!shortcut;
   tip.style.visibility='hidden';
@@ -172,8 +172,8 @@ TOOLTIP_SCRIPT = r"""<script id="pynix-native-tooltips-script">
   // or not at all in WKWebView. Retain their text without double popups.
   if(button.hasAttribute('title')){
    const nativeTitle=button.getAttribute('title')||'';
-   if(nativeTitle&&!button.dataset.pynixTooltip)
-    button.dataset.pynixTooltip=nativeTitle;
+   if(nativeTitle&&!button.dataset.uyavaTooltip)
+    button.dataset.uyavaTooltip=nativeTitle;
    button.removeAttribute('title');
   }
   if(!button.hasAttribute('aria-label')){

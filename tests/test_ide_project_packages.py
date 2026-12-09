@@ -119,17 +119,17 @@ def test_packages_ui_is_isolated_from_project_tree_and_run():
 
     assert '"Zunyite Packages": "packages-window"' in edge
     assert '("Zunyite Packages", "pynix/pynix-packages", "left-bottom", "existing")' in edge
-    assert "window.pynixTerminalDock?.togglePackages?.()" in edge
+    assert "window.uyavaTerminalDock?.togglePackages?.()" in edge
     assert "const togglePackages=()=>select('packages');" in dock
     assert "packagesPane.hidden=!(visible&&scope==='packages');" in dock
     assert "header.hidden=visible&&(scope==='packages'||scope==='services');" in dock
     assert "toolConsole.hidden=scope!=='other';" in dock
-    assert "window.pynixPackagesResult=result=>" in package_ui
-    assert "pynixPackages" in package_ui
+    assert "window.uyavaPackagesResult=result=>" in package_ui
+    assert "uyavaPackages" in package_ui
     assert "PACKAGES_DOCK_JS.replace" not in ui
-    assert 'TERMINAL_DOCK_JS.replace("__PYNIX_PACKAGES_DOCK__", PACKAGES_DOCK_JS)' in ui
-    assert "packagePane" not in dock or "__PYNIX_PACKAGES_DOCK__" in dock
-    assert "controller.addScriptMessageHandler_name_(packages_handler, \"pynixPackages\")" in native
+    assert 'TERMINAL_DOCK_JS.replace("__UYAVA_PACKAGES_DOCK__", PACKAGES_DOCK_JS)' in ui
+    assert "packagePane" not in dock or "__UYAVA_PACKAGES_DOCK__" in dock
+    assert "controller.addScriptMessageHandler_name_(packages_handler, \"uyavaPackages\")" in native
     assert "run_threading.Thread(target=perform, daemon=True).start()" in native
     assert "packages_lock.acquire(blocking=False)" in native
     assert ".pynix-packages-pane[hidden]" in chrome

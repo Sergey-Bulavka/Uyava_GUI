@@ -33,7 +33,7 @@ TOOLBAR_DRAG_SCRIPT = """<script>
        !toolbar.querySelector('.pynix-toolbar-identity')){
       if(previous!=='[]'){
         previous='[]';
-        window.webkit?.messageHandlers?.pynixToolbarDragRegion?.postMessage([]);
+        window.webkit?.messageHandlers?.uyavaToolbarDragRegion?.postMessage([]);
       }
       return;
     }
@@ -67,7 +67,7 @@ TOOLBAR_DRAG_SCRIPT = """<script>
     const encoded=JSON.stringify(areas);
     if(encoded===previous)return;
     previous=encoded;
-    window.webkit?.messageHandlers?.pynixToolbarDragRegion?.postMessage(areas);
+    window.webkit?.messageHandlers?.uyavaToolbarDragRegion?.postMessage(areas);
   };
   const observer=new ResizeObserver(update);
   observer.observe(toolbar);
@@ -338,7 +338,7 @@ def main() -> None:
         # The JS bridge only adjusts icon appearance; it does not change SVGs.
         literal = "true" if active else "false"
         view.evaluateJavaScript_completionHandler_(
-            f"window.pynixSetWindowActive?.({literal});", None
+            f"window.uyavaSetWindowActive?.({literal});", None
         )
 
     window_focus_callback["update"] = publish_window_focus
@@ -430,7 +430,7 @@ def main() -> None:
                 result = {"error": str(exc)}
             serialized = json.dumps(result, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
             view.evaluateJavaScript_completionHandler_(
-                "window.pynixSemanticRenamePlan(" + serialized + ");", None)
+                "window.uyavaSemanticRenamePlan(" + serialized + ");", None)
 
     from uyava_gui.ide_project_runner import ProjectRunner, RunError
     import json as run_json
@@ -440,7 +440,7 @@ def main() -> None:
 
     def publish_run_result(result):
         payload = run_json.dumps(result, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
-        script = "window.pynixProjectRunResult(" + payload + ");"
+        script = "window.uyavaProjectRunResult(" + payload + ");"
         NSOperationQueue.mainQueue().addOperationWithBlock_(
             lambda: view.evaluateJavaScript_completionHandler_(script, None))
 
@@ -503,7 +503,7 @@ def main() -> None:
         payload = run_json.dumps(result, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
         NSOperationQueue.mainQueue().addOperationWithBlock_(
             lambda: view.evaluateJavaScript_completionHandler_(
-                "window.pynixDebugResult(" + payload + ");", None))
+                "window.uyavaDebugResult(" + payload + ");", None))
 
     class ProjectRunHandler(NSObject):
         def userContentController_didReceiveScriptMessage_(self, controller, message):
@@ -578,7 +578,7 @@ def main() -> None:
                 response["error"] = str(exc)[:300]
             serialized = json.dumps(response, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
             view.evaluateJavaScript_completionHandler_(
-                "window.pynixProjectFileActionResult(" + serialized + ");", None)
+                "window.uyavaProjectFileActionResult(" + serialized + ");", None)
 
     class ProjectCreateHandler(NSObject):
         def userContentController_didReceiveScriptMessage_(self, controller, message):
@@ -623,7 +623,7 @@ def main() -> None:
                 response["error"] = str(exc)
             serialized = json.dumps(response, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
             view.evaluateJavaScript_completionHandler_(
-                "window.pynixProjectCreateResult(" + serialized + ");", None)
+                "window.uyavaProjectCreateResult(" + serialized + ");", None)
 
     class SymbolsHandler(NSObject):
         def userContentController_didReceiveScriptMessage_(self, controller, message):
@@ -632,7 +632,7 @@ def main() -> None:
             result = read_symbols(session.root, compiler_python)
             serialized = json.dumps(result, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
             view.evaluateJavaScript_completionHandler_(
-                "window.pynixProjectSymbolsResult(" + serialized + ");", None)
+                "window.uyavaProjectSymbolsResult(" + serialized + ");", None)
 
     diagnostics_generation = {"value": 0}
 
@@ -657,7 +657,7 @@ def main() -> None:
                 def publish():
                     if generation == diagnostics_generation["value"]:
                         view.evaluateJavaScript_completionHandler_(
-                            "window.pynixLiveDiagnosticsResult(" + serialized + ");", None)
+                            "window.uyavaLiveDiagnosticsResult(" + serialized + ");", None)
 
                 NSOperationQueue.mainQueue().addOperationWithBlock_(publish)
 
@@ -702,7 +702,7 @@ def main() -> None:
                 payload = json.dumps(response, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
                 NSOperationQueue.mainQueue().addOperationWithBlock_(
                     lambda: view.evaluateJavaScript_completionHandler_(
-                        "window.pynixGitLogResult(" + payload + ");", None)
+                        "window.uyavaGitLogResult(" + payload + ");", None)
                 )
 
             run_threading.Thread(target=worker, daemon=True).start()
@@ -753,7 +753,7 @@ def main() -> None:
                 response["error"] = str(error)
             serialized = json.dumps(response, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
             view.evaluateJavaScript_completionHandler_(
-                "window.pynixReceiveFile(" + serialized + ");", None)
+                "window.uyavaReceiveFile(" + serialized + ");", None)
 
     class CoreBufferHandler(NSObject):
         def userContentController_didReceiveScriptMessage_(self, controller, message):
@@ -787,7 +787,7 @@ def main() -> None:
                 print("IDE Core buffer mirror:", exc, file=sys.stderr)
             serialized = json.dumps(reply, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
             view.evaluateJavaScript_completionHandler_(
-                "window.pynixCoreBufferResult(" + serialized + ");", None)
+                "window.uyavaCoreBufferResult(" + serialized + ");", None)
 
     class CoreRecoveryHandler(NSObject):
         def userContentController_didReceiveScriptMessage_(self, controller, message):
@@ -818,7 +818,7 @@ def main() -> None:
                 print("IDE Core recovery:", exc, file=sys.stderr)
             serialized = json.dumps(result, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
             view.evaluateJavaScript_completionHandler_(
-                "window.pynixCoreRecoveryResult(" + serialized + ");", None)
+                "window.uyavaCoreRecoveryResult(" + serialized + ");", None)
 
     class CoreCloseHandler(NSObject):
         def userContentController_didReceiveScriptMessage_(self, controller, message):
@@ -841,7 +841,7 @@ def main() -> None:
                 print("IDE Core close:", exc, file=sys.stderr)
             serialized = json.dumps(response, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
             view.evaluateJavaScript_completionHandler_(
-                "window.pynixCoreCloseResult(" + serialized + ");", None)
+                "window.uyavaCoreCloseResult(" + serialized + ");", None)
 
     class CoreDiscardHandler(NSObject):
         def userContentController_didReceiveScriptMessage_(self, controller, message):
@@ -908,7 +908,7 @@ def main() -> None:
                 response["error"] = str(error)
             serialized = json.dumps(response, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
             view.evaluateJavaScript_completionHandler_(
-                "window.pynixSaveResult(" + serialized + ");", None)
+                "window.uyavaSaveResult(" + serialized + ");", None)
 
     class ProjectSearchHandler(NSObject):
         def userContentController_didReceiveScriptMessage_(self, controller, message):
@@ -945,7 +945,7 @@ def main() -> None:
                 response = {"error": str(exc), "matches": []}
             serialized = json.dumps(response, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
             view.evaluateJavaScript_completionHandler_(
-                "window.pynixProjectSearchResult(" + serialized + ");", None)
+                "window.uyavaProjectSearchResult(" + serialized + ");", None)
 
     core_recovery_handler = CoreRecoveryHandler.alloc().init()
     core_close_handler = CoreCloseHandler.alloc().init()
@@ -987,7 +987,7 @@ def main() -> None:
         import json
         serialized = json.dumps(payload, ensure_ascii=False).replace(
             "<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
-        script = "window.pynixTerminalNativeEvent?.(" + serialized + ");"
+        script = "window.uyavaTerminalNativeEvent?.(" + serialized + ");"
         NSOperationQueue.mainQueue().addOperationWithBlock_(
             lambda: view.evaluateJavaScript_completionHandler_(script, None))
 
@@ -1039,7 +1039,7 @@ def main() -> None:
     def publish_packages_result(result):
         serialized = run_json.dumps(result, ensure_ascii=False).replace(
             "<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
-        script = "window.pynixPackagesResult?.(" + serialized + ");"
+        script = "window.uyavaPackagesResult?.(" + serialized + ");"
         NSOperationQueue.mainQueue().addOperationWithBlock_(
             lambda: view.evaluateJavaScript_completionHandler_(script, None))
 
@@ -1096,7 +1096,7 @@ def main() -> None:
     def publish_services_result(result):
         payload = run_json.dumps(result, ensure_ascii=False).replace(
             "<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
-        script = "window.pynixServicesResult?.(" + payload + ");"
+        script = "window.uyavaServicesResult?.(" + payload + ");"
         NSOperationQueue.mainQueue().addOperationWithBlock_(
             lambda: view.evaluateJavaScript_completionHandler_(script, None))
 
@@ -1150,14 +1150,14 @@ def main() -> None:
                     AppKit.NSViewWidthSizable | AppKit.NSViewHeightSizable)
                 settings_window.setContentView_(settings_view)
                 settings_view.configuration().userContentController().addScriptMessageHandler_name_(
-                    self, "pynixSettings")
+                    self, "uyavaSettings")
                 settings_state["window"] = settings_window
                 settings_state["view"] = settings_view
             # Reopening the visible window must not wipe unapplied edits.
             # Route to the requested page in the existing document instead.
             if settings_state["window"].isVisible():
                 settings_state["view"].evaluateJavaScript_completionHandler_(
-                    "window.pynixSettingsNavigate?.(" + json.dumps(page) + ");", None)
+                    "window.uyavaSettingsNavigate?.(" + json.dumps(page) + ");", None)
             else:
                 settings_state["view"].loadHTMLString_baseURL_(
                     settings_html(settings_store.read(), page), None)
@@ -1185,14 +1185,14 @@ def main() -> None:
                 view.evaluateJavaScript_completionHandler_(
                     editor_font_script(values), None)
                 settings_state["view"].evaluateJavaScript_completionHandler_(
-                    "window.pynixSettingsSaved({});", None)
+                    "window.uyavaSettingsSaved({});", None)
                 if request.get("close") is True:
                     settings_state["window"].close()
             except (OSError, TypeError, ValueError) as exc:
                 if settings_state["view"] is not None:
                     message_text = json.dumps(str(exc)[:200])
                     settings_state["view"].evaluateJavaScript_completionHandler_(
-                        "window.pynixSettingsSaved({error:" + message_text + "});",
+                        "window.uyavaSettingsSaved({error:" + message_text + "});",
                         None)
 
     settings_handler = SettingsWindowHandler.alloc().init()
@@ -1205,28 +1205,28 @@ def main() -> None:
     toolbar_drag_handler = ToolbarDragRegionHandler.alloc().init()
     controller = view.configuration().userContentController()
     controller.addScriptMessageHandler_name_(
-        toolbar_drag_handler, "pynixToolbarDragRegion")
-    controller.addScriptMessageHandler_name_(terminal_session_handler, "pynixTerminalSession")
-    controller.addScriptMessageHandler_name_(packages_handler, "pynixPackages")
-    controller.addScriptMessageHandler_name_(services_handler, "pynixServices")
-    controller.addScriptMessageHandler_name_(settings_handler, "pynixIDEWindow")
-    controller.addScriptMessageHandler_name_(semantic_rename_handler, "pynixSemanticRename")
-    controller.addScriptMessageHandler_name_(debug_command_handler, "pynixDebugCommand")
-    controller.addScriptMessageHandler_name_(project_run_handler, "pynixProjectRun")
-    controller.addScriptMessageHandler_name_(project_file_action_handler, "pynixProjectFileAction")
-    controller.addScriptMessageHandler_name_(project_create_handler, "pynixProjectCreate")
-    controller.addScriptMessageHandler_name_(symbols_handler, "pynixProjectSymbols")
-    controller.addScriptMessageHandler_name_(diagnostics_handler, "pynixDiagnostics")
+        toolbar_drag_handler, "uyavaToolbarDragRegion")
+    controller.addScriptMessageHandler_name_(terminal_session_handler, "uyavaTerminalSession")
+    controller.addScriptMessageHandler_name_(packages_handler, "uyavaPackages")
+    controller.addScriptMessageHandler_name_(services_handler, "uyavaServices")
+    controller.addScriptMessageHandler_name_(settings_handler, "uyavaIDEWindow")
+    controller.addScriptMessageHandler_name_(semantic_rename_handler, "uyavaSemanticRename")
+    controller.addScriptMessageHandler_name_(debug_command_handler, "uyavaDebugCommand")
+    controller.addScriptMessageHandler_name_(project_run_handler, "uyavaProjectRun")
+    controller.addScriptMessageHandler_name_(project_file_action_handler, "uyavaProjectFileAction")
+    controller.addScriptMessageHandler_name_(project_create_handler, "uyavaProjectCreate")
+    controller.addScriptMessageHandler_name_(symbols_handler, "uyavaProjectSymbols")
+    controller.addScriptMessageHandler_name_(diagnostics_handler, "uyavaDiagnostics")
     git_log_handler = GitLogHandler.alloc().init()
-    controller.addScriptMessageHandler_name_(git_log_handler, "pynixGitLog")
-    controller.addScriptMessageHandler_name_(navigation_handler, "pynixNavigation")
-    controller.addScriptMessageHandler_name_(file_open_handler, "pynixFileOpen")
-    controller.addScriptMessageHandler_name_(core_buffer_handler, "pynixCoreBuffer")
-    controller.addScriptMessageHandler_name_(core_discard_handler, "pynixCoreDiscard")
-    controller.addScriptMessageHandler_name_(core_close_handler, "pynixCoreClose")
-    controller.addScriptMessageHandler_name_(core_recovery_handler, "pynixCoreRecover")
-    controller.addScriptMessageHandler_name_(file_save_handler, "pynixFileSave")
-    controller.addScriptMessageHandler_name_(project_search_handler, "pynixProjectSearch")
+    controller.addScriptMessageHandler_name_(git_log_handler, "uyavaGitLog")
+    controller.addScriptMessageHandler_name_(navigation_handler, "uyavaNavigation")
+    controller.addScriptMessageHandler_name_(file_open_handler, "uyavaFileOpen")
+    controller.addScriptMessageHandler_name_(core_buffer_handler, "uyavaCoreBuffer")
+    controller.addScriptMessageHandler_name_(core_discard_handler, "uyavaCoreDiscard")
+    controller.addScriptMessageHandler_name_(core_close_handler, "uyavaCoreClose")
+    controller.addScriptMessageHandler_name_(core_recovery_handler, "uyavaCoreRecover")
+    controller.addScriptMessageHandler_name_(file_save_handler, "uyavaFileSave")
+    controller.addScriptMessageHandler_name_(project_search_handler, "uyavaProjectSearch")
     document = attach_navigation_controls(document)
     from uyava_gui.ide_icon_parity import apply_new_ui_icons
     from uyava_gui.ide_edge_profile import apply_edge_profile

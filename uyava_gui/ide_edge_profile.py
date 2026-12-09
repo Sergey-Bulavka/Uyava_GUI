@@ -188,11 +188,11 @@ EDGE_PROFILE_STYLE = """<style id="pynix-edge-profile-style">
  display:block;width:20px;height:20px;flex:0 0 20px
 }
 .workspace-mode.pynix-iconless .pynix-extra-tools[data-edge="left-bottom"]
-.pynix-extra-tool[data-pynix-brand]{
+.pynix-extra-tool[data-uyava-brand]{
  color:#CED0D6!important;
 }
 .workspace-mode.pynix-iconless .pynix-extra-tools[data-edge="left-bottom"]
-.pynix-extra-tool[data-pynix-brand][aria-pressed="true"]{
+.pynix-extra-tool[data-uyava-brand][aria-pressed="true"]{
  color:#FFFFFF!important;
 }
 .workspace-mode .pynix-extra-tools[data-edge="left-bottom"] .pynix-extra-tool svg{
@@ -378,7 +378,7 @@ EDGE_PROFILE_SCRIPT = r"""<script>
   const workspace=document.querySelector('.workspace-mode');
   if(workspace)workspace.classList.toggle('pynix-window-inactive',!active);
  };
- window.pynixSetWindowActive=setWindowActive;
+ window.uyavaSetWindowActive=setWindowActive;
  window.addEventListener('focus',()=>setWindowActive(true));
  window.addEventListener('blur',()=>setWindowActive(false));
  document.addEventListener('visibilitychange',()=>{
@@ -397,22 +397,22 @@ EDGE_PROFILE_SCRIPT = r"""<script>
  const clickExisting=entry=>{
   const command=entry.action||'';
   if(command==='services-window'){
-   window.pynixTerminalDock?.toggleServices?.();
+   window.uyavaTerminalDock?.toggleServices?.();
   }else if(command==='packages-window'){
-   window.pynixTerminalDock?.togglePackages?.();
+   window.uyavaTerminalDock?.togglePackages?.();
   }else if(command==='git-window'){
-   window.pynixTerminalDock?.toggleGit?.();
+   window.uyavaTerminalDock?.toggleGit?.();
   }else if(command==='dock:PROBLEMS'){
-   window.pynixTerminalDock?.toggleProblems?.();
+   window.uyavaTerminalDock?.toggleProblems?.();
   }else if(command==='run-window'){
    // Opening Run must not dispatch a click to the gallery rail:3,
    // which is an unrelated demo selector that mutates Project.
-   window.pynixTerminalDock?.toggleRun?.();
+   window.uyavaTerminalDock?.toggleRun?.();
   }else if(command.startsWith('rail:')){
    const index=Number(command.slice(5));
    document.querySelectorAll('.workspace-mode .rail>.rail-item')[index]?.click();
   }else if(command.startsWith('terminal:')){
-   window.pynixTerminalDock?.select(command.slice(9));
+   window.uyavaTerminalDock?.select(command.slice(9));
   }else if(command.startsWith('dock:')){
    const label=command.slice(5);
    const tab=[...document.querySelectorAll('.workspace-mode .terminal-tabs>span,.workspace-mode .terminal-tabs>strong')]
@@ -447,7 +447,7 @@ EDGE_PROFILE_SCRIPT = r"""<script>
    button.title=entry.label+(unavailable?' — not implemented in Zunyite IDE':'');
    // Preserve a candid status in the single delegated tooltip. The icon can
    // highlight on hover while still having NO command when unavailable.
-   button.dataset.pynixTooltip=entry.label+
+   button.dataset.uyavaTooltip=entry.label+
     (unavailable?' (not available yet)':'');
    button.setAttribute('aria-label',button.title);
    button.dataset.toolWindow=entry.label;
@@ -459,7 +459,7 @@ EDGE_PROFILE_SCRIPT = r"""<script>
    if(iconless&&!pictogram)button.textContent=shortNames[entry.label]||entry.label;
    // Both Zunyite pictograms are their own monochrome 20px SVG vectors.
    // Neither the old document PNG nor any Python snake is painted.
-   if(entry.isPynixBrand)button.dataset.pynixBrand=entry.label;
+   if(entry.isPynixBrand)button.dataset.uyavaBrand=entry.label;
    const visual=(iconless&&!pictogram)?null:entry.svg;
    if(visual){
     const xml=new DOMParser().parseFromString(visual,'image/svg+xml');
@@ -495,7 +495,7 @@ EDGE_PROFILE_SCRIPT = r"""<script>
     window.addEventListener('pynix:services-pin',syncPin);
     syncPin();
     const sync=event=>{
-     const state=event?.detail||window.pynixTerminalDock?.state?.()||{};
+     const state=event?.detail||window.uyavaTerminalDock?.state?.()||{};
      const active=Boolean(state.visible&&state.scope==='services');
      button.setAttribute('aria-pressed',String(active));
      button.setAttribute('aria-expanded',String(active));
@@ -505,7 +505,7 @@ EDGE_PROFILE_SCRIPT = r"""<script>
    }
    if(entry.action==='packages-window'){
     const sync=event=>{
-     const state=event?.detail||window.pynixTerminalDock?.state?.()||{};
+     const state=event?.detail||window.uyavaTerminalDock?.state?.()||{};
      const active=Boolean(state.visible&&state.scope==='packages');
      button.setAttribute('aria-pressed',String(active));
      button.setAttribute('aria-expanded',String(active));
@@ -515,7 +515,7 @@ EDGE_PROFILE_SCRIPT = r"""<script>
    }
    if(entry.action==='git-window'){
     const sync=event=>{
-     const state=event?.detail||window.pynixTerminalDock?.state?.()||{};
+     const state=event?.detail||window.uyavaTerminalDock?.state?.()||{};
      const active=Boolean(state.visible&&state.scope==='other'&&state.tool==='GIT');
      button.setAttribute('aria-pressed',String(active));
      button.setAttribute('aria-expanded',String(active));
@@ -525,7 +525,7 @@ EDGE_PROFILE_SCRIPT = r"""<script>
    }
    if(entry.action==='dock:PROBLEMS'){
     const sync=event=>{
-     const state=event?.detail||window.pynixTerminalDock?.state?.()||{};
+     const state=event?.detail||window.uyavaTerminalDock?.state?.()||{};
      const active=Boolean(state.visible&&state.scope==='other'&&state.tool==='PROBLEMS');
      button.setAttribute('aria-pressed',String(active));
      button.setAttribute('aria-expanded',String(active));
@@ -535,7 +535,7 @@ EDGE_PROFILE_SCRIPT = r"""<script>
    }
    if(entry.action==='run-window'){
     const sync=event=>{
-     const state=event?.detail||window.pynixTerminalDock?.state?.()||{};
+     const state=event?.detail||window.uyavaTerminalDock?.state?.()||{};
      const active=Boolean(state.visible&&state.scope==='other'&&state.tool==='TERMINAL');
      button.setAttribute('aria-pressed',String(active));
      button.setAttribute('aria-expanded',String(active));
@@ -546,7 +546,7 @@ EDGE_PROFILE_SCRIPT = r"""<script>
    if(entry.action?.startsWith('terminal:')){
     const scope=entry.action.slice(9);
     const sync=event=>{
-     const state=event?.detail||window.pynixTerminalDock?.state?.()||{};
+     const state=event?.detail||window.uyavaTerminalDock?.state?.()||{};
      const active=Boolean(state.visible&&state.scope===scope);
      button.setAttribute('aria-pressed',String(active));
      button.setAttribute('aria-expanded',String(active));

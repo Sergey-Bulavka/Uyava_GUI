@@ -203,7 +203,7 @@ GIT_WINDOW_SCRIPT = r"""
 <script id="pynix-git-window-controller">
 (() => {
  'use strict';
- const icons=__PYNIX_GIT_ICONS__;
+ const icons=__UYAVA_GIT_ICONS__;
  const vector=name=>{
   const raw=icons[name];if(!raw)return null;
   const xml=new DOMParser().parseFromString(raw,'image/svg+xml');
@@ -214,7 +214,7 @@ GIT_WINDOW_SCRIPT = r"""
  };
  const host=document.querySelector('.workspace-mode .integrated-terminal');
  const panel=host?.querySelector('.terminal-console');
- if(!host||!panel||window.pynixGitWindow)return;
+ if(!host||!panel||window.uyavaGitWindow)return;
  let log=null,chosen=null,details=null,selectedFile='',loading=false,error='',requestId=0;
  let activeTab='Log',showWorktrees=true,logSerial=1;
  let hideBranches=false,showTags=true,groupByDirectory=true,showDetails=true;
@@ -285,7 +285,7 @@ GIT_WINDOW_SCRIPT = r"""
  const worktreesPane=document.createElement('div');worktreesPane.className='pynix-git-worktrees';
  const popover=document.createElement('div');popover.className='pynix-git-popover';
  popover.hidden=true;document.body.appendChild(popover);
- const active=()=>{const state=window.pynixTerminalDock?.state?.();
+ const active=()=>{const state=window.uyavaTerminalDock?.state?.();
   return state?.visible&&state.scope==='other'&&state.tool==='GIT'};
  const button=(label,cb,cls='pynix-git-action')=>{
   const b=document.createElement('button');b.type='button';b.className=cls;
@@ -336,7 +336,7 @@ GIT_WINDOW_SCRIPT = r"""
  });
  window.addEventListener('resize',clearPopover);
  const post=(action,payload={})=>{
-  const bridge=window.webkit?.messageHandlers?.pynixGitLog;
+  const bridge=window.webkit?.messageHandlers?.uyavaGitLog;
   if(!bridge){error='Git Log requires the native Zunyite IDE on macOS.';render();return;}
   const id=++requestId;lastRequests[action]=id;
   bridge.postMessage({action,requestId:id,...payload});
@@ -559,7 +559,7 @@ GIT_WINDOW_SCRIPT = r"""
    }));
    positionPopover(options);
   },'pynix-git-small');head.appendChild(options);
-  const hide=button('−',()=>window.pynixTerminalDock?.hide?.(),'pynix-git-small');
+  const hide=button('−',()=>window.uyavaTerminalDock?.hide?.(),'pynix-git-small');
   hide.title='Hide Git tool window';head.appendChild(hide);
  };
  const makeEmpty=(target,message)=>{
@@ -868,12 +868,12 @@ GIT_WINDOW_SCRIPT = r"""
     ' commits'+(log.truncated?' (first '+log.commits.length+'; use filters to search older history)':'')+
     ' · read-only'):'Git history not loaded');
  }
- window.pynixGitWindow={
-  refresh,receive,toggle:()=>window.pynixTerminalDock?.toggleGit?.(),
-  open:()=>window.pynixTerminalDock?.showGit?.(),
+ window.uyavaGitWindow={
+  refresh,receive,toggle:()=>window.uyavaTerminalDock?.toggleGit?.(),
+  open:()=>window.uyavaTerminalDock?.showGit?.(),
   state:()=>({activeTab,loaded:!!log,loading,selected:chosen?.sha||'',filters:{...filters}})
  };
- window.pynixGitLogResult=receive;
+ window.uyavaGitLogResult=receive;
  window.addEventListener('pynix:terminal-change',event=>{
   const value=event.detail||{};
   const visible=value.visible&&value.scope==='other'&&value.tool==='GIT';
@@ -926,5 +926,5 @@ def apply_git_window(html_source: str) -> str:
             raise ValueError("Invalid bundled original JetBrains icon: " + name)
         icons[name] = source
     payload = json.dumps(icons, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
-    script = GIT_WINDOW_SCRIPT.replace("__PYNIX_GIT_ICONS__", payload)
+    script = GIT_WINDOW_SCRIPT.replace("__UYAVA_GIT_ICONS__", payload)
     return html_source.replace("</body>", GIT_WINDOW_STYLE + script + "</body>", 1)

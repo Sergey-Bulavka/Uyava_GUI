@@ -178,13 +178,13 @@ TERMINAL_DOCK_JS = r"""
   const pynix=makePanel('pynix-language-terminal','Zunyite Console');
   pynix.log.textContent='Zunyite Console — type help for supported commands.\n';
   const shellTabs=new Map();
-  let activeId=null,scope='other',serial=0,pynixBusy=false;
-  const pynixTabs=new Map();let pynixId=null,pynixSerial=0,pynixPending=null,shellCreating=false;
+  let activeId=null,scope='other',serial=0,uyavaBusy=false;
+  const uyavaTabs=new Map();let uyavaId=null,uyavaSerial=0,uyavaPending=null,shellCreating=false;
   let defaultShell='zsh';
   try{defaultShell=localStorage.getItem('pynix.ide.defaultShell')||'zsh';}catch(_){}
   if(!['bash','zsh'].includes(defaultShell))defaultShell='zsh';
   const native=(message)=>{
-   const handler=window.webkit?.messageHandlers?.pynixTerminalSession;
+   const handler=window.webkit?.messageHandlers?.uyavaTerminalSession;
    if(!handler){
     if(message.scope==='shell')system.log.textContent+='Native macOS terminal unavailable.\n';
     else pynix.log.textContent+='Zunyite compiler bridge unavailable.\n';
@@ -204,8 +204,8 @@ TERMINAL_DOCK_JS = r"""
    const detail={scope,tool:selectedTool,visible:isVisible()};
    window.dispatchEvent(new CustomEvent('pynix:terminal-change',{detail}));
   };
-  __PYNIX_PACKAGES_DOCK__
-  __PYNIX_SERVICES_DOCK__
+  __UYAVA_PACKAGES_DOCK__
+  __UYAVA_SERVICES_DOCK__
   const sync=()=>{
    const visible=isVisible();
    system.panel.hidden=!visible||scope!=='system';
@@ -235,7 +235,7 @@ TERMINAL_DOCK_JS = r"""
    if(id==='packages')packagesOnShow();
    if(id==='services')servicesOnShow();
    if(id==='system'&&!shellTabs.size)createShell(defaultShell);
-   if(id==='pynix'&&!pynixTabs.size)createPynixTab();
+   if(id==='pynix'&&!uyavaTabs.size)createPynixTab();
    if(id==='system')system.input.focus();
    else if(id==='pynix')pynix.input.focus();
   };
@@ -299,7 +299,7 @@ TERMINAL_DOCK_JS = r"""
   };
   const togglePackages=()=>select('packages');
   const toggleServices=()=>select('services');
-  window.pynixTerminalDock={
+  window.uyavaTerminalDock={
    sync,select,showRun,toggleRun,showProblems,toggleProblems,showGit,toggleGit,togglePackages,toggleServices,
    state:()=>({scope,tool:selectedTool,visible:isVisible()}),
    tabLayout:()=>({...tabOverflowDebug}),
@@ -349,7 +349,7 @@ TERMINAL_DOCK_JS = r"""
    if(scope==='other'||sessions.hidden){
     overflowPopup.replaceChildren();setOverflow([]);return;
    }
-   const tabs=[...(scope==='pynix'?pynixTabs:shellTabs).entries()];
+   const tabs=[...(scope==='pynix'?uyavaTabs:shellTabs).entries()];
    const items=[...sessions.children];
    if(!items.length){
     overflowPopup.replaceChildren();setOverflow([]);return;
@@ -372,7 +372,7 @@ TERMINAL_DOCK_JS = r"""
     total+(el===gap?0:el.getBoundingClientRect().width),0);
    const available=Math.max(0,header.clientWidth-padding-fixed-
      outerGap*controls.length);
-   const active=scope==='pynix'?pynixId:activeId;
+   const active=scope==='pynix'?uyavaId:activeId;
    const activeIndex=Math.max(0,tabs.findIndex(([id])=>id===active));
    const shown=new Set();
    let filled=0;
@@ -410,9 +410,9 @@ TERMINAL_DOCK_JS = r"""
     entry.addEventListener('click',()=>{
      closeOverflow();
      if(scope==='pynix'){
-      if(pynixTabs.has(pynixId))
-       pynixTabs.get(pynixId).draft=pynix.input.value;
-      pynixId=id;paintSessions();paintPynix();
+      if(uyavaTabs.has(uyavaId))
+       uyavaTabs.get(uyavaId).draft=pynix.input.value;
+      uyavaId=id;paintSessions();paintPynix();
      }else{
       activeId=id;paintSessions();paintShell();
      }
@@ -444,9 +444,9 @@ TERMINAL_DOCK_JS = r"""
      entry.addEventListener('click',()=>{
       closeOverflow();
       if(scope==='pynix'){
-       if(pynixTabs.has(pynixId))
-        pynixTabs.get(pynixId).draft=pynix.input.value;
-       pynixId=id;paintSessions();paintPynix();
+       if(uyavaTabs.has(uyavaId))
+        uyavaTabs.get(uyavaId).draft=pynix.input.value;
+       uyavaId=id;paintSessions();paintPynix();
       }else{activeId=id;paintSessions();paintShell();}
      });
      overflowPopup.appendChild(entry);existing.add(id);
@@ -470,28 +470,28 @@ TERMINAL_DOCK_JS = r"""
   };
   const paintSessions=()=>{
    sessions.replaceChildren();
-   const isPynix=scope==='pynix', tabs=isPynix?pynixTabs:shellTabs;
-   const active=isPynix?pynixId:activeId;
+   const isUyava=scope==='pynix', tabs=isUyava?uyavaTabs:shellTabs;
+   const active=isUyava?uyavaId:activeId;
    for(const [id,tab] of tabs){
     const item=document.createElement('div');
     item.className='pynix-terminal-session-tab'+(id===active?' active':'');
     const button=document.createElement('button');button.type='button';
     button.className='pynix-terminal-session-select';button.textContent=tab.label;
-    button.title=isPynix?'Zunyite Console':tab.shell;
+    button.title=isUyava?'Zunyite Console':tab.shell;
     button.setAttribute('aria-selected',String(id===active));
     button.addEventListener('click',()=>{
-     if(isPynix){if(pynixTabs.has(pynixId))pynixTabs.get(pynixId).draft=pynix.input.value;pynixId=id;paintSessions();paintPynix();}
+     if(isUyava){if(uyavaTabs.has(uyavaId))uyavaTabs.get(uyavaId).draft=pynix.input.value;uyavaId=id;paintSessions();paintPynix();}
      else{activeId=id;paintSessions();paintShell();}
     });
     const close=document.createElement('button');close.type='button';
     close.className='pynix-terminal-session-close';close.textContent='×';
     close.setAttribute('aria-label','Close '+tab.label);
     close.addEventListener('click',()=>{
-     if(isPynix){
-      if(pynixTabs.has(pynixId))pynixTabs.get(pynixId).draft=pynix.input.value;
-      pynixTabs.delete(id);
-      if(pynixId===id)pynixId=[...pynixTabs.keys()].at(-1)||null;
-      if(!pynixTabs.size)createPynixTab();
+     if(isUyava){
+      if(uyavaTabs.has(uyavaId))uyavaTabs.get(uyavaId).draft=pynix.input.value;
+      uyavaTabs.delete(id);
+      if(uyavaId===id)uyavaId=[...uyavaTabs.keys()].at(-1)||null;
+      if(!uyavaTabs.size)createPynixTab();
       paintSessions();paintPynix();
      }else native({scope:'shell',action:'close',id});
     });
@@ -505,17 +505,17 @@ TERMINAL_DOCK_JS = r"""
    system.log.scrollTop=system.log.scrollHeight;
   };
   const paintPynix=()=>{
-   const tab=pynixTabs.get(pynixId);
+   const tab=uyavaTabs.get(uyavaId);
    pynix.log.textContent=tab?.buffer||'';
    pynix.input.value=tab?.draft||'';
    pynix.log.scrollTop=pynix.log.scrollHeight;
   };
   function createPynixTab(){
-   if(pynixTabs.has(pynixId))pynixTabs.get(pynixId).draft=pynix.input.value;
-   const id='pynix-'+(++pynixSerial);
-   pynixTabs.set(id,{label:pynixTabs.size===0?'Local':'Local '+pynixSerial,
+   if(uyavaTabs.has(uyavaId))uyavaTabs.get(uyavaId).draft=pynix.input.value;
+   const id='pynix-'+(++uyavaSerial);
+   uyavaTabs.set(id,{label:uyavaTabs.size===0?'Local':'Local '+uyavaSerial,
     buffer:'Zunyite Console — type help for supported commands.\n',draft:''});
-   pynixId=id;paintSessions();paintPynix();pynix.input.focus();
+   uyavaId=id;paintSessions();paintPynix();pynix.input.focus();
   }
   function createShell(shell){
    if(!shellTabs.size&&shellCreating)return;
@@ -543,7 +543,7 @@ TERMINAL_DOCK_JS = r"""
     menuDivider(toolsPopup);
    }
    option('Tab Layout Diagnostics',()=>{
-    const info=window.pynixTerminalDock.tabLayout();
+    const info=window.uyavaTerminalDock.tabLayout();
     const labels=[...sessions.children].map(el=>({
      label:el.textContent.trim(),hidden:el.hidden,
      left:Math.round(el.getBoundingClientRect().left),
@@ -555,7 +555,7 @@ TERMINAL_DOCK_JS = r"""
     else system.log.textContent+='\n[Tab layout] '+report+'\n';
    });
    option('Close All',()=>{
-    if(scope==='pynix'){pynixTabs.clear();pynixId=null;createPynixTab();}
+    if(scope==='pynix'){uyavaTabs.clear();uyavaId=null;createPynixTab();}
     else if(scope==='system'){
      for(const id of shellTabs.keys())native({scope:'shell',action:'close',id});
     }else setToolWindowVisible(false);
@@ -664,20 +664,20 @@ TERMINAL_DOCK_JS = r"""
    if(event.key!=='Enter'||event.shiftKey)return;
    event.preventDefault();
    const command=pynix.input.value.trim();
-   if(!command||pynixBusy)return;
+   if(!command||uyavaBusy)return;
    pynix.input.value='';
-   const tab=pynixTabs.get(pynixId);if(!tab)return;
+   const tab=uyavaTabs.get(uyavaId);if(!tab)return;
    tab.draft='';tab.buffer+='zuny> '+command+'\n';paintPynix();
-   pynixPending=pynixId;pynixBusy=true;
+   uyavaPending=uyavaId;uyavaBusy=true;
    native({scope:'pynix',action:'execute',command});
   });
-  window.pynixTerminalNativeEvent=event=>{
+  window.uyavaTerminalNativeEvent=event=>{
    if(!event||typeof event!=='object')return;
    if(event.scope==='pynix'){
-    pynixBusy=false;
-    const tab=pynixTabs.get(pynixPending);
+    uyavaBusy=false;
+    const tab=uyavaTabs.get(uyavaPending);
     if(tab)tab.buffer+=String(event.data||event.error||'')+'\n';
-    pynixPending=null;if(scope==='pynix')paintPynix();
+    uyavaPending=null;if(scope==='pynix')paintPynix();
     return;
    }
    if(event.scope!=='shell')return;

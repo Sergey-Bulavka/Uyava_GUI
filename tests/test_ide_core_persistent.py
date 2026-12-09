@@ -66,9 +66,9 @@ def test_v4_publishes_unsaved_buffers_on_input():
     js = (root / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
     native = (root / "examples" / "ide_native_v4.py").read_text(encoding="utf-8")
     assert 'scheduleCoreBufferSync();' in js
-    assert 'pynixCoreBuffer' in js
+    assert 'uyavaCoreBuffer' in js
     assert 'core_reader.update_source(source, content, revision)' in native
-    assert '"pynixCoreBuffer"' in native
+    assert '"uyavaCoreBuffer"' in native
 
 
 def test_core_clean_baseline_requires_confirmed_ack(tmp_path):
@@ -155,11 +155,11 @@ def test_core_revision_acknowledgment_ignores_stale_callbacks():
     root = Path(__file__).resolve().parents[1]
     js = (root / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
     native = (root / "examples" / "ide_native_v4.py").read_text(encoding="utf-8")
-    assert "window.pynixCoreBufferResult=reply=>" in js
+    assert "window.uyavaCoreBufferResult=reply=>" in js
     assert "if(revision!==(coreRevisions.get(source)||0))return;" in js
     assert "coreConfirmedRevisions.set(source,revision)" in js
     assert 'reply["ok"] = True' in native
-    assert '"window.pynixCoreBufferResult(" + serialized + ");"' in native
+    assert '"window.uyavaCoreBufferResult(" + serialized + ");"' in native
 
 
 def test_wkwebview_numeric_revision_is_normalized_at_native_boundary():
@@ -298,17 +298,17 @@ def test_core_close_clean_source_and_native_tab_lifecycle(tmp_path):
     native = (root / "examples" / "ide_native_v4.py").read_text(encoding="utf-8")
     preview = (root / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
     assert 'core_reader.close_source(source)' in native
-    assert '"pynixCoreClose"' in native
+    assert '"uyavaCoreClose"' in native
     assert "bridge.postMessage({source:name,discard});" in preview
-    assert "window.pynixCoreCloseResult=reply=>" in preview
+    assert "window.uyavaCoreCloseResult=reply=>" in preview
 
 
 def test_late_core_and_file_responses_cannot_resurrect_closed_tabs():
     root = Path(__file__).resolve().parents[1]
     preview = (root / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
-    core = preview.split("window.pynixCoreBufferResult=reply=>{", 1)[1].split(
+    core = preview.split("window.uyavaCoreBufferResult=reply=>{", 1)[1].split(
         "function scheduleCoreBufferSync()", 1)[0]
-    load = preview.split("window.pynixReceiveFile=function(payload){", 1)[1].split(
+    load = preview.split("window.uyavaReceiveFile=function(payload){", 1)[1].split(
         "document.addEventListener('pynix:navigate'", 1)[0]
     close = preview.split("function closeTabNow(name,discard=false){", 1)[1].split(
         "function requestCloseTab(name){", 1)[0]
@@ -373,9 +373,9 @@ def test_core_recovery_bridge_keeps_live_editor_text():
     preview = (root / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
     adapter = (root / "uyava_gui" / "ide_core_persistent.py").read_text(encoding="utf-8")
     assert "class CoreRecoveryHandler(NSObject):" in native
-    assert '"pynixCoreRecover"' in native
+    assert '"uyavaCoreRecover"' in native
     assert "core_reader.restart_with_buffers(buffers)" in native
-    assert "window.pynixCoreRecoveryResult=reply=>" in preview
+    assert "window.uyavaCoreRecoveryResult=reply=>" in preview
     assert "event.target?.closest?.('.pynix-core-bridge-indicator')" in preview
     assert "buffers.push({source,content:file.text,revision});" in preview
     assert "self._lines = queue.Queue()" in adapter
@@ -384,7 +384,7 @@ def test_core_recovery_bridge_keeps_live_editor_text():
 def test_recovery_ack_resyncs_inactive_tabs_edited_during_restart():
     root = Path(__file__).resolve().parents[1]
     preview = (root / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
-    recovery = preview.split("window.pynixCoreRecoveryResult=reply=>{", 1)[1].split(
+    recovery = preview.split("window.uyavaCoreRecoveryResult=reply=>{", 1)[1].split(
         "document.addEventListener('click',event=>{", 1)[0]
     assert "const replay=coreRecoverySnapshot||[];" in recovery
     assert "coreConfirmedRevisions.set(item.source,item.revision)" in recovery
@@ -397,7 +397,7 @@ def test_recovery_ack_resyncs_inactive_tabs_edited_during_restart():
 def test_recovery_does_not_overwrite_unsaved_editor_buffers():
     root = Path(__file__).resolve().parents[1]
     preview = (root / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
-    recovery = preview.split("window.pynixCoreRecoveryResult=reply=>{", 1)[1].split(
+    recovery = preview.split("window.uyavaCoreRecoveryResult=reply=>{", 1)[1].split(
         "document.addEventListener('click',event=>{", 1)[0]
     assert "file.text===item.content" in recovery
     assert not __import__("re").search(r"file\.text\s*=(?!=)", recovery)
@@ -411,7 +411,7 @@ def test_core_save_failures_return_to_editor_and_keep_dirty_tab_open():
     preview = (root / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
     handler = native.split("class FileSaveHandler(NSObject):", 1)[1].split(
         "class ProjectSearchHandler(NSObject):", 1)[0]
-    callback = preview.split("window.pynixSaveResult=payload=>{", 1)[1].split(
+    callback = preview.split("window.uyavaSaveResult=payload=>{", 1)[1].split(
         "const expanded =", 1)[0]
     assert "except (OSError, UnicodeError, ValueError, CoreSnapshotError) as error:" in handler
     assert 'response["error"] = str(error)' in handler
@@ -433,7 +433,7 @@ def test_native_core_close_ack_is_required_before_tab_is_unloaded():
     assert handler.index("core_reader.discard_source(source)") < handler.index(
         "core_reader.close_source(source)")
     assert 'response["closed"] = True' in handler
-    assert "window.pynixCoreCloseResult(" in handler
+    assert "window.uyavaCoreCloseResult(" in handler
     close = preview.split("function closeTabNow(name,discard=false){", 1)[1].split(
         "function requestCloseTab(name){", 1)[0]
     assert "pendingCoreClose.set(name" in close
@@ -455,7 +455,7 @@ def test_pynix_file_open_uses_core_authoritative_text_and_revision():
     assert 'response["revision"] = state["revision"]' in handler
     assert 'response["dirty"] = state["dirty"]' in handler
     assert 'response["savedText"] = file_path.read_text(encoding="utf-8")' in handler
-    callback = preview.split("window.pynixReceiveFile=function(payload){", 1)[1].split(
+    callback = preview.split("window.uyavaReceiveFile=function(payload){", 1)[1].split(
         "document.addEventListener('pynix:navigate'", 1)[0]
     assert "file.text=payload.text;" in callback
     assert "file.dirty=payload.dirty===true;" in callback
@@ -472,7 +472,7 @@ def test_save_reply_is_bound_to_exact_editor_revision_and_preserves_new_edits():
     assert 'response = {"source": source, "revision": request.get("revision")}' in handler
     assert "const pendingNativeSaves=new Map();" in preview
     assert "pendingNativeSaves.set(source,{revision,text:content});" in preview
-    callback = preview.split("window.pynixSaveResult=payload=>{", 1)[1].split(
+    callback = preview.split("window.uyavaSaveResult=payload=>{", 1)[1].split(
         "const expanded =", 1)[0]
     assert "if(!pending)return;" in callback
     assert "payload.revision!==pending.revision" in callback
@@ -491,7 +491,7 @@ def test_serialized_native_saves_do_not_replace_inflight_revision():
     assert "if(pendingNativeSaves.has(source))return null;" in save
     assert "pendingNativeSaves.set(source,{revision,text:content});" in save
     assert "if(request)bridge.postMessage(request);" in save
-    reply = preview.split("window.pynixSaveResult=payload=>{", 1)[1].split(
+    reply = preview.split("window.uyavaSaveResult=payload=>{", 1)[1].split(
         "const expanded =", 1)[0]
     assert "if(payload.revision!==pending.revision)return;" in reply
     assert reply.index("if(payload.revision!==pending.revision)return;") < reply.index(
@@ -513,7 +513,7 @@ def test_recovery_is_fenced_from_inflight_save_and_close():
     root = Path(__file__).resolve().parents[1]
     preview = (root / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
     recovery = preview.split("function recoverCoreBuffers(){", 1)[1].split(
-        "window.pynixCoreRecoveryResult=reply=>{", 1)[0]
+        "window.uyavaCoreRecoveryResult=reply=>{", 1)[0]
     assert "if(pendingNativeSaves.size||pendingCoreClose.size){" in recovery
     assert "Wait for pending Save or Close before restoring IDE Core" in recovery
     assert recovery.index("if(pendingNativeSaves.size||pendingCoreClose.size){") < (
@@ -523,7 +523,7 @@ def test_recovery_is_fenced_from_inflight_save_and_close():
     assert "if(coreRecovering||pendingCoreClose.has(source))return null;" in prepare
     assert "if(pendingNativeSaves.has(source))return null;" in prepare
     close = preview.split("function closeTabNow(name,discard=false){", 1)[1].split(
-        "window.pynixCoreCloseResult=reply=>{", 1)[0]
+        "window.uyavaCoreCloseResult=reply=>{", 1)[0]
     assert "if(coreRecovering){" in close
     assert "Wait for IDE Core recovery before closing a tab" in close
 
@@ -532,7 +532,7 @@ def test_recovery_fence_retains_live_editor_buffer_during_restart():
     root = Path(__file__).resolve().parents[1]
     preview = (root / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
     recovery = preview.split("function recoverCoreBuffers(){", 1)[1].split(
-        "window.pynixCoreRecoveryResult=reply=>{", 1)[0]
+        "window.uyavaCoreRecoveryResult=reply=>{", 1)[0]
     guard = recovery.split("if(pendingNativeSaves.size||pendingCoreClose.size){", 1)[1].split(
         "persistBuffer();", 1)[0]
     assert "return;" in guard
@@ -553,7 +553,7 @@ def test_configured_core_never_silently_falls_back_to_disk_only_save():
 def test_recovery_listener_works_for_native_indicator_inserted_after_bootstrap():
     root = Path(__file__).resolve().parents[1]
     preview = (root / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
-    callback = preview.split("window.pynixCoreRecoveryResult=reply=>{", 1)[1].split(
+    callback = preview.split("window.uyavaCoreRecoveryResult=reply=>{", 1)[1].split(
         "document.addEventListener('click',event=>{", 1)[0]
     assert "file.text===item.content" in callback
     assert "file.savedText=" not in callback

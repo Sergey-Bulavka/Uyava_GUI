@@ -45,11 +45,11 @@ def test_every_toolbar_action_has_correct_order_and_a_real_target():
     ):
         assert mark in script,mark
     for handler in (
-        "window.pynixCreateProjectEntry?.('file')",
-        "window.pynixCreateProjectEntry?.('directory')",
-        "window.pynixProjectSelectOpenedFile?.()",
-        "window.pynixProjectExpandSelected?.()",
-        "window.pynixProjectCollapseAll?.()",
+        "window.uyavaCreateProjectEntry?.('file')",
+        "window.uyavaCreateProjectEntry?.('directory')",
+        "window.uyavaProjectSelectOpenedFile?.()",
+        "window.uyavaProjectExpandSelected?.()",
+        "window.uyavaProjectCollapseAll?.()",
         "document.querySelectorAll('.workspace-mode .rail>.rail-item')[0]?.click();",
     ):
         assert handler in script,handler
@@ -73,7 +73,7 @@ def test_hover_reveals_toolbar_on_whole_tree_and_keyboard_focus():
     ):
         assert rule in CHROME_STYLE,rule
     assert "new MutationObserver(initProjectHeader).observe(tree,{childList:true})" in CHROME_SCRIPT
-    assert "if(!head||head.dataset.pynixPyCharmHeader)return;" in CHROME_SCRIPT
+    assert "if(!head||head.dataset.uyavaPyCharmHeader)return;" in CHROME_SCRIPT
     assert "document.querySelectorAll('.tree .pynix-project-header details[open]').forEach" in CHROME_SCRIPT
     assert "if(!details.contains(event.target))details.open=false;" in CHROME_SCRIPT
 
@@ -107,15 +107,15 @@ def test_native_creates_file_and_directory_through_safe_workspace_api(tmp_path):
     assert 'response = {"ok": True, "kind": "directory", "source": relative}' in native
     assert 'response["icon"]' not in native
     assert '"icon": file_icon_type(relative)' in native
-    assert 'controller.addScriptMessageHandler_name_(project_create_handler, "pynixProjectCreate")' in native
+    assert 'controller.addScriptMessageHandler_name_(project_create_handler, "uyavaProjectCreate")' in native
     js=workspace_bootstrap(session)
-    assert "window.pynixProjectCreateResult=result=>{" in js
+    assert "window.uyavaProjectCreateResult=result=>{" in js
     assert "if(result.kind==='directory'){" in js
     assert "root=buildTree();" in js
-    assert "window.pynixCreateProjectEntry=kind=>{" in js
-    assert "window.pynixProjectSelectOpenedFile=()=>{" in js
-    assert "window.pynixProjectExpandSelected=(all=false)=>{" in js
-    assert "window.pynixProjectCollapseAll=()=>{" in js
+    assert "window.uyavaCreateProjectEntry=kind=>{" in js
+    assert "window.uyavaProjectSelectOpenedFile=()=>{" in js
+    assert "window.uyavaProjectExpandSelected=(all=false)=>{" in js
+    assert "window.uyavaProjectCollapseAll=()=>{" in js
     assert "if(entry.folder&&selectedPath===entry.path)" in js
     assert "const selected=selectedPath===null?(current||''):selectedPath;" in js
     assert "const target=selectedPath===null?(current||''):selectedPath;" in js
@@ -123,9 +123,9 @@ def test_native_creates_file_and_directory_through_safe_workspace_api(tmp_path):
 
 def test_tooltips_are_delegated_and_shortcuts_preserved():
     from uyava_gui.ide_tooltips import TOOLTIP_SCRIPT
-    assert "locate.dataset.pynixShortcut='⌥F1, 1'" in CHROME_SCRIPT
-    assert "expand.dataset.pynixTooltip='Expand Selected\\nPress ⇧⌘+ to expand all nodes'" in CHROME_SCRIPT
-    assert "hide.dataset.pynixShortcut='⇧⎋'" in CHROME_SCRIPT
+    assert "locate.dataset.uyavaShortcut='⌥F1, 1'" in CHROME_SCRIPT
+    assert "expand.dataset.uyavaTooltip='Expand Selected\\nPress ⇧⌘+ to expand all nodes'" in CHROME_SCRIPT
+    assert "hide.dataset.uyavaShortcut='⇧⎋'" in CHROME_SCRIPT
     assert "'.pynix-project-quick-button'" in TOOLTIP_SCRIPT
     assert "'.pynix-project-header-button'" in TOOLTIP_SCRIPT
     assert "event.key==='+'||event.key==='='" in CHROME_SCRIPT

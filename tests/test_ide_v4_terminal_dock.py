@@ -15,7 +15,7 @@ from uyava_gui.ide_workspace_session import WorkspaceSession
 def test_two_real_tool_window_actions_never_alias():
     assert EXISTING_ACTIONS["Terminal"]=="terminal:system"
     assert EXISTING_ACTIONS["Zunyite Terminal"]=="terminal:pynix"
-    assert "window.pynixTerminalDock={" in TERMINAL_DOCK_JS
+    assert "window.uyavaTerminalDock={" in TERMINAL_DOCK_JS
     assert "state:()=>({scope,tool:selectedTool,visible:isVisible()})" in TERMINAL_DOCK_JS
     assert "window.dispatchEvent(new CustomEvent('pynix:terminal-change',{detail}))" in TERMINAL_DOCK_JS
     assert "const select=id=>{" in TERMINAL_DOCK_JS
@@ -59,10 +59,10 @@ def test_project_tree_and_editor_reclaim_space_when_dock_hidden():
 def test_real_workspace_mounts_only_one_dock_controller(tmp_path):
     (tmp_path/"main.pnx").write_text("function main()\n",encoding="utf-8")
     html=workspace_bootstrap(WorkspaceSession(tmp_path))
-    assert "__PYNIX_TERMINAL_DOCK__" not in html
-    assert html.count("window.pynixTerminalDock={")==1
-    assert "window.pynixTerminalDock?.sync();" in html
-    assert "window.pynixTerminalNativeEvent=event=>" in html
+    assert "__UYAVA_TERMINAL_DOCK__" not in html
+    assert html.count("window.uyavaTerminalDock={")==1
+    assert "window.uyavaTerminalDock?.sync();" in html
+    assert "window.uyavaTerminalNativeEvent=event=>" in html
     assert "setToolWindowVisible(false);" in html
     assert "const toolViews=new Map();" in html
     assert "scope='other';sync();" in html

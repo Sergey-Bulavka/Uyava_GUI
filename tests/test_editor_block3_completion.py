@@ -42,10 +42,10 @@ def test_local_rename_requires_confirmation_and_preserves_undo():
 def test_on_demand_compiler_problems_are_navigable():
     source = (ROOT / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     native = (ROOT / "examples/ide_native_v4.py").read_text(encoding="utf-8")
-    assert "window.pynixLiveDiagnosticsResult=payload=>" in source
+    assert "window.uyavaLiveDiagnosticsResult=payload=>" in source
     assert 'bridge.postMessage({});' in source
     assert "new CustomEvent('pynix:navigate'" in source
-    assert 'controller.addScriptMessageHandler_name_(diagnostics_handler, "pynixDiagnostics")' in native
+    assert 'controller.addScriptMessageHandler_name_(diagnostics_handler, "uyavaDiagnostics")' in native
     assert "read_diagnostics(session.root, compiler_python)" in native
 
 
@@ -53,9 +53,9 @@ def test_compiler_navigation_uses_live_editor_and_rejects_stale_buffer():
     bridge = (ROOT / "uyava_gui/ide_navigation_bridge.py").read_text(encoding="utf-8")
     source = (ROOT / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     assert "editor.value.slice(0,editor.selectionStart)" in bridge
-    assert "window.pynixHasUnsavedSource?.(source)" in bridge
+    assert "window.uyavaHasUnsavedSource?.(source)" in bridge
     assert "Save changes before querying compiler navigation" in bridge
-    assert "window.pynixHasUnsavedSource=source=>" in source
+    assert "window.uyavaHasUnsavedSource=source=>" in source
 
 
 
@@ -66,8 +66,8 @@ def test_project_symbol_completion_uses_public_compiler_protocol():
     assert '"tooling", "symbols", str(root)' in source
     assert 'payload.get("protocol") != "pynix-tooling"' in source
     assert "payload.get(\"version\") != 1" in source
-    assert 'controller.addScriptMessageHandler_name_(symbols_handler, "pynixProjectSymbols")' in native
-    assert "window.pynixProjectSymbolsResult=packet=>" in preview
+    assert 'controller.addScriptMessageHandler_name_(symbols_handler, "uyavaProjectSymbols")' in native
+    assert "window.uyavaProjectSymbolsResult=packet=>" in preview
     assert "compilerSymbols,...identifiers" in preview
     assert "completionButton.textContent='Complete'" in preview
 
@@ -77,11 +77,11 @@ def test_semantic_rename_requires_core_preflight_and_preserves_disk():
     source = (ROOT / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     native = (ROOT / "examples/ide_native_v4.py").read_text(encoding="utf-8")
     refactor = (ROOT / "uyava_gui/ide_semantic_rename.py").read_text(encoding="utf-8")
-    assert "window.pynixSemanticRenamePlan=packet=>" in source
+    assert "window.uyavaSemanticRenamePlan=packet=>" in source
     assert "semanticRenameButton.textContent='Rename Symbol'" in source
     assert "file.text!==item.before||file.savedText!==item.before" in source
     assert "const revision=Math.max(coreRevisions.get(item.source)||0" in source
-    assert 'controller.addScriptMessageHandler_name_(semantic_rename_handler, "pynixSemanticRename")' in native
+    assert 'controller.addScriptMessageHandler_name_(semantic_rename_handler, "uyavaSemanticRename")' in native
     assert 'state["dirty"] or state["content"] != entry["before"]' in native
     assert "entry[\"coreRevision\"] = state[\"revision\"]" in native
     assert 'def plan_semantic_rename(' in refactor
@@ -106,7 +106,7 @@ def test_block3_test_runner_isolated_and_has_cross_file_rename(tmp_path):
 
 def test_compiler_results_select_output_before_rendering():
     bridge = (ROOT / "uyava_gui/ide_navigation_bridge.py").read_text(encoding="utf-8")
-    block = bridge.split("window.pynixNavigationResult=packet=>", 1)[1]
+    block = bridge.split("window.uyavaNavigationResult=packet=>", 1)[1]
     assert block.index("outputTab?.click();") < block.index("output.replaceChildren();")
     assert "normalizeSource(ref.source)" in block
     assert "normalizeSource(d.source)" in block
@@ -114,8 +114,8 @@ def test_compiler_results_select_output_before_rendering():
 
 def test_cross_file_semantic_rename_accepts_unloaded_indexed_sources():
     preview = (ROOT / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
-    assert "window.pynixIndexedSources=files.map(file=>file.name)" in preview
-    rename = preview.split("window.pynixSemanticRenamePlan=packet=>", 1)[1].split(
+    assert "window.uyavaIndexedSources=files.map(file=>file.name)" in preview
+    rename = preview.split("window.uyavaSemanticRenamePlan=packet=>", 1)[1].split(
         "semanticRenameButton.addEventListener", 1)[0]
     assert "if(file.unloaded){" in rename
     assert "file.text=item.before;file.savedText=item.before;file.unloaded=false;" in rename

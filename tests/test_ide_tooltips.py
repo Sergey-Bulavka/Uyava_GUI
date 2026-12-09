@@ -79,12 +79,12 @@ def test_disabled_feature_icons_still_receive_pointer_and_keyboard_focus():
     assert "button.disabled=entry.state==='unavailable'" not in EDGE_PROFILE_SCRIPT
     assert '.pynix-extra-tool[aria-disabled="true"]' in EDGE_PROFILE_STYLE
     assert "button.dataset.toolWindow=entry.label;" in EDGE_PROFILE_SCRIPT
-    assert "button.dataset.pynixTooltip||button.dataset.toolWindow" in TOOLTIP_SCRIPT
+    assert "button.dataset.uyavaTooltip||button.dataset.toolWindow" in TOOLTIP_SCRIPT
 
 
 def test_tooltip_owns_style_instead_of_late_native_title_popup():
     assert "button.removeAttribute('title');" in TOOLTIP_SCRIPT
-    assert "button.dataset.pynixTooltip=nativeTitle;" in TOOLTIP_SCRIPT
+    assert "button.dataset.uyavaTooltip=nativeTitle;" in TOOLTIP_SCRIPT
     assert "button.setAttribute('aria-label',accessible);" in TOOLTIP_SCRIPT
     assert "position:fixed!important;z-index:10000!important" in TOOLTIP_STYLE
     assert "background:#34353b;color:#d9dbe0" in TOOLTIP_STYLE
@@ -111,9 +111,9 @@ def test_run_and_debug_use_dynamic_filenames_with_native_macos_shortcuts():
     from uyava_gui.ide_pycharm_chrome import CHROME_SCRIPT
     assert "'⌃R'" in CHROME_SCRIPT
     assert "'⌃D'" in CHROME_SCRIPT
-    assert "control.dataset.pynixShortcut=shortcut;" in CHROME_SCRIPT
-    assert "button.dataset.pynixShortcut||shortcuts[label]||''" in TOOLTIP_SCRIPT
-    assert "button.dataset.pynixTooltip||button.dataset.toolWindow" in TOOLTIP_SCRIPT
+    assert "control.dataset.uyavaShortcut=shortcut;" in CHROME_SCRIPT
+    assert "button.dataset.uyavaShortcut||shortcuts[label]||''" in TOOLTIP_SCRIPT
+    assert "button.dataset.uyavaTooltip||button.dataset.toolWindow" in TOOLTIP_SCRIPT
     assert "'.pynix-current-config'" in TOOLTIP_SCRIPT
     assert "'.pynix-config-options button'" in TOOLTIP_SCRIPT
     assert "'.pynix-run-with-params'" in TOOLTIP_SCRIPT

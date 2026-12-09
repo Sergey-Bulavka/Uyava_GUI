@@ -44,9 +44,9 @@ def test_native_v4_installs_editor_palette_after_existing_styles():
     )
     bootstrap=(Path(__file__).resolve().parents[1] /
                "uyava_gui/ide_workspace_preview.py").read_text("utf-8")
-    assert '"__PYNIX_DISPLAY_LEXER__", EDITOR_LEXER_JS' in bootstrap
-    assert "window.pynixHighlightTokens(value,current||'')" in bootstrap
-    assert "const previewTokens=file.tokens?[]:window.pynixHighlightTokens(file.text,file.name);" in bootstrap
+    assert '"__UYAVA_DISPLAY_LEXER__", EDITOR_LEXER_JS' in bootstrap
+    assert "window.uyavaHighlightTokens(value,current||'')" in bootstrap
+    assert "const previewTokens=file.tokens?[]:window.uyavaHighlightTokens(file.text,file.name);" in bootstrap
     assert "decorateSegment(value.slice(part.start,part.end),part.start)" in bootstrap
 
 
@@ -58,7 +58,7 @@ def _node_tokens(source, filename):
         "global.window=global;\n"+js+
         "\nconst text="+json.dumps(source)+
         ";\nconst filename="+json.dumps(filename)+
-        ";\nconsole.log(JSON.stringify(window.pynixHighlightTokens(text,filename)));\n"
+        ";\nconsole.log(JSON.stringify(window.uyavaHighlightTokens(text,filename)));\n"
     )
     result=subprocess.run(["node","-e",execution],text=True,
                           capture_output=True,timeout=20,check=True)

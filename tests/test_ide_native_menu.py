@@ -23,7 +23,7 @@ def test_v4_installs_native_menu_on_actual_workspace():
 
 def test_every_native_command_is_wired_to_existing_web_actions():
     source = Path(ide_workspace_preview.__file__).read_text(encoding="utf-8")
-    assert "window.pynixMenuCommand=command=>" in source
+    assert "window.uyavaMenuCommand=command=>" in source
     for command in command_ids():
         assert "case '" + command + "':" in source
     assert "case 'file.save': saveSource();" in source
@@ -53,7 +53,7 @@ def test_native_app_menu_opens_same_separate_settings_window_with_command_comma(
     from uyava_gui import ide_native_menu
     source = Path(ide_native_menu.__file__).read_text(encoding="utf-8")
     assert 'if command == "ide.settings":' in source
-    assert '"window.pynixOpenSettingsWindow?.(\'Editor\');"' in source
+    assert '"window.uyavaOpenSettingsWindow?.(\'Editor\');"' in source
     assert '"Settings…", "activate:", ","' in source
     assert 'settings_item.setRepresentedObject_("ide.settings")' in source
     assert 'settings_item.setKeyEquivalentModifierMask_(appkit.NSEventModifierFlagCommand)' in source

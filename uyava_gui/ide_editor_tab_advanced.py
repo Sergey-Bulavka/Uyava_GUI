@@ -28,9 +28,9 @@ TAB_ADVANCED_JS = r"""
    }));}catch(_){}
   };
   const applyOptions=()=>{
-   tabs.dataset.pynixCompact=String(pref.compact);
-   tabs.dataset.pynixIcons=String(pref.icons);
-   tabs.dataset.pynixClose=String(pref.closeAlways);
+   tabs.dataset.uyavaCompact=String(pref.compact);
+   tabs.dataset.uyavaIcons=String(pref.icons);
+   tabs.dataset.uyavaClose=String(pref.closeAlways);
    schedule();
   };
   const bookmarkOpenTabs=()=>{

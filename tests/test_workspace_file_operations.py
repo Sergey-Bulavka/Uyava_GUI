@@ -86,9 +86,9 @@ def test_native_project_create_is_bound_to_workspace_and_updates_file_index():
     assert "class ProjectCreateHandler(NSObject)" in native
     assert "doc = session.create_file(relative)" in native
     assert "available_sources.add(relative)" in native
-    assert 'controller.addScriptMessageHandler_name_(project_create_handler, "pynixProjectCreate")' in native
-    assert "window.pynixProjectCreateResult=result=>" in preview
-    assert "window.pynixIndexedSources=files.map(entry=>entry.name)" in preview
+    assert 'controller.addScriptMessageHandler_name_(project_create_handler, "uyavaProjectCreate")' in native
+    assert "window.uyavaProjectCreateResult=result=>" in preview
+    assert "window.uyavaIndexedSources=files.map(entry=>entry.name)" in preview
     assert "show(name);" in preview
 
 
@@ -102,8 +102,8 @@ def test_native_project_rename_delete_guard_core_and_refresh_explorer():
     assert 'state["dirty"]' in native
     assert 'session.rename_file(source, destination)' in native
     assert 'session.delete_file(source)' in native
-    assert 'controller.addScriptMessageHandler_name_(project_file_action_handler, "pynixProjectFileAction")' in native
-    assert "window.pynixProjectFileActionResult=result=>" in preview
+    assert 'controller.addScriptMessageHandler_name_(project_file_action_handler, "uyavaProjectFileAction")' in native
+    assert "window.uyavaProjectFileActionResult=result=>" in preview
     assert "if(openTabs.includes(source))" in preview
     assert "window.confirm('Permanently delete '" in preview
     assert "renameFileButton.textContent='Rename File'" in preview

@@ -121,17 +121,17 @@ def test_services_sidebar_and_dock_are_isolated_from_project_and_packages():
     ui = (root / "uyava_gui/ide_services_dock.py").read_text(encoding="utf-8")
     assert '("Services", "toolwindows/services", "left-bottom", "existing")' in edge
     assert '"Services": "services-window"' in edge
-    assert "window.pynixTerminalDock?.toggleServices?.();" in edge
+    assert "window.uyavaTerminalDock?.toggleServices?.();" in edge
     assert "const toggleServices=()=>select('services');" in dock
     assert "servicesPane.hidden=!(visible&&scope==='services');" in dock
     assert "packagesPane.hidden=!(visible&&scope==='packages');" in dock
-    assert 'TERMINAL_DOCK_JS.replace("__PYNIX_PACKAGES_DOCK__", PACKAGES_DOCK_JS)' in workspace
-    assert 'SERVICES_DOCK_JS.replace("__PYNIX_SERVICES_JETBRAINS_ICONS__", services_jetbrains_icons_json())' in workspace
-    assert "window.pynixServicesRunEvent?.(packet,lastRunRequest);" in workspace
-    assert "controller.addScriptMessageHandler_name_(services_handler, \"pynixServices\")" in native
+    assert 'TERMINAL_DOCK_JS.replace("__UYAVA_PACKAGES_DOCK__", PACKAGES_DOCK_JS)' in workspace
+    assert 'SERVICES_DOCK_JS.replace("__UYAVA_SERVICES_JETBRAINS_ICONS__", services_jetbrains_icons_json())' in workspace
+    assert "window.uyavaServicesRunEvent?.(packet,lastRunRequest);" in workspace
+    assert "controller.addScriptMessageHandler_name_(services_handler, \"uyavaServices\")" in native
     assert "services_registry.close()" in native
     assert ".pynix-services-pane[hidden]" in chrome
-    assert "window.pynixServicesResult=result=>" in ui
+    assert "window.uyavaServicesResult=result=>" in ui
     assert "Run Configuration → " in ui
     assert "MCP SSE Connection" in ui
     assert "Session</button>" in ui
@@ -234,7 +234,7 @@ def test_services_uses_exact_bundled_jetbrains_svg_assets():
         assert source is not None, name
         assert icons[slot] == source  # Unchanged, checksum-verified JetBrains artwork.
         assert "Copyright" in source and "Apache 2.0" in source
-    assert "const svIcons=__PYNIX_SERVICES_JETBRAINS_ICONS__;" in SERVICES_DOCK_JS
+    assert "const svIcons=__UYAVA_SERVICES_JETBRAINS_ICONS__;" in SERVICES_DOCK_JS
     assert "new DOMParser().parseFromString(source,'image/svg+xml')" in SERVICES_DOCK_JS
     assert "svg.classList.add('pynix-services-jb-icon');" in SERVICES_DOCK_JS
     assert "sv(key).replaceChildren(vector);" in SERVICES_DOCK_JS

@@ -32,11 +32,11 @@ def test_result_serialization_is_script_safe():
 
 def test_controls_use_single_click_and_source_selection():
     document = attach_navigation_controls("<body></body>")
-    assert "window.pynixActiveSource" in document
+    assert "window.uyavaActiveSource" in document
     assert "handler.postMessage({command,source,line,column})" in document
     assert "code.addEventListener('click'" in document
     assert "pynix:navigate" in document
-    assert "window.pynixNavigationResult" in document
+    assert "window.uyavaNavigationResult" in document
 
 
 def test_native_host_installs_real_webkit_handler():
@@ -44,7 +44,7 @@ def test_native_host_installs_real_webkit_handler():
     code = (Path(__file__).resolve().parents[1] / "examples" /
             "ide_native_v4.py").read_text()
     assert "class NavigationHandler(NSObject)" in code
-    assert 'addScriptMessageHandler_name_(navigation_handler, "pynixNavigation")' in code
+    assert 'addScriptMessageHandler_name_(navigation_handler, "uyavaNavigation")' in code
     assert "validate_request(" in code
     assert "query_navigation(" in code
 

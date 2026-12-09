@@ -112,7 +112,7 @@ def test_not_git_root_and_missing_repo_do_not_read_parent(tmp_path):
 
 def test_new_git_tool_is_independent_of_legacy_project_rail():
     assert EXISTING_ACTIONS["Git"]=="git-window"
-    assert "window.pynixTerminalDock?.toggleGit?.();" in EDGE_PROFILE_SCRIPT
+    assert "window.uyavaTerminalDock?.toggleGit?.();" in EDGE_PROFILE_SCRIPT
     assert "entry.action==='git-window'" in EDGE_PROFILE_SCRIPT
     assert "const showGit=()=>{" in TERMINAL_DOCK_JS
     assert "const toggleGit=()=>{" in TERMINAL_DOCK_JS
@@ -145,7 +145,7 @@ def test_new_git_tool_is_independent_of_legacy_project_rail():
     assert "'View Options','general/show'" in GIT_WINDOW_SCRIPT
     assert ".pynix-git-right-title[hidden]{display:none!important}" in GIT_WINDOW_STYLE
     assert ".pynix-git-search-wrap:focus-within" in GIT_WINDOW_STYLE
-    assert "window.pynixGitLogResult=receive;" in GIT_WINDOW_SCRIPT
+    assert "window.uyavaGitLogResult=receive;" in GIT_WINDOW_SCRIPT
     assert "new CustomEvent('pynix:terminal-change'" in TERMINAL_DOCK_JS
 
 
@@ -154,7 +154,7 @@ def test_log_ui_actions_operate_on_native_snapshots_and_escape_git_text(tmp_path
     output=apply_git_window(source)
     assert 'id="pynix-git-window-controller"' in output
     assert apply_git_window(output)==output
-    assert "__PYNIX_GIT_ICONS__" not in output
+    assert "__UYAVA_GIT_ICONS__" not in output
     assert "general/moreVertical" in output
     # The catalog must embed real licensed SVGs, not merely reference their keys.
     assert r"\u003csvg" in output
@@ -170,7 +170,7 @@ def test_log_ui_actions_operate_on_native_snapshots_and_escape_git_text(tmp_path
         "const logTabs=['Log']","'Worktrees'","'Branch'","'User'",
         "'Date'","'Paths'","'Text or hash'","Branch or tag",
         "New Git Log tab","Close Worktrees tab","refresh","read-only",
-        "pynixGitLog","gitToolbarIcon('Refresh Git Log','general/refresh',refresh)","renderBranches","renderCommits",
+        "uyavaGitLog","gitToolbarIcon('Refresh Git Log','general/refresh',refresh)","renderBranches","renderCommits",
         "renderWorktrees","read-only","read_git",
         "pre.textContent=packet.data.error||packet.data.diff",
         "detailsText.textContent=String(packet.error)",
@@ -194,7 +194,7 @@ def test_log_ui_actions_operate_on_native_snapshots_and_escape_git_text(tmp_path
 def test_native_registers_read_only_git_handler():
     native=(Path(__file__).parents[1]/"examples"/"ide_native_v4.py").read_text()
     assert "class GitLogHandler(NSObject):" in native
-    assert 'pynixGitLog")' in native
+    assert 'uyavaGitLog")' in native
     assert "result = read_git_log(" in native
     assert "session.root, branch=filters.get(" in native
     assert "read_git_diff(session.root" in native

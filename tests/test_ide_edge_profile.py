@@ -99,7 +99,7 @@ def test_overflow_menu_escapes_scroll_clipping_and_stays_on_screen():
 
 def test_tool_window_icons_do_not_use_handmade_python_or_other_fallbacks():
     from uyava_gui.ide_edge_profile import EDGE_PROFILE_SCRIPT
-    assert "window.pynixPythonFileIcon?.()" not in EDGE_PROFILE_SCRIPT
+    assert "window.uyavaPythonFileIcon?.()" not in EDGE_PROFILE_SCRIPT
     assert "entry.label==='Python Console'" not in EDGE_PROFILE_SCRIPT
     assert "const visual=(iconless&&!pictogram)?null:entry.svg;" in EDGE_PROFILE_SCRIPT
     assert "const unavailable=entry.state==='unavailable';" in EDGE_PROFILE_SCRIPT
@@ -141,7 +141,7 @@ def test_top_left_icons_load_in_iconless_mode_without_loading_other_rails():
 
 def test_window_focus_changes_brightness_not_original_svg_variants():
     from uyava_gui.ide_edge_profile import EDGE_PROFILE_STYLE, EDGE_PROFILE_SCRIPT
-    assert "window.pynixSetWindowActive=setWindowActive;" in EDGE_PROFILE_SCRIPT
+    assert "window.uyavaSetWindowActive=setWindowActive;" in EDGE_PROFILE_SCRIPT
     assert "window.addEventListener('focus',()=>setWindowActive(true));" in EDGE_PROFILE_SCRIPT
     assert "window.addEventListener('blur',()=>setWindowActive(false));" in EDGE_PROFILE_SCRIPT
     assert "workspace.classList.toggle('pynix-window-inactive',!active);" in EDGE_PROFILE_SCRIPT
@@ -164,7 +164,7 @@ def test_macos_native_window_key_resign_events_notify_icon_layer():
     assert "update(True)" in source
     assert "update(False)" in source
     assert 'window_focus_callback["update"] = publish_window_focus' in source
-    assert 'f"window.pynixSetWindowActive?.({literal});"' in source
+    assert 'f"window.uyavaSetWindowActive?.({literal});"' in source
 
 
 def test_left_top_more_popup_matches_pycharm_reference_in_exact_order():

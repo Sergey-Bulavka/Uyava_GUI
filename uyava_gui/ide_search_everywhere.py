@@ -8,8 +8,8 @@ search dialog and keyboard/navigation presentation, not a second file index.
 
 SEARCH_SCRIPT = r"""<script id="pynix-search-everywhere-script">
 (() => {
- if(window.pynixSearchEverywhereInstalled)return;
- window.pynixSearchEverywhereInstalled=true;
+ if(window.uyavaSearchEverywhereInstalled)return;
+ window.uyavaSearchEverywhereInstalled=true;
  let backdrop=null,input=null,results=null,catalog=[],visible=[],chosen=0;
  const toolWindows=[
   ['Project',0],['Search',1],['Version Control',2],
@@ -27,9 +27,9 @@ SEARCH_SCRIPT = r"""<script id="pynix-search-everywhere-script">
   if(!entry)return;
   close();
   if(entry.settings){
-   window.pynixOpenSettingsWindow?.('Editor');
+   window.uyavaOpenSettingsWindow?.('Editor');
   }else if(entry.source){
-   window.pynixOpenSourceFromSearch?.(entry.source,entry.line||1);
+   window.uyavaOpenSourceFromSearch?.(entry.source,entry.line||1);
   }else if(entry.action){
    document.querySelector(entry.action)?.click();
   }else if(Number.isInteger(entry.rail)){
@@ -124,7 +124,7 @@ SEARCH_SCRIPT = r"""<script id="pynix-search-everywhere-script">
  const open=()=>{
   ensure();
   catalog=[];
-  const sources=window.pynixSearchEverywhereCatalog?.();
+  const sources=window.uyavaSearchEverywhereCatalog?.();
   if(Array.isArray(sources))
    catalog.push(...sources.filter(item=>item&&
     typeof item.label==='string'&&typeof item.source==='string'));
@@ -135,7 +135,7 @@ SEARCH_SCRIPT = r"""<script id="pynix-search-everywhere-script">
      label:name,rail
     });
   }
-  if(typeof window.pynixOpenSettingsWindow==='function')
+  if(typeof window.uyavaOpenSettingsWindow==='function')
    catalog.push({category:'Settings',label:'Settings',settings:true});
   for(const [name,action] of actions){
    if(document.querySelector(action))
@@ -143,7 +143,7 @@ SEARCH_SCRIPT = r"""<script id="pynix-search-everywhere-script">
   }
   backdrop.hidden=false;chosen=0;input.value='';render();input.focus();
  };
- window.pynixOpenSearchEverywhere=open;
+ window.uyavaOpenSearchEverywhere=open;
  let lastShift=0;
  document.addEventListener('keyup',event=>{
   if(event.key!=='Shift'||event.repeat||event.ctrlKey||event.metaKey||event.altKey)return;

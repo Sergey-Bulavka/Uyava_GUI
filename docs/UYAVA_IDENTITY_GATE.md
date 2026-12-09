@@ -52,3 +52,18 @@ reference documentation. Historical acceptance evidence remains tied to the
 original commit; changed reference documents describe the current prefix.
 The distribution checker, complete identity migration and package acceptance
 remain OPEN.
+
+## Internal bridge identifiers (HIST-4D.4C.1)
+
+Implemented; local acceptance remains OPEN. The JavaScript global/callback
+prefix is now `uyava`, internal template markers use `__UYAVA_...__`,
+and data attributes are renamed together with their DOM dataset properties.
+The editor keyword table uses `UYAVA_KEYWORDS`. All literal WebKit message
+registrations and matching call sites are migrated together. The Windows
+backend's private Qt dynamic-property keys and selectors follow the same
+prefix. No source suffix, manifest, external debugger/tooling protocol,
+terminal scope value, persistent settings key, CSS class family, or asset
+payload is changed in this batch. The historical docs will be audited
+separately. Two static regression checks enforce the internal-name boundary
+and registered WebKit handler coverage. Native UI interaction and full
+local regression still require acceptance.

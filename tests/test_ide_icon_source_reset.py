@@ -43,7 +43,7 @@ def test_one_authority_for_each_visible_rail_and_project_glyph():
     assert not any(".rail > .rail-item" in selector or ".right-tools" in selector
                    for selector, _, _, _ in ICON_BINDINGS)
     assert len(TREE_ICON_BINDINGS) == 3
-    assert all(".project-glyph" not in s or "data-pynix-semantic" in s
+    assert all(".project-glyph" not in s or "data-uyava-semantic" in s
                for s, _, _ in DYNAMIC_ICON_BINDINGS)
 
 
@@ -51,7 +51,7 @@ def test_project_source_does_not_create_old_generic_or_folder_vectors():
     from pathlib import Path
     source = (Path(__file__).resolve().parents[1] /
               "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
-    assert "glyph.dataset.pynixSemantic=entry.folder?'folder':" in source
+    assert "glyph.dataset.uyavaSemantic=entry.folder?'folder':" in source
     assert "glyph.innerHTML=entry.folder?(isOpen?icon['folder-open']:icon.folder):fileIconMarkup(fileType)" not in source
-    assert "glyph.dataset.pynixSemantic==='python'||glyph.dataset.pynixSemantic==='pynix'" in source
+    assert "glyph.dataset.uyavaSemantic==='python'||glyph.dataset.uyavaSemantic==='pynix'" in source
     assert "chevron.classList.add('folder-disclosure');" in source

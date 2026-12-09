@@ -163,18 +163,18 @@ class WindowsGUIBackend:
                 background: {p["surfaceSunken"]};
                 border-color: {p["border"]};
             }}
-            QPushButton[pynixRole="primary"] {{
+            QPushButton[uyavaRole="primary"] {{
                 background: {p["accent"]};
                 color: {p["textOnAccent"]};
                 border-color: {p["accent"]};
             }}
-            QPushButton[pynixRole="primary"]:hover {{ background: {p["accentHover"]}; }}
-            QPushButton[pynixRole="primary"]:pressed {{ background: {p["accentPressed"]}; }}
-            QPushButton[pynixRole="quiet"] {{
+            QPushButton[uyavaRole="primary"]:hover {{ background: {p["accentHover"]}; }}
+            QPushButton[uyavaRole="primary"]:pressed {{ background: {p["accentPressed"]}; }}
+            QPushButton[uyavaRole="quiet"] {{
                 background: transparent;
                 border-color: transparent;
             }}
-            QPushButton[pynixRole="danger"] {{
+            QPushButton[uyavaRole="danger"] {{
                 background: {p["error"]};
                 color: {p["textOnAccent"]};
                 border-color: {p["error"]};
@@ -183,63 +183,63 @@ class WindowsGUIBackend:
             QListWidget:focus, QTreeWidget:focus, QTableWidget:focus {{
                 border: 2px solid {p["focus"]};
             }}
-            QWidget[pynixSurface="panel"],
-            QWidget[pynixSurface="workspace"],
-            QWidget[pynixSurface="toolPanel"] {{
+            QWidget[uyavaSurface="panel"],
+            QWidget[uyavaSurface="workspace"],
+            QWidget[uyavaSurface="toolPanel"] {{
                 background: {p["surface"]};
                 border: 1px solid {p["border"]};
                 border-radius: 8px;
             }}
-            QWidget[pynixSurface="sidebar"],
-            QWidget[pynixSurface="navigation"],
-            QWidget[pynixSurface="toolbar"],
-            QWidget[pynixSurface="statusBar"] {{
+            QWidget[uyavaSurface="sidebar"],
+            QWidget[uyavaSurface="navigation"],
+            QWidget[uyavaSurface="toolbar"],
+            QWidget[uyavaSurface="statusBar"] {{
                 background: {p["surfaceRaised"]};
                 border: 1px solid {p["border"]};
             }}
-            QWidget[pynixSurface="card"],
-            QWidget[pynixSurface="overlay"] {{
+            QWidget[uyavaSurface="card"],
+            QWidget[uyavaSurface="overlay"] {{
                 background: {p["surfaceRaised"]};
                 border: 1px solid {p["border"]};
                 border-radius: 12px;
             }}
-            QWidget[pynixSurface="hero"],
-            QWidget[pynixSurface="accentSurface"] {{
+            QWidget[uyavaSurface="hero"],
+            QWidget[uyavaSurface="accentSurface"] {{
                 background: {p["accentSubtle"]};
                 border: 1px solid {p["accentMuted"]};
                 border-radius: 12px;
             }}
-            QWidget[pynixSurface="successSurface"] {{
+            QWidget[uyavaSurface="successSurface"] {{
                 background: {p["successMuted"]};
                 border: 1px solid {p["success"]};
                 border-radius: 8px;
             }}
-            QWidget[pynixSurface="warningSurface"] {{
+            QWidget[uyavaSurface="warningSurface"] {{
                 background: {p["warningMuted"]};
                 border: 1px solid {p["warning"]};
                 border-radius: 8px;
             }}
-            QWidget[pynixSurface="dangerSurface"] {{
+            QWidget[uyavaSurface="dangerSurface"] {{
                 background: {p["errorMuted"]};
                 border: 1px solid {p["error"]};
                 border-radius: 8px;
             }}
-            QWidget[pynixSurface="infoSurface"] {{
+            QWidget[uyavaSurface="infoSurface"] {{
                 background: {p["infoMuted"]};
                 border: 1px solid {p["info"]};
                 border-radius: 8px;
             }}
-            QWidget[pynixSurface="group"],
-            QWidget[pynixSurface="settings"],
-            QWidget[pynixSurface="section"],
-            QWidget[pynixSurface="mutedSurface"] {{
+            QWidget[uyavaSurface="group"],
+            QWidget[uyavaSurface="settings"],
+            QWidget[uyavaSurface="section"],
+            QWidget[uyavaSurface="mutedSurface"] {{
                 background: {p["surfaceSunken"]};
                 border: 1px solid {p["border"]};
                 border-radius: 8px;
             }}
-            QLabel[pynixTextRole="caption"] {{ color: {p["textMuted"]}; }}
-            QLabel[pynixTextRole="overline"] {{ color: {p["accent"]}; }}
-            QLabel[pynixTextRole="body"] {{ color: {p["textSecondary"]}; }}
+            QLabel[uyavaTextRole="caption"] {{ color: {p["textMuted"]}; }}
+            QLabel[uyavaTextRole="overline"] {{ color: {p["accent"]}; }}
+            QLabel[uyavaTextRole="body"] {{ color: {p["textSecondary"]}; }}
             QToolTip {{
                 color: {p["textPrimary"]};
                 background: {p["surfaceRaised"]};
@@ -411,19 +411,19 @@ class WindowsGUIBackend:
         if kind == "text":
             native = W.QLabel(view.text, parent)
             native.setFont(self._font(qt, view.role))
-            native.setProperty("pynixTextRole", view.role)
+            native.setProperty("uyavaTextRole", view.role)
             if view.overflow == "wrap":
                 native.setWordWrap(True)
             if view.overflow == "ellipsis":
-                native.setProperty("pynixFullText", view.text)
-                native.setProperty("pynixElide", True)
+                native.setProperty("uyavaFullText", view.text)
+                native.setProperty("uyavaElide", True)
             elif view.overflow == "clip":
-                native.setProperty("pynixFullText", view.text)
-                native.setProperty("pynixClip", True)
+                native.setProperty("uyavaFullText", view.text)
+                native.setProperty("uyavaClip", True)
         elif kind == "button":
             native = W.QPushButton(view.text, parent)
             native.setAccessibleName(view.text)
-            native.setProperty("pynixRole", view.role)
+            native.setProperty("uyavaRole", view.role)
             native.clicked.connect(
                 lambda _checked=False, target=view.target:
                     self._queue(window).append(GUIEvent("ACTIVATE", target=target))
@@ -849,11 +849,11 @@ class WindowsGUIBackend:
             if kind in {"panel", "group", "toolbar", "statusBar"}:
                 native.setAutoFillBackground(True)
                 if kind == "panel":
-                    native.setProperty("pynixSurface", view.role or "panel")
+                    native.setProperty("uyavaSurface", view.role or "panel")
                 elif kind == "group":
-                    native.setProperty("pynixSurface", view.role or "group")
+                    native.setProperty("uyavaSurface", view.role or "group")
                 else:
-                    native.setProperty("pynixSurface", kind)
+                    native.setProperty("uyavaSurface", kind)
         else:
             native = self._generic(qt, parent)
 

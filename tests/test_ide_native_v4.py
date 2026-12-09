@@ -310,7 +310,7 @@ def test_v515_rounded_surfaces_integrated_tabs_and_30px_status():
 
 def test_visual_diagnostics_are_read_only_and_include_computed_geometry():
     html = app.PREVIEW_PATH.read_text(encoding="utf-8")
-    assert "window.pynixVisualMetrics=snapshot;" in html
+    assert "window.uyavaVisualMetrics=snapshot;" in html
     assert "getBoundingClientRect()" in html
     assert "getComputedStyle(el)" in html
     assert "canScrollVertically:el.scrollHeight>el.clientHeight+1" in html
@@ -446,7 +446,7 @@ def test_v519_native_free_drag_strips_are_above_webview_and_exclude_widgets():
     assert "AppKit.NSWindowStyleMaskResizable" in source
     assert "drag_view.setHidden_(True)" in source
     assert "drag_view.setHidden_(False)" in source
-    assert 'toolbar_drag_handler, "pynixToolbarDragRegion"' in source
+    assert 'toolbar_drag_handler, "uyavaToolbarDragRegion"' in source
     assert "window.setMovableByWindowBackground_(False)" in source
 
 def test_v519_toolbar_drag_regions_cover_every_free_gap_not_buttons():
@@ -458,7 +458,7 @@ def test_v519_toolbar_drag_regions_cover_every_free_gap_not_buttons():
     assert "rect.left-5" in script and "rect.right+5" in script
     assert "blocked.sort((a,b)=>a[0]-b[0])" in script
     assert "if(end-start>=12)areas.push({" in script
-    assert "pynixToolbarDragRegion?.postMessage(areas)" in script
+    assert "uyavaToolbarDragRegion?.postMessage(areas)" in script
     assert "new ResizeObserver(update)" in script
     assert "new MutationObserver(" in script
     assert "window.addEventListener('resize',update)" in script

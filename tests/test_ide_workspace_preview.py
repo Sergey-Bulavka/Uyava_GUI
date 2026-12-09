@@ -151,8 +151,8 @@ def test_single_pointer_press_and_lazy_file_open_bridge(tmp_path):
     bootstrap = workspace_bootstrap(WorkspaceSession(tmp_path), max_files=1)
     assert "line.addEventListener('dblclick'" in bootstrap
     assert "if(e.button!==0)return" in bootstrap
-    assert "window.webkit?.messageHandlers?.pynixFileOpen" in bootstrap
-    assert "window.pynixReceiveFile=function(payload)" in bootstrap
+    assert "window.webkit?.messageHandlers?.uyavaFileOpen" in bootstrap
+    assert "window.uyavaReceiveFile=function(payload)" in bootstrap
     assert '"unloaded": true' in bootstrap
 
 
@@ -161,8 +161,8 @@ def test_mac_host_has_bounded_lazy_source_reader():
     assert 'class FileOpenHandler(NSObject)' in src
     assert 'source not in available_sources' in src
     assert 'session.resolve_file(source)' in src
-    assert 'pynixFileOpen' in src
-    assert 'window.pynixReceiveFile(' in src
+    assert 'uyavaFileOpen' in src
+    assert 'window.uyavaReceiveFile(' in src
 
 
 def test_single_click_selects_and_double_click_opens_file(tmp_path):
@@ -183,8 +183,8 @@ def test_native_editor_has_caret_save_and_dirty_tracking(tmp_path):
     assert "pynix-source-input" in js
     assert "editorInput.addEventListener('input'" in js
     assert "file.dirty=file.text!==file.savedText" in js
-    assert "window.webkit?.messageHandlers?.pynixFileSave" in js
-    assert "window.pynixSaveResult=payload" in js
+    assert "window.webkit?.messageHandlers?.uyavaFileSave" in js
+    assert "window.uyavaSaveResult=payload" in js
     assert "e.metaKey||e.ctrlKey" in js
 
 
@@ -193,7 +193,7 @@ def test_native_save_host_uses_session_guard(tmp_path):
     assert "class FileSaveHandler(NSObject)" in source
     assert "session.update(source, content)" in source
     assert "session.save(source)" in source
-    assert 'pynixFileSave' in source
+    assert 'uyavaFileSave' in source
 
 
 def test_editor_tabs_can_close_and_reload_sources(tmp_path):
@@ -241,7 +241,7 @@ def test_editable_gutter_and_cursor_are_kept_per_file(tmp_path):
 def test_v418_editor_lexer_comments_and_strings_are_atomic(tmp_path):
     (tmp_path / "main.pnx").write_text('// 123 comment\\nfunction main()')
     js = workspace_bootstrap(WorkspaceSession(tmp_path))
-    assert "value[i]==='#'||(isPynix&&value.startsWith('//',i))" in js
+    assert "value[i]==='#'||(isUyava&&value.startsWith('//',i))" in js
     assert "push(start,i,isPython?'python-comment':'comment')" in js
     assert "isPython?'python-string':'string'" in js
     assert "if(TYPES.has(text))return 'type';" in js
@@ -282,7 +282,7 @@ def test_active_line_uses_computed_font_metrics(tmp_path):
 def test_edit_lexer_distinguishes_comments_and_calls(tmp_path):
     (tmp_path / "main.pnx").write_text("// number 123\\nfunction main()")
     js = workspace_bootstrap(WorkspaceSession(tmp_path))
-    assert "value[i]==='#'||(isPynix&&value.startsWith('//',i))" in js
+    assert "value[i]==='#'||(isUyava&&value.startsWith('//',i))" in js
     assert "return 'call';" in js
     assert "return 'builtin';" in js
 
@@ -358,8 +358,8 @@ def test_v425_replace_and_go_to_line_controls(tmp_path):
 def test_v425_project_search_navigates_after_lazy_open(tmp_path):
     (tmp_path / "main.pnx").write_text("function main()")
     js = workspace_bootstrap(WorkspaceSession(tmp_path))
-    assert "pynixProjectSearch" in js
-    assert "window.pynixProjectSearchResult=payload=>" in js
+    assert "uyavaProjectSearch" in js
+    assert "window.uyavaProjectSearchResult=payload=>" in js
     assert "let pendingNavigation=null" in js
     assert "selectNavigationLocation(pendingNavigation)" in js
     assert "document.dispatchEvent(new CustomEvent('pynix:navigate'" in js

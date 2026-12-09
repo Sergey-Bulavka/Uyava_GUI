@@ -63,7 +63,7 @@ def test_settings_page_navigation_reuses_real_sections_without_fake_switches():
     assert 'id="ok"' in html
     assert "showPage(\"Editor\");" in html
     assert "const groups=new Map(categories)" in html
-    assert "window.pynixSettingsSaved=result=>" in html
+    assert "window.uyavaSettingsSaved=result=>" in html
     assert "postMessage(data)" in html
     assert "No editable controls are shown" in html
     assert "File Encodings" in html
@@ -101,8 +101,8 @@ def test_native_settings_window_and_topbar_menu_are_connected():
     native = (root / "examples/ide_native_v4.py").read_text(encoding="utf-8")
     chrome = (root / "uyava_gui/ide_pycharm_chrome.py").read_text(encoding="utf-8")
     assert "class SettingsWindowHandler(NSObject):" in native
-    assert 'settings_handler, "pynixIDEWindow"' in native
-    assert 'self, "pynixSettings"' in native
+    assert 'settings_handler, "uyavaIDEWindow"' in native
+    assert 'self, "uyavaSettings"' in native
     assert 'settings_window.setTitle_("Settings — Zunyite")' in native
     assert "settings_html(settings_store.read(), page)" in native
     assert "settings_store.write(dict(request.get(" in native
@@ -128,7 +128,7 @@ def test_settings_font_reset_and_navigation_preserve_unsaved_draft():
     assert 'const defaults={"editor.font_size": 13.0, "editor.line_height": 1.2}' in html
     assert "restore.addEventListener('click',()=>{" in html
     assert "showPage('Font');refreshDirty();" in html
-    assert "window.pynixSettingsNavigate=page=>" in html
+    assert "window.uyavaSettingsNavigate=page=>" in html
     assert "if(groups.has(page)||isChild(page))showPage(page);" in html
     assert "restore.hidden=name!=='Font';" in html
     assert "dirty=Object.keys(initial).some(key=>draft[key]!==initial[key]);" in html
@@ -139,7 +139,7 @@ def test_reopening_visible_native_settings_keeps_current_page_draft():
     source = (Path(__file__).resolve().parents[1] /
               "examples" / "ide_native_v4.py").read_text(encoding="utf-8")
     assert 'if settings_state["window"].isVisible():' in source
-    assert 'window.pynixSettingsNavigate?.(' in source
+    assert 'window.uyavaSettingsNavigate?.(' in source
     assert 'settings_html(settings_store.read(), page), None)' in source
     assert 'settings_state["window"].makeKeyAndOrderFront_(None)' in source
 
