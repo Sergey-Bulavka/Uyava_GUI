@@ -37,6 +37,9 @@ def test_distribution_declares_single_namespace():
     )
 
     assert metadata["project"]["name"] == "uyava-gui"
+    assert metadata["project"]["license"] == "Apache-2.0"
+    assert metadata["project"]["license-files"] == ["LICENSE"]
+    assert not any(c.startswith("License ::") for c in metadata["project"]["classifiers"])
 
     settings = metadata["tool"]["setuptools"]
 

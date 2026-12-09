@@ -1,4 +1,4 @@
-"""Zunyite Workspace V4 source-convention migration checks."""
+"""Uyava Workspace V4 source-convention migration checks."""
 
 from pathlib import Path
 

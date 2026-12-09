@@ -20,7 +20,7 @@ CANONICAL_SCRIPTS = (
 
 
 @pytest.mark.parametrize("script_name", CANONICAL_SCRIPTS)
-def test_active_launcher_uses_canonical_zunyite_names(script_name):
+def test_active_launcher_uses_canonical_uyava_names(script_name):
     source = (ROOT / "scripts" / script_name).read_text(encoding="utf-8")
     assert "/Users/morphey/" not in source
     assert "/PYNIX/" not in source and "/PYNIX_IDE" not in source

@@ -53,6 +53,15 @@ def verify_paths(names):
         raise SystemExit(f"Retired namespaces shipped: {sorted(roots & RETIRED_NAMESPACES)}")
 
 
+def verify_license(metadata):
+    if metadata["License-Expression"] != "Apache-2.0":
+        raise SystemExit("Wrong SPDX license expression")
+    if "LICENSE" not in metadata.get_all("License-File", []):
+        raise SystemExit("Missing LICENSE metadata")
+    if any(c.startswith("License ::") for c in metadata.get_all("Classifier", [])):
+        raise SystemExit("Retired license classifier shipped")
+
+
 def verify_wheel(wheel):
     with zipfile.ZipFile(wheel) as archive:
         names = archive.namelist()
@@ -62,8 +71,13 @@ def verify_wheel(wheel):
         metadata = [name for name in names if name.endswith(".dist-info/METADATA")]
         if len(metadata) != 1:
             raise SystemExit("Expected one wheel metadata record")
-        if BytesParser().parsebytes(archive.read(metadata[0]))["Name"] != "uyava-gui":
+        record = BytesParser().parsebytes(archive.read(metadata[0]))
+        if record["Name"] != "uyava-gui":
             raise SystemExit("Wrong wheel distribution identity")
+        verify_license(record)
+        license_path = metadata[0].rsplit("/", 1)[0] + "/licenses/LICENSE"
+        if license_path not in names or archive.read(license_path) != (ROOT / "LICENSE").read_bytes():
+            raise SystemExit("Wheel LICENSE missing or changed")
 
 
 def verify_sdist(sdist):
@@ -73,6 +87,14 @@ def verify_sdist(sdist):
         if len(roots) != 1 or any("/" not in name for name in files):
             raise SystemExit("Expected a single sdist root directory")
         verify_paths({name.split("/", 1)[1] for name in files})
+        root = next(iter(roots))
+        metadata = archive.extractfile(root + "/PKG-INFO")
+        license_file = archive.extractfile(root + "/LICENSE")
+        if metadata is None or license_file is None:
+            raise SystemExit("Missing sdist metadata or LICENSE")
+        verify_license(BytesParser().parsebytes(metadata.read()))
+        if license_file.read() != (ROOT / "LICENSE").read_bytes():
+            raise SystemExit("Sdist LICENSE changed")
 
 
 def main():

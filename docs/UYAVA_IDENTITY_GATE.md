@@ -323,3 +323,21 @@ Distribution verification requires both new paths and rejects the
 retired paths. Package-data wildcard is unchanged. Historical test
 filenames and workflow filenames are deferred to the coordinated naming
 cleanup. Local regression and distribution acceptance OPEN.
+
+
+## Test filenames and distribution license metadata (HIST-4D.4G.3B.1)
+
+Owner macOS ARM64 evidence at `05e8836f867ae0172cea09e032e550f0fdf382e7`:
+1001 GUI tests passed, 1653/1653 resource blobs preserved, both SVG
+renames exact. Isolated wheel/sdist build and installed wheel import
+passed, 145 exports verified, clean worktree. HIST-4D.4G.3A CLOSED.
+
+Rename four active test modules to Uyava filenames and update the
+full-stack selector. Historical negative cases remain intentional.
+Use SPDX Apache-2.0 metadata and explicit LICENSE file, with
+Setuptools >=77.0.0 for PEP 639 support, addressing the deprecation
+reported by the owner build. The distribution gate validates license
+metadata and exact LICENSE bytes in wheel and sdist. No license change,
+resource change, runtime dependency change or release publication.
+Workflow filenames/triggers and external secrets are not changed in
+this batch. Local acceptance OPEN.
