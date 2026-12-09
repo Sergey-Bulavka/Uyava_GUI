@@ -301,7 +301,7 @@ def test_services_options_menu_matches_jetbrains_with_real_actions():
         assert item in ui
     assert "document.body.appendChild(optionsMenu);" in ui
     assert "optionsMenu.setAttribute('aria-label','Services Options');" in ui
-    assert "new CustomEvent('pynix:services-pin'" in ui
+    assert "new CustomEvent('uyava:services-pin'" in ui
     assert "localStorage.setItem('uyava.services.options'" in ui
     assert "servicesPane.classList.toggle('hide-toolbar'" in ui
     assert "servicesPane.classList.toggle('hide-tree'" in ui
@@ -319,7 +319,7 @@ def test_services_sidebar_can_be_restored_through_more_tool_windows():
     root = Path(__file__).resolve().parents[1]
     edge = (root / "uyava_gui/ide_edge_profile.py").read_text(encoding="utf-8")
     assert '("Services", "toolwindows/services", "", "services-window")' in edge
-    assert "window.addEventListener('pynix:services-pin',syncPin);" in edge
+    assert "window.addEventListener('uyava:services-pin',syncPin);" in edge
     assert "button.classList.toggle('uyava-services-unpinned',!pinned)" in edge
     assert ".uyava-extra-tool.uyava-services-unpinned{display:none!important}" in edge
 

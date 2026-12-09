@@ -621,7 +621,7 @@ __UYAVA_DISPLAY_LEXER__
      entry.textContent=item.source+':'+item.line+'  '+item.preview;
      entry.addEventListener('click',()=>{
        projectResults.hidden=true;projectFindBar.hidden=true;
-       document.dispatchEvent(new CustomEvent('pynix:navigate',{detail:{source:item.source,line:item.line,column:item.column}}));
+       document.dispatchEvent(new CustomEvent('uyava:navigate',{detail:{source:item.source,line:item.line,column:item.column}}));
      });
      projectResults.appendChild(entry);
    }
@@ -938,7 +938,7 @@ __UYAVA_DISPLAY_LEXER__
       Number.isSafeInteger(location.line)&&location.line>0&&
       Number.isSafeInteger(location.column)&&location.column>0){
      debugLocation={source:location.source,line:location.line,column:location.column};
-     document.dispatchEvent(new CustomEvent('pynix:navigate',{
+     document.dispatchEvent(new CustomEvent('uyava:navigate',{
        detail:{source:location.source,line:location.line,column:location.column}
      }));
    }
@@ -1085,7 +1085,7 @@ __UYAVA_DISPLAY_LEXER__
        jump.type='button';jump.className='nav-location uyava-run-source-link';
        jump.textContent=line;
        jump.addEventListener('click',()=>document.dispatchEvent(
-         new CustomEvent('pynix:navigate',{detail:{
+         new CustomEvent('uyava:navigate',{detail:{
            source,line:Number(match[2]),column:Number(match[3]||1)}})));
        row.appendChild(jump);
      }else row.textContent=line;
@@ -1161,7 +1161,7 @@ __UYAVA_DISPLAY_LEXER__
      row.textContent=(item.source||'')+':'+(item.line||1)+':'+(item.column||1)+
        ' '+(item.code||'')+' '+(item.message||'');
      row.addEventListener('click',()=>document.dispatchEvent(
-       new CustomEvent('pynix:navigate',{detail:{source:item.source,line:item.line||1}})));
+       new CustomEvent('uyava:navigate',{detail:{source:item.source,line:item.line||1}})));
      panel.appendChild(row);
    }
  };
@@ -2473,7 +2473,7 @@ editorInput.addEventListener('keydown',event=>{
    } else renderCode(file);
    updateEditingView();
    tabControls.recordLocation();
-   document.dispatchEvent(new CustomEvent('pynix:file-opened',{detail:{source:name}}));
+   document.dispatchEvent(new CustomEvent('uyava:file-opened',{detail:{source:name}}));
    renderTree();
  }
  let pendingNavigation=null;
@@ -2523,7 +2523,7 @@ editorInput.addEventListener('keydown',event=>{
      }
    }
  };
- document.addEventListener('pynix:navigate',event=>{
+ document.addEventListener('uyava:navigate',event=>{
    const target=event.detail||{};
    if(!byName.has(target.source))return;
    pendingNavigation=target;

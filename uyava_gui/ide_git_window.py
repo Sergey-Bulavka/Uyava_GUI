@@ -874,7 +874,7 @@ GIT_WINDOW_SCRIPT = r"""
   state:()=>({activeTab,loaded:!!log,loading,selected:chosen?.sha||'',filters:{...filters}})
  };
  window.uyavaGitLogResult=receive;
- window.addEventListener('pynix:terminal-change',event=>{
+ window.addEventListener('uyava:terminal-change',event=>{
   const value=event.detail||{};
   const visible=value.visible&&value.scope==='other'&&value.tool==='GIT';
   host.classList.toggle('uyava-git-active',visible);

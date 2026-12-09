@@ -146,7 +146,7 @@ def test_new_git_tool_is_independent_of_legacy_project_rail():
     assert ".uyava-git-right-title[hidden]{display:none!important}" in GIT_WINDOW_STYLE
     assert ".uyava-git-search-wrap:focus-within" in GIT_WINDOW_STYLE
     assert "window.uyavaGitLogResult=receive;" in GIT_WINDOW_SCRIPT
-    assert "new CustomEvent('pynix:terminal-change'" in TERMINAL_DOCK_JS
+    assert "new CustomEvent('uyava:terminal-change'" in TERMINAL_DOCK_JS
 
 
 def test_log_ui_actions_operate_on_native_snapshots_and_escape_git_text(tmp_path):

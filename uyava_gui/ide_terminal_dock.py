@@ -202,7 +202,7 @@ TERMINAL_DOCK_JS = r"""
   const isVisible=()=>!terminal.classList.contains('uyava-tool-window-collapsed');
   const publish=()=>{
    const detail={scope,tool:selectedTool,visible:isVisible()};
-   window.dispatchEvent(new CustomEvent('pynix:terminal-change',{detail}));
+   window.dispatchEvent(new CustomEvent('uyava:terminal-change',{detail}));
   };
   __UYAVA_PACKAGES_DOCK__
   __UYAVA_SERVICES_DOCK__

@@ -212,3 +212,20 @@ HIST-4D.4G; they are not persistent data. Actual WKWebView origin/storage
 availability and project-path relocation remain explicit manual acceptance
 boundaries; no cross-origin or directory-move migration is claimed.
 Local acceptance OPEN.
+
+
+## Transient V4 event identity (HIST-4D.4G.1)
+
+Owner macOS ARM64 acceptance of `134a781749c9fb5678b52f6da1744c94fbb734aa`:
+64 selected WebKit preference tests and 999 full GUI tests passed;
+retired storage write audit and asset diff were empty, worktree clean.
+HIST-4D.4F is CLOSED for local automated acceptance.
+
+Coordinate seven existing internal CustomEvent identifiers under the
+`uyava:` namespace: navigate, file-opened, file-ready, file-saved,
+services-pin, terminal-change, updates-available. Preserve existing
+payloads, event targets, callbacks and behavior. Do not introduce
+dispatchers for listener-only events in an identity migration.
+Legacy persistent keys remain read-only fallback; public protocol
+identifiers and assets are not part of this change.
+Local full regression and a complete event-name audit remain OPEN.

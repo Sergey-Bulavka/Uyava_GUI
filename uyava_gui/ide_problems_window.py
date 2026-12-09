@@ -201,7 +201,7 @@ PROBLEMS_JS = r"""
  const problemKey=p=>p.source+':'+p.line+':'+p.column+':'+p.code+':'+p.message;
  const jump=item=>{
   if(!item)return;
-  document.dispatchEvent(new CustomEvent('pynix:navigate',{
+  document.dispatchEvent(new CustomEvent('uyava:navigate',{
    detail:{source:item.source,line:item.line,column:item.column}
   }));
  };
@@ -351,15 +351,15 @@ PROBLEMS_JS = r"""
   toggle:()=>window.uyavaTerminalDock?.toggleProblems?.(),
   state:()=>({tab:selectedTab,loaded,loading,count:records.length,source:getSource()})
  };
- window.addEventListener('pynix:terminal-change',event=>{
+ window.addEventListener('uyava:terminal-change',event=>{
   const detail=event.detail||{};
   const active=detail.scope==='other'&&detail.tool==='PROBLEMS'&&detail.visible;
   host.classList.toggle('uyava-problems-active',active);
   if(active){render();requestDiagnostics();}
   else hideMenu();
  });
- document.addEventListener('pynix:file-opened',()=>{if(isActive())render();});
- document.addEventListener('pynix:file-saved',()=>{if(isActive())requestDiagnostics(true);});
+ document.addEventListener('uyava:file-opened',()=>{if(isActive())render();});
+ document.addEventListener('uyava:file-saved',()=>{if(isActive())requestDiagnostics(true);});
  host.addEventListener('keydown',event=>{
   if(!isActive()||!(event.altKey&&!event.metaKey&&!event.ctrlKey))return;
   if(event.key==='ArrowRight'||event.key==='ArrowLeft'){

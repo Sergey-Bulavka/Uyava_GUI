@@ -57,7 +57,7 @@ def test_problems_js_is_valid_and_supports_file_project_and_navigation(tmp_path)
         "uyavaGetProblemPreview",
         "e.key==='F4'",
         "e.key==='ArrowDown'",
-        "pynix:navigate",
+        "uyava:navigate",
         "selectedTab==='Project Errors'",
         "Show errors",
         "Show warnings",
@@ -75,7 +75,7 @@ def test_workspace_connects_file_switch_save_and_preview(tmp_path):
     markup=workspace_bootstrap(WorkspaceSession(tmp_path))
     assert "window.uyavaGetActiveSource=()=>current;" in markup
     assert "window.uyavaGetProblemPreview=source=>" in markup
-    assert "new CustomEvent('pynix:file-opened'" in markup
+    assert "new CustomEvent('uyava:file-opened'" in markup
     assert "window.uyavaProblems?.receiveDiagnostics?.({" in markup
     assert "Saved diagnostics belong exclusively to Problems" in markup
     assert "panel.replaceChildren();" not in markup.split("window.uyavaSaveResult=payload=>",1)[1].split("const expanded =",1)[0]

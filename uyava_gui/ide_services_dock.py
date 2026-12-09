@@ -397,7 +397,7 @@ SERVICES_DOCK_JS = r"""
   };
   const svSetPinned=pinned=>{
    try{localStorage.setItem('uyava.services.unpinned',String(!pinned));}catch(_){}
-   window.dispatchEvent(new CustomEvent('pynix:services-pin',{detail:{pinned}}));
+   window.dispatchEvent(new CustomEvent('uyava:services-pin',{detail:{pinned}}));
   };
   // We only advertise actually supported tool-window mode/placement here.
   // Floating and other-edge docking require a separate native window host.
@@ -524,7 +524,7 @@ SERVICES_DOCK_JS = r"""
     svRunStates.set(key,{state,since:previous.since});
    if(!servicesPane.hidden&&state!=='output'){svDraw();}
   };
-  window.addEventListener('pynix:terminal-change',event=>{
+  window.addEventListener('uyava:terminal-change',event=>{
    if(event.detail?.scope!=='services'||!event.detail?.visible){
     optionsMenu.hidden=true;menu.hidden=true;
     sv('options').setAttribute('aria-expanded','false');

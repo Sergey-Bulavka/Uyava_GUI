@@ -309,7 +309,7 @@ def test_late_core_and_file_responses_cannot_resurrect_closed_tabs():
     core = preview.split("window.uyavaCoreBufferResult=reply=>{", 1)[1].split(
         "function scheduleCoreBufferSync()", 1)[0]
     load = preview.split("window.uyavaReceiveFile=function(payload){", 1)[1].split(
-        "document.addEventListener('pynix:navigate'", 1)[0]
+        "document.addEventListener('uyava:navigate'", 1)[0]
     close = preview.split("function closeTabNow(name,discard=false){", 1)[1].split(
         "function requestCloseTab(name){", 1)[0]
     assert "!openTabs.includes(source)" in core
@@ -456,7 +456,7 @@ def test_pynix_file_open_uses_core_authoritative_text_and_revision():
     assert 'response["dirty"] = state["dirty"]' in handler
     assert 'response["savedText"] = file_path.read_text(encoding="utf-8")' in handler
     callback = preview.split("window.uyavaReceiveFile=function(payload){", 1)[1].split(
-        "document.addEventListener('pynix:navigate'", 1)[0]
+        "document.addEventListener('uyava:navigate'", 1)[0]
     assert "file.text=payload.text;" in callback
     assert "file.dirty=payload.dirty===true;" in callback
     assert "coreConfirmedRevisions.set(payload.source,payload.revision)" in callback

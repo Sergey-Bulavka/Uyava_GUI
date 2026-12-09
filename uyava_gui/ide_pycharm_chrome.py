@@ -1845,7 +1845,7 @@ CHROME_SCRIPT = r"""<script>
    settings.setAttribute('aria-label',settings.dataset.uyavaTooltip);
   };
   updateSettingsIndicator();
-  document.addEventListener('pynix:updates-available',updateSettingsIndicator);
+  document.addEventListener('uyava:updates-available',updateSettingsIndicator);
   const beta=document.createElement('span');
   beta.className='uyava-ide-beta';
   beta.textContent='Beta Version · __IDE_VERSION__';

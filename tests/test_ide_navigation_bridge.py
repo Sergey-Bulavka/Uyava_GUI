@@ -35,7 +35,7 @@ def test_controls_use_single_click_and_source_selection():
     assert "window.uyavaActiveSource" in document
     assert "handler.postMessage({command,source,line,column})" in document
     assert "code.addEventListener('click'" in document
-    assert "pynix:navigate" in document
+    assert "uyava:navigate" in document
     assert "window.uyavaNavigationResult" in document
 
 
@@ -52,7 +52,7 @@ def test_native_host_installs_real_webkit_handler():
 def test_navigation_waits_for_lazy_file_to_be_ready():
     from uyava_gui.ide_navigation_bridge import navigation_controls
     javascript = navigation_controls()
-    assert "pynix:file-ready" in javascript
+    assert "uyava:file-ready" in javascript
     assert "if(!ready)" in javascript
     assert "Wait for the source file to finish loading" in javascript
 

@@ -156,7 +156,7 @@ TAB_ADVANCED_JS = r"""
   editorInput.addEventListener('input',scheduleMinimap);
   editorInput.addEventListener('scroll',scheduleMinimap,{passive:true});
   code.addEventListener('scroll',scheduleMinimap,true);
-  document.addEventListener('pynix:file-opened',scheduleMinimap);
+  document.addEventListener('uyava:file-opened',scheduleMinimap);
   new ResizeObserver(scheduleMinimap).observe(editorHost);
   const setMinimap=value=>{
    pref.minimap=Boolean(value);

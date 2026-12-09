@@ -64,8 +64,8 @@ def navigation_controls() -> str:
  const editor=document.querySelector('.uyava-source-input');
  let source=window.uyavaActiveSource||null, line=1, column=1;
  let ready=!!code.querySelector('.source-line');
- document.addEventListener('pynix:file-opened', e=>{source=e.detail.source;line=1;column=1;ready=!!code.querySelector('.source-line')});
- document.addEventListener('pynix:file-ready', e=>{if(source===e.detail.source){ready=true;line=1;column=1}});
+ document.addEventListener('uyava:file-opened', e=>{source=e.detail.source;line=1;column=1;ready=!!code.querySelector('.source-line')});
+ document.addEventListener('uyava:file-ready', e=>{if(source===e.detail.source){ready=true;line=1;column=1}});
  code.addEventListener('click', e=>{
    const row=e.target.closest('.source-line');
    if(!row)return;
@@ -134,7 +134,7 @@ def navigation_controls() -> str:
      const d=result.definition;
      if(!d){add('No definition at this position');return;}
      add((d.qualifiedName||d.name||'')+' · '+d.source+':'+(d.start?.line||1));
-     if(d.source)document.dispatchEvent(new CustomEvent('pynix:navigate',{detail:{source:normalizeSource(d.source),line:d.start?.line||1}}));
+     if(d.source)document.dispatchEvent(new CustomEvent('uyava:navigate',{detail:{source:normalizeSource(d.source),line:d.start?.line||1}}));
    } else if(packet.command==='references'){
      const refs=result.references||[];
      add('References: '+refs.length);
@@ -143,7 +143,7 @@ def navigation_controls() -> str:
        row.className='navigation-result nav-location';
        row.textContent=ref.source+':'+(ref.start?.line||1)+':'+(ref.start?.column||1);
        row.addEventListener('click',()=>document.dispatchEvent(
-         new CustomEvent('pynix:navigate',{detail:{source:normalizeSource(ref.source),line:ref.start?.line||1}})));
+         new CustomEvent('uyava:navigate',{detail:{source:normalizeSource(ref.source),line:ref.start?.line||1}})));
        output.appendChild(row);
      }
    } else if(packet.command==='type-at'){

@@ -362,7 +362,7 @@ def test_v425_project_search_navigates_after_lazy_open(tmp_path):
     assert "window.uyavaProjectSearchResult=payload=>" in js
     assert "let pendingNavigation=null" in js
     assert "selectNavigationLocation(pendingNavigation)" in js
-    assert "document.dispatchEvent(new CustomEvent('pynix:navigate'" in js
+    assert "document.dispatchEvent(new CustomEvent('uyava:navigate'" in js
 
 
 def test_v425_project_results_are_positioned_below_search_and_escape_closes(tmp_path):

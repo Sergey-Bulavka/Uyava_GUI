@@ -17,7 +17,7 @@ def test_two_real_tool_window_actions_never_alias():
     assert EXISTING_ACTIONS["Zunyite Terminal"]=="terminal:pynix"
     assert "window.uyavaTerminalDock={" in TERMINAL_DOCK_JS
     assert "state:()=>({scope,tool:selectedTool,visible:isVisible()})" in TERMINAL_DOCK_JS
-    assert "window.dispatchEvent(new CustomEvent('pynix:terminal-change',{detail}))" in TERMINAL_DOCK_JS
+    assert "window.dispatchEvent(new CustomEvent('uyava:terminal-change',{detail}))" in TERMINAL_DOCK_JS
     assert "const select=id=>{" in TERMINAL_DOCK_JS
     assert "scope===id&&isVisible()" in TERMINAL_DOCK_JS
 

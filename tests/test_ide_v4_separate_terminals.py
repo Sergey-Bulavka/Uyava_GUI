@@ -21,7 +21,7 @@ def test_pynix_and_system_terminal_have_distinct_commands_and_selection():
     assert EXISTING_ACTIONS["Terminal"] == "terminal:system"
     assert EXISTING_ACTIONS["Zunyite Terminal"] == "terminal:pynix"
     assert "window.uyavaTerminalDock?.select(command.slice(9))" in EDGE_PROFILE_SCRIPT
-    assert "window.addEventListener('pynix:terminal-change',sync)" in EDGE_PROFILE_SCRIPT
+    assert "window.addEventListener('uyava:terminal-change',sync)" in EDGE_PROFILE_SCRIPT
     assert "state.visible&&state.scope===scope" in EDGE_PROFILE_SCRIPT
     assert "const select=id=>{" in TERMINAL_DOCK_JS
     assert "scope===id&&isVisible()" in TERMINAL_DOCK_JS

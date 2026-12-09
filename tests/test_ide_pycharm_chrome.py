@@ -251,7 +251,7 @@ def test_actual_v4_toolbar_has_search_settings_update_contract_and_beta_version(
         "const available=window.uyavaIDEUpdatesAvailable===true;",
         "settings.dataset.updatesAvailable=String(available);",
         "'Updates available. IDE and Project Settings'",
-        "document.addEventListener('pynix:updates-available',updateSettingsIndicator)",
+        "document.addEventListener('uyava:updates-available',updateSettingsIndicator)",
         "beta.textContent='Beta Version · __IDE_VERSION__';",
         "right.append(search,settings,beta);",
         "script = script.replace(\"__IDE_VERSION__\", IDE_BETA_VERSION)",

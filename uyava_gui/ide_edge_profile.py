@@ -492,7 +492,7 @@ EDGE_PROFILE_SCRIPT = r"""<script>
      }
      button.classList.toggle('uyava-services-unpinned',!pinned);
     };
-    window.addEventListener('pynix:services-pin',syncPin);
+    window.addEventListener('uyava:services-pin',syncPin);
     syncPin();
     const sync=event=>{
      const state=event?.detail||window.uyavaTerminalDock?.state?.()||{};
@@ -500,7 +500,7 @@ EDGE_PROFILE_SCRIPT = r"""<script>
      button.setAttribute('aria-pressed',String(active));
      button.setAttribute('aria-expanded',String(active));
     };
-    window.addEventListener('pynix:terminal-change',sync);
+    window.addEventListener('uyava:terminal-change',sync);
     sync();
    }
    if(entry.action==='packages-window'){
@@ -510,7 +510,7 @@ EDGE_PROFILE_SCRIPT = r"""<script>
      button.setAttribute('aria-pressed',String(active));
      button.setAttribute('aria-expanded',String(active));
     };
-    window.addEventListener('pynix:terminal-change',sync);
+    window.addEventListener('uyava:terminal-change',sync);
     sync();
    }
    if(entry.action==='git-window'){
@@ -520,7 +520,7 @@ EDGE_PROFILE_SCRIPT = r"""<script>
      button.setAttribute('aria-pressed',String(active));
      button.setAttribute('aria-expanded',String(active));
     };
-    window.addEventListener('pynix:terminal-change',sync);
+    window.addEventListener('uyava:terminal-change',sync);
     sync();
    }
    if(entry.action==='dock:PROBLEMS'){
@@ -530,7 +530,7 @@ EDGE_PROFILE_SCRIPT = r"""<script>
      button.setAttribute('aria-pressed',String(active));
      button.setAttribute('aria-expanded',String(active));
     };
-    window.addEventListener('pynix:terminal-change',sync);
+    window.addEventListener('uyava:terminal-change',sync);
     sync();
    }
    if(entry.action==='run-window'){
@@ -540,7 +540,7 @@ EDGE_PROFILE_SCRIPT = r"""<script>
      button.setAttribute('aria-pressed',String(active));
      button.setAttribute('aria-expanded',String(active));
     };
-    window.addEventListener('pynix:terminal-change',sync);
+    window.addEventListener('uyava:terminal-change',sync);
     sync();
    }
    if(entry.action?.startsWith('terminal:')){
@@ -551,7 +551,7 @@ EDGE_PROFILE_SCRIPT = r"""<script>
      button.setAttribute('aria-pressed',String(active));
      button.setAttribute('aria-expanded',String(active));
     };
-    window.addEventListener('pynix:terminal-change',sync);
+    window.addEventListener('uyava:terminal-change',sync);
     sync();
    }
    container.appendChild(button);
