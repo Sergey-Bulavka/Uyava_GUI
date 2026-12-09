@@ -7,7 +7,7 @@ import pytest
 from uyava_gui.ide_icons_v4 import ICON_NAMES, PALETTE, paint_asset
 
 def test_v4_categories_complete():
-    assert {"folder","folder-open","file","pnx","test","toml",
+    assert {"folder","folder-open","file","uyava","test","toml",
             "explorer","search","git","branch","commit","sync",
             "run","debug","terminal","settings","problems","output"} <= set(ICON_NAMES)
 
@@ -49,6 +49,6 @@ class _AppKit:
     NSColor=_NSColor
     NSMakePoint=staticmethod(lambda x,y: (x,y))
 
-@pytest.mark.parametrize("name",["folder","folder-open","file","pnx","test","toml"])
+@pytest.mark.parametrize("name",["folder","folder-open","file","uyava","test","toml"])
 def test_v4_filled_assets_render_without_native_appkit(name):
     paint_asset(_AppKit,10,20,name,size=16)

@@ -20,7 +20,7 @@ def test_profile_has_four_edges_unique_labels_and_real_licensed_assets():
         if label not in {"Uyava Terminal", "Uyava Packages"}:
             assert catalog.resolve(icon, dark=True, tool_window=True) is not None, label
         else:
-            assert icon.startswith("pynix/")
+            assert icon.startswith("uyava/")
     assert len(TOOL_WINDOW_PROFILE) >= 15
 
 
@@ -282,8 +282,8 @@ def test_lower_left_icons_are_exact_upstream_jetbrains_art_and_native_pynix_bran
              if edge == "left-bottom" and label in BOTTOM_LEFT_ICONS}
     assert names == {
         "Run": "toolwindows/run",
-        "Uyava Terminal": "pynix/uyava-terminal",
-        "Uyava Packages": "pynix/uyava-packages",
+        "Uyava Terminal": "uyava/uyava-terminal",
+        "Uyava Packages": "uyava/uyava-packages",
         "Services": "toolwindows/services",
         "Terminal": "terminal/terminal",
         "Problems": "toolwindows/problems",

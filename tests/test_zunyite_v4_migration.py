@@ -9,7 +9,7 @@ from uyava_gui.ide_project_runner import ProjectRunner
 
 
 def test_canonical_extension_has_language_icon_and_retired_formats_do_not():
-    assert file_icon_type("src/main.uy") == "pynix"
+    assert file_icon_type("src/main.uy") == "uyava"
     assert file_icon_type("src/main.uny") == "file"
     assert file_icon_type("src/main.pnx") == "file"
 

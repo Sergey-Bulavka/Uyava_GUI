@@ -285,3 +285,23 @@ wire protocol. Historical localStorage read fallback, icon semantic
 keys/artwork, and service profile paths are unchanged. Local acceptance
 OPEN. External scripts using retired class or shell variable must
 adopt the new names; no compatibility alias is added.
+
+
+## Semantic icon identity (HIST-4D.4G.2C.2)
+
+Owner macOS ARM64 evidence at `d601ab970e95baa8dfca20ea675e4b1d8ab2eaaa`:
+30 terminal/debugger contract tests and 999 GUI tests passed, retired
+terminal audit empty, asset diff empty, clean worktree.
+HIST-4D.4G.2C.1 CLOSED.
+
+Canonical .uy file classification and native vector kind are uyava.
+Project metadata, editor/tree renderer, dedicated semantic marker,
+edge brand resource keys, native preview and matching CSS use the same
+identity. The compact text fallback changes from ZU to UY; existing
+vector coordinates, palette values and asset bytes are unchanged.
+Historical .pnx/.uny extensions remain ordinary files. Icon helpers are
+not top-level package exports; module-level consumers must use new keys.
+No aliases for retired semantic kinds. Existing SVG filenames remain
+unchanged until the separate resource rename gate. Persistent legacy
+read fallbacks and historical notices are not part of this change.
+Local acceptance OPEN.

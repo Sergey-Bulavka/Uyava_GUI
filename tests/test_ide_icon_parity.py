@@ -159,7 +159,7 @@ def test_editor_tabs_and_status_strip_are_native_icon_targets():
     assert dynamic[".workspace-mode .uyava-tab-file-glyph.file-json"] == "fileTypes/json"
     assert dynamic[".workspace-mode .uyava-tab-file-glyph.file-markdown"] == "fileTypes/markdown"
     assert dynamic[".workspace-mode .uyava-tab-file-glyph.file-text"] == "fileTypes/text"
-    assert not any("file-python" in selector or "file-pynix" in selector
+    assert not any("file-python" in selector or "file-uyava" in selector
                    for selector in dynamic)
     assert "const editorTabs=document.querySelector('.workspace-mode .editor-tabs')" in ICON_BRIDGE_SCRIPT
     assert "new MutationObserver(synchronizeTabs).observe(editorTabs,{childList:true,subtree:true})" in ICON_BRIDGE_SCRIPT

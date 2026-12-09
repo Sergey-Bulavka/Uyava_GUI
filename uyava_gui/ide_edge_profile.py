@@ -29,8 +29,8 @@ TOOL_WINDOW_PROFILE = (
     ("Bookmarks", "toolwindows/bookmarks", "left-top", "unavailable"),
     # Screenshot-matched lower-left Uyava tool stripe.
     ("Run", "toolwindows/run", "left-bottom", "existing"),
-    ("Uyava Terminal", "pynix/uyava-terminal", "left-bottom", "existing"),
-    ("Uyava Packages", "pynix/uyava-packages", "left-bottom", "existing"),
+    ("Uyava Terminal", "uyava/uyava-terminal", "left-bottom", "existing"),
+    ("Uyava Packages", "uyava/uyava-packages", "left-bottom", "existing"),
     ("Services", "toolwindows/services", "left-bottom", "existing"),
     ("Terminal", "terminal/terminal", "left-bottom", "existing"),
     ("Problems", "toolwindows/problems", "left-bottom", "existing"),

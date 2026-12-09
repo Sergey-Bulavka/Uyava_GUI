@@ -1,6 +1,6 @@
 # Copyright 2026 Sergii V.Bulavka
 # SPDX-License-Identifier: Apache-2.0
-"""Zunyite IDE original 20×20 vector icon vocabulary, scaled for 16/20 px use.
+"""Uyava IDE original 20×20 vector icon vocabulary, scaled for 16/20 px use.
 
 Paths follow one stroke system and are not copies of third-party product icons.
 All coordinates are in logical icon pixels. The renderer is backend-independent.
@@ -22,7 +22,7 @@ ICONS = {
     "folder": (("poly", ((2, 6), (2, 16), (18, 16), (18, 6), (9, 6), (7.4, 4), (2, 4)), True),),
     "folder-open": (("poly", ((2, 7), (4, 16), (17, 16), (19, 8), (8, 8), (6.5, 5), (2, 5)), True),),
     "file": (("poly", ((5, 2), (12, 2), (16, 6), (16, 18), (5, 18)), True), ("line", 12, 2, 12, 6), ("line", 12, 6, 16, 6)),
-    "pnx": (("poly", ((5, 2), (12, 2), (16, 6), (16, 18), (5, 18)), True), ("line", 12, 2, 12, 6), ("line", 12, 6, 16, 6), ("poly", ((8, 9), (6.5, 11.5), (8, 14)), False), ("poly", ((12, 9), (13.5, 11.5), (12, 14)), False)),
+    "uyava": (("poly", ((5, 2), (12, 2), (16, 6), (16, 18), (5, 18)), True), ("line", 12, 2, 12, 6), ("line", 12, 6, 16, 6), ("poly", ((8, 9), (6.5, 11.5), (8, 14)), False), ("poly", ((12, 9), (13.5, 11.5), (12, 14)), False)),
     "chevron-right": (("poly", ((7, 5), (12, 10), (7, 15)), False),),
     "chevron-down": (("poly", ((5, 7), (10, 12), (15, 7)), False),),
     "close": (("line", 5, 5, 15, 15), ("line", 15, 5, 5, 15)),

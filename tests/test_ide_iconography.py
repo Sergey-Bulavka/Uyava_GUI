@@ -10,7 +10,7 @@ def test_icon_vocabulary_covers_ide_shell():
     assert GRID == 20
     assert 1.4 <= STROKE <= 1.8
     assert {"explorer", "search", "run", "debug", "settings",
-            "terminal", "folder", "folder-open", "file", "pnx",
+            "terminal", "folder", "folder-open", "file", "uyava",
             "chevron-right", "chevron-down", "close", "more",
             "problems", "output", "split", "panel"} <= ICONS.keys()
 
@@ -82,5 +82,5 @@ def test_vector_painter_executes_without_graphics_context_selectors():
 def test_folder_silhouettes_are_filled_but_document_code_detail_remains_visible():
     from uyava_gui.ide_iconography import FILLED_KINDS
     assert {"folder", "folder-open"} <= FILLED_KINDS
-    assert "pnx" not in FILLED_KINDS
+    assert "uyava" not in FILLED_KINDS
     assert "file" not in FILLED_KINDS

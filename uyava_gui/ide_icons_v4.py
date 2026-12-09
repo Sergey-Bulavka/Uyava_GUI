@@ -4,13 +4,13 @@
 from dataclasses import dataclass
 
 ICON_NAMES = (
-    "folder", "folder-open", "file", "pnx", "test", "toml",
+    "folder", "folder-open", "file", "uyava", "test", "toml",
     "explorer", "search", "git", "branch", "commit", "sync",
     "run", "debug", "terminal", "settings", "problems", "output",
 )
 PALETTE = {
     "folder": "#E1BA79", "folder-open": "#ECC88A",
-    "file": "#B5C5D8", "pnx": "#7ABCF1", "test": "#8BCFAE",
+    "file": "#B5C5D8", "uyava": "#7ABCF1", "test": "#8BCFAE",
     "toml": "#C3A7F5", "muted": "#B0BCCE", "active": "#86C4FA",
 }
 
@@ -25,7 +25,7 @@ def paint_asset(appkit, x, y, name, size=16, selected=False):
     """Paint an original filled icon; delegate controls to existing vector set."""
     if name not in ICON_NAMES:
         raise ValueError(f"Unknown V4 icon: {name}")
-    if name not in {"folder", "folder-open", "file", "pnx", "test", "toml"}:
+    if name not in {"folder", "folder-open", "file", "uyava", "test", "toml"}:
         from uyava_gui.ide_iconography import draw_icon
         tint = _color(appkit, PALETTE["active" if selected else "muted"])
         return draw_icon(appkit, x, y, name, tint, size)
@@ -59,7 +59,7 @@ def paint_asset(appkit, x, y, name, size=16, selected=False):
     shape([(3,1.3), (10.2,1.3), (13.7,4.8), (13.7,15),
            (3,15)], tint)
     shape([(10.2,1.4), (10.2,4.9), (13.7,4.9)], "#51627A")
-    if name == "pnx":
+    if name == "uyava":
         shape([(6.4,7.5), (4.8,9.3), (6.4,11.1),
                (7.2,10.3), (6.4,9.3), (7.2,8.3)], "#192432")
         shape([(10.3,7.5), (11.9,9.3), (10.3,11.1),

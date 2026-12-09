@@ -82,3 +82,31 @@ def test_visual_and_native_names_have_one_canonical_prefix():
         for match in RETIRED_VISUAL.finditer(source)
     ]
     assert not violations, violations
+
+
+def test_semantic_icon_identity_is_canonical():
+    from uyava_gui.ide_file_icons import file_icon_type, ICON_TINT
+    from uyava_gui.ide_icons_v4 import ICON_NAMES, PALETTE
+    from uyava_gui.ide_iconography import ICONS
+    from uyava_gui.ide_edge_profile import TOOL_WINDOW_PROFILE
+
+    assert file_icon_type("src/Main.UY") == "uyava"
+    assert file_icon_type("src/main.pnx") == "file"
+    assert file_icon_type("src/main.uny") == "file"
+    for registry in (ICON_TINT, ICON_NAMES, PALETTE, ICONS):
+        assert "uyava" in registry
+        assert "pynix" not in registry and "pnx" not in registry
+    keys = {label: icon for label, icon, _, _ in TOOL_WINDOW_PROFILE}
+    assert keys["Uyava Terminal"] == "uyava/uyava-terminal"
+    assert keys["Uyava Packages"] == "uyava/uyava-packages"
+    retired = re.compile(
+        r"file-(?:mark-)?(?:pnx|pynix)\b"
+        r"|pynix/uyava-(?:terminal|packages)\b"
+        r"|\bpnxBlock\b"
+    )
+    violations = [
+        f"{path.relative_to(ROOT)}:{match.group()}"
+        for path, source in _first_party_sources()
+        for match in retired.finditer(source)
+    ]
+    assert not violations, violations

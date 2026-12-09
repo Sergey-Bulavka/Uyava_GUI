@@ -106,7 +106,7 @@ def native_shell_class(appkit):
 
         @objc.python_method
         def _icon(self, x, y, kind, color="subtle"):
-            name = {"file": "pnx"}.get(kind, kind)
+            name = {"file": "uyava"}.get(kind, kind)
             draw_icon(appkit, x, y, name, _rgb(appkit, color), size=18)
 
         @objc.python_method
@@ -172,7 +172,7 @@ def native_shell_class(appkit):
                 if kind=="folder":
                     self._icon(xx-2, yy-1, "chevron-right" if name=="assets" else "chevron-down", "faint")
                     xx += 13
-                self._icon(xx, yy+1, ("folder-open" if name in ("Zunyite", "src", "tests") else "folder") if kind == "folder" else ("pnx" if name.endswith(".uy") else "file"), "#D9BA80" if kind == "folder" else ("accent" if selected else "subtle"))
+                self._icon(xx, yy+1, ("folder-open" if name in ("Zunyite", "src", "tests") else "folder") if kind == "folder" else ("uyava" if name.endswith(".uy") else "file"), "#D9BA80" if kind == "folder" else ("accent" if selected else "subtle"))
                 self._label(xx+21, yy+1, name, size=12,
                             color="text" if selected else "subtle",
                             weight="bold" if selected else "regular")
@@ -196,7 +196,7 @@ def native_shell_class(appkit):
                             size=11, color="subtle", weight="bold")
                 for n, (state, filename) in enumerate(GIT_CHANGES):
                     ry = body_top + 300 + n*30
-                    self._icon(rail_w+17, ry, "pnx" if filename.endswith(".uy") else "file", "subtle")
+                    self._icon(rail_w+17, ry, "uyava" if filename.endswith(".uy") else "file", "subtle")
                     self._label(rail_w+43, ry+2, filename, size=11)
                     self._label(content_x-30, ry+2, state, size=11,
                                 color="green" if state == "U" else "yellow")

@@ -1,11 +1,11 @@
-"""File type icon registry for Zunyite IDE V4.
+"""File type icon registry for Uyava IDE V4.
 
 Mapping is centralized so Explorer and editor tabs identify files consistently.
 """
 from pathlib import PurePath
 
 ICON_BY_EXTENSION = {
-    ".uy": "pynix",
+    ".uy": "uyava",
     ".py": "python",
     ".pyi": "python",
     ".md": "markdown",
@@ -62,7 +62,7 @@ SPECIAL_NAMES = {
     "license": "text",
 }
 ICON_TINT = {
-    "pynix": "#79BCF7", "python": "#F2C35A", "markdown": "#76ADFA",
+    "uyava": "#79BCF7", "python": "#F2C35A", "markdown": "#76ADFA",
     "json": "#D7B1F3", "settings": "#BDA8F0", "code": "#91C5F6",
     "terminal": "#9CDBB4", "text": "#ABBCD1", "image": "#E6AF8A",
     "git": "#ED9C73", "file": "#B2C1D2",
