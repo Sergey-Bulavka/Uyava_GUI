@@ -4,11 +4,11 @@
 # Non-destructive interactive acceptance of native Zunyite Workspace V4.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
-COMPILER="${ZUNYITE_COMPILER_ROOT:-$ROOT/../Zunyite}"
-CORE="${ZUNYITE_IDE_ROOT:-$ROOT/../Zunyite_IDE}"
-PYTHON="$COMPILER/.venv/bin/python"
+COMPILER="${UYAVA_LEGACY_ROOT:-$ROOT/../Uyava-Legacy}"
+CORE="${UYAVA_IDE_CORE:-$ROOT/../Uyava_IDE}"
+PYTHON="${UYAVA_LEGACY_PYTHON:-$COMPILER/.venv/bin/python}"
 if [[ ! -x "$PYTHON" || ! -f "$CORE/src/workspace_read_host.uy" ]]; then
-  echo "Expected sibling Zunyite/.venv and Zunyite_IDE checkout" >&2
+  echo "Expected Uyava-Legacy Python and Uyava IDE Core checkout" >&2
   exit 2
 fi
 PROJECT="$(mktemp -d "${TMPDIR:-/tmp}/uyava-gui-acceptance.XXXXXX")"

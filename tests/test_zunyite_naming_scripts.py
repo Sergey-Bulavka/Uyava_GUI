@@ -24,13 +24,15 @@ def test_active_launcher_uses_canonical_zunyite_names(script_name):
     source = (ROOT / "scripts" / script_name).read_text(encoding="utf-8")
     assert "/Users/morphey/" not in source
     assert "/PYNIX/" not in source and "/PYNIX_IDE" not in source
+    assert "/Zunyite/" not in source and "/Zunyite_IDE" not in source
+    assert "ZUNYITE_COMPILER_" not in source and "ZUNYITE_IDE_" not in source
     assert "pynix.toml" not in source and "zunyite.toml" not in source
     assert ".pnx" not in source and ".uny" not in source
     if script_name.startswith("test_"):
         assert "uyava.toml" in source
         assert ".uy" in source
-        assert 'ZUNYITE_COMPILER_PYTHON' in source
-        assert 'ZUNYITE_IDE_CORE' in source
+        assert 'UYAVA_LEGACY_PYTHON' in source
+        assert 'UYAVA_IDE_CORE' in source
 
 
 @pytest.mark.parametrize("script_name", CANONICAL_SCRIPTS)
@@ -85,7 +87,9 @@ def test_active_debugger_workflow_uses_canonical_checkout_path():
     assert active.is_file()
     assert not (active.parent / "pynix-debugger-external.yml").exists()
     workflow = active.read_text(encoding="utf-8")
-    assert "path: zunyite-compiler" in workflow
+    assert "path: uyava-legacy" in workflow
+    assert "repository: Sergey-Bulavka/Uyava-Legacy" in workflow
+    assert "ref: work/uyava-identity" in workflow
     assert "pynix-compiler" not in workflow
     # The secret is a GitHub setting, not an in-repo filename; leave it stable.
     assert "secrets.PYNIX_CI_READ_TOKEN" in workflow

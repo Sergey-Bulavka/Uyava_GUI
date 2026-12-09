@@ -161,3 +161,9 @@ An absent provider remains unavailable. Checkout detection is metadata-based,
 not authentication or isolation against hostile project code. The shell
 launcher, integration scripts and IDE Core test configuration remain follow-up
 work (HIST-4D.4E.3.2B). Local acceptance of this commit is OPEN.
+
+## Launcher and integration configuration (HIST-4D.4E.3.2B)
+
+Owner acceptance at `9f3052e2d7cdfc9fde397ce76de7852bc013633c`: 986 GUI tests passed; real Core recovery, Run Current File, debugger, diagnostics, symbols and console passed without manually supplied PYTHONPATH. HIST-4D.4E.3.2A CLOSED.
+
+Canonical environment: UYAVA_LEGACY_ROOT, UYAVA_LEGACY_PYTHON, UYAVA_IDE_CORE. Default sibling IDE directory is Uyava_IDE; set the latter explicitly while the historical directory still exists. The quick stack gate uses the actual migrated compiler test filename, removes ambient PYTHONPATH and binds the IDE test interpreter explicitly. The external debugger workflow points at Uyava-Legacy identity branch; secret name and trigger are preserved; no CI run is requested. Internal/historical filenames remain for later naming cleanup. Local acceptance OPEN.

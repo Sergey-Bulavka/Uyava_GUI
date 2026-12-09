@@ -45,6 +45,7 @@ def test_legacy_interpreter_selection_is_explicit_and_never_uses_native(tmp_path
     from uyava_gui._legacy_provider import select_legacy_python
 
     monkeypatch.delenv("UYAVA_LEGACY_PYTHON", raising=False)
+    monkeypatch.delenv("UYAVA_LEGACY_ROOT", raising=False)
     bindir = "Scripts" if os.name == "nt" else "bin"
     executable = "python.exe" if os.name == "nt" else "python"
     for name in ("Uyava", "PYNIX", "Zunyite", "project"):
@@ -54,6 +55,9 @@ def test_legacy_interpreter_selection_is_explicit_and_never_uses_native(tmp_path
     expected = tmp_path / "Uyava-Legacy" / ".venv" / bindir / executable
     assert select_legacy_python(tmp_path) == expected
     assert not expected.exists()
+    custom_root = tmp_path / "custom-legacy"
+    monkeypatch.setenv("UYAVA_LEGACY_ROOT", str(custom_root))
+    assert select_legacy_python(tmp_path) == custom_root / ".venv" / bindir / executable
     configured = tmp_path / "configured-python"
     monkeypatch.setenv("UYAVA_LEGACY_PYTHON", str(configured))
     assert select_legacy_python(tmp_path) == configured

@@ -24,13 +24,13 @@ def _launch(tmp_path, *, with_core=False, extra=(), env=None):
     python.chmod(0o755)
     project = tmp_path / "project"
     project.mkdir()
-    core = tmp_path / "Zunyite_IDE"
+    core = tmp_path / "Uyava_IDE"
     if with_core:
         host = core / "src" / "workspace_read_host.uy"
         host.parent.mkdir(parents=True)
         host.write_text("pass\n", encoding="utf-8")
     environment = os.environ.copy()
-    environment.pop("ZUNYITE_IDE_CORE", None)
+    environment.pop("UYAVA_IDE_CORE", None)
     environment.update(env or {})
     result = subprocess.run([bash, str(script), str(project), *extra],
                             text=True, capture_output=True, env=environment,
@@ -40,14 +40,14 @@ def _launch(tmp_path, *, with_core=False, extra=(), env=None):
 
 def test_launcher_discovers_official_core_and_passes_project(tmp_path):
     output, project, core = _launch(tmp_path, with_core=True)
-    assert "Connecting Zunyite IDE Core:" in output[0]
+    assert "Connecting Uyava IDE Core:" in output[0]
     assert output[1:6] == [
         "-m", "examples.ide_native_v4", "--project", str(project),
         "--ide-core",
     ]
     if os.name == "nt":
         # Git Bash reports the path as /c/... while pathlib uses C:\\....
-        assert output[6].replace("\\\\", "/").endswith("/Zunyite_IDE")
+        assert output[6].replace("\\\\", "/").endswith("/Uyava_IDE")
     else:
         assert Path(output[6]).resolve() == core.resolve()
 
@@ -68,5 +68,23 @@ def test_launcher_respects_explicit_core_override(tmp_path):
 
 def test_launcher_core_discovery_can_be_disabled(tmp_path):
     output, project, _ = _launch(
-        tmp_path, with_core=True, env={"ZUNYITE_IDE_CORE": "off"})
+        tmp_path, with_core=True, env={"UYAVA_IDE_CORE": "off"})
     assert output == ["-m", "examples.ide_native_v4", "--project", str(project)]
+
+
+def test_launcher_ignores_retired_core_override(tmp_path):
+    output, project, core = _launch(
+        tmp_path, with_core=True, env={"ZUNYITE_IDE_CORE": "off"})
+    assert "Connecting Uyava IDE Core:" in output[0]
+    assert output[1:6] == ["-m", "examples.ide_native_v4", "--project", str(project), "--ide-core"]
+
+
+def test_launcher_accepts_canonical_explicit_environment(tmp_path):
+    # The override can refer to a checkout whose directory has not been renamed.
+    core = tmp_path / "historical-ide"
+    host = core / "src" / "workspace_read_host.uy"
+    host.parent.mkdir(parents=True)
+    host.touch()
+    output, _, _ = _launch(tmp_path, env={"UYAVA_IDE_CORE": str(core)})
+    assert "Connecting Uyava IDE Core:" in output[0]
+    assert output[-1].replace("\\\\", "/").endswith("/historical-ide")

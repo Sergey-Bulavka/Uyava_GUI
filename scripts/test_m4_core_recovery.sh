@@ -29,10 +29,10 @@ echo "4. Click the Core indicator to restart and restore both buffers."
 echo "5. Switch between both tabs; verify BOTH unsaved edits are present."
 echo "6. Save both files and verify their contents in the printed temporary directory."
 echo "Do not use killall, pkill or a PID guessed from unrelated processes."
-COMPILER_PYTHON="${ZUNYITE_COMPILER_PYTHON:-$ROOT/../Zunyite/.venv/bin/python}"
-IDE_CORE="${ZUNYITE_IDE_CORE:-$ROOT/../Zunyite_IDE}"
+COMPILER_PYTHON="${UYAVA_LEGACY_PYTHON:-${UYAVA_LEGACY_ROOT:-$ROOT/../Uyava-Legacy}/.venv/bin/python}"
+IDE_CORE="${UYAVA_IDE_CORE:-$ROOT/../Uyava_IDE}"
 if [[ ! -x "$COMPILER_PYTHON" || ! -f "$IDE_CORE/src/workspace_read_host.uy" ]]; then
-  echo "Zunyite compiler or IDE Core checkout is unavailable" >&2
+  echo "Uyava-Legacy compiler or IDE Core checkout is unavailable" >&2
   exit 2
 fi
 cd "$ROOT"

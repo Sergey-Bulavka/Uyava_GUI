@@ -1,4 +1,4 @@
-name: Zunyite debugger cross-repository verification
+name: Uyava-Legacy debugger cross-repository verification
 
 on:
   push:
@@ -20,27 +20,27 @@ jobs:
         uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Checkout Zunyite compiler
+      - name: Checkout Uyava-Legacy compiler
         uses: actions/checkout@v4
         with:
-          repository: Sergey-Bulavka/Zunyite
-          # Zunyite is private: GITHUB_TOKEN from Zunyite_GUI cannot read it.
-          # Configure a fine-grained token with Zunyite Contents: read.
+          repository: Sergey-Bulavka/Uyava-Legacy
+          # The legacy provider is private: the GUI GITHUB_TOKEN cannot read it.
+          # Configure a fine-grained token with Uyava-Legacy Contents: read.
           token: ${{ secrets.PYNIX_CI_READ_TOKEN }}
-          ref: main
-          path: zunyite-compiler
+          ref: work/uyava-identity
+          path: uyava-legacy
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install Zunyite test dependencies
-        run: python -m pip install -e ./zunyite-compiler pytest
+      - name: Install Uyava-Legacy test dependencies
+        run: python -m pip install -e ./uyava-legacy pytest
       - name: Compile compiler sources
-        run: python -m compileall -q zunyite-compiler/compiler
+        run: python -m compileall -q uyava-legacy/compiler
       - name: Verify real IDE-to-compiler debugger bridge
         env:
-          PYTHONPATH: ${{ github.workspace }}/zunyite-compiler
+          PYTHONPATH: ${{ github.workspace }}/uyava-legacy
         run: python scripts/test_real_debugger_bridge.py
       - name: Run real debugger integration tests
-        working-directory: zunyite-compiler
+        working-directory: uyava-legacy
         run: python -m pytest -q tests/test_debug_protocol.py tests/test_debug_execution.py tests/test_debug_frames.py tests/test_debug_session.py tests/test_debug_dispatch.py tests/test_debug_worker.py

@@ -6,8 +6,8 @@ set -euo pipefail
 
 GUI="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 WORKSPACE="$(cd "$GUI/.." && pwd -P)"
-COMPILER="${ZUNYITE_COMPILER_ROOT:-$WORKSPACE/Zunyite}"
-IDE="${ZUNYITE_IDE_ROOT:-$WORKSPACE/Zunyite_IDE}"
+COMPILER="${UYAVA_LEGACY_ROOT:-$WORKSPACE/Uyava-Legacy}"
+IDE="${UYAVA_IDE_CORE:-$WORKSPACE/Uyava_IDE}"
 MODE="${1:-full}"
 if [[ "$MODE" != "full" && "$MODE" != "quick" ]]; then
   echo "Usage: bash scripts/verify_full_stack.sh [full|quick]" >&2
@@ -15,14 +15,13 @@ if [[ "$MODE" != "full" && "$MODE" != "quick" ]]; then
 fi
 
 for path in "$COMPILER" "$IDE" "$GUI"; do
-  if [[ ! -d "$path/.git" ]]; then
+  if ! git -C "$path" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
     echo "Missing Git checkout: $path" >&2
     exit 2
   fi
 done
 
-COMPILER_PY="$COMPILER/.venv/bin/python"
-IDE_PY="$IDE/.venv/bin/python"
+COMPILER_PY="${UYAVA_LEGACY_PYTHON:-$COMPILER/.venv/bin/python}"
 GUI_PY="$GUI/.venv/bin/python"
 for executable in "$COMPILER_PY" "$GUI_PY"; do
   if [[ ! -x "$executable" ]]; then
@@ -30,11 +29,10 @@ for executable in "$COMPILER_PY" "$GUI_PY"; do
     exit 2
   fi
 done
-if [[ ! -x "$IDE_PY" ]]; then
-  IDE_PY="$COMPILER_PY"
-fi
-
-export PYTHONPATH="$COMPILER:$GUI:$IDE/tests${PYTHONPATH:+:$PYTHONPATH}"
+export UYAVA_LEGACY_ROOT="$COMPILER"
+export UYAVA_LEGACY_PYTHON="$COMPILER_PY"
+unset PYTHONPATH
+export PATH="$(dirname "$COMPILER_PY"):$PATH"
 
 step() {
   echo
@@ -51,19 +49,19 @@ done
 
 if [[ "$MODE" == "full" ]]; then
   step "Compiler: full suite"
-  (cd "$COMPILER" && "$COMPILER_PY" -m pytest -q)
+  (cd "$COMPILER" && "$COMPILER_PY" -m pytest -o addopts="" -q)
 
   step "Official IDE Core: full suite (isolated test-path overrides)"
-  (cd "$IDE" && unset ZUNYITE_TEST_ROOT ZUNYITE_TEST_PYTHON PYNIX_TEST_ROOT PYNIX_TEST_PYTHON && "$IDE_PY" -m pytest -q)
+  (cd "$IDE" && "$COMPILER_PY" -m pytest -o addopts="" -q)
 
   step "Workspace V4 GUI: full suite"
-  (cd "$GUI" && "$GUI_PY" -m pytest -q)
+  (cd "$GUI" && "$GUI_PY" -m pytest -o addopts="" -q)
 else
   step "Compiler: migration and repository contract"
-  (cd "$COMPILER" && "$COMPILER_PY" -m pytest -q \
-    tests/test_repository_contract.py tests/test_zunyite_examples_migration.py)
+  (cd "$COMPILER" && "$COMPILER_PY" -m pytest -o addopts="" -q \
+    tests/test_repository_contract.py tests/test_uyava_examples_migration.py)
   step "GUI: relevant Run/Core/Debug tests"
-  (cd "$GUI" && "$GUI_PY" -m pytest -q \
+  (cd "$GUI" && "$GUI_PY" -m pytest -o addopts="" -q \
     tests/test_zunyite_naming_scripts.py \
     tests/test_ide_workspace_launcher.py \
     tests/test_ide_project_runner.py \

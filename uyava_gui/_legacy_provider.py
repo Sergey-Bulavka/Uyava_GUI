@@ -43,4 +43,5 @@ def select_legacy_python(workspace: Path, explicit: Path | None = None) -> Path:
         return Path(configured).expanduser().absolute()
     bindir = "Scripts" if os.name == "nt" else "bin"
     executable = "python.exe" if os.name == "nt" else "python"
-    return Path(workspace).absolute() / "Uyava-Legacy" / ".venv" / bindir / executable
+    root = Path(os.environ.get("UYAVA_LEGACY_ROOT", str(Path(workspace).absolute() / "Uyava-Legacy"))).expanduser().absolute()
+    return root / ".venv" / bindir / executable

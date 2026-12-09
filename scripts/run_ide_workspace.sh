@@ -6,7 +6,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PYTHON="$ROOT/.venv/bin/python"
 if [[ ! -x "$PYTHON" ]]; then
-  echo "Zunyite GUI virtual environment not found: $PYTHON" >&2
+  echo "Uyava GUI virtual environment not found: $PYTHON" >&2
   exit 2
 fi
 if [[ $# -lt 1 ]]; then
@@ -21,9 +21,9 @@ if [[ ! -d "$PROJECT" ]]; then
 fi
 
 # Automatically connect the official IDE Core when its checkout is nearby.
-# Explicit --ide-core takes precedence; ZUNYITE_IDE_CORE=off disables discovery.
+# Explicit --ide-core takes precedence; UYAVA_IDE_CORE=off disables discovery.
 # The workspace remains usable in standalone GUI mode when no Core is installed.
-CORE="${ZUNYITE_IDE_CORE:-$ROOT/../Zunyite_IDE}"
+CORE="${UYAVA_IDE_CORE:-$ROOT/../Uyava_IDE}"
 EXPLICIT_CORE=false
 for arg in "$@"; do
   if [[ "$arg" == "--ide-core" || "$arg" == --ide-core=* ]]; then
@@ -33,7 +33,7 @@ for arg in "$@"; do
 done
 if [[ "$EXPLICIT_CORE" == false && "$CORE" != off && -f "$CORE/src/workspace_read_host.uy" ]]; then
   CORE="$(cd "$CORE" && pwd -P)"
-  echo "Connecting Zunyite IDE Core: $CORE"
+  echo "Connecting Uyava IDE Core: $CORE"
   cd "$ROOT"
   exec "$PYTHON" -m examples.ide_native_v4 --project "$PROJECT" --ide-core "$CORE" "$@"
 fi
