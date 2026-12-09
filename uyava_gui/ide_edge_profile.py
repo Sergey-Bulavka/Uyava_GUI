@@ -61,8 +61,8 @@ BOTTOM_LEFT_ICONS = (
 RIGHT_TOP_ICONS = ("Notifications", "AI Chat")
 UYAVA_BRANDED_TOOLS = frozenset({"Uyava Terminal", "Uyava Packages"})
 UYAVA_BRAND_ICON_FILES = {
-    "Uyava Terminal": "pynix-terminal.svg",
-    "Uyava Packages": "pynix-packages.svg",
+    "Uyava Terminal": "uyava-terminal.svg",
+    "Uyava Packages": "uyava-packages.svg",
 }
 
 # The left-top More Tool Windows menu follows the supplied PyCharm screenshot.
@@ -168,7 +168,7 @@ EDGE_PROFILE_STYLE = """<style id="uyava-edge-profile-style">
  width:20px!important;height:20px!important;flex:0 0 20px!important;
 }
 /* Screenshot-matched lower-left rail: seven original JetBrains icons.
-   The two Uyava actions additionally use our OWN existing PNX brand image;
+   The two Uyava actions additionally use our own existing Uyava brand image;
    all upstream JetBrains SVG artwork stays unchanged. */
 .workspace-mode.uyava-iconless .uyava-extra-tools[data-edge="left-bottom"]{
  gap:7px!important;padding-bottom:7px!important;

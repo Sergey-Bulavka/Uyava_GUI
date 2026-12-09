@@ -1,4 +1,4 @@
-"""PYNIX brand marks match the existing project identity at JetBrains UI size."""
+"""Uyava brand marks match the existing project identity at JetBrains UI size."""
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -23,9 +23,9 @@ def _paths(name: str):
     return list(root.iter(NS + "path"))
 
 
-def test_pynix_terminal_preserves_original_solid_geometric_mark_at_20px():
-    root = ET.fromstring((ICON_DIR / "pynix-terminal.svg").read_text("utf-8"))
-    paths = _paths("pynix-terminal.svg")
+def test_uyava_terminal_preserves_original_solid_geometric_mark_at_20px():
+    root = ET.fromstring((ICON_DIR / "uyava-terminal.svg").read_text("utf-8"))
+    paths = _paths("uyava-terminal.svg")
     assert len(paths) == 3
     assert root.attrib["shape-rendering"] == "geometricPrecision"
     assert root.attrib["fill"] == "none"
@@ -44,9 +44,9 @@ def test_pynix_terminal_preserves_original_solid_geometric_mark_at_20px():
     assert not list(root.iter(NS + "g"))
 
 
-def test_pynix_packages_preserves_exact_jetbrains_outer_silhouette():
-    root = ET.fromstring((ICON_DIR / "pynix-packages.svg").read_text("utf-8"))
-    paths = _paths("pynix-packages.svg")
+def test_uyava_packages_preserves_exact_jetbrains_outer_silhouette():
+    root = ET.fromstring((ICON_DIR / "uyava-packages.svg").read_text("utf-8"))
+    paths = _paths("uyava-packages.svg")
     original = (ICON_DIR.parent / "jetbrains_new_ui" / "svg" / "python" /
                 "pythonPackages@20x20_dark.svg")
     original_paths = list(ET.fromstring(original.read_text("utf-8")).iter(NS + "path"))
@@ -64,10 +64,10 @@ def test_pynix_packages_preserves_exact_jetbrains_outer_silhouette():
     assert not any("stroke" in path.attrib for path in paths)
 
 
-def test_pynix_packages_replaces_only_python_with_exact_approved_pynix_mark():
-    root = ET.fromstring((ICON_DIR / "pynix-packages.svg").read_text("utf-8"))
-    paths = _paths("pynix-packages.svg")
-    terminal = _paths("pynix-terminal.svg")
+def test_uyava_packages_replaces_only_python_with_exact_approved_uyava_mark():
+    root = ET.fromstring((ICON_DIR / "uyava-packages.svg").read_text("utf-8"))
+    paths = _paths("uyava-packages.svg")
+    terminal = _paths("uyava-terminal.svg")
     assert [p.attrib["d"] for p in paths[1:]] == [
         p.attrib["d"] for p in terminal
     ]
@@ -89,8 +89,8 @@ def test_pynix_packages_replaces_only_python_with_exact_approved_pynix_mark():
 def test_icon_profile_loads_our_two_monochrome_svgs_not_png_or_python():
     assert UYAVA_BRANDED_TOOLS == frozenset(UYAVA_BRAND_ICON_FILES)
     assert UYAVA_BRAND_ICON_FILES == {
-        "Uyava Terminal": "pynix-terminal.svg",
-        "Uyava Packages": "pynix-packages.svg",
+        "Uyava Terminal": "uyava-terminal.svg",
+        "Uyava Packages": "uyava-packages.svg",
     }
     label_icon = {label: icon for label, icon, _, _ in TOOL_WINDOW_PROFILE}
     assert label_icon["Uyava Terminal"] == "uyava/uyava-terminal"
@@ -136,3 +136,17 @@ def test_all_native_tool_svg_paths_use_antialiasing_not_pixelated_mode():
     assert "image-rendering:pixelated" not in ICONLESS_STYLE
     assert "shape-rendering:crispEdges" not in ICONLESS_STYLE
 
+
+
+def test_brand_asset_filenames_are_canonical_and_bytes_preserved():
+    from hashlib import sha1
+
+    expected = {
+        "uyava-packages.svg": "e693cc98f2a0dda270912b6d2082e17d392c6631",
+        "uyava-terminal.svg": "3b12312e7891949754f5a98fdd9773d1d9835fc9",
+    }
+    for name, digest in expected.items():
+        data = (ICON_DIR / name).read_bytes()
+        blob = b"blob " + str(len(data)).encode("ascii") + b"\0" + data
+        assert sha1(blob).hexdigest() == digest
+        assert not (ICON_DIR / name.replace("uyava-", "pynix-")).exists()

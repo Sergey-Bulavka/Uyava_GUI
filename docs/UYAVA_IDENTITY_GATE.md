@@ -305,3 +305,21 @@ No aliases for retired semantic kinds. Existing SVG filenames remain
 unchanged until the separate resource rename gate. Persistent legacy
 read fallbacks and historical notices are not part of this change.
 Local acceptance OPEN.
+
+
+## Branded SVG filenames (HIST-4D.4G.3A)
+
+Owner macOS ARM64 acceptance at `8976c1181c0bfdb325caed23e2752d19000b15b5`:
+1000 GUI tests passed, retired semantic identity audit empty, asset
+diff empty, clean worktree. HIST-4D.4G.2C.2 CLOSED. The prior targeted
+icon run passed 105 tests.
+
+Move only the two first-party branded SVG filenames to uyava-terminal.svg
+and uyava-packages.svg. Preserve their existing Git blob identities
+(terminal 3b12312e7891949754f5a98fdd9773d1d9835fc9, packages
+e693cc98f2a0dda270912b6d2082e17d392c6631), all other assets, licenses
+and existing geometry. Update the runtime lookup and regression checks.
+Distribution verification requires both new paths and rejects the
+retired paths. Package-data wildcard is unchanged. Historical test
+filenames and workflow filenames are deferred to the coordinated naming
+cleanup. Local regression and distribution acceptance OPEN.

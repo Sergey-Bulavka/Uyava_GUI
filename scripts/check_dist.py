@@ -31,15 +31,23 @@ REQUIRED = {
     "uyava_gui/ide_editor_lexer.py",
     "uyava_gui/ide_semantic_rename.py",
     "uyava_gui/assets/jetbrains_new_ui/manifest.json",
+    "uyava_gui/assets/icons/uyava-terminal.svg",
+    "uyava_gui/assets/icons/uyava-packages.svg",
 }
 # Retired namespace names are explicit negative acceptance cases, not aliases.
 RETIRED_NAMESPACES = {"pynix_gui", "zunyite_gui"}
+RETIRED_ASSETS = {
+    "uyava_gui/assets/icons/pynix-terminal.svg",
+    "uyava_gui/assets/icons/pynix-packages.svg",
+}
 
 
 def verify_paths(names):
     missing = REQUIRED - names
     if missing:
         raise SystemExit(f"Distribution missing: {sorted(missing)}")
+    if names & RETIRED_ASSETS:
+        raise SystemExit(f"Retired assets shipped: {sorted(names & RETIRED_ASSETS)}")
     roots = {name.split("/", 1)[0] for name in names}
     if roots & RETIRED_NAMESPACES:
         raise SystemExit(f"Retired namespaces shipped: {sorted(roots & RETIRED_NAMESPACES)}")
