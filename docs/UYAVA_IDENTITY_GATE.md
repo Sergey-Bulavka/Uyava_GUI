@@ -408,3 +408,23 @@ CI secret and vendor concurrency group remain intentional exceptions.
 The cross-repository IDE integration script filename still requires
 coordinated migration in the IDE repository. External workflow callers
 must use the new workflow filename. Local acceptance OPEN.
+
+
+## Native tree icons and active identity guard (HIST-4D.4G.4B)
+
+Owner acceptance at `0c10d3974eaa3020e764d1ed10f6663226f81b00`:
+1005 tests passed on macOS ARM64, resource and license preservation,
+clean worktree. G.4A CLOSED. Inventory: 25 historical occurrences
+including six native tree icon matches.
+
+Canonicalize the native tree/table icon kind, private module helper
+and PNG filename across both platform backends. Preserve the exact
+Git blob d5735a3955ae38c25c50046721e7350eeb80aab7.
+Require the canonical PNG and reject the old filename in distribution
+verification. The public package exports and file classification
+behavior remain unchanged; historical extensions are ordinary files.
+Add an active source audit with bounded, contextual exceptions for
+persistent read fallback, external CI configuration, historical
+copyright, negative packaging checks and the pending IDE integration
+script rename. No changes to third-party assets or license notices.
+Local acceptance OPEN. Native Windows and visual acceptance remain OPEN.

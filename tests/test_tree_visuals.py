@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
 from uyava_gui import tree_node
-from uyava_gui.tree_visuals import tree_node_kind, compact_tree_label_width, tree_icon_size, tree_disclosure_size, tree_file_icon_kind, tree_disclosure_column_width, tree_disclosure_baseline_offset, pnx_icon_path
+from uyava_gui.tree_visuals import tree_node_kind, compact_tree_label_width, tree_icon_size, tree_disclosure_size, tree_file_icon_kind, tree_disclosure_column_width, tree_disclosure_baseline_offset, uyava_icon_path
 
 
 def test_folder_and_document_visually_distinguishable():
@@ -33,17 +33,17 @@ def test_disclosure_chevron_scales_with_tree_row_and_font():
     assert tree_disclosure_size(0, 13) == 0
 
 
-def test_file_icons_choose_pnx_and_fallback_consistently():
-    assert tree_file_icon_kind("main.uy", False) == "pnx"
-    assert tree_file_icon_kind("MAIN.UY", False) == "pnx"
+def test_file_icons_choose_uyava_and_fallback_consistently():
+    assert tree_file_icon_kind("main.uy", False) == "uyava"
+    assert tree_file_icon_kind("MAIN.UY", False) == "uyava"
     assert tree_file_icon_kind("main.uny", False) == "file"
     assert tree_file_icon_kind("MAIN.UNY", False) == "file"
     assert tree_file_icon_kind("main.pnx", False) == "file"
     assert tree_file_icon_kind("MAIN.PNX", False) == "file"
     assert tree_file_icon_kind("notes.txt", False) == "file"
     assert tree_file_icon_kind("src", True) == "folder"
-    assert pnx_icon_path().is_file()
-    assert pnx_icon_path().read_bytes().startswith(bytes.fromhex("89504e47"))
+    assert uyava_icon_path().is_file()
+    assert uyava_icon_path().read_bytes().startswith(bytes.fromhex("89504e47"))
 
 
 def test_disclosure_width_and_size_match_readable_project_tree():
@@ -62,3 +62,14 @@ def test_chevron_baselines_are_optically_centered_without_moving_hit_area():
     assert 4 <= tree_disclosure_baseline_offset(30, True) <= 6
     assert 0 <= tree_disclosure_baseline_offset(30, False) <= 2
     assert tree_disclosure_baseline_offset(0, True) == 0
+
+
+def test_native_file_icon_preserves_original_png_blob():
+    from hashlib import sha1
+
+    path = uyava_icon_path()
+    assert path.name == "uyava-file.png"
+    data = path.read_bytes()
+    blob = b"blob " + str(len(data)).encode("ascii") + b"\0" + data
+    assert sha1(blob).hexdigest() == "d5735a3955ae38c25c50046721e7350eeb80aab7"
+    assert not path.with_name("pnx-file.png").exists()

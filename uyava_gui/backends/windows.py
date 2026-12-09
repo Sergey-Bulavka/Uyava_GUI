@@ -545,13 +545,13 @@ class WindowsGUIBackend:
                 for node in nodes_values:
                     item = W.QTreeWidgetItem([node.label])
                     from ..tree_visuals import (
-                        tree_file_icon_kind, tree_node_kind, pnx_icon_path,
+                        tree_file_icon_kind, tree_node_kind, uyava_icon_path,
                     )
                     kind = tree_file_icon_kind(
                         node.label, tree_node_kind(node) == "folder"
                     )
-                    if kind == "pnx" and pnx_icon_path().is_file():
-                        item.setIcon(0, qt.QtGui.QIcon(str(pnx_icon_path())))
+                    if kind == "uyava" and uyava_icon_path().is_file():
+                        item.setIcon(0, qt.QtGui.QIcon(str(uyava_icon_path())))
                     else:
                         icon_role = (
                             W.QStyle.SP_DirIcon
@@ -612,11 +612,11 @@ class WindowsGUIBackend:
                     item = W.QTableWidgetItem(display_cell)
                     if is_file_manager_name:
                         from ..tree_visuals import (
-                            tree_file_icon_kind, pnx_icon_path,
+                            tree_file_icon_kind, uyava_icon_path,
                         )
                         icon_kind = tree_file_icon_kind(cell, is_folder)
-                        if icon_kind == "pnx" and pnx_icon_path().is_file():
-                            item.setIcon(qt.QtGui.QIcon(str(pnx_icon_path())))
+                        if icon_kind == "uyava" and uyava_icon_path().is_file():
+                            item.setIcon(qt.QtGui.QIcon(str(uyava_icon_path())))
                         else:
                             icon_role = (
                                 W.QStyle.SP_DirIcon if icon_kind == "folder"

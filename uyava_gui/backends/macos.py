@@ -2022,16 +2022,16 @@ class MacOSGUIBackend(MacOSHostBackend):
                 # A compact, icon-bearing explorer item rather than a
                 # full-width text button. Keep selection and event metadata.
                 from ..tree_visuals import (
-                    tree_file_icon_kind, tree_node_kind, tree_icon_size, pnx_icon_path,
+                    tree_file_icon_kind, tree_node_kind, tree_icon_size, uyava_icon_path,
                 )
                 kind = tree_file_icon_kind(
                     node_value.label, tree_node_kind(node_value) == "folder"
                 )
                 icon_image = None
                 try:
-                    if kind == "pnx":
+                    if kind == "uyava":
                         icon_image = appkit.NSImage.alloc().initWithContentsOfFile_(
-                            str(pnx_icon_path())
+                            str(uyava_icon_path())
                         )
                     elif kind == "folder":
                         icon_image = appkit.NSImage.imageNamed_(
@@ -2174,13 +2174,13 @@ class MacOSGUIBackend(MacOSHostBackend):
                     )
                     if is_file_manager_name:
                         from ..tree_visuals import (
-                            tree_file_icon_kind, tree_icon_size, pnx_icon_path,
+                            tree_file_icon_kind, tree_icon_size, uyava_icon_path,
                         )
                         kind = tree_file_icon_kind(cell, is_directory)
                         try:
-                            if kind == "pnx":
+                            if kind == "uyava":
                                 picture = appkit.NSImage.alloc().initWithContentsOfFile_(
-                                    str(pnx_icon_path())
+                                    str(uyava_icon_path())
                                 )
                             elif kind == "folder":
                                 picture = appkit.NSImage.imageNamed_(

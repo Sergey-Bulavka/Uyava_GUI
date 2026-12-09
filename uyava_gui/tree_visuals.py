@@ -43,7 +43,7 @@ def tree_file_icon_kind(label: str, is_folder: bool) -> str:
     """One consistent icon choice for macOS and Qt trees."""
     if is_folder:
         return "folder"
-    return "pnx" if label.casefold().endswith(".uy") else "file"
+    return "uyava" if label.casefold().endswith(".uy") else "file"
 
 
 def tree_disclosure_column_width(row_height: float) -> float:
@@ -52,10 +52,10 @@ def tree_disclosure_column_width(row_height: float) -> float:
     return max(22.0, row_height * 0.80)
 
 
-def pnx_icon_path():
+def uyava_icon_path():
     """Stable installed-package path, independent of current working directory."""
     from pathlib import Path
-    return Path(__file__).resolve().parent / "assets" / "icons" / "pnx-file.png"
+    return Path(__file__).resolve().parent / "assets" / "icons" / "uyava-file.png"
 
 
 def tree_disclosure_baseline_offset(row_height: float, expanded: bool) -> float:

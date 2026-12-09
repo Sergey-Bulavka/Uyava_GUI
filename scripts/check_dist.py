@@ -31,12 +31,14 @@ REQUIRED = {
     "uyava_gui/ide_editor_lexer.py",
     "uyava_gui/ide_semantic_rename.py",
     "uyava_gui/assets/jetbrains_new_ui/manifest.json",
+    "uyava_gui/assets/icons/uyava-file.png",
     "uyava_gui/assets/icons/uyava-terminal.svg",
     "uyava_gui/assets/icons/uyava-packages.svg",
 }
 # Retired namespace names are explicit negative acceptance cases, not aliases.
 RETIRED_NAMESPACES = {"pynix_gui", "zunyite_gui"}
 RETIRED_ASSETS = {
+    "uyava_gui/assets/icons/pnx-file.png",
     "uyava_gui/assets/icons/pynix-terminal.svg",
     "uyava_gui/assets/icons/pynix-packages.svg",
 }
