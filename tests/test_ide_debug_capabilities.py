@@ -4,7 +4,7 @@ from uyava_gui.ide_debug_capabilities import current_debug_capabilities
 
 def test_debug_capabilities_do_not_claim_unimplemented_runtime_stepping():
     info = current_debug_capabilities()
-    assert info["protocol"] == "pynix-debug-capabilities"
+    assert info["protocol"] == "uyava-debug-capabilities"
     assert info["version"] == 1
     assert info["supported"] is False
     for feature in ("breakpoints", "pause", "step_into", "step_over",

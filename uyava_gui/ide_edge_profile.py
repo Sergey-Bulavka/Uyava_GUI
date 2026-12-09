@@ -86,7 +86,7 @@ MORE_TOOL_WINDOWS = (
 EXISTING_ACTIONS = {
     "Project": "rail:0", "Search": "rail:1",
     "Version Control": "rail:2", "Run": "run-window",
-    "Uyava Terminal": "terminal:pynix",
+    "Uyava Terminal": "terminal:uyava",
     "Uyava Packages": "packages-window",
     "Services": "services-window",
     "Terminal": "terminal:system", "Git": "git-window",

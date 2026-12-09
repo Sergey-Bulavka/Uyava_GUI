@@ -265,3 +265,23 @@ historical copyright, resource keys and SVGs, terminal scope tokens,
 persistent fallbacks and compiler protocol names. Examples outside this
 workspace and remaining internal names belong to subsequent batches.
 Local automated and manual visual acceptance OPEN.
+
+
+## Terminal route and internal capability identity (HIST-4D.4G.2C.1)
+
+Owner evidence: `0fbb5a8b0b138965675c21b287851cea81d7d5a0` —
+999 GUI tests passed on macOS ARM64, resource diff empty and worktree
+clean. HIST-4D.4G.2B CLOSED. Inventory: 235 matches (94 PYNIX,
+141 Zunyite), including intentionally retained references.
+
+Language console route is now terminal:uyava, with scope uyava across
+the JS dock, edge actions and native host. Console tab IDs use uyava- and prompt is uyava>;
+the private module's console class is UyavaCommandConsole. This does
+not change the public package export list. System PTY sessions expose
+UYAVA_PROJECT_ROOT instead of the historical generated variable.
+The local debugger capability descriptor is uyava-debug-capabilities
+v1; feature flags stay unchanged. It is not the compiler's uyava-debug
+wire protocol. Historical localStorage read fallback, icon semantic
+keys/artwork, and service profile paths are unchanged. Local acceptance
+OPEN. External scripts using retired class or shell variable must
+adopt the new names; no compatibility alias is added.

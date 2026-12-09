@@ -31,7 +31,7 @@ def test_tab_strips_and_actions_retain_pycharm_spacing():
 def test_overflow_menu_uses_session_map_not_scroll_coordinates():
     for expected in (
         "for(const item of items)item.hidden=false;",
-        "const tabs=[...(scope==='pynix'?uyavaTabs:shellTabs).entries()]",
+        "const tabs=[...(scope==='uyava'?uyavaTabs:shellTabs).entries()]",
         "const activeIndex=Math.max(0,tabs.findIndex(",
         "item.hidden=!shown.has(i);",
         "if(item.hidden)hidden.push(i);",

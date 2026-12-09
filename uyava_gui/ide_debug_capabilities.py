@@ -1,4 +1,4 @@
-"""Explicit capability gate for the Zunyite interactive debugger.
+"""Explicit capability gate for the Uyava-Legacy interactive debugger.
 
 The current compiler backend exposes execute()/Interpreter.run(), but not
 a public pausable debugger protocol. Keep IDE controls honest and disabled
@@ -10,7 +10,7 @@ from dataclasses import asdict, dataclass
 
 @dataclass(frozen=True)
 class DebugCapabilities:
-    protocol: str = "pynix-debug-capabilities"
+    protocol: str = "uyava-debug-capabilities"
     version: int = 1
     supported: bool = False
     breakpoints: bool = False
@@ -21,7 +21,7 @@ class DebugCapabilities:
     stack_frames: bool = False
     variables: bool = False
     reason: str = (
-        "Zunyite compiler has no verified public pause/step/stack debugger "
+        "Uyava-Legacy compiler has no verified public pause/step/stack debugger "
         "protocol. Run/Check are available; interactive Debug is not."
     )
 

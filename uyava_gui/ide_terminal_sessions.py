@@ -51,7 +51,7 @@ class LocalTerminalSessions:
             raise TerminalSessionError("PTY shell sessions require macOS/POSIX")
         master, slave = os.openpty()
         try:
-            env = {**os.environ, "TERM": "dumb", "PYNIX_PROJECT_ROOT": str(self.cwd)}
+            env = {**os.environ, "TERM": "dumb", "UYAVA_PROJECT_ROOT": str(self.cwd)}
             proc = subprocess.Popen(
                 [SHELLS[shell], "-i"], cwd=self.cwd,
                 stdin=slave, stdout=slave, stderr=slave,
@@ -131,7 +131,7 @@ class LocalTerminalSessions:
                 pass
 
 
-class PynixCommandConsole:
+class UyavaCommandConsole:
     """Independent Uyava CLI console, intentionally NOT a Python REPL.
 
     A proper inline expression REPL needs a separate language Design Gate.

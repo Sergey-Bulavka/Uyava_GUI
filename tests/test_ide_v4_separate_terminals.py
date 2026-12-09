@@ -11,15 +11,15 @@ import pytest
 from uyava_gui.ide_edge_profile import EXISTING_ACTIONS, EDGE_PROFILE_SCRIPT
 from uyava_gui.ide_terminal_dock import TERMINAL_DOCK_JS
 from uyava_gui.ide_terminal_sessions import (
-    LocalTerminalSessions, TerminalSessionError, PynixCommandConsole,
+    LocalTerminalSessions, TerminalSessionError, UyavaCommandConsole,
 )
 from uyava_gui.ide_workspace_preview import workspace_bootstrap
 from uyava_gui.ide_workspace_session import WorkspaceSession
 
 
-def test_pynix_and_system_terminal_have_distinct_commands_and_selection():
+def test_uyava_and_system_terminal_have_distinct_commands_and_selection():
     assert EXISTING_ACTIONS["Terminal"] == "terminal:system"
-    assert EXISTING_ACTIONS["Uyava Terminal"] == "terminal:pynix"
+    assert EXISTING_ACTIONS["Uyava Terminal"] == "terminal:uyava"
     assert "window.uyavaTerminalDock?.select(command.slice(9))" in EDGE_PROFILE_SCRIPT
     assert "window.addEventListener('uyava:terminal-change',sync)" in EDGE_PROFILE_SCRIPT
     assert "state.visible&&state.scope===scope" in EDGE_PROFILE_SCRIPT
@@ -42,9 +42,10 @@ def test_shell_tabs_and_menu_are_real_not_disabled_or_shared_output():
         "menuButton(popup,'Settings'",
         "shellTabs.size===0?'Local':'Local '+serial",
         "const shellTabs=new Map()",
-        "const pynix=makePanel('uyava-language-terminal'",
-        "pynix.input.addEventListener('keydown'",
-        "scope:'pynix',action:'execute'",
+        "const languageConsole=makePanel('uyava-language-terminal'",
+        "languageConsole.input.addEventListener('keydown'",
+        "scope:'uyava',action:'execute'",
+        "tab.buffer+='uyava> '",
         "uyava-terminal-new",
         "uyava-terminal-shell-dropdown",
     ):
@@ -70,13 +71,13 @@ def test_embedded_workspace_script_is_valid_javascript(tmp_path):
 def test_compiler_console_commands_are_isolated_and_validate_project_paths(tmp_path):
     compiler=tmp_path/"compiler";compiler.mkdir()
     (compiler/"__main__.py").write_text(
-        "import sys\nprint('PYNIX-RUN',sys.argv[1:])\n",encoding="utf-8")
+        "import sys\nprint('UYAVA-RUN',sys.argv[1:])\n",encoding="utf-8")
     (tmp_path/"hello.uy").write_text("function main()\n",encoding="utf-8")
-    console=PynixCommandConsole(tmp_path,Path(sys.executable))
+    console=UyavaCommandConsole(tmp_path,Path(sys.executable))
     assert "not a Python shell" in console.execute("help")
     assert str(tmp_path) == console.execute("pwd")
     assert "hello.uy" in console.execute("files")
-    assert "PYNIX-RUN" in console.execute("run hello.uy")
+    assert "UYAVA-RUN" in console.execute("run hello.uy")
     assert "outside" in console.execute("run ../outside.uy") or "Only existing" in console.execute("run ../outside.uy")
     assert "Unknown" in console.execute("import os")
     assert "Unknown" in console.execute("rm -rf .")
@@ -91,17 +92,22 @@ def test_each_terminal_tab_is_a_real_independent_shell_process(tmp_path):
         second=service.create("bash")["id"]
         assert first!=second
         service.write(first,"printf 'SHELL_TAB_ONE_READY\\n'\n")
+        service.write(first, 'printf "UYAVA_ROOT=%s\\n" "$UYAVA_PROJECT_ROOT"\n')
+        expected_root = "UYAVA_ROOT=" + str(tmp_path.resolve())
         service.write(second,"printf 'SHELL_TAB_TWO_READY\\n'\n")
         outputs={first:"",second:""}
         deadline=time.monotonic()+7
         while time.monotonic()<deadline:
             for sid in outputs:
                 outputs[sid]+=service.poll(sid)["data"]
-            if "SHELL_TAB_ONE_READY" in outputs[first] and "SHELL_TAB_TWO_READY" in outputs[second]:
+            if ("SHELL_TAB_ONE_READY" in outputs[first]
+                    and "SHELL_TAB_TWO_READY" in outputs[second]
+                    and expected_root in outputs[first]):
                 break
             time.sleep(0.05)
         assert "SHELL_TAB_ONE_READY" in outputs[first], repr(outputs[first])
         assert "SHELL_TAB_TWO_READY" in outputs[second], repr(outputs[second])
+        assert expected_root in outputs[first], repr(outputs[first])
         assert service.close(first)["kind"]=="closed"
         assert second in service._sessions
         with pytest.raises(TerminalSessionError):
@@ -115,7 +121,7 @@ def test_native_backend_bridge_is_registered_without_pretending_to_support_windo
             "examples/ide_native_v4.py").read_text(encoding="utf-8")
     for name in (
         "LocalTerminalSessions(session.root)",
-        "PynixCommandConsole(session.root, command_python)",
+        "UyavaCommandConsole(session.root, command_python)",
         'terminal_session_handler, "uyavaTerminalSession"',
         "window.uyavaTerminalNativeEvent?.(",
         'native_shells.create(str(request.get("shell", "")))',
@@ -135,12 +141,12 @@ def test_terminal_scope_switches_without_activating_both_tools():
     select_source=TERMINAL_DOCK_JS[start:end]
     setup=r"""
 let scope='other',open=false,spawnCount=0,events=[];
-const system={input:{focus(){}}},pynix={input:{focus(){}}};
+const system={input:{focus(){}}},languageConsole={input:{focus(){}}};
 const shellTabs=new Map(),uyavaTabs=new Map();
 let defaultShell='zsh';
 const isVisible=()=>open;
 const createShell=()=>{spawnCount++;};
-const createUyavaTab=()=>{uyavaTabs.set('pynix-1',{});};
+const createUyavaTab=()=>{uyavaTabs.set('uyava-1',{});};
 const packagesOnShow=()=>{};
 const servicesOnShow=()=>{};
 const setToolWindowVisible=value=>{
@@ -150,12 +156,14 @@ const setToolWindowVisible=value=>{
     assertion=r"""
 select('system');
 if(!open||scope!=='system'||spawnCount!==1)throw Error('system not opened');
-select('pynix');
-if(!open||scope!=='pynix'||spawnCount!==1)throw Error('PYNIX must not inherit shell');
-select('pynix');
-if(open||scope!=='pynix')throw Error('second PYNIX click must hide');
+select('uyava');
+if(!open||scope!=='uyava'||spawnCount!==1)throw Error('Uyava must not inherit shell');
+select('uyava');
+if(open||scope!=='uyava')throw Error('second Uyava click must hide');
 select('system');
 if(!open||scope!=='system')throw Error('system must re-open');
+select('pynix');
+if(!open||scope!=='system'||spawnCount!==1)throw Error('retired scope accepted');
 console.log(JSON.stringify(events));
 """
     result=subprocess.run([node,"-e",setup+select_source+assertion],

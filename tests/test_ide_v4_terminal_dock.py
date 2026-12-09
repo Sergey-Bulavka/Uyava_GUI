@@ -14,7 +14,7 @@ from uyava_gui.ide_workspace_session import WorkspaceSession
 
 def test_two_real_tool_window_actions_never_alias():
     assert EXISTING_ACTIONS["Terminal"]=="terminal:system"
-    assert EXISTING_ACTIONS["Uyava Terminal"]=="terminal:pynix"
+    assert EXISTING_ACTIONS["Uyava Terminal"]=="terminal:uyava"
     assert "window.uyavaTerminalDock={" in TERMINAL_DOCK_JS
     assert "state:()=>({scope,tool:selectedTool,visible:isVisible()})" in TERMINAL_DOCK_JS
     assert "window.dispatchEvent(new CustomEvent('uyava:terminal-change',{detail}))" in TERMINAL_DOCK_JS
@@ -35,8 +35,8 @@ def test_pycharm_shell_header_keeps_functional_buttons():
         "native({scope:'shell',action:'create',shell})",
         "const shellTabs=new Map()",
         "paintSessions();paintShell()",
-        "const pynix=makePanel('uyava-language-terminal'",
-        "native({scope:'pynix',action:'execute',command})",
+        "const languageConsole=makePanel('uyava-language-terminal'",
+        "native({scope:'uyava',action:'execute',command})",
     ):
         assert expected in TERMINAL_DOCK_JS,expected
     assert "newSession.disabled=true" not in TERMINAL_DOCK_JS

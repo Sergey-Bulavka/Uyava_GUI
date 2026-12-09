@@ -262,7 +262,7 @@ def test_bottom_left_matches_seven_pycharm_reference_tools_without_more_button()
         "Terminal", "Problems", "Git",
     )
     assert EXISTING_ACTIONS["Run"] == "run-window"
-    assert EXISTING_ACTIONS["Uyava Terminal"] == "terminal:pynix"
+    assert EXISTING_ACTIONS["Uyava Terminal"] == "terminal:uyava"
     assert EXISTING_ACTIONS["Terminal"] == "terminal:system"
     assert EXISTING_ACTIONS["Problems"] == "dock:PROBLEMS"
     assert EXISTING_ACTIONS["Git"] == "git-window"

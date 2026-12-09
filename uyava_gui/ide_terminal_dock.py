@@ -175,8 +175,8 @@ TERMINAL_DOCK_JS = r"""
    return {panel,log,input};
   };
   const system=makePanel('uyava-system-terminal','System Terminal');
-  const pynix=makePanel('uyava-language-terminal','Uyava Console');
-  pynix.log.textContent='Uyava Console — type help for supported commands.\n';
+  const languageConsole=makePanel('uyava-language-terminal','Uyava Console');
+  languageConsole.log.textContent='Uyava Console — type help for supported commands.\n';
   const shellTabs=new Map();
   let activeId=null,scope='other',serial=0,uyavaBusy=false;
   const uyavaTabs=new Map();let uyavaId=null,uyavaSerial=0,uyavaPending=null,shellCreating=false;
@@ -187,7 +187,7 @@ TERMINAL_DOCK_JS = r"""
    const handler=window.webkit?.messageHandlers?.uyavaTerminalSession;
    if(!handler){
     if(message.scope==='shell')system.log.textContent+='Native macOS terminal unavailable.\n';
-    else pynix.log.textContent+='Uyava-Legacy compiler bridge unavailable.\n';
+    else languageConsole.log.textContent+='Uyava-Legacy compiler bridge unavailable.\n';
     return;
    }
    handler.postMessage(message);
@@ -209,7 +209,7 @@ TERMINAL_DOCK_JS = r"""
   const sync=()=>{
    const visible=isVisible();
    system.panel.hidden=!visible||scope!=='system';
-   pynix.panel.hidden=!visible||scope!=='pynix';
+   languageConsole.panel.hidden=!visible||scope!=='uyava';
    toolConsole.hidden=scope!=='other';
    packagesPane.hidden=!(visible&&scope==='packages');
    servicesPane.hidden=!(visible&&scope==='services');
@@ -217,11 +217,11 @@ TERMINAL_DOCK_JS = r"""
    const legacy=document.querySelectorAll('.workspace-mode .rail>.rail-item')[4];
    legacy?.classList.toggle('active',visible&&scope==='system');
    legacy?.setAttribute('aria-pressed',String(visible&&scope==='system'));
-   title.textContent=scope==='pynix'?'Uyava Console':scope==='system'?'Terminal':(
+   title.textContent=scope==='uyava'?'Uyava Console':scope==='system'?'Terminal':(
     selectedTool==='TERMINAL'?'Run':selectedTool[0]+selectedTool.slice(1).toLowerCase());
    sessions.hidden=scope==='other';
    newSession.hidden=scope==='other'||!showToolbar;
-   newSession.dataset.hint=scope==='pynix'?'New Console Tab (⌘T)':'New Tab (⌘T)';
+   newSession.dataset.hint=scope==='uyava'?'New Console Tab (⌘T)':'New Tab (⌘T)';
    runActions.hidden=!(scope==='other'&&selectedTool==='TERMINAL');
    paintSessions();
    chevron.hidden=scope!=='system'||!showToolbar;
@@ -229,15 +229,15 @@ TERMINAL_DOCK_JS = r"""
    publish();
   };
   const select=id=>{
-   if(!['system','pynix','packages','services'].includes(id))return;
+   if(!['system','uyava','packages','services'].includes(id))return;
    if(scope===id&&isVisible()){setToolWindowVisible(false);return;}
    scope=id;setToolWindowVisible(true);
    if(id==='packages')packagesOnShow();
    if(id==='services')servicesOnShow();
    if(id==='system'&&!shellTabs.size)createShell(defaultShell);
-   if(id==='pynix'&&!uyavaTabs.size)createUyavaTab();
+   if(id==='uyava'&&!uyavaTabs.size)createUyavaTab();
    if(id==='system')system.input.focus();
-   else if(id==='pynix')pynix.input.focus();
+   else if(id==='uyava')languageConsole.input.focus();
   };
   const showRun=()=>{
    // Run is a bottom tool window. Never click a left rail proxy: its
@@ -349,7 +349,7 @@ TERMINAL_DOCK_JS = r"""
    if(scope==='other'||sessions.hidden){
     overflowPopup.replaceChildren();setOverflow([]);return;
    }
-   const tabs=[...(scope==='pynix'?uyavaTabs:shellTabs).entries()];
+   const tabs=[...(scope==='uyava'?uyavaTabs:shellTabs).entries()];
    const items=[...sessions.children];
    if(!items.length){
     overflowPopup.replaceChildren();setOverflow([]);return;
@@ -372,7 +372,7 @@ TERMINAL_DOCK_JS = r"""
     total+(el===gap?0:el.getBoundingClientRect().width),0);
    const available=Math.max(0,header.clientWidth-padding-fixed-
      outerGap*controls.length);
-   const active=scope==='pynix'?uyavaId:activeId;
+   const active=scope==='uyava'?uyavaId:activeId;
    const activeIndex=Math.max(0,tabs.findIndex(([id])=>id===active));
    const shown=new Set();
    let filled=0;
@@ -409,9 +409,9 @@ TERMINAL_DOCK_JS = r"""
     entry.textContent=tab.label;
     entry.addEventListener('click',()=>{
      closeOverflow();
-     if(scope==='pynix'){
+     if(scope==='uyava'){
       if(uyavaTabs.has(uyavaId))
-       uyavaTabs.get(uyavaId).draft=pynix.input.value;
+       uyavaTabs.get(uyavaId).draft=languageConsole.input.value;
       uyavaId=id;paintSessions();paintUyava();
      }else{
       activeId=id;paintSessions();paintShell();
@@ -443,9 +443,9 @@ TERMINAL_DOCK_JS = r"""
      entry.textContent=tab.label;
      entry.addEventListener('click',()=>{
       closeOverflow();
-      if(scope==='pynix'){
+      if(scope==='uyava'){
        if(uyavaTabs.has(uyavaId))
-        uyavaTabs.get(uyavaId).draft=pynix.input.value;
+        uyavaTabs.get(uyavaId).draft=languageConsole.input.value;
        uyavaId=id;paintSessions();paintUyava();
       }else{activeId=id;paintSessions();paintShell();}
      });
@@ -470,7 +470,7 @@ TERMINAL_DOCK_JS = r"""
   };
   const paintSessions=()=>{
    sessions.replaceChildren();
-   const isUyava=scope==='pynix', tabs=isUyava?uyavaTabs:shellTabs;
+   const isUyava=scope==='uyava', tabs=isUyava?uyavaTabs:shellTabs;
    const active=isUyava?uyavaId:activeId;
    for(const [id,tab] of tabs){
     const item=document.createElement('div');
@@ -480,7 +480,7 @@ TERMINAL_DOCK_JS = r"""
     button.title=isUyava?'Uyava Console':tab.shell;
     button.setAttribute('aria-selected',String(id===active));
     button.addEventListener('click',()=>{
-     if(isUyava){if(uyavaTabs.has(uyavaId))uyavaTabs.get(uyavaId).draft=pynix.input.value;uyavaId=id;paintSessions();paintUyava();}
+     if(isUyava){if(uyavaTabs.has(uyavaId))uyavaTabs.get(uyavaId).draft=languageConsole.input.value;uyavaId=id;paintSessions();paintUyava();}
      else{activeId=id;paintSessions();paintShell();}
     });
     const close=document.createElement('button');close.type='button';
@@ -488,7 +488,7 @@ TERMINAL_DOCK_JS = r"""
     close.setAttribute('aria-label','Close '+tab.label);
     close.addEventListener('click',()=>{
      if(isUyava){
-      if(uyavaTabs.has(uyavaId))uyavaTabs.get(uyavaId).draft=pynix.input.value;
+      if(uyavaTabs.has(uyavaId))uyavaTabs.get(uyavaId).draft=languageConsole.input.value;
       uyavaTabs.delete(id);
       if(uyavaId===id)uyavaId=[...uyavaTabs.keys()].at(-1)||null;
       if(!uyavaTabs.size)createUyavaTab();
@@ -506,16 +506,16 @@ TERMINAL_DOCK_JS = r"""
   };
   const paintUyava=()=>{
    const tab=uyavaTabs.get(uyavaId);
-   pynix.log.textContent=tab?.buffer||'';
-   pynix.input.value=tab?.draft||'';
-   pynix.log.scrollTop=pynix.log.scrollHeight;
+   languageConsole.log.textContent=tab?.buffer||'';
+   languageConsole.input.value=tab?.draft||'';
+   languageConsole.log.scrollTop=languageConsole.log.scrollHeight;
   };
   function createUyavaTab(){
-   if(uyavaTabs.has(uyavaId))uyavaTabs.get(uyavaId).draft=pynix.input.value;
-   const id='pynix-'+(++uyavaSerial);
+   if(uyavaTabs.has(uyavaId))uyavaTabs.get(uyavaId).draft=languageConsole.input.value;
+   const id='uyava-'+(++uyavaSerial);
    uyavaTabs.set(id,{label:uyavaTabs.size===0?'Local':'Local '+uyavaSerial,
     buffer:'Uyava Console — type help for supported commands.\n',draft:''});
-   uyavaId=id;paintSessions();paintUyava();pynix.input.focus();
+   uyavaId=id;paintSessions();paintUyava();languageConsole.input.focus();
   }
   function createShell(shell){
    if(!shellTabs.size&&shellCreating)return;
@@ -523,7 +523,7 @@ TERMINAL_DOCK_JS = r"""
    native({scope:'shell',action:'create',shell});
   }
   newSession.addEventListener('click',()=>{
-   if(scope==='pynix')createUyavaTab();
+   if(scope==='uyava')createUyavaTab();
    else if(scope==='system')createShell(defaultShell);
   });
   const menuDivider=host=>{
@@ -551,11 +551,11 @@ TERMINAL_DOCK_JS = r"""
     }));
     const report=JSON.stringify({...info,labels,arrowDisplay:getComputedStyle(overflow).display,
      arrowVisibility:getComputedStyle(overflow).visibility,hiddenAttribute:overflow.hasAttribute('hidden')});
-    if(scope==='pynix')pynix.log.textContent+='\n[Tab layout] '+report+'\n';
+    if(scope==='uyava')languageConsole.log.textContent+='\n[Tab layout] '+report+'\n';
     else system.log.textContent+='\n[Tab layout] '+report+'\n';
    });
    option('Close All',()=>{
-    if(scope==='pynix'){uyavaTabs.clear();uyavaId=null;createUyavaTab();}
+    if(scope==='uyava'){uyavaTabs.clear();uyavaId=null;createUyavaTab();}
     else if(scope==='system'){
      for(const id of shellTabs.keys())native({scope:'shell',action:'close',id});
     }else setToolWindowVisible(false);
@@ -571,7 +571,7 @@ TERMINAL_DOCK_JS = r"""
    option('Resize  ›',()=>{renderOptionsSub('Resize');tools.open=true;});
    menuDivider(toolsPopup);
    option('Remove from Sidebar',()=>{
-    const rail=document.querySelectorAll('.workspace-mode .rail>.rail-item')[scope==='pynix'?5:4];
+    const rail=document.querySelectorAll('.workspace-mode .rail>.rail-item')[scope==='uyava'?5:4];
     if(rail)rail.hidden=true;
    });
   };
@@ -648,8 +648,8 @@ TERMINAL_DOCK_JS = r"""
     closeOverflow();
    }
    if((event.metaKey||event.ctrlKey)&&!event.altKey&&event.key.toLowerCase()==='t'&&
-     ['system','pynix'].includes(scope)&&isVisible()&&terminal.contains(document.activeElement)){
-    event.preventDefault();if(scope==='pynix')createUyavaTab();else createShell(defaultShell);
+     ['system','uyava'].includes(scope)&&isVisible()&&terminal.contains(document.activeElement)){
+    event.preventDefault();if(scope==='uyava')createUyavaTab();else createShell(defaultShell);
    }
   },true);
   system.input.addEventListener('keydown',event=>{
@@ -660,24 +660,24 @@ TERMINAL_DOCK_JS = r"""
    });
    system.input.value='';
   });
-  pynix.input.addEventListener('keydown',event=>{
+  languageConsole.input.addEventListener('keydown',event=>{
    if(event.key!=='Enter'||event.shiftKey)return;
    event.preventDefault();
-   const command=pynix.input.value.trim();
+   const command=languageConsole.input.value.trim();
    if(!command||uyavaBusy)return;
-   pynix.input.value='';
+   languageConsole.input.value='';
    const tab=uyavaTabs.get(uyavaId);if(!tab)return;
-   tab.draft='';tab.buffer+='zuny> '+command+'\n';paintUyava();
+   tab.draft='';tab.buffer+='uyava> '+command+'\n';paintUyava();
    uyavaPending=uyavaId;uyavaBusy=true;
-   native({scope:'pynix',action:'execute',command});
+   native({scope:'uyava',action:'execute',command});
   });
   window.uyavaTerminalNativeEvent=event=>{
    if(!event||typeof event!=='object')return;
-   if(event.scope==='pynix'){
+   if(event.scope==='uyava'){
     uyavaBusy=false;
     const tab=uyavaTabs.get(uyavaPending);
     if(tab)tab.buffer+=String(event.data||event.error||'')+'\n';
-    uyavaPending=null;if(scope==='pynix')paintUyava();
+    uyavaPending=null;if(scope==='uyava')paintUyava();
     return;
    }
    if(event.scope!=='shell')return;

@@ -973,12 +973,12 @@ def main() -> None:
     # backends. The frontend does not launch a real shell until + or Terminal.
     import atexit
     from uyava_gui.ide_terminal_sessions import (
-        LocalTerminalSessions, PynixCommandConsole, TerminalSessionError,
+        LocalTerminalSessions, UyavaCommandConsole, TerminalSessionError,
     )
     native_shells = LocalTerminalSessions(session.root)
     atexit.register(native_shells.shutdown)
     command_python = compiler_python
-    pynix_commands = PynixCommandConsole(session.root, command_python)
+    uyava_commands = UyavaCommandConsole(session.root, command_python)
 
     def publish_terminal_event(payload):
         import json
@@ -1013,19 +1013,19 @@ def main() -> None:
                     else:
                         raise TerminalSessionError("Unknown shell action")
                     publish_terminal_event({"scope": "shell", **result})
-                elif scope == "pynix" and action == "execute":
+                elif scope == "uyava" and action == "execute":
                     command = request.get("command", "")
                     if not isinstance(command, str):
                         raise TerminalSessionError("Uyava command must be text")
                     def worker():
-                        result = pynix_commands.execute(command)
-                        publish_terminal_event({"scope": "pynix", "data": result})
+                        result = uyava_commands.execute(command)
+                        publish_terminal_event({"scope": "uyava", "data": result})
                     run_threading.Thread(target=worker, daemon=True).start()
                 else:
                     raise TerminalSessionError("Unknown terminal command")
             except (TerminalSessionError, OSError, ValueError, TypeError) as exc:
                 publish_terminal_event({
-                    "scope": "pynix" if str(request.get("scope", "")) == "pynix" else "shell",
+                    "scope": "uyava" if str(request.get("scope", "")) == "uyava" else "shell",
                     "error": str(exc),
                 })
 

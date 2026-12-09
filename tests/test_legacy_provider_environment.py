@@ -71,7 +71,7 @@ def test_all_language_adapters_use_selected_environment(tmp_path, monkeypatch):
     from uyava_gui.ide_tooling_diagnostics import read_diagnostics
     from uyava_gui.ide_tooling_navigation import query_navigation
     from uyava_gui.ide_tooling_symbols import read_symbols
-    from uyava_gui.ide_terminal_sessions import PynixCommandConsole
+    from uyava_gui.ide_terminal_sessions import UyavaCommandConsole
     from uyava_gui.ide_project_runner import ProjectRunner
 
     root = tmp_path / "legacy"
@@ -105,7 +105,7 @@ def test_all_language_adapters_use_selected_environment(tmp_path, monkeypatch):
     assert not read_diagnostics(project, python).error
     assert not query_navigation(project, python, "definition", "main.uy", 1, 1).get("error")
     assert not read_symbols(project, python).get("error")
-    assert "uyava-tooling" in PynixCommandConsole(project, python).execute("run main.uy")
+    assert "uyava-tooling" in UyavaCommandConsole(project, python).execute("run main.uy")
 
     def popen(command, **kwargs):
         verify(command, **kwargs)
