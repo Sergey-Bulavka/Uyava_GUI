@@ -135,7 +135,7 @@ def test_debugger_navigation_requires_paused_valid_project_location():
     assert "byName.has(location.source)" in source
     assert "Number.isSafeInteger(location.line)&&location.line>0" in source
     assert "Number.isSafeInteger(location.column)&&location.column>0" in source
-    assert "new CustomEvent('pynix:navigate'" in source
+    assert "new CustomEvent('uyava:navigate'" in source
 
 
 def test_client_rejects_breakpoints_outside_project(tmp_path):

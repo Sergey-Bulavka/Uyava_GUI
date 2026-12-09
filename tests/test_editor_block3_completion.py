@@ -44,7 +44,7 @@ def test_on_demand_compiler_problems_are_navigable():
     native = (ROOT / "examples/ide_native_v4.py").read_text(encoding="utf-8")
     assert "window.uyavaLiveDiagnosticsResult=payload=>" in source
     assert 'bridge.postMessage({});' in source
-    assert "new CustomEvent('pynix:navigate'" in source
+    assert "new CustomEvent('uyava:navigate'" in source
     assert 'controller.addScriptMessageHandler_name_(diagnostics_handler, "uyavaDiagnostics")' in native
     assert "read_diagnostics(session.root, compiler_python)" in native
 

@@ -83,7 +83,7 @@ def test_run_error_locations_are_clickable_and_bounded():
     assert "window.uyavaIndexedSources||[]" in source
     assert "split('\\\\n').slice(0,4000)" in source
     assert "jump.addEventListener('click'" in source
-    assert "new CustomEvent('pynix:navigate'" in source
+    assert "new CustomEvent('uyava:navigate'" in source
 
 
 
@@ -225,7 +225,7 @@ def test_run_output_links_support_python_tracebacks_and_uyava_locations():
     ).read_text(encoding="utf-8")
     assert r"\\.(?:uy|py)" in preview
     assert 'line.match(/File ["\']' in preview
-    assert "new CustomEvent('pynix:navigate'" in preview
+    assert "new CustomEvent('uyava:navigate'" in preview
 
 
 def test_run_sidebar_does_not_switch_project_tree():
