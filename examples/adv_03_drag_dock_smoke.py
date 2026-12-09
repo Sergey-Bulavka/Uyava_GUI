@@ -55,7 +55,7 @@ def drag_handle(panel_id, label):
     return draggable(
         group(text(label, "bodyStrong"), "section"),
         f"drag-{panel_id}",
-        drag_payload("pynix/dock-panel", panel_id, ["move"]),
+        drag_payload("uyava/dock-panel", panel_id, ["move"]),
     )
 
 

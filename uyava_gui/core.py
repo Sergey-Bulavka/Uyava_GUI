@@ -736,7 +736,7 @@ def dock_target(view: GUIView, workspace_target: str, region: str) -> GUIView:
         "dockTarget",
         children=(view,),
         drop_target_id=workspace_target,
-        accepted_kinds=("pynix/dock-panel",),
+        accepted_kinds=("uyava/dock-panel",),
         accepted_operations=("move",),
         dock_region=region,
     )
@@ -1091,7 +1091,7 @@ def validate_view(view: GUIView) -> None:
                 raise GUIError("UY-GUI-010", "GUI dock target workspace id is invalid.")
             if node.dock_region not in {"left", "right", "bottom", "center"}:
                 raise GUIError("UY-GUI-010", "GUI dock target region is invalid.")
-            if node.accepted_kinds != ("pynix/dock-panel",):
+            if node.accepted_kinds != ("uyava/dock-panel",):
                 raise GUIError("UY-GUI-010", "GUI dock target kind is invalid.")
             if node.accepted_operations != ("move",):
                 raise GUIError("UY-GUI-010", "GUI dock target operation is invalid.")

@@ -1,7 +1,7 @@
 # Copyright 2026 Sergii V.Bulavka
 # SPDX-License-Identifier: Apache-2.0
 
-"""macOS host realization for the Zunyite GUI layout engine."""
+"""macOS host realization for the Uyava GUI layout engine."""
 
 import json
 import sys
@@ -58,7 +58,7 @@ _OBJC_GUI_NAV_BUTTON_TYPE = None
 _OBJC_GUI_DRAG_SOURCE_TYPE = None
 _OBJC_GUI_DROP_TARGET_TYPE = None
 _OBJC_GUI_CANVAS_TYPE = None
-_DRAG_PASTEBOARD_TYPE = "org.pynix.gui.drag-payload"
+_DRAG_PASTEBOARD_TYPE = "org.uyava.gui.drag-payload"
 
 
 def _objc_gui_navigation_button_type():
@@ -306,7 +306,7 @@ def _objc_gui_event_bridge_type():
 
 
 class MacOSGUIBackend(MacOSHostBackend):
-    """Cocoa realization of the platform-independent Zunyite GUI geometry contract."""
+    """Cocoa realization of the platform-independent Uyava GUI geometry contract."""
 
     __slots__ = (
         "_gui_views_by_window",
@@ -674,7 +674,7 @@ class MacOSGUIBackend(MacOSHostBackend):
         )
         if (
             getattr(native, "_uyava_dock_region", None) is not None
-            and decoded["kind"] == "pynix/dock-panel"
+            and decoded["kind"] == "uyava/dock-panel"
             and operation == "move"
         ):
             self._event_queue(window).append(
@@ -831,14 +831,14 @@ class MacOSGUIBackend(MacOSHostBackend):
         root = appkit.NSMenu.alloc().initWithTitle_("")
 
         # macOS applications conventionally own an application menu. It is a
-        # backend responsibility rather than public Zunyite command ceremony.
+        # backend responsibility rather than public Uyava command ceremony.
         try:
             import Foundation
             app_name = str(
                 Foundation.NSProcessInfo.processInfo().processName()
             )
         except Exception:
-            app_name = "Zunyite"
+            app_name = "Uyava"
 
         app_item = (
             appkit.NSMenuItem.alloc()
@@ -1597,7 +1597,7 @@ class MacOSGUIBackend(MacOSHostBackend):
             if hasattr(native, "setBordered_"):
                 native.setBordered_(visual["bordered"])
 
-            # Secondary intentionally keeps the active PYNIX/native bordered
+            # Secondary intentionally keeps the active Uyava/native bordered
             # surface. Custom white/raised bezel colors can make AppKit choose
             # an unreadable title color in Light mode.
             if (

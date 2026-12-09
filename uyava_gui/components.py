@@ -1,7 +1,7 @@
 # Copyright 2026 Sergii V.Bulavka
 # SPDX-License-Identifier: Apache-2.0
 
-"""High-level commercial components composed from stable Zunyite GUI primitives."""
+"""High-level commercial components composed from stable Uyava GUI primitives."""
 
 from __future__ import annotations
 
@@ -77,7 +77,7 @@ def hero(
         raise GUIError("UY-GUI-014", "GUI hero title/subtitle must be String.")
     action_views = _views(actions, "GUI hero actions")
     body = [
-        text("Zunyite GUI", "overline"),
+        text("Uyava GUI", "overline"),
         text(title, "display", overflow="wrap"),
         text(subtitle, "body", overflow="wrap"),
     ]

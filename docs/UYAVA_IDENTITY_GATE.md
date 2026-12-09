@@ -360,3 +360,26 @@ The dock drag payload kind and native pasteboard/MIME formats are intentionally
 unchanged pending a coordinated backend contract review; external IDE script
 names and CI workflow/secret identities also remain unchanged in this batch.
 Combined G.3B.1/G.3B.2 local acceptance OPEN.
+
+
+## Native drag transport and backend identity (HIST-4D.4G.3C)
+
+Owner acceptance at `e4022ba0059a4f300fc584f6217dac1a6116ee41`:
+1001 GUI tests passed, shell syntax, live Core recovery and run, debugger
+bridge, wheel/sdist and SPDX/license validation passed. No license
+deprecation warning; resources and worktree unchanged. G.3B CLOSED.
+
+Canonical dock payload is uyava/dock-panel. macOS pasteboard uses
+org.uyava.gui.drag-payload and Windows MIME uses application/x-uyava-gui.
+Update producers, core construction/validation and receivers together.
+Generic caller-defined drag kinds and event field layout are unchanged.
+Retired built-in dock kinds and transport identifiers are not accepted
+by the canonical dock target. Windows dropEvent now rechecks the same
+kind/operation admission as dragEnterEvent before emitting an event.
+Test the Mac pasteboard receiver and Windows receiver using native API
+doubles, including rejection of retired identifiers and invalid operations.
+This is not native Windows acceptance. Update backend branding, save
+temporary prefix and MCP thread name; preserve storage read fallbacks,
+historical copyright and resources. External drag producers must migrate
+their built-in dock kind; no compatibility alias is added.
+Local acceptance OPEN.

@@ -1,7 +1,7 @@
 # Copyright 2026 Sergii V.Bulavka
 # SPDX-License-Identifier: Apache-2.0
 
-"""Windows realization of Zunyite GUI using a private Qt/PySide6 host boundary."""
+"""Windows realization of Uyava GUI using a private Qt/PySide6 host boundary."""
 
 from __future__ import annotations
 
@@ -16,9 +16,11 @@ from ..text_layout import native_text_layout
 from ..design import DARK, LIGHT, TYPOGRAPHY
 from ..layout import layout
 
+_DRAG_MIME_TYPE = "application/x-uyava-gui"
+
 
 class WindowsGUIBackend:
-    """Windows desktop backend preserving the backend-neutral Zunyite GUI contract."""
+    """Windows desktop backend preserving the backend-neutral Uyava GUI contract."""
 
     def __init__(self, *, platform_name=None, qt=None):
         self.platform_name = sys.platform if platform_name is None else platform_name
@@ -1196,7 +1198,7 @@ class WindowsGUIBackend:
                 mime = qt.QtCore.QMimeData()
                 payload = view.drag_payload
                 mime.setData(
-                    "application/x-pynix-gui",
+                    _DRAG_MIME_TYPE,
                     (
                         f"{view.drag_source_id}\n{payload.kind}\n{payload.value}\n"
                         + ",".join(payload.operations)
@@ -1222,10 +1224,10 @@ class WindowsGUIBackend:
 
             def _decode(self, event):
                 mime = event.mimeData()
-                if not mime.hasFormat("application/x-pynix-gui"):
+                if not mime.hasFormat(_DRAG_MIME_TYPE):
                     return None
                 try:
-                    parts = bytes(mime.data("application/x-pynix-gui")).decode("utf-8").split("\n")
+                    parts = bytes(mime.data(_DRAG_MIME_TYPE)).decode("utf-8").split("\n")
                     source_id, kind, value, operations = parts
                     operations = tuple(v for v in operations.split(",") if v)
                     return source_id, kind, value, operations
@@ -1252,6 +1254,9 @@ class WindowsGUIBackend:
                     event.ignore()
                     return
                 source_id, kind, value, operations = decoded
+                if kind not in view.accepted_kinds or not set(operations).intersection(view.accepted_operations):
+                    event.ignore()
+                    return
                 operation = (
                     "move"
                     if "move" in operations and "move" in view.accepted_operations

@@ -180,7 +180,7 @@ def test_adv03_dock_target_is_geometry_neutral_and_typed():
     target = dock_target(content, "workspace", "right")
 
     assert measure(target) == measure(content)
-    assert target.accepted_kinds == ("pynix/dock-panel",)
+    assert target.accepted_kinds == ("uyava/dock-panel",)
     assert target.accepted_operations == ("move",)
     assert target.dock_region == "right"
     validate_view(target)
@@ -199,19 +199,21 @@ def test_adv03_dock_event_carries_panel_identity_and_region():
 
 
 class FakePasteboard:
-    def __init__(self, raw):
+    def __init__(self, raw, format_type):
         self.raw = raw
+        self.format_type = format_type
 
     def stringForType_(self, value):
-        return self.raw
+        return self.raw if value == self.format_type else None
 
 
 class FakeDragInfo:
-    def __init__(self, raw):
+    def __init__(self, raw, format_type="org.uyava.gui.drag-payload"):
         self.raw = raw
+        self.format_type = format_type
 
     def draggingPasteboard(self):
-        return FakePasteboard(self.raw)
+        return FakePasteboard(self.raw, self.format_type)
 
 
 def test_adv03_backend_normalizes_generic_drop_event():
@@ -243,12 +245,12 @@ def test_adv03_backend_normalizes_dock_drop_into_dock_event():
     window = object()
     target = SimpleNamespace(
         _uyava_target_id="workspace",
-        _uyava_accepted_kinds=("pynix/dock-panel",),
+        _uyava_accepted_kinds=("uyava/dock-panel",),
         _uyava_accepted_operations=("move",),
         _uyava_dock_region="bottom",
     )
     info = FakeDragInfo(
-        '{"source_id":"dock-project","kind":"pynix/dock-panel","value":"project","operations":["move"]}'
+        '{"source_id":"dock-project","kind":"uyava/dock-panel","value":"project","operations":["move"]}'
     )
 
     assert backend._queue_drop_from_info(window, target, info) is True
@@ -386,3 +388,26 @@ def test_adv03_dock_requested_sizes_shrink_surplus_without_breaking_minimums():
     assert right.rect.width >= 220
     assert center.rect.width >= 300
     assert left.rect.width + right.rect.width + center.rect.width == pytest.approx(800)
+
+
+@pytest.mark.parametrize("kind,format_type", [
+    ("pynix/dock-panel", "org.uyava.gui.drag-payload"),
+    ("uyava/dock-panel", "org.pynix.gui.drag-payload"),
+])
+def test_dock_rejects_retired_payload_and_pasteboard_type(kind, format_type):
+    import json
+
+    backend = MacOSGUIBackend(platform_name="test", appkit=object())
+    window = object()
+    target = SimpleNamespace(
+        _uyava_target_id="workspace",
+        _uyava_accepted_kinds=("uyava/dock-panel",),
+        _uyava_accepted_operations=("move",),
+        _uyava_dock_region="bottom",
+    )
+    info = FakeDragInfo(json.dumps({
+        "source_id": "dock-project", "kind": kind,
+        "value": "project", "operations": ["move"],
+    }), format_type)
+    assert backend._queue_drop_from_info(window, target, info) is False
+    assert not backend._event_queue(window)
