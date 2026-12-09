@@ -15,7 +15,7 @@ def query_navigation(root: Path, python: Path, command: str, source: str,
     if command not in KINDS:
         raise ValueError("Unsupported language tooling command")
     root = Path(root).resolve()
-    python = Path(python).resolve()
+    python = Path(python).expanduser().absolute()
     requested = (root / source).resolve()
     if not requested.is_relative_to(root) or requested.suffix != ".uy" or not requested.is_file():
         raise ValueError("Select a Uyava source (.uy) inside the project")

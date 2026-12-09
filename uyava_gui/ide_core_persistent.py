@@ -6,8 +6,9 @@ Workspace V4 retains disk-save ownership until single-owner migration is verifie
 from __future__ import annotations
 
 import json
-import os
 from pathlib import Path
+
+from ._legacy_provider import legacy_process_environment
 import queue
 import shutil
 import subprocess
@@ -22,7 +23,7 @@ class PersistentCoreReader:
                  timeout: float = 20.0):
         self.ide_repo = Path(ide_repo).resolve()
         self.project = Path(project).resolve()
-        self.compiler_python = Path(compiler_python).resolve()
+        self.compiler_python = Path(compiler_python).expanduser().absolute()
         self.timeout = timeout
         self._temporary = None
         self._process = None
@@ -53,8 +54,7 @@ class PersistentCoreReader:
                 f'[project]\nname = "zunyite-ide-core"\nsource = "src"\nentry = "workspace_read_host{source_suffix}"\n',
                 encoding="utf-8",
             )
-            env = os.environ.copy()
-            env.setdefault("PYTHONPATH", str(next((p for p in (self.ide_repo.parent / "Zunyite", self.ide_repo.parent / "PYNIX") if p.is_dir()), self.ide_repo.parent / "Zunyite")))
+            env = legacy_process_environment(self.compiler_python)
             self._process = subprocess.Popen(
                 [str(self.compiler_python), "-u", "-m", "compiler", "run", str(root)],
                 cwd=root, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE,

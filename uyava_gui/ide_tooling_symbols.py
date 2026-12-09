@@ -9,7 +9,7 @@ import subprocess
 def read_symbols(project_root: Path, compiler_python: Path, *,
                  timeout: float = 20, limit: int = 1200) -> dict:
     root = Path(project_root).resolve()
-    interpreter = Path(compiler_python).resolve()
+    interpreter = Path(compiler_python).expanduser().absolute()
     if not (root / "uyava.toml").is_file() or not interpreter.is_file():
         return {"error": "Project manifest or compiler interpreter unavailable", "symbols": []}
     try:

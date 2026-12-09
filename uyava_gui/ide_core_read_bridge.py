@@ -7,8 +7,9 @@ persistent shared IDE session is implemented in the next milestone.
 from __future__ import annotations
 
 import json
-import os
 from pathlib import Path
+
+from ._legacy_provider import legacy_process_environment
 import shutil
 import subprocess
 import tempfile
@@ -23,7 +24,7 @@ def read_core_snapshot(ide_repo: Path, project: Path, compiler_python: Path,
                        *, source: str | None = None, timeout: int = 30) -> dict:
     ide_repo = Path(ide_repo).resolve()
     project = Path(project).resolve()
-    compiler_python = Path(compiler_python).resolve()
+    compiler_python = Path(compiler_python).expanduser().absolute()
     source_suffix = ".uy"
     if not (ide_repo / "src" / f"ide_session{source_suffix}").is_file():
         raise CoreSnapshotError("Canonical .uy IDE Core sources are unavailable")
@@ -56,9 +57,7 @@ def read_core_snapshot(ide_repo: Path, project: Path, compiler_python: Path,
             program.append("    ide.openSource(" + _string_literal(source) + ")")
         program += ["    print(Json.write(ide.workspaceReadSnapshot()))", ""]
         (dest / f"main{source_suffix}").write_text("\n".join(program), encoding="utf-8")
-        env = os.environ.copy()
-        # Compiler discovery follows the same configurable PYTHONPATH used in IDE tests.
-        env.setdefault("PYTHONPATH", str(next((p for p in (ide_repo.parent / "Zunyite", ide_repo.parent / "PYNIX") if p.is_dir()), ide_repo.parent / "Zunyite")))
+        env = legacy_process_environment(compiler_python)
         try:
             result = subprocess.run(
                 [str(compiler_python), "-m", "compiler", "run", str(root)],

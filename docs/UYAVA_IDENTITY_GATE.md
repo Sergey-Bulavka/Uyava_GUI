@@ -127,3 +127,20 @@ The IDE repository still has `.uny` host sources and `zunyite.toml` at
 expects `pynix-tooling`. IDE migration and checkout discovery are separate
 dependent work. Do not run full-stack acceptance or claim native parity
 until these dependencies have been resolved.
+
+## IDE Core provider environment (HIST-4D.4E.3.1)
+
+Owner evidence: GUI `b2b430d6eb4520b7b29aa66339106082803cc47d` passed
+982 tests; IDE Core `a20e1fb93d96c070d783e73b6066cc4ad076f920` passed 199
+tests on macOS ARM64 against Uyava-Legacy
+`31857e81484793bc6e1b6fe4c821d581f3294d7b`.
+
+The Core subprocess previously resolved the venv executable symlink and
+inferred PYTHONPATH from obsolete sibling directory names. Preserve the
+explicit venv path, prefer its bin directory for nested CLI commands, and
+derive checkout imports only from its own ancestor declaring uyava-legacy.
+Do not inherit unrelated PYTHONPATH for Core. Navigation and symbols also
+preserve the venv executable path. This is a narrow environment correction,
+not provider authentication or a new public API. Other launcher/default
+discovery and execution adapters remain separate follow-up work.
+Local tests and live Core integration for this commit remain OPEN.
