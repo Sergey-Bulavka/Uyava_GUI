@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Isolated acceptance for Zunyite IDE Block 3 language services.
+# Isolated acceptance for Uyava IDE Block 3 language services.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PROJECT="$(mktemp -d "${TMPDIR:-/tmp}/zunyite-editor-block3.XXXXXX")"
+PROJECT="$(mktemp -d "${TMPDIR:-/tmp}/uyava-editor-block3.XXXXXX")"
 mkdir -p "$PROJECT/src"
 cat > "$PROJECT/uyava.toml" <<'TOML'
 [project]

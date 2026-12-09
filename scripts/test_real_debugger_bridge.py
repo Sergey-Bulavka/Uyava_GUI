@@ -1,6 +1,6 @@
-"""Cross-repository smoke check: native IDE client talking to the real Zunyite worker.
+"""Cross-repository smoke check: native IDE client talking to the real Uyava-Legacy worker.
 
-Run with the Zunyite compiler checkout on PYTHONPATH.
+Run with the selected Uyava-Legacy interpreter.
 """
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -14,7 +14,7 @@ from uyava_gui.ide_debug_process_client import DebugProcessClient
 
 def test_real_debugger():
     suffix = '.uy'
-    with TemporaryDirectory(prefix="zunyite-debug-smoke-") as directory:
+    with TemporaryDirectory(prefix="uyava-debug-smoke-") as directory:
         root = Path(directory)
         (root / f"main{suffix}").write_text(
             "function main()\n"
@@ -54,4 +54,4 @@ def test_real_debugger():
 if __name__ == "__main__":
     test_real_debugger()
     print("PASS: real debugger bridge for .uy")
-    print("Real Zunyite debugger IDE bridge smoke passed")
+    print("Real Uyava debugger IDE bridge smoke passed")

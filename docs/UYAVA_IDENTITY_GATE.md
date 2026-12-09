@@ -341,3 +341,22 @@ metadata and exact LICENSE bytes in wheel and sdist. No license change,
 resource change, runtime dependency change or release publication.
 Workflow filenames/triggers and external secrets are not changed in
 this batch. Local acceptance OPEN.
+
+
+## Active examples and smoke labels (HIST-4D.4G.3B.2)
+
+The owner filename audit at `ede548527c3c1a511662b5b8e8d079a2e9489c44`
+passed but the subsequent active-reference audit stopped on the old
+diagnostics test function name. G.3B.1 remains OPEN; do not claim its
+regression or SPDX packaging acceptance until the combined local run.
+
+Rename the diagnostics test function and canonicalize remaining first-party
+example titles, visual preview labels, sample output, temporary smoke-project
+names and smoke completion messages. Update the corresponding product gallery
+and native preview test expectations. Preserve the legacy compiler selection,
+shell commands, resource bytes, public GUI exports and explicit negative
+compatibility fixtures. The visual-only shell remains visual-only.
+The dock drag payload kind and native pasteboard/MIME formats are intentionally
+unchanged pending a coordinated backend contract review; external IDE script
+names and CI workflow/secret identities also remain unchanged in this batch.
+Combined G.3B.1/G.3B.2 local acceptance OPEN.

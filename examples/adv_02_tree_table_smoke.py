@@ -53,9 +53,9 @@ TABLE_COLUMNS = [
 ]
 
 TABLE_ROWS = [
-    table_row("file-main", ["main.uy", "Zunyite", "Modified"]),
-    table_row("file-window", ["window.uy", "Zunyite", "Clean"]),
-    table_row("file-controls", ["controls.uy", "Zunyite", "Clean"]),
+    table_row("file-main", ["main.uy", "Uyava", "Modified"]),
+    table_row("file-window", ["window.uy", "Uyava", "Clean"]),
+    table_row("file-controls", ["controls.uy", "Uyava", "Clean"]),
     table_row("file-readme", ["README.md", "Markdown", "Clean"]),
 ]
 
@@ -102,9 +102,9 @@ def build_root(expanded, tree_selected, table_selected):
 def main():
     runtime = GUIRuntime(MacOSGUIBackend())
     if not runtime.is_available():
-        raise SystemExit("Zunyite GUI macOS backend is unavailable.")
+        raise SystemExit("Uyava GUI macOS backend is unavailable.")
 
-    window = runtime.open("Zunyite GUI — ADV-02 Tree & Table", 980, 620)
+    window = runtime.open("Uyava GUI — ADV-02 Tree & Table", 980, 620)
 
     expanded = {"src", "ui"}
     tree_selected = "main"
@@ -137,7 +137,7 @@ def main():
             window.render(build_root(expanded, tree_selected, table_selected))
 
     window.close()
-    print("Zunyite GUI ADV-02 macOS smoke: PASS")
+    print("Uyava GUI ADV-02 macOS smoke: PASS")
 
 
 if __name__ == "__main__":

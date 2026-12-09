@@ -28,14 +28,14 @@ def main() -> None:
     compiler_python = args.compiler_python.expanduser().absolute()
     ide_core = args.ide_core.expanduser().resolve()
 
-    with tempfile.TemporaryDirectory(prefix="zunyite-full-stack-") as temp:
+    with tempfile.TemporaryDirectory(prefix="uyava-full-stack-") as temp:
         project = Path(temp)
         (project / "src").mkdir()
         (project / "uyava.toml").write_text(
             '[project]\nname = "acceptance"\nsource = "src"\nentry = "main.uy"\n',
             encoding="utf-8",
         )
-        original = 'function main()\n    print("ZUNYITE_RUN_OK")\n'
+        original = 'function main()\n    print("UYAVA_RUN_OK")\n'
         source = project / "src" / "main.uy"
         source.write_text(original, encoding="utf-8")
         secondary = project / "src" / "secondary.uy"
@@ -86,12 +86,12 @@ def main() -> None:
         try:
             runner.start(source="src/main.uy")
             result = runner.collect(timeout=30)
-            assert result["exitCode"] == 0 and "ZUNYITE_RUN_OK" in result["output"], result
+            assert result["exitCode"] == 0 and "UYAVA_RUN_OK" in result["output"], result
             print("PASS: real .uy Run Current File", flush=True)
         finally:
             runner.close()
 
-    print("PASS: live Zunyite GUI + compiler + IDE Core gate", flush=True)
+    print("PASS: live Uyava GUI + compiler + IDE Core gate", flush=True)
 
 
 if __name__ == "__main__":

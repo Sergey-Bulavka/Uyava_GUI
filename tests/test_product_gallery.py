@@ -11,7 +11,7 @@ from uyava_gui import validate_view
 
 def _gallery_module():
     path = Path(__file__).resolve().parents[1] / "examples" / "showcase.py"
-    spec = importlib.util.spec_from_file_location("pynix_product_gallery", path)
+    spec = importlib.util.spec_from_file_location("uyava_product_gallery", path)
     module = importlib.util.module_from_spec(spec)
     assert spec.loader is not None
     spec.loader.exec_module(module)
@@ -21,7 +21,7 @@ def _gallery_module():
 def _state(module):
     return {
         "search": "",
-        "name": "Zunyite Developer",
+        "name": "Uyava Developer",
         "notes": "Commercial defaults.",
         "checked": True,
         "appearance": 0,

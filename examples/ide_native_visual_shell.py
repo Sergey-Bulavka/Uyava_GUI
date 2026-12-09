@@ -1,6 +1,6 @@
 # Copyright 2026 Sergii V.Bulavka
 # SPDX-License-Identifier: Apache-2.0
-"""Zunyite IDE native *visual-only* shell for macOS.
+"""Uyava IDE native *visual-only* shell for macOS.
 
 Run: python -m examples.ide_native_visual_shell
 
@@ -40,7 +40,7 @@ PALETTE = {
     "red": "#EC8D9B",
 }
 PROJECT_TREE = (
-    (0, "Zunyite", "folder", False),
+    (0, "Uyava", "folder", False),
     (1, "src", "folder", False),
     (2, "main.uy", "file", True),
     (2, "gui.uy", "file", False),
@@ -53,7 +53,7 @@ PROJECT_TREE = (
 SAMPLE_LINES = (
     (("keyword", "function"), ("text", " main"), ("subtle", "()")),
     (),
-    (("text", "    message"), ("subtle", " = "), ("green", '"Hello Zunyite"')),
+    (("text", "    message"), ("subtle", " = "), ("green", '"Hello Uyava"')),
     (("text", "    count"), ("subtle", " = "), ("yellow", "3")),
     (),
     (("keyword", "    for"), ("text", " item "), ("keyword", "in"), ("text", " 1..count")),
@@ -75,7 +75,7 @@ def _rgb(appkit, code):
 def native_shell_class(appkit):
     import objc
 
-    class PynixIDEShell(appkit.NSView):
+    class UyavaIDEShell(appkit.NSView):
         def isFlipped(self):
             return True
 
@@ -134,9 +134,9 @@ def native_shell_class(appkit):
 
             # Integrated window chrome and primary toolbar
             self._fill(0, 0, w, title_h, "title")
-            self._label(24, 13, "Zunyite", size=16, color="text", weight="bold")
+            self._label(24, 13, "Uyava", size=16, color="text", weight="bold")
             self._label(89, 15, "IDE", size=12, color="accent", weight="bold")
-            self._label(max(220, w*0.46), 16, "Zunyite  /  src  /  main.uy",
+            self._label(max(220, w*0.46), 16, "Uyava  /  src  /  main.uy",
                         size=12, color="subtle")
             self._rule(0, title_h-1, w)
             self._fill(0, title_h, w, toolbar_h, "toolbar")
@@ -172,7 +172,7 @@ def native_shell_class(appkit):
                 if kind=="folder":
                     self._icon(xx-2, yy-1, "chevron-right" if name=="assets" else "chevron-down", "faint")
                     xx += 13
-                self._icon(xx, yy+1, ("folder-open" if name in ("Zunyite", "src", "tests") else "folder") if kind == "folder" else ("uyava" if name.endswith(".uy") else "file"), "#D9BA80" if kind == "folder" else ("accent" if selected else "subtle"))
+                self._icon(xx, yy+1, ("folder-open" if name in ("Uyava", "src", "tests") else "folder") if kind == "folder" else ("uyava" if name.endswith(".uy") else "file"), "#D9BA80" if kind == "folder" else ("accent" if selected else "subtle"))
                 self._label(xx+21, yy+1, name, size=12,
                             color="text" if selected else "subtle",
                             weight="bold" if selected else "regular")
@@ -226,7 +226,7 @@ def native_shell_class(appkit):
             self._rule(content_x, body_top+tabs_h, content_w)
             self._fill(content_x, body_top+tabs_h, content_w, crumb_h, "editor")
             self._label(content_x+22, body_top+tabs_h+7,
-                        "Zunyite  ›  src  ›  main.uy", size=11, color="subtle")
+                        "Uyava  ›  src  ›  main.uy", size=11, color="subtle")
             self._rule(content_x, body_top+tabs_h+crumb_h, content_w)
             code_top=body_top+tabs_h+crumb_h+15
             self._fill(content_x, code_top-15, 59, terminal_y-code_top+15, "canvas")
@@ -259,7 +259,7 @@ def native_shell_class(appkit):
                     self._fill(cx, terminal_y+36, len(name)*6.3, 2, "accent")
                 cx+=len(name)*8+36
             self._rule(content_x, terminal_y+39, content_w)
-            self._label(content_x+22, terminal_y+63, "pynix $", mono=True, color="green", size=12)
+            self._label(content_x+22, terminal_y+63, "uyava>", mono=True, color="green", size=12)
             self._label(content_x+92, terminal_y+63,
                         "Project ready. No build is running.", mono=True, color="subtle", size=12)
             self._label(content_x+22, terminal_y+91, "›", color="accent", size=15, mono=True)
@@ -270,10 +270,10 @@ def native_shell_class(appkit):
             self._icon(130, body_bottom+4, "branch", "subtle")
             self._label(152, body_bottom+7, "main  ·  3 changes" if GIT_PREVIEW else "main.uy", size=11)
             self._label(max(w-365, 310), body_bottom+7,
-                        "Ln 11, Col 1    UTF-8    Spaces: 4    Zunyite",
+                        "Ln 11, Col 1    UTF-8    Spaces: 4    Uyava",
                         color="subtle", size=11)
 
-    return PynixIDEShell
+    return UyavaIDEShell
 
 
 def main():
@@ -298,7 +298,7 @@ def main():
     window = AppKit.NSWindow.alloc().initWithContentRect_styleMask_backing_defer_(
         NSMakeRect(120, 100, 1440, 900),
         style, AppKit.NSBackingStoreBuffered, False)
-    window.setTitle_("Zunyite IDE — Native Visual Design V3")
+    window.setTitle_("Uyava IDE — Native Visual Design V3")
     window.setMinSize_((1000, 640))
     shell = native_shell_class(AppKit).alloc().initWithFrame_(window.contentView().bounds())
     shell.setAutoresizingMask_(AppKit.NSViewWidthSizable | AppKit.NSViewHeightSizable)

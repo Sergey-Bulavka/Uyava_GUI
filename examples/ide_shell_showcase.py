@@ -14,7 +14,7 @@ from uyava_gui.ide_components import ide_command_bar, ide_editor_tab_strip, ide_
 from uyava_gui.backends import default_backend
 
 SOURCES = {
-    "main.uy": 'function main()\n    message = "Hello from Zunyite"\n    count = 3\n    print(message)\n',
+    "main.uy": 'function main()\n    message = "Hello from Uyava"\n    count = 3\n    print(message)\n',
     "gui.uy": 'import ui\n\nfunction render()\n    return ui.column([])\n',
     "tooling.uy": 'function inspect(source: String)\n    return source.len\n',
     "test_main.uy": 'function test_main()\n    assert 1 + 1 == 2\n',
@@ -38,7 +38,7 @@ def initial_state():
         "expanded": ["src"], "selected": "main.uy", "active": "main.uy",
         "tabs": ["main.uy"], "source": SOURCE,
         "tool_tab": "Terminal",
-        "tool_message": "pynix$  Ready — visual preview, no live subprocess",
+        "tool_message": "uyava>  Ready — visual preview, no live subprocess",
         "search": "", "activity": "Explorer", "message": "Ready",
     }
 
@@ -47,7 +47,7 @@ def source_spans(source):
     spans = []
     for token, role in (("function", "keyword"), ("import", "keyword"),
                         ("return", "keyword"), ("String", "type"),
-                        ('"Hello from Zunyite"', "string")):
+                        ('"Hello from Uyava"', "string")):
         start = source.find(token)
         if start >= 0:
             spans.append(text_span(start, start + len(token), role))
@@ -72,7 +72,7 @@ def _sidebar(state):
             fill(text("Type a query to preview search", "caption")),
         ], 8)
     return column([
-        row([text("EXPLORER", "overline"), fill(text("Zunyite", "caption"))], 8),
+        row([text("EXPLORER", "overline"), fill(text("Uyava", "caption"))], 8),
         separator("horizontal"),
         fill(tree("shell-tree", FILES, expanded_ids=state["expanded"],
                   selected_id=state["selected"])),
@@ -92,7 +92,7 @@ def _editor(state):
     gutter = column([text(str(i), "caption") for i in range(1, source.count("\n") + 1)], 4)
     return column([
         ide_editor_tab_strip(state["tabs"], name),
-        row([text("Zunyite", "caption"), text("/", "caption"),
+        row([text("Uyava", "caption"), text("/", "caption"),
              text("src", "caption"), text("/", "caption"), text(name, "caption"),
              fill(text("UTF-8", "caption"))], 7),
         fill(row([
@@ -111,7 +111,7 @@ def _bottom(state):
 
 
 def build(state):
-    top = ide_command_bar("Zunyite / Visual workspace")
+    top = ide_command_bar("Uyava / Visual workspace")
     rail = _activity_rail(state)
     center = _editor(state)
     if state["bottom"]:
@@ -131,7 +131,7 @@ def build(state):
             separator("horizontal"),
             text("Properties", "subheading"),
             text("File: " + state["active"], "caption"),
-            text("Language: Zunyite", "caption"),
+            text("Language: Uyava", "caption"),
             text("Encoding: UTF-8", "caption"),
             fill(text("Preview metadata", "caption")),
         ], 8)
@@ -143,7 +143,7 @@ def build(state):
         padding(row([
             button("shell-toggle-sidebar", "☰", "quiet"),
             text("PROJECT", "overline"),
-            fill(text("Zunyite / " + state["active"], "caption")),
+            fill(text("Uyava / " + state["active"], "caption")),
             button("shell-tab", "Open Editor", "quiet"),
         ], 8), 8),
         fill(padding(workspace, 8)),
@@ -184,7 +184,7 @@ def dispatch(state, event):
             state["tool_message"] = {
                 "Problems": "No problems detected",
                 "Output": "Build output will appear here",
-                "Terminal": "pynix$  Ready — visual preview",
+                "Terminal": "uyava>  Ready — visual preview",
                 "Debug Console": "Debugger is not connected in the visual preview",
             }[name]
         elif target.startswith("shell-file-"):
@@ -235,7 +235,7 @@ def main():
     if not runtime.is_available():
         raise SystemExit("GUI backend unavailable")
     state = initial_state()
-    window = runtime.open("Zunyite IDE — Complete Visual Shell Preview", 1440, 900)
+    window = runtime.open("Uyava IDE — Complete Visual Shell Preview", 1440, 900)
     try:
         window.set_menu_bar(shell_menus())
         window.render(build(state))

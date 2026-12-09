@@ -65,7 +65,7 @@ def test_tooling_target_is_project_not_manifest(tmp_path, monkeypatch):
     assert called[0][-1] == str(tmp_path.resolve())
 
 
-def test_zunyite_diagnostics_preserves_virtualenv_python_symlink(tmp_path, monkeypatch):
+def test_uyava_diagnostics_preserves_virtualenv_python_symlink(tmp_path, monkeypatch):
     """Resolving venv/bin/python to the global binary loses the venv packages."""
     (tmp_path / "uyava.toml").write_text('[project]\nname="demo"\n', encoding="utf-8")
     interpreter = tmp_path / ".venv" / "bin" / "python"

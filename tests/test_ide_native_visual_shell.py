@@ -20,7 +20,7 @@ def test_native_visual_palette_and_project_tree():
     assert any(row[1] == "main.uy" and row[3] for row in scene.PROJECT_TREE)
 
 
-def test_native_shell_contains_colored_pynix_sample():
+def test_native_shell_contains_colored_uyava_sample():
     assert len(scene.SAMPLE_LINES) >= 8
     assert any(role == "keyword" for line in scene.SAMPLE_LINES for role, _ in line)
     assert any(role == "green" for line in scene.SAMPLE_LINES for role, _ in line)

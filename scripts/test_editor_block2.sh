@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Isolated macOS acceptance runner for Zunyite IDE editor Block 2.
+# Isolated macOS acceptance runner for Uyava IDE editor Block 2.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PROJECT="$(mktemp -d "${TMPDIR:-/tmp}/zunyite-editor-block2.XXXXXX")"
+PROJECT="$(mktemp -d "${TMPDIR:-/tmp}/uyava-editor-block2.XXXXXX")"
 mkdir -p "$PROJECT/src"
 cat > "$PROJECT/uyava.toml" <<'TOML'
 [project]

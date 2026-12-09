@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Isolated manual Core crash/recovery acceptance test for macOS.
-# Does not modify or delete any existing Zunyite project.
+# Does not modify or delete any existing Uyava project.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PROJECT="$(mktemp -d "${TMPDIR:-/tmp}/zunyite-m4-recovery.XXXXXX")"
+PROJECT="$(mktemp -d "${TMPDIR:-/tmp}/uyava-m4-recovery.XXXXXX")"
 mkdir -p "$PROJECT/src"
 cat > "$PROJECT/uyava.toml" <<'TOML'
 [project]

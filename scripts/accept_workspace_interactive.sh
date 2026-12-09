@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Copyright 2026 Sergii V.Bulavka
 # SPDX-License-Identifier: Apache-2.0
-# Non-destructive interactive acceptance of native Zunyite Workspace V4.
+# Non-destructive interactive acceptance of native Uyava Workspace V4.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 COMPILER="${UYAVA_LEGACY_ROOT:-$ROOT/../Uyava-Legacy}"

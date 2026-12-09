@@ -1,9 +1,9 @@
 # Copyright 2026 Sergii V.Bulavka
 # SPDX-License-Identifier: Apache-2.0
 
-"""Real-host standalone macOS smoke for Zunyite GUI.
+"""Real-host standalone macOS smoke for Uyava GUI.
 
-Run from the Zunyite_GUI repository:
+Run from the Uyava GUI repository:
 
     python examples/macos_smoke.py
 """
@@ -26,9 +26,9 @@ from uyava_gui.backends import MacOSGUIBackend
 def build_root():
     content = column(
         [
-            text("Zunyite GUI", "titleLarge"),
+            text("Uyava GUI", "titleLarge"),
             text("Standalone macOS backend smoke", "body"),
-            focused(text_field("name", "Zunyite", "Project name"), True),
+            focused(text_field("name", "Uyava", "Project name"), True),
             row(
                 [
                     button("primary", "Primary", "primary"),
@@ -52,16 +52,16 @@ def main():
             import AppKit  # noqa: F401
         except Exception as error:
             raise SystemExit(
-                "Zunyite GUI macOS backend is unavailable because AppKit/PyObjC "
+                "Uyava GUI macOS backend is unavailable because AppKit/PyObjC "
                 f"could not be imported: {error}"
             ) from error
 
         raise SystemExit(
-            "Zunyite GUI macOS backend is unavailable. "
+            "Uyava GUI macOS backend is unavailable. "
             "AppKit is installed, but the host/runtime availability check failed."
         )
 
-    window = runtime.open("Zunyite GUI — Standalone Smoke", 720, 420)
+    window = runtime.open("Uyava GUI — Standalone Smoke", 720, 420)
     window.render(build_root())
 
     while True:
@@ -80,7 +80,7 @@ def main():
             break
 
     window.close()
-    print("Zunyite GUI standalone macOS smoke: PASS")
+    print("Uyava GUI standalone macOS smoke: PASS")
 
 
 if __name__ == "__main__":

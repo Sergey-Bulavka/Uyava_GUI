@@ -117,7 +117,7 @@ class ProjectExplorer:
         return True
 
     def read_source(self, relative: str, *, max_bytes: int = 2_000_000) -> str:
-        """Read Zunyite source for IDE handoff, using the canonical .uy format."""
+        """Read Uyava source for IDE handoff, using the canonical .uy format."""
         if not relative.lower().endswith(".uy"):
             raise ProjectExplorerError("Only .uy source files can be opened in the IDE.")
         path = self._resolve(relative)
@@ -130,4 +130,4 @@ class ProjectExplorer:
                 raise ProjectExplorerError("Source file is too large to open.")
             return data.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
         except (OSError, UnicodeError) as exc:
-            raise ProjectExplorerError(f"Cannot read Zunyite source: {exc}") from exc
+            raise ProjectExplorerError(f"Cannot read Uyava source: {exc}") from exc
