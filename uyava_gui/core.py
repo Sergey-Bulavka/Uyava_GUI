@@ -228,7 +228,7 @@ class GUIEvent:
 
         if not valid:
             raise GUIError(
-                "PYNIX-GUI-006",
+                "UY-GUI-006",
                 "GUI backend produced an invalid control event.",
             )
 
@@ -268,37 +268,37 @@ def _is_non_empty_string(value) -> bool:
 
 def _children(value, label="GUI layout children") -> tuple:
     if isinstance(value, (str, bytes)) or not isinstance(value, Sequence):
-        raise GUIError("PYNIX-GUI-005", f"{label} must be a GUIView sequence.")
+        raise GUIError("UY-GUI-005", f"{label} must be a GUIView sequence.")
     result = tuple(value)
     if any(not isinstance(item, GUIView) for item in result):
-        raise GUIError("PYNIX-GUI-005", f"{label} must contain only GUIView values.")
+        raise GUIError("UY-GUI-005", f"{label} must contain only GUIView values.")
     return result
 
 
 def _strings(value, label: str) -> tuple:
     if isinstance(value, (str, bytes)) or not isinstance(value, Sequence):
-        raise GUIError("PYNIX-GUI-005", f"{label} must be a String sequence.")
+        raise GUIError("UY-GUI-005", f"{label} must be a String sequence.")
     result = tuple(value)
     if any(type(item) is not str for item in result):
-        raise GUIError("PYNIX-GUI-005", f"{label} must contain only String values.")
+        raise GUIError("UY-GUI-005", f"{label} must contain only String values.")
     return result
 
 
 def _non_negative(value, label: str) -> int:
     if type(value) is not int or value < 0:
-        raise GUIError("PYNIX-GUI-005", f"{label} must be a non-negative Int.")
+        raise GUIError("UY-GUI-005", f"{label} must be a non-negative Int.")
     return value
 
 
 def _target(value, label="GUI control target") -> str:
     if not _is_non_empty_string(value):
-        raise GUIError("PYNIX-GUI-006", f"{label} must be a non-empty String.")
+        raise GUIError("UY-GUI-006", f"{label} must be a non-empty String.")
     return value
 
 
 def _number(value, label: str) -> float:
     if type(value) not in {int, float}:
-        raise GUIError("PYNIX-GUI-006", f"{label} must be numeric.")
+        raise GUIError("UY-GUI-006", f"{label} must be numeric.")
     return float(value)
 
 
@@ -338,7 +338,7 @@ def padding(view: GUIView, *args) -> GUIView:
         vertical = _non_negative(args[1], "GUI vertical padding")
     else:
         raise GUIError(
-            "PYNIX-GUI-005",
+            "UY-GUI-005",
             "GUI.padding requires all or horizontal/vertical padding.",
         )
     return GUIView(
@@ -374,7 +374,7 @@ def align(view: GUIView, horizontal: str, vertical: str) -> GUIView:
     roles = {"start", "center", "end", "stretch"}
     if horizontal not in roles or vertical not in roles:
         raise GUIError(
-            "PYNIX-GUI-005",
+            "UY-GUI-005",
             "GUI alignment must be start, center, end, or stretch.",
         )
     return GUIView(
@@ -391,7 +391,7 @@ def stack(children) -> GUIView:
 
 def grid(columns: int, children, *args) -> GUIView:
     if type(columns) is not int or columns <= 0:
-        raise GUIError("PYNIX-GUI-005", "GUI grid columns must be a positive Int.")
+        raise GUIError("UY-GUI-005", "GUI grid columns must be a positive Int.")
 
     if len(args) == 0:
         column_spacing = row_spacing = 8
@@ -400,7 +400,7 @@ def grid(columns: int, children, *args) -> GUIView:
         row_spacing = _non_negative(args[1], "GUI grid row spacing")
     else:
         raise GUIError(
-            "PYNIX-GUI-005",
+            "UY-GUI-005",
             "GUI.grid requires columns/children or columns/children/columnSpacing/rowSpacing.",
         )
 
@@ -422,12 +422,12 @@ def _split(kind: str, *args) -> GUIView:
         split_id, first, second, initial_position = args
         if not _is_non_empty_string(split_id):
             raise GUIError(
-                "PYNIX-GUI-005",
+                "UY-GUI-005",
                 "Controlled GUI split id must be a non-empty String.",
             )
         if type(initial_position) is not int or initial_position <= 0:
             raise GUIError(
-                "PYNIX-GUI-005",
+                "UY-GUI-005",
                 "Controlled GUI split initial position must be a positive Int.",
             )
         return GUIView(
@@ -437,7 +437,7 @@ def _split(kind: str, *args) -> GUIView:
             split_position=initial_position,
         )
 
-    raise GUIError("PYNIX-GUI-005", "GUI split requires either 2 or 4 arguments.")
+    raise GUIError("UY-GUI-005", "GUI split requires either 2 or 4 arguments.")
 
 
 def horizontal_split(*args) -> GUIView:
@@ -450,20 +450,20 @@ def vertical_split(*args) -> GUIView:
 
 def panel(view: GUIView, role="panel") -> GUIView:
     if role not in _PANEL_ROLES:
-        raise GUIError("PYNIX-GUI-005", "GUI panel role is invalid.")
+        raise GUIError("UY-GUI-005", "GUI panel role is invalid.")
     return GUIView("panel", children=(view,), role=role)
 
 
 def group(view: GUIView, role="group") -> GUIView:
     if role not in _GROUP_ROLES:
-        raise GUIError("PYNIX-GUI-005", "GUI group role is invalid.")
+        raise GUIError("UY-GUI-005", "GUI group role is invalid.")
     return GUIView("group", children=(view,), role=role)
 
 
 def separator(orientation="horizontal") -> GUIView:
     if orientation not in {"horizontal", "vertical"}:
         raise GUIError(
-            "PYNIX-GUI-005",
+            "UY-GUI-005",
             "GUI separator orientation must be horizontal or vertical.",
         )
     return GUIView("separator", orientation=orientation)
@@ -479,19 +479,19 @@ def status_bar(view: GUIView) -> GUIView:
 
 def tabs(tab_id: str, labels, selected: int, children) -> GUIView:
     if not _is_non_empty_string(tab_id):
-        raise GUIError("PYNIX-GUI-005", "GUI tabs id must be a non-empty String.")
+        raise GUIError("UY-GUI-005", "GUI tabs id must be a non-empty String.")
 
     label_values = _strings(labels, "GUI tabs labels")
     child_values = _children(children, "GUI tabs children")
     if not child_values:
-        raise GUIError("PYNIX-GUI-005", "GUI tabs require at least one child.")
+        raise GUIError("UY-GUI-005", "GUI tabs require at least one child.")
     if len(label_values) != len(child_values):
         raise GUIError(
-            "PYNIX-GUI-005",
+            "UY-GUI-005",
             "GUI tabs labels and children must have equal length.",
         )
     if type(selected) is not int or not 0 <= selected < len(child_values):
-        raise GUIError("PYNIX-GUI-005", "GUI tabs selected index is out of range.")
+        raise GUIError("UY-GUI-005", "GUI tabs selected index is out of range.")
 
     return GUIView(
         "tabs",
@@ -510,24 +510,24 @@ def context_menu(view: GUIView, menu_value) -> GUIView:
     from .commands import GUIMenu, validate_menu_targets
 
     if not isinstance(menu_value, GUIMenu):
-        raise GUIError("PYNIX-GUI-008", "GUI context menu requires a GUIMenu.")
+        raise GUIError("UY-GUI-008", "GUI context menu requires a GUIMenu.")
     validate_menu_targets(menu_value)
     return GUIView("contextMenu", children=(view,), menu=menu_value)
 
 
 def tooltip(view: GUIView, value: str) -> GUIView:
     if not _is_non_empty_string(value):
-        raise GUIError("PYNIX-GUI-008", "GUI tooltip text must be a non-empty String.")
+        raise GUIError("UY-GUI-008", "GUI tooltip text must be a non-empty String.")
     return GUIView("tooltip", children=(view,), tooltip_text=value)
 
 
 def collapsible(target: str, label: str, expanded: bool, content: GUIView) -> GUIView:
     if type(label) is not str:
-        raise GUIError("PYNIX-GUI-008", "GUI collapsible label must be String.")
+        raise GUIError("UY-GUI-008", "GUI collapsible label must be String.")
     if type(expanded) is not bool:
-        raise GUIError("PYNIX-GUI-008", "GUI collapsible expanded state must be Bool.")
+        raise GUIError("UY-GUI-008", "GUI collapsible expanded state must be Bool.")
     if not isinstance(content, GUIView):
-        raise GUIError("PYNIX-GUI-008", "GUI collapsible content must be GUIView.")
+        raise GUIError("UY-GUI-008", "GUI collapsible content must be GUIView.")
     return GUIView(
         "collapsible",
         children=(content,),
@@ -539,26 +539,26 @@ def collapsible(target: str, label: str, expanded: bool, content: GUIView) -> GU
 
 def text(value: str, role="body", *, overflow="natural") -> GUIView:
     if type(value) is not str:
-        raise GUIError("PYNIX-GUI-006", "GUI text value must be String.")
+        raise GUIError("UY-GUI-006", "GUI text value must be String.")
     if role not in _TEXT_ROLES:
-        raise GUIError("PYNIX-GUI-006", "GUI text role is invalid.")
+        raise GUIError("UY-GUI-006", "GUI text role is invalid.")
     if overflow not in ("natural", "ellipsis", "clip", "wrap"):
-        raise GUIError("PYNIX-GUI-006", "GUI text overflow must be natural, ellipsis, clip or wrap.")
+        raise GUIError("UY-GUI-006", "GUI text overflow must be natural, ellipsis, clip or wrap.")
     return GUIView("text", text=value, role=role, overflow=overflow)
 
 
 def button(target: str, label: str, role="secondary") -> GUIView:
     if type(label) is not str:
-        raise GUIError("PYNIX-GUI-006", "GUI button label must be String.")
+        raise GUIError("UY-GUI-006", "GUI button label must be String.")
     if role not in _BUTTON_ROLES:
-        raise GUIError("PYNIX-GUI-006", "GUI button role is invalid.")
+        raise GUIError("UY-GUI-006", "GUI button role is invalid.")
     return GUIView("button", target=_target(target), text=label, role=role)
 
 
 def text_field(target: str, value: str, placeholder="") -> GUIView:
     if type(value) is not str or type(placeholder) is not str:
         raise GUIError(
-            "PYNIX-GUI-006",
+            "UY-GUI-006",
             "GUI text field value/placeholder must be String.",
         )
     return GUIView(
@@ -571,7 +571,7 @@ def text_field(target: str, value: str, placeholder="") -> GUIView:
 
 def text_area(target: str, value: str) -> GUIView:
     if type(value) is not str:
-        raise GUIError("PYNIX-GUI-006", "GUI text area value must be String.")
+        raise GUIError("UY-GUI-006", "GUI text area value must be String.")
     normalized = value.replace("\r\n", "\n").replace("\r", "\n")
     return GUIView("textArea", target=_target(target), value=normalized)
 
@@ -579,7 +579,7 @@ def text_area(target: str, value: str) -> GUIView:
 def check_box(target: str, label: str, checked: bool) -> GUIView:
     if type(label) is not str or type(checked) is not bool:
         raise GUIError(
-            "PYNIX-GUI-006",
+            "UY-GUI-006",
             "GUI check box requires String label and Bool state.",
         )
     return GUIView("checkBox", target=_target(target), text=label, checked=checked)
@@ -588,7 +588,7 @@ def check_box(target: str, label: str, checked: bool) -> GUIView:
 def radio_button(target: str, label: str, selected: bool) -> GUIView:
     if type(label) is not str or type(selected) is not bool:
         raise GUIError(
-            "PYNIX-GUI-006",
+            "UY-GUI-006",
             "GUI radio button requires String label and Bool state.",
         )
     return GUIView("radioButton", target=_target(target), text=label, checked=selected)
@@ -597,9 +597,9 @@ def radio_button(target: str, label: str, selected: bool) -> GUIView:
 def combo_box(target: str, items, selected: int) -> GUIView:
     values = _strings(items, "GUI combo box items")
     if not values:
-        raise GUIError("PYNIX-GUI-006", "GUI combo box requires at least one item.")
+        raise GUIError("UY-GUI-006", "GUI combo box requires at least one item.")
     if type(selected) is not int or not 0 <= selected < len(values):
-        raise GUIError("PYNIX-GUI-006", "GUI combo box selected index is out of range.")
+        raise GUIError("UY-GUI-006", "GUI combo box selected index is out of range.")
     return GUIView("comboBox", target=_target(target), items=values, selected=selected)
 
 
@@ -609,9 +609,9 @@ def _range_control(kind: str, target: str | None, value, minimum, maximum) -> GU
     high = _number(maximum, f"GUI {kind} maximum")
 
     if not low < high:
-        raise GUIError("PYNIX-GUI-006", f"GUI {kind} requires minimum < maximum.")
+        raise GUIError("UY-GUI-006", f"GUI {kind} requires minimum < maximum.")
     if not low <= current <= high:
-        raise GUIError("PYNIX-GUI-006", f"GUI {kind} value is outside its range.")
+        raise GUIError("UY-GUI-006", f"GUI {kind} value is outside its range.")
 
     return GUIView(
         kind,
@@ -633,12 +633,12 @@ def progress_bar(value, minimum, maximum) -> GUIView:
 def list_view(target: str, items, selected: int) -> GUIView:
     values = _strings(items, "GUI list items")
     if type(selected) is not int:
-        raise GUIError("PYNIX-GUI-006", "GUI list selected index must be Int.")
+        raise GUIError("UY-GUI-006", "GUI list selected index must be Int.")
     if not values:
         if selected != -1:
-            raise GUIError("PYNIX-GUI-006", "Empty GUI list requires selected = -1.")
+            raise GUIError("UY-GUI-006", "Empty GUI list requires selected = -1.")
     elif not 0 <= selected < len(values):
-        raise GUIError("PYNIX-GUI-006", "GUI list selected index is out of range.")
+        raise GUIError("UY-GUI-006", "GUI list selected index is out of range.")
     return GUIView("list", target=_target(target), items=values, selected=selected)
 
 
@@ -680,11 +680,11 @@ def draggable(view: GUIView, source_id: str, payload) -> GUIView:
     from .interaction import GUIDragPayload
 
     if not isinstance(view, GUIView):
-        raise GUIError("PYNIX-GUI-010", "GUI draggable content must be GUIView.")
+        raise GUIError("UY-GUI-010", "GUI draggable content must be GUIView.")
     if not _is_non_empty_string(source_id):
-        raise GUIError("PYNIX-GUI-010", "GUI drag source id must be a non-empty String.")
+        raise GUIError("UY-GUI-010", "GUI drag source id must be a non-empty String.")
     if not isinstance(payload, GUIDragPayload):
-        raise GUIError("PYNIX-GUI-010", "GUI drag payload is invalid.")
+        raise GUIError("UY-GUI-010", "GUI drag payload is invalid.")
     return GUIView(
         "draggable",
         children=(view,),
@@ -700,9 +700,9 @@ def drop_target(
     accepted_operations=("copy", "move"),
 ) -> GUIView:
     if not isinstance(view, GUIView):
-        raise GUIError("PYNIX-GUI-010", "GUI drop target content must be GUIView.")
+        raise GUIError("UY-GUI-010", "GUI drop target content must be GUIView.")
     if not _is_non_empty_string(target_id):
-        raise GUIError("PYNIX-GUI-010", "GUI drop target id must be a non-empty String.")
+        raise GUIError("UY-GUI-010", "GUI drop target id must be a non-empty String.")
 
     kinds = _strings(accepted_kinds, "GUI drop target accepted kinds")
     operations = _strings(
@@ -710,11 +710,11 @@ def drop_target(
         "GUI drop target accepted operations",
     )
     if not kinds:
-        raise GUIError("PYNIX-GUI-010", "GUI drop target requires at least one payload kind.")
+        raise GUIError("UY-GUI-010", "GUI drop target requires at least one payload kind.")
     if any(operation not in {"copy", "move"} for operation in operations):
-        raise GUIError("PYNIX-GUI-010", "GUI drop target operation is invalid.")
+        raise GUIError("UY-GUI-010", "GUI drop target operation is invalid.")
     if len(set(kinds)) != len(kinds) or len(set(operations)) != len(operations):
-        raise GUIError("PYNIX-GUI-010", "GUI drop target values must be unique.")
+        raise GUIError("UY-GUI-010", "GUI drop target values must be unique.")
 
     return GUIView(
         "dropTarget",
@@ -727,11 +727,11 @@ def drop_target(
 
 def dock_target(view: GUIView, workspace_target: str, region: str) -> GUIView:
     if not isinstance(view, GUIView):
-        raise GUIError("PYNIX-GUI-010", "GUI dock target content must be GUIView.")
+        raise GUIError("UY-GUI-010", "GUI dock target content must be GUIView.")
     if not _is_non_empty_string(workspace_target):
-        raise GUIError("PYNIX-GUI-010", "GUI dock workspace target must be a non-empty String.")
+        raise GUIError("UY-GUI-010", "GUI dock workspace target must be a non-empty String.")
     if region not in {"left", "right", "bottom", "center"}:
-        raise GUIError("PYNIX-GUI-010", "GUI dock target region is invalid.")
+        raise GUIError("UY-GUI-010", "GUI dock target region is invalid.")
     return GUIView(
         "dockTarget",
         children=(view,),
@@ -746,7 +746,7 @@ def dock_workspace(target: str, panels, state) -> GUIView:
     from .interaction import active_dock_panels, validate_dock_workspace
 
     if not _is_non_empty_string(target):
-        raise GUIError("PYNIX-GUI-010", "GUI dock workspace target must be a non-empty String.")
+        raise GUIError("UY-GUI-010", "GUI dock workspace target must be a non-empty String.")
 
     panel_values, state_value = validate_dock_workspace(panels, state)
     active = active_dock_panels(panel_values, state_value)
@@ -776,9 +776,9 @@ def rich_editor(
     from .editor import validate_editor_state
 
     if not _is_non_empty_string(target):
-        raise GUIError("PYNIX-GUI-012", "GUI rich editor target must be a non-empty String.")
+        raise GUIError("UY-GUI-012", "GUI rich editor target must be a non-empty String.")
     if type(read_only) is not bool:
-        raise GUIError("PYNIX-GUI-012", "GUI rich editor readOnly must be Bool.")
+        raise GUIError("UY-GUI-012", "GUI rich editor readOnly must be Bool.")
 
     text_value, start_value, end_value, span_values = validate_editor_state(
         text,
@@ -801,9 +801,9 @@ def canvas(target: str, scene) -> GUIView:
     from .canvas import GUICanvasScene
 
     if not _is_non_empty_string(target):
-        raise GUIError("PYNIX-GUI-011", "GUI canvas target must be a non-empty String.")
+        raise GUIError("UY-GUI-011", "GUI canvas target must be a non-empty String.")
     if not isinstance(scene, GUICanvasScene):
-        raise GUIError("PYNIX-GUI-011", "GUI canvas scene is invalid.")
+        raise GUIError("UY-GUI-011", "GUI canvas scene is invalid.")
     return GUIView(
         "canvas",
         target=target,
@@ -813,24 +813,24 @@ def canvas(target: str, scene) -> GUIView:
 
 def icon(name: str, size=ICON_METRICS["iconStandard"]) -> GUIView:
     if not _is_non_empty_string(name):
-        raise GUIError("PYNIX-GUI-006", "GUI icon name must be a non-empty String.")
+        raise GUIError("UY-GUI-006", "GUI icon name must be a non-empty String.")
     if type(size) is not int or size <= 0:
-        raise GUIError("PYNIX-GUI-006", "GUI icon size must be a positive Int.")
+        raise GUIError("UY-GUI-006", "GUI icon size must be a positive Int.")
     return GUIView("icon", resource=name, icon_size=size)
 
 
 def vector_icon(name: str, size=ICON_METRICS["iconStandard"]) -> GUIView:
     if not _is_non_empty_string(name):
-        raise GUIError("PYNIX-GUI-013", "GUI vector icon name must be a non-empty String.")
+        raise GUIError("UY-GUI-013", "GUI vector icon name must be a non-empty String.")
     if type(size) is not int or size <= 0:
-        raise GUIError("PYNIX-GUI-013", "GUI vector icon size must be a positive Int.")
+        raise GUIError("UY-GUI-013", "GUI vector icon size must be a positive Int.")
     return GUIView("vectorIcon", resource=name, icon_size=size)
 
 
 def image(resource: str) -> GUIView:
     if not _is_non_empty_string(resource):
         raise GUIError(
-            "PYNIX-GUI-006",
+            "UY-GUI-006",
             "GUI image resource must be a non-empty String.",
         )
     return GUIView("image", resource=resource)
@@ -838,20 +838,20 @@ def image(resource: str) -> GUIView:
 
 def enabled(view: GUIView, state: bool) -> GUIView:
     if type(state) is not bool:
-        raise GUIError("PYNIX-GUI-006", "GUI enabled state must be Bool.")
+        raise GUIError("UY-GUI-006", "GUI enabled state must be Bool.")
     return GUIView("enabled", children=(view,), enabled=state)
 
 
 def focused(view: GUIView, state: bool) -> GUIView:
     if type(state) is not bool:
-        raise GUIError("PYNIX-GUI-006", "GUI focused state must be Bool.")
+        raise GUIError("UY-GUI-006", "GUI focused state must be Bool.")
     return GUIView("focused", children=(view,), focused=state)
 
 
 def theme(view: GUIView, theme_name: str) -> GUIView:
     if type(theme_name) is not str or theme_name not in THEMES:
         raise GUIError(
-            "PYNIX-GUI-007",
+            "UY-GUI-007",
             "GUI theme must be system, light, or dark.",
         )
     return GUIView("theme", children=(view,), theme=theme_name)
@@ -864,10 +864,10 @@ def validate_view(view: GUIView) -> None:
     focused_requests = []
 
     def invalid(message="GUI render received a malformed GUIView."):
-        raise GUIError("PYNIX-GUI-005", message)
+        raise GUIError("UY-GUI-005", message)
 
     def invalid_control(message="GUI control contract is invalid."):
-        raise GUIError("PYNIX-GUI-006", message)
+        raise GUIError("UY-GUI-006", message)
 
     def visit(node):
         if not isinstance(node, GUIView):
@@ -1003,7 +1003,7 @@ def validate_view(view: GUIView) -> None:
         if kind == "theme":
             if type(node.theme) is not str or node.theme not in THEMES:
                 raise GUIError(
-                    "PYNIX-GUI-007",
+                    "UY-GUI-007",
                     "GUI theme must be system, light, or dark.",
                 )
 
@@ -1011,16 +1011,16 @@ def validate_view(view: GUIView) -> None:
             from .commands import GUIMenu, validate_menu_targets
 
             if not isinstance(node.menu, GUIMenu):
-                raise GUIError("PYNIX-GUI-008", "GUI context menu requires a GUIMenu.")
+                raise GUIError("UY-GUI-008", "GUI context menu requires a GUIMenu.")
             validate_menu_targets(node.menu)
 
         if kind == "tooltip":
             if not _is_non_empty_string(node.tooltip_text):
-                raise GUIError("PYNIX-GUI-008", "GUI tooltip text must be a non-empty String.")
+                raise GUIError("UY-GUI-008", "GUI tooltip text must be a non-empty String.")
 
         if kind == "collapsible":
             if type(node.text) is not str or type(node.checked) is not bool:
-                raise GUIError("PYNIX-GUI-008", "GUI collapsible contract is invalid.")
+                raise GUIError("UY-GUI-008", "GUI collapsible contract is invalid.")
 
         if kind == "tree":
             from .structured import validate_tree_state
@@ -1038,7 +1038,7 @@ def validate_view(view: GUIView) -> None:
                 type(node.data) is not tuple
                 or len(node.data) != 2
             ):
-                raise GUIError("PYNIX-GUI-009", "GUI table data is invalid.")
+                raise GUIError("UY-GUI-009", "GUI table data is invalid.")
             validate_table_state(
                 node.data[0],
                 node.data[1],
@@ -1049,9 +1049,9 @@ def validate_view(view: GUIView) -> None:
             from .editor import validate_editor_state
 
             if not _is_non_empty_string(node.target):
-                raise GUIError("PYNIX-GUI-012", "GUI rich editor target is invalid.")
+                raise GUIError("UY-GUI-012", "GUI rich editor target is invalid.")
             if type(node.read_only) is not bool:
-                raise GUIError("PYNIX-GUI-012", "GUI rich editor readOnly is invalid.")
+                raise GUIError("UY-GUI-012", "GUI rich editor readOnly is invalid.")
             validate_editor_state(
                 node.value,
                 node.selection_start,
@@ -1063,38 +1063,38 @@ def validate_view(view: GUIView) -> None:
             from .canvas import GUICanvasScene
 
             if not _is_non_empty_string(node.target):
-                raise GUIError("PYNIX-GUI-011", "GUI canvas target is invalid.")
+                raise GUIError("UY-GUI-011", "GUI canvas target is invalid.")
             if not isinstance(node.canvas_scene, GUICanvasScene):
-                raise GUIError("PYNIX-GUI-011", "GUI canvas scene is invalid.")
+                raise GUIError("UY-GUI-011", "GUI canvas scene is invalid.")
 
         if kind == "draggable":
             from .interaction import GUIDragPayload
 
             if not _is_non_empty_string(node.drag_source_id):
-                raise GUIError("PYNIX-GUI-010", "GUI drag source id is invalid.")
+                raise GUIError("UY-GUI-010", "GUI drag source id is invalid.")
             if not isinstance(node.drag_payload, GUIDragPayload):
-                raise GUIError("PYNIX-GUI-010", "GUI drag payload is invalid.")
+                raise GUIError("UY-GUI-010", "GUI drag payload is invalid.")
 
         if kind == "dropTarget":
             if not _is_non_empty_string(node.drop_target_id):
-                raise GUIError("PYNIX-GUI-010", "GUI drop target id is invalid.")
+                raise GUIError("UY-GUI-010", "GUI drop target id is invalid.")
             if not node.accepted_kinds:
-                raise GUIError("PYNIX-GUI-010", "GUI drop target kinds are invalid.")
+                raise GUIError("UY-GUI-010", "GUI drop target kinds are invalid.")
             if any(
                 operation not in {"copy", "move"}
                 for operation in node.accepted_operations
             ):
-                raise GUIError("PYNIX-GUI-010", "GUI drop target operation is invalid.")
+                raise GUIError("UY-GUI-010", "GUI drop target operation is invalid.")
 
         if kind == "dockTarget":
             if not _is_non_empty_string(node.drop_target_id):
-                raise GUIError("PYNIX-GUI-010", "GUI dock target workspace id is invalid.")
+                raise GUIError("UY-GUI-010", "GUI dock target workspace id is invalid.")
             if node.dock_region not in {"left", "right", "bottom", "center"}:
-                raise GUIError("PYNIX-GUI-010", "GUI dock target region is invalid.")
+                raise GUIError("UY-GUI-010", "GUI dock target region is invalid.")
             if node.accepted_kinds != ("pynix/dock-panel",):
-                raise GUIError("PYNIX-GUI-010", "GUI dock target kind is invalid.")
+                raise GUIError("UY-GUI-010", "GUI dock target kind is invalid.")
             if node.accepted_operations != ("move",):
-                raise GUIError("PYNIX-GUI-010", "GUI dock target operation is invalid.")
+                raise GUIError("UY-GUI-010", "GUI dock target operation is invalid.")
 
         if kind == "dockWorkspace":
             from .interaction import validate_dock_workspace
@@ -1133,4 +1133,4 @@ def validate_view(view: GUIView) -> None:
     try:
         measure(view)
     except ValueError as error:
-        raise GUIError("PYNIX-GUI-005", str(error)) from None
+        raise GUIError("UY-GUI-005", str(error)) from None

@@ -100,7 +100,7 @@ def test_badge_tones_are_semantic(tone):
 def test_commercial_components_reject_invalid_values():
     with pytest.raises(GUIError) as failure:
         badge("Bad", "unknown")
-    assert failure.value.code == "PYNIX-GUI-014"
+    assert failure.value.code == "UY-GUI-014"
 
     with pytest.raises(GUIError):
         navigation_item("x", "X", "yes")

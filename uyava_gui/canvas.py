@@ -14,23 +14,23 @@ from .core import GUIError
 
 def _number(value, label):
     if type(value) not in {int, float}:
-        raise GUIError("PYNIX-GUI-011", f"{label} must be numeric.")
+        raise GUIError("UY-GUI-011", f"{label} must be numeric.")
     result = float(value)
     if not isfinite(result):
-        raise GUIError("PYNIX-GUI-011", f"{label} must be finite.")
+        raise GUIError("UY-GUI-011", f"{label} must be finite.")
     return result
 
 
 def _positive(value, label):
     result = _number(value, label)
     if result <= 0:
-        raise GUIError("PYNIX-GUI-011", f"{label} must be positive.")
+        raise GUIError("UY-GUI-011", f"{label} must be positive.")
     return result
 
 
 def _non_empty(value, label):
     if type(value) is not str or value == "":
-        raise GUIError("PYNIX-GUI-011", f"{label} must be a non-empty String.")
+        raise GUIError("UY-GUI-011", f"{label} must be a non-empty String.")
     return value
 
 
@@ -42,7 +42,7 @@ def _optional_target(value):
 
 def _role(value):
     if type(value) is not str or value == "":
-        raise GUIError("PYNIX-GUI-011", "GUI canvas color role must be non-empty String.")
+        raise GUIError("UY-GUI-011", "GUI canvas color role must be non-empty String.")
     return value
 
 
@@ -65,12 +65,12 @@ class GUICanvasCommand:
             "line", "rect", "ellipse", "path", "text", "image",
             "clip", "transform",
         }:
-            raise GUIError("PYNIX-GUI-011", "GUI canvas command kind is invalid.")
+            raise GUIError("UY-GUI-011", "GUI canvas command kind is invalid.")
         if type(self.values) is not tuple:
-            raise GUIError("PYNIX-GUI-011", "GUI canvas command values are invalid.")
+            raise GUIError("UY-GUI-011", "GUI canvas command values are invalid.")
         if (type(self.line_width) not in {int, float}
                 or not isfinite(self.line_width) or self.line_width <= 0):
-            raise GUIError("PYNIX-GUI-011", "GUI canvas line width must be positive.")
+            raise GUIError("UY-GUI-011", "GUI canvas line width must be positive.")
         if self.stroke_role is not None:
             _role(self.stroke_role)
         if self.fill_role is not None:
@@ -79,16 +79,16 @@ class GUICanvasCommand:
             _non_empty(self.text_role, "GUI canvas text role")
         if self.kind == "text":
             if self.text_align not in {"start", "center", "end"}:
-                raise GUIError("PYNIX-GUI-011", "Invalid canvas horizontal text alignment.")
+                raise GUIError("UY-GUI-011", "Invalid canvas horizontal text alignment.")
             if self.text_valign not in {"top", "center", "bottom"}:
-                raise GUIError("PYNIX-GUI-011", "Invalid canvas vertical text alignment.")
+                raise GUIError("UY-GUI-011", "Invalid canvas vertical text alignment.")
         if self.resource is not None:
             _non_empty(self.resource, "GUI canvas image resource")
         _optional_target(self.hit_target)
         if type(self.children) is not tuple or any(
             not isinstance(child, GUICanvasCommand) for child in self.children
         ):
-            raise GUIError("PYNIX-GUI-011", "GUI canvas command children are invalid.")
+            raise GUIError("UY-GUI-011", "GUI canvas command children are invalid.")
 
 
 @dataclass(frozen=True, slots=True)
@@ -102,10 +102,10 @@ class GUICanvasScene:
             not isinstance(command, GUICanvasCommand)
             for command in self.commands
         ):
-            raise GUIError("PYNIX-GUI-011", "GUI canvas scene commands are invalid.")
+            raise GUIError("UY-GUI-011", "GUI canvas scene commands are invalid.")
         if (not isfinite(self.width) or not isfinite(self.height)
                 or self.width <= 0 or self.height <= 0):
-            raise GUIError("PYNIX-GUI-011", "GUI canvas scene size must be positive.")
+            raise GUIError("UY-GUI-011", "GUI canvas scene size must be positive.")
 
         seen = set()
 
@@ -114,7 +114,7 @@ class GUICanvasScene:
                 if command.hit_target is not None:
                     if command.hit_target in seen:
                         raise GUIError(
-                            "PYNIX-GUI-011",
+                            "UY-GUI-011",
                             "GUI canvas hit targets must be unique.",
                         )
                     seen.add(command.hit_target)
@@ -125,7 +125,7 @@ class GUICanvasScene:
 
 def canvas_scene(width, height, commands) -> GUICanvasScene:
     if isinstance(commands, (str, bytes)) or not isinstance(commands, Sequence):
-        raise GUIError("PYNIX-GUI-011", "GUI canvas commands must be a sequence.")
+        raise GUIError("UY-GUI-011", "GUI canvas commands must be a sequence.")
     return GUICanvasScene(
         tuple(commands),
         _positive(width, "GUI canvas width"),
@@ -189,7 +189,7 @@ def canvas_ellipse(
 
 def canvas_path(points, *, closed=False, stroke="textPrimary", fill=None, line_width=1, hit_target=None):
     if isinstance(points, (str, bytes)) or not isinstance(points, Sequence):
-        raise GUIError("PYNIX-GUI-011", "GUI canvas path points must be a sequence.")
+        raise GUIError("UY-GUI-011", "GUI canvas path points must be a sequence.")
     values = []
     for point in points:
         if (
@@ -197,13 +197,13 @@ def canvas_path(points, *, closed=False, stroke="textPrimary", fill=None, line_w
             or isinstance(point, (str, bytes))
             or len(point) != 2
         ):
-            raise GUIError("PYNIX-GUI-011", "GUI canvas path point must be x/y pair.")
+            raise GUIError("UY-GUI-011", "GUI canvas path point must be x/y pair.")
         values.extend([
             _number(point[0], "GUI canvas path x"),
             _number(point[1], "GUI canvas path y"),
         ])
     if len(values) < 4:
-        raise GUIError("PYNIX-GUI-011", "GUI canvas path requires at least two points.")
+        raise GUIError("UY-GUI-011", "GUI canvas path requires at least two points.")
     return GUICanvasCommand(
         "path",
         (bool(closed), *values),
@@ -224,11 +224,11 @@ def canvas_text(
     Unbounded commands preserve the original three-value scene representation.
     """
     if type(value) is not str:
-        raise GUIError("PYNIX-GUI-011", "GUI canvas text must be String.")
+        raise GUIError("UY-GUI-011", "GUI canvas text must be String.")
     if align not in {"start", "center", "end"} or valign not in {"top", "center", "bottom"}:
-        raise GUIError("PYNIX-GUI-011", "Invalid canvas text alignment.")
+        raise GUIError("UY-GUI-011", "Invalid canvas text alignment.")
     if (width is None) != (height is None):
-        raise GUIError("PYNIX-GUI-011", "Canvas text bounds need both width and height.")
+        raise GUIError("UY-GUI-011", "Canvas text bounds need both width and height.")
     values = (
         _number(x, "GUI canvas text x"),
         _number(y, "GUI canvas text y"),
@@ -240,7 +240,7 @@ def canvas_text(
             _positive(height, "GUI canvas text height"),
         )
     elif align != "start" or valign != "top":
-        raise GUIError("PYNIX-GUI-011", "Aligned canvas text requires bounds.")
+        raise GUIError("UY-GUI-011", "Aligned canvas text requires bounds.")
     return GUICanvasCommand(
         "text",
         values,
@@ -268,7 +268,7 @@ def canvas_image(x, y, width, height, resource, *, hit_target=None):
 
 def canvas_clip(x, y, width, height, commands):
     if isinstance(commands, (str, bytes)) or not isinstance(commands, Sequence):
-        raise GUIError("PYNIX-GUI-011", "GUI canvas clip commands must be a sequence.")
+        raise GUIError("UY-GUI-011", "GUI canvas clip commands must be a sequence.")
     return GUICanvasCommand(
         "clip",
         (
@@ -283,11 +283,11 @@ def canvas_clip(x, y, width, height, commands):
 
 def canvas_transform(commands, *, translate_x=0, translate_y=0, scale_x=1, scale_y=1, rotate=0):
     if isinstance(commands, (str, bytes)) or not isinstance(commands, Sequence):
-        raise GUIError("PYNIX-GUI-011", "GUI canvas transform commands must be a sequence.")
+        raise GUIError("UY-GUI-011", "GUI canvas transform commands must be a sequence.")
     sx = _number(scale_x, "GUI canvas scale x")
     sy = _number(scale_y, "GUI canvas scale y")
     if sx == 0 or sy == 0:
-        raise GUIError("PYNIX-GUI-011", "GUI canvas scale must be non-zero.")
+        raise GUIError("UY-GUI-011", "GUI canvas scale must be non-zero.")
     return GUICanvasCommand(
         "transform",
         (
@@ -462,7 +462,7 @@ def _command_contains(command, x, y):
 def canvas_viewport(scene, host_width, host_height):
     """Return uniform aspect-fit scale and centered host offset for a scene."""
     if not isinstance(scene, GUICanvasScene):
-        raise GUIError("PYNIX-GUI-011", "GUI canvas viewport requires a scene.")
+        raise GUIError("UY-GUI-011", "GUI canvas viewport requires a scene.")
     width = _number(host_width, "GUI canvas host width")
     height = _number(host_height, "GUI canvas host height")
     if width <= 0 or height <= 0:
@@ -479,7 +479,7 @@ def canvas_viewport(scene, host_width, host_height):
 def hit_test_scene(scene, x, y, host_width, host_height):
     """Return the topmost semantic hit target at host-logical coordinates."""
     if not isinstance(scene, GUICanvasScene):
-        raise GUIError("PYNIX-GUI-011", "GUI canvas hit test requires a scene.")
+        raise GUIError("UY-GUI-011", "GUI canvas hit test requires a scene.")
     host_width = _number(host_width, "GUI canvas host width")
     host_height = _number(host_height, "GUI canvas host height")
     x = _number(x, "GUI canvas hit x")
@@ -557,11 +557,11 @@ def canvas_text_origin(command, measured_width, measured_height):
     offsets. Unbounded labels retain their original drawing origin.
     """
     if not isinstance(command, GUICanvasCommand) or command.kind != "text":
-        raise GUIError("PYNIX-GUI-011", "Canvas text placement requires a text command.")
+        raise GUIError("UY-GUI-011", "Canvas text placement requires a text command.")
     width = _number(measured_width, "GUI canvas measured text width")
     height = _number(measured_height, "GUI canvas measured text height")
     if width < 0 or height < 0:
-        raise GUIError("PYNIX-GUI-011", "Measured canvas text size cannot be negative.")
+        raise GUIError("UY-GUI-011", "Measured canvas text size cannot be negative.")
     x, y = command.values[:2]
     if len(command.values) == 5:
         box_width, box_height = command.values[3:]

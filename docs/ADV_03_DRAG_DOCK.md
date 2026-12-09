@@ -140,7 +140,7 @@ the intended subtree or future structured-control source with explicit drag sema
 Malformed drag/drop/docking contracts use:
 
 ```text
-PYNIX-GUI-010
+UY-GUI-010
 ```
 
 ## Native acceptance

@@ -53,7 +53,7 @@ def test_resources_names_are_globally_unique():
             vector_resource("same", scene),
         ])
 
-    assert failure.value.code == "PYNIX-GUI-013"
+    assert failure.value.code == "UY-GUI-013"
 
 
 def test_vector_icon_uses_semantic_requested_size():

@@ -47,7 +47,7 @@ def test_adv05_editor_rejects_selection_outside_text():
     with pytest.raises(GUIError) as failure:
         rich_editor("source", "abc", 0, 4)
 
-    assert failure.value.code == "PYNIX-GUI-012"
+    assert failure.value.code == "UY-GUI-012"
 
 
 def test_adv05_editor_rejects_overlapping_spans():

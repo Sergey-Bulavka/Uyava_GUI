@@ -63,7 +63,7 @@ def test_adv01_shortcut_uses_semantic_modifier_vocabulary():
 
     with pytest.raises(GUIError) as failure:
         shortcut("s", ["command"])
-    assert failure.value.code == "PYNIX-GUI-008"
+    assert failure.value.code == "UY-GUI-008"
 
 
 def test_adv01_menu_supports_items_separators_and_nested_submenus():
@@ -92,7 +92,7 @@ def test_adv01_menu_rejects_duplicate_targets_across_nested_tree():
             submenu(recent),
         ])
 
-    assert failure.value.code == "PYNIX-GUI-008"
+    assert failure.value.code == "UY-GUI-008"
 
 
 def test_adv01_menu_bar_rejects_duplicate_targets_across_top_level_menus():
@@ -102,7 +102,7 @@ def test_adv01_menu_bar_rejects_duplicate_targets_across_top_level_menus():
     with pytest.raises(GUIError) as failure:
         menu_bar([first, second])
 
-    assert failure.value.code == "PYNIX-GUI-008"
+    assert failure.value.code == "UY-GUI-008"
 
 
 def test_adv01_dialog_requires_unique_actions_and_single_default():

@@ -175,7 +175,7 @@ A second parallel toolbar/status API is explicitly rejected.
 Malformed command/transient values use:
 
 ```text
-PYNIX-GUI-008
+UY-GUI-008
 ```
 
 Backend failure while installing menus or presenting/dismissing dialogs uses the existing

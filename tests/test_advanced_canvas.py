@@ -58,7 +58,7 @@ def test_adv04_canvas_hit_targets_must_be_unique():
             ],
         )
 
-    assert failure.value.code == "PYNIX-GUI-011"
+    assert failure.value.code == "UY-GUI-011"
 
 
 def test_adv04_canvas_path_requires_real_geometry():
@@ -142,7 +142,7 @@ def test_adv04_canvas_diagnostics_reject_zero_scale():
     with pytest.raises(GUIError) as failure:
         canvas_transform([], scale_x=0)
 
-    assert failure.value.code == "PYNIX-GUI-011"
+    assert failure.value.code == "UY-GUI-011"
 
 
 
@@ -259,7 +259,7 @@ def test_adv04_canvas_unbounded_text_keeps_existing_wire_format():
 def test_adv04_canvas_text_rejects_invalid_alignment_bounds(kwargs):
     with pytest.raises(GUIError) as failure:
         canvas_text(0, 0, "Label", **kwargs)
-    assert failure.value.code == "PYNIX-GUI-011"
+    assert failure.value.code == "UY-GUI-011"
 
 
 @pytest.mark.parametrize("nonfinite", [float("nan"), float("inf"), -float("inf")])

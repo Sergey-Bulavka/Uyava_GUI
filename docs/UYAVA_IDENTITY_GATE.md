@@ -45,5 +45,10 @@ is inferred from those results.
    after acceptance. Keep historical main and refs unchanged. Do not start CI
    without authorization.
 
-Current phase: distribution identity and verification repair. The full migration
-and package acceptance remain OPEN.
+Current phase: GUI diagnostics migration implemented; local acceptance OPEN.
+The 14 numeric diagnostic meanings (001–014) are unchanged. The old diagnostic
+prefix is replaced in runtime, test expectations and the corresponding
+reference documentation. Historical acceptance evidence remains tied to the
+original commit; changed reference documents describe the current prefix.
+The distribution checker, complete identity migration and package acceptance
+remain OPEN.

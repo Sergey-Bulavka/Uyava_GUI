@@ -37,7 +37,7 @@ def test_core_events_are_strict_and_typed():
 
     with pytest.raises(GUIError) as failure:
         GUIEvent("CHANGE", target="x", text="a", checked=True)
-    assert failure.value.code == "PYNIX-GUI-006"
+    assert failure.value.code == "UY-GUI-006"
 
 
 def test_core_constructs_and_validates_complete_control_tree():
@@ -71,7 +71,7 @@ def test_core_rejects_duplicate_control_targets():
 
     with pytest.raises(GUIError) as failure:
         validate_view(root)
-    assert failure.value.code == "PYNIX-GUI-006"
+    assert failure.value.code == "UY-GUI-006"
 
 
 def test_core_focus_contract_allows_exactly_one_focusable_descendant():
@@ -86,7 +86,7 @@ def test_core_focus_contract_allows_exactly_one_focusable_descendant():
     )
     with pytest.raises(GUIError) as failure:
         validate_view(ambiguous)
-    assert failure.value.code == "PYNIX-GUI-006"
+    assert failure.value.code == "UY-GUI-006"
 
 
 def test_core_tabs_and_split_identity_are_deterministic():
@@ -109,7 +109,7 @@ def test_core_tabs_and_split_identity_are_deterministic():
     ])
     with pytest.raises(GUIError) as failure:
         validate_view(duplicate_tabs)
-    assert failure.value.code == "PYNIX-GUI-005"
+    assert failure.value.code == "UY-GUI-005"
 
 
 def test_core_numeric_and_selection_controls_validate_at_construction():

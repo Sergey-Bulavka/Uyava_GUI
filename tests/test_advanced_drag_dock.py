@@ -80,7 +80,7 @@ def test_adv03_drag_payload_is_logical_and_operation_limited():
 
     with pytest.raises(GUIError) as failure:
         drag_payload("file", "src/main.pnx", ["link"])
-    assert failure.value.code == "PYNIX-GUI-010"
+    assert failure.value.code == "UY-GUI-010"
 
 
 def test_adv03_drag_and_drop_wrappers_are_geometry_neutral():
@@ -144,7 +144,7 @@ def test_adv03_dock_state_requires_every_panel_once():
             ),
         )
 
-    assert failure.value.code == "PYNIX-GUI-010"
+    assert failure.value.code == "UY-GUI-010"
 
 
 def test_adv03_dock_state_rejects_active_panel_in_wrong_region():

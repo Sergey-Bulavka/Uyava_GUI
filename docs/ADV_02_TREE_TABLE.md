@@ -148,7 +148,7 @@ closed.
 Malformed structured data uses:
 
 ```text
-PYNIX-GUI-009
+UY-GUI-009
 ```
 
 ## Acceptance

@@ -58,7 +58,7 @@ These changes require a new macOS visual/product acceptance pass after implement
 - stable logical identities;
 - semantic events;
 - semantic design roles;
-- diagnostics remain PYNIX-GUI-xxx rather than backend exceptions.
+- diagnostics remain UY-GUI-xxx rather than backend exceptions.
 
 ### Desktop interaction
 

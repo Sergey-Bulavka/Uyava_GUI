@@ -25,22 +25,22 @@ from .core import (
 
 def _view(value, label: str) -> GUIView:
     if not isinstance(value, GUIView):
-        raise GUIError("PYNIX-GUI-014", f"{label} must be GUIView.")
+        raise GUIError("UY-GUI-014", f"{label} must be GUIView.")
     return value
 
 
 def _views(values, label: str) -> tuple[GUIView, ...]:
     if isinstance(values, (str, bytes)) or not isinstance(values, Sequence):
-        raise GUIError("PYNIX-GUI-014", f"{label} must be a GUIView sequence.")
+        raise GUIError("UY-GUI-014", f"{label} must be a GUIView sequence.")
     result = tuple(values)
     if any(not isinstance(item, GUIView) for item in result):
-        raise GUIError("PYNIX-GUI-014", f"{label} must contain only GUIView values.")
+        raise GUIError("UY-GUI-014", f"{label} must contain only GUIView values.")
     return result
 
 
 def _optional_text(value, label: str) -> str | None:
     if value is not None and type(value) is not str:
-        raise GUIError("PYNIX-GUI-014", f"{label} must be String or null.")
+        raise GUIError("UY-GUI-014", f"{label} must be String or null.")
     return value
 
 
@@ -53,7 +53,7 @@ def card(
     role: str = "card",
 ) -> GUIView:
     if type(title) is not str:
-        raise GUIError("PYNIX-GUI-014", "GUI card title must be String.")
+        raise GUIError("UY-GUI-014", "GUI card title must be String.")
     _optional_text(subtitle, "GUI card subtitle")
     _view(content, "GUI card content")
     if footer is not None:
@@ -74,7 +74,7 @@ def hero(
     actions=(),
 ) -> GUIView:
     if type(title) is not str or type(subtitle) is not str:
-        raise GUIError("PYNIX-GUI-014", "GUI hero title/subtitle must be String.")
+        raise GUIError("UY-GUI-014", "GUI hero title/subtitle must be String.")
     action_views = _views(actions, "GUI hero actions")
     body = [
         text("Zunyite GUI", "overline"),
@@ -93,7 +93,7 @@ def metric_card(
     badge_view: GUIView | None = None,
 ) -> GUIView:
     if any(type(item) is not str for item in (label, value, detail)):
-        raise GUIError("PYNIX-GUI-014", "GUI metric card text values must be String.")
+        raise GUIError("UY-GUI-014", "GUI metric card text values must be String.")
     if badge_view is not None:
         _view(badge_view, "GUI metric card badge")
 
@@ -122,21 +122,21 @@ _BADGE_ROLES = {
 
 def badge(label: str, tone: str = "neutral") -> GUIView:
     if type(label) is not str:
-        raise GUIError("PYNIX-GUI-014", "GUI badge label must be String.")
+        raise GUIError("UY-GUI-014", "GUI badge label must be String.")
     role = _BADGE_ROLES.get(tone)
     if role is None:
-        raise GUIError("PYNIX-GUI-014", "GUI badge tone is invalid.")
+        raise GUIError("UY-GUI-014", "GUI badge tone is invalid.")
     return group(padding(text(label, "caption", overflow="wrap"), 8, 3), role)
 
 
 def alert(title: str, message: str, tone: str = "info") -> GUIView:
     if type(title) is not str or type(message) is not str:
-        raise GUIError("PYNIX-GUI-014", "GUI alert title/message must be String.")
+        raise GUIError("UY-GUI-014", "GUI alert title/message must be String.")
     role = _BADGE_ROLES.get(tone)
     if role is None or tone == "neutral":
         role = "infoSurface" if tone == "neutral" else None
     if role is None:
-        raise GUIError("PYNIX-GUI-014", "GUI alert tone is invalid.")
+        raise GUIError("UY-GUI-014", "GUI alert tone is invalid.")
     return group(
         column([
             text(title, "bodyStrong", overflow="wrap"),
@@ -156,7 +156,7 @@ def search_field(
 
 def navigation_item(target: str, label: str, selected: bool = False) -> GUIView:
     if type(selected) is not bool:
-        raise GUIError("PYNIX-GUI-014", "GUI navigation selected state must be Bool.")
+        raise GUIError("UY-GUI-014", "GUI navigation selected state must be Bool.")
     return fill(button(target, label, "primary" if selected else "quiet"))
 
 
@@ -166,7 +166,7 @@ def navigation_sidebar(
     footer: GUIView | None = None,
 ) -> GUIView:
     if type(title) is not str:
-        raise GUIError("PYNIX-GUI-014", "GUI navigation title must be String.")
+        raise GUIError("UY-GUI-014", "GUI navigation title must be String.")
     item_views = _views(items, "GUI navigation items")
     if footer is not None:
         _view(footer, "GUI navigation footer")
@@ -187,7 +187,7 @@ def section_header(
     action: GUIView | None = None,
 ) -> GUIView:
     if type(title) is not str:
-        raise GUIError("PYNIX-GUI-014", "GUI section title must be String.")
+        raise GUIError("UY-GUI-014", "GUI section title must be String.")
     _optional_text(subtitle, "GUI section subtitle")
     if action is not None:
         _view(action, "GUI section action")
@@ -207,7 +207,7 @@ def form_row(
     helper: str | None = None,
 ) -> GUIView:
     if type(label) is not str:
-        raise GUIError("PYNIX-GUI-014", "GUI form row label must be String.")
+        raise GUIError("UY-GUI-014", "GUI form row label must be String.")
     _view(control, "GUI form row control")
     _optional_text(helper, "GUI form row helper")
 
@@ -236,7 +236,7 @@ def property_row(
     detail: str | None = None,
 ) -> GUIView:
     if type(label) is not str or type(value) is not str:
-        raise GUIError("PYNIX-GUI-014", "GUI property row label/value must be String.")
+        raise GUIError("UY-GUI-014", "GUI property row label/value must be String.")
     _optional_text(detail, "GUI property row detail")
 
     # Reserve native glyph overhang inside the property label column.
@@ -258,7 +258,7 @@ def empty_state(
     action: GUIView | None = None,
 ) -> GUIView:
     if type(title) is not str or type(message) is not str:
-        raise GUIError("PYNIX-GUI-014", "GUI empty state title/message must be String.")
+        raise GUIError("UY-GUI-014", "GUI empty state title/message must be String.")
     if action is not None:
         _view(action, "GUI empty state action")
 

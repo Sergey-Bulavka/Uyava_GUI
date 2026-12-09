@@ -41,7 +41,7 @@ def test_runtime_capability_probe_and_unavailable_open():
 
     with pytest.raises(GUIError) as failure:
         runtime.open("Window", 640, 480)
-    assert failure.value.code == "PYNIX-GUI-001"
+    assert failure.value.code == "UY-GUI-001"
 
 
 def test_runtime_open_validates_title_and_dimensions():
@@ -49,7 +49,7 @@ def test_runtime_open_validates_title_and_dimensions():
 
     with pytest.raises(GUIError) as failure:
         runtime.open(123, 640, 480)
-    assert failure.value.code == "PYNIX-GUI-002"
+    assert failure.value.code == "UY-GUI-002"
 
     with pytest.raises(GUIError):
         runtime.open("Window", 0, 480)
@@ -86,7 +86,7 @@ def test_runtime_rejects_second_live_window_but_allows_new_after_close():
 
     with pytest.raises(GUIError) as failure:
         runtime.open("Two", 400, 300)
-    assert failure.value.code == "PYNIX-GUI-002"
+    assert failure.value.code == "UY-GUI-002"
 
     first.close()
     second = runtime.open("Two", 400, 300)
@@ -112,11 +112,11 @@ def test_closed_window_rejects_render_and_event_processing():
 
     with pytest.raises(GUIError) as render_failure:
         window.render(empty())
-    assert render_failure.value.code == "PYNIX-GUI-002"
+    assert render_failure.value.code == "UY-GUI-002"
 
     with pytest.raises(GUIError) as event_failure:
         window.next_event()
-    assert event_failure.value.code == "PYNIX-GUI-002"
+    assert event_failure.value.code == "UY-GUI-002"
 
 
 def test_backend_failures_are_normalized_to_gui_diagnostics():
@@ -135,15 +135,15 @@ def test_backend_failures_are_normalized_to_gui_diagnostics():
 
     with pytest.raises(GUIError) as render_failure:
         window.render(empty())
-    assert render_failure.value.code == "PYNIX-GUI-003"
+    assert render_failure.value.code == "UY-GUI-003"
 
     with pytest.raises(GUIError) as event_failure:
         window.next_event()
-    assert event_failure.value.code == "PYNIX-GUI-004"
+    assert event_failure.value.code == "UY-GUI-004"
 
     with pytest.raises(GUIError) as close_failure:
         window.close()
-    assert close_failure.value.code == "PYNIX-GUI-002"
+    assert close_failure.value.code == "UY-GUI-002"
     assert window.closed is False
 
 

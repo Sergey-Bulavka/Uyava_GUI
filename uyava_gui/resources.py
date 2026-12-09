@@ -14,7 +14,7 @@ from .canvas import GUICanvasScene
 
 def _name(value, label):
     if type(value) is not str or value == "":
-        raise GUIError("PYNIX-GUI-013", f"{label} must be a non-empty String.")
+        raise GUIError("UY-GUI-013", f"{label} must be a non-empty String.")
     return value
 
 
@@ -40,7 +40,7 @@ class GUIVectorResource:
         has_svg = type(self.svg_path) is str and self.svg_path != ""
         if has_scene == has_svg:
             raise GUIError(
-                "PYNIX-GUI-013",
+                "UY-GUI-013",
                 "GUI vector resource requires exactly one retained scene or SVG path.",
             )
 
@@ -54,17 +54,17 @@ class GUIResourceCatalog:
         if type(self.images) is not tuple or any(
             not isinstance(value, GUIImageResource) for value in self.images
         ):
-            raise GUIError("PYNIX-GUI-013", "GUI image resources are invalid.")
+            raise GUIError("UY-GUI-013", "GUI image resources are invalid.")
         if type(self.vectors) is not tuple or any(
             not isinstance(value, GUIVectorResource) for value in self.vectors
         ):
-            raise GUIError("PYNIX-GUI-013", "GUI vector resources are invalid.")
+            raise GUIError("UY-GUI-013", "GUI vector resources are invalid.")
 
         names = [value.name for value in self.images] + [
             value.name for value in self.vectors
         ]
         if len(set(names)) != len(names):
-            raise GUIError("PYNIX-GUI-013", "GUI resource names must be globally unique.")
+            raise GUIError("UY-GUI-013", "GUI resource names must be globally unique.")
 
     def image_path(self, name: str):
         for resource in self.images:
@@ -109,7 +109,7 @@ def svg_resource(name: str, path: str) -> GUIVectorResource:
 
 def resource_catalog(resources) -> GUIResourceCatalog:
     if isinstance(resources, (str, bytes)) or not isinstance(resources, Sequence):
-        raise GUIError("PYNIX-GUI-013", "GUI resources must be a sequence.")
+        raise GUIError("UY-GUI-013", "GUI resources must be a sequence.")
 
     images = []
     vectors = []
@@ -119,6 +119,6 @@ def resource_catalog(resources) -> GUIResourceCatalog:
         elif isinstance(resource, GUIVectorResource):
             vectors.append(resource)
         else:
-            raise GUIError("PYNIX-GUI-013", "GUI resource value is invalid.")
+            raise GUIError("UY-GUI-013", "GUI resource value is invalid.")
 
     return GUIResourceCatalog(tuple(images), tuple(vectors))

@@ -36,7 +36,7 @@ class GUIWindow:
 
     def _require_open(self) -> None:
         if self._closed:
-            raise GUIError("PYNIX-GUI-002", "GUI window is closed.")
+            raise GUIError("UY-GUI-002", "GUI window is closed.")
 
     def render(self, view: GUIView) -> None:
         self._require_open()
@@ -48,7 +48,7 @@ class GUIWindow:
             raise
         except Exception as error:
             raise GUIError(
-                "PYNIX-GUI-003",
+                "UY-GUI-003",
                 "GUI view rendering failed.",
             ) from error
 
@@ -61,7 +61,7 @@ class GUIWindow:
             raise
         except Exception as error:
             raise GUIError(
-                "PYNIX-GUI-004",
+                "UY-GUI-004",
                 "GUI event processing failed.",
             ) from error
 
@@ -69,7 +69,7 @@ class GUIWindow:
             return event
 
         raise GUIError(
-            "PYNIX-GUI-004",
+            "UY-GUI-004",
             "GUI backend produced an invalid logical event.",
         )
 
@@ -77,7 +77,7 @@ class GUIWindow:
         method = getattr(self._backend, name, None)
         if method is None:
             raise GUIError(
-                "PYNIX-GUI-001",
+                "UY-GUI-001",
                 f"Required GUI capability '{name}' is unavailable.",
             )
         return method
@@ -85,13 +85,13 @@ class GUIWindow:
     def set_menu_bar(self, menu_bar: GUIMenuBar) -> None:
         self._require_open()
         if not isinstance(menu_bar, GUIMenuBar):
-            raise GUIError("PYNIX-GUI-008", "GUI menu bar value is invalid.")
+            raise GUIError("UY-GUI-008", "GUI menu bar value is invalid.")
         try:
             self._backend_method("set_menu_bar")(self._handle, menu_bar)
         except GUIError:
             raise
         except Exception as error:
-            raise GUIError("PYNIX-GUI-003", "GUI menu bar installation failed.") from error
+            raise GUIError("UY-GUI-003", "GUI menu bar installation failed.") from error
 
     def clear_menu_bar(self) -> None:
         self._require_open()
@@ -100,42 +100,42 @@ class GUIWindow:
         except GUIError:
             raise
         except Exception as error:
-            raise GUIError("PYNIX-GUI-003", "GUI menu bar removal failed.") from error
+            raise GUIError("UY-GUI-003", "GUI menu bar removal failed.") from error
 
     def present_dialog(self, dialog: GUIDialog) -> None:
         self._require_open()
         if not isinstance(dialog, GUIDialog):
-            raise GUIError("PYNIX-GUI-008", "GUI dialog value is invalid.")
+            raise GUIError("UY-GUI-008", "GUI dialog value is invalid.")
         validate_view(dialog.content)
         try:
             self._backend_method("present_dialog")(self._handle, dialog)
         except GUIError:
             raise
         except Exception as error:
-            raise GUIError("PYNIX-GUI-003", "GUI dialog presentation failed.") from error
+            raise GUIError("UY-GUI-003", "GUI dialog presentation failed.") from error
 
     def dismiss_dialog(self, dialog_id: str) -> None:
         self._require_open()
         if type(dialog_id) is not str or dialog_id == "":
-            raise GUIError("PYNIX-GUI-008", "GUI dialog id must be a non-empty String.")
+            raise GUIError("UY-GUI-008", "GUI dialog id must be a non-empty String.")
         try:
             self._backend_method("dismiss_dialog")(self._handle, dialog_id)
         except GUIError:
             raise
         except Exception as error:
-            raise GUIError("PYNIX-GUI-003", "GUI dialog dismissal failed.") from error
+            raise GUIError("UY-GUI-003", "GUI dialog dismissal failed.") from error
 
     def set_resources(self, catalog: GUIResourceCatalog) -> None:
         self._require_open()
         if not isinstance(catalog, GUIResourceCatalog):
-            raise GUIError("PYNIX-GUI-013", "GUI resource catalog is invalid.")
+            raise GUIError("UY-GUI-013", "GUI resource catalog is invalid.")
         try:
             self._backend_method("set_resources")(self._handle, catalog)
         except GUIError:
             raise
         except Exception as error:
             raise GUIError(
-                "PYNIX-GUI-003",
+                "UY-GUI-003",
                 "GUI resource catalog installation failed.",
             ) from error
 
@@ -149,7 +149,7 @@ class GUIWindow:
             raise
         except Exception as error:
             raise GUIError(
-                "PYNIX-GUI-002",
+                "UY-GUI-002",
                 "GUI window closing failed.",
             ) from error
 
@@ -186,7 +186,7 @@ class GUIRuntime:
     def _require_available(self):
         if not self.is_available():
             raise GUIError(
-                "PYNIX-GUI-001",
+                "UY-GUI-001",
                 "Required GUI capability is unavailable.",
             )
         return self.backend
@@ -194,7 +194,7 @@ class GUIRuntime:
     def open(self, title: str, width: int, height: int) -> GUIWindow:
         if type(title) is not str:
             raise GUIError(
-                "PYNIX-GUI-002",
+                "UY-GUI-002",
                 "GUI window title must be String.",
             )
 
@@ -205,7 +205,7 @@ class GUIRuntime:
             or height <= 0
         ):
             raise GUIError(
-                "PYNIX-GUI-002",
+                "UY-GUI-002",
                 "GUI window dimensions must be positive Int values.",
             )
 
@@ -213,7 +213,7 @@ class GUIRuntime:
 
         if self.state.window is not None:
             raise GUIError(
-                "PYNIX-GUI-002",
+                "UY-GUI-002",
                 "Only one live GUI window is supported per runtime.",
             )
 
@@ -223,13 +223,13 @@ class GUIRuntime:
             raise
         except Exception as error:
             raise GUIError(
-                "PYNIX-GUI-002",
+                "UY-GUI-002",
                 "GUI window creation failed.",
             ) from error
 
         if handle is None:
             raise GUIError(
-                "PYNIX-GUI-002",
+                "UY-GUI-002",
                 "GUI window creation failed.",
             )
 

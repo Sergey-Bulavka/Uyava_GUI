@@ -14,7 +14,7 @@
 
 1. The public `uyava_gui.__all__` and installed package `py.typed` must remain
    importable. The declared `pyproject.toml` version must match the runtime.
-2. The runtime provides stable `PYNIX-GUI-00x` codes and chains backend errors.
+2. The runtime provides stable `UY-GUI-00x` codes and chains backend errors.
 3. `GUIEvent` validates well-formed controls and finite window resize events.
 4. The manually driven AppKit event loop must route menu shortcuts while
    retaining native editing keys.

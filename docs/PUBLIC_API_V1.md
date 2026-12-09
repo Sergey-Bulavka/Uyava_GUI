@@ -260,19 +260,20 @@ Each event family validates that only its legal payload combination is present.
 ## Diagnostics
 
 ```text
-PYNIX-GUI-001  capability unavailable
-PYNIX-GUI-002  window/lifecycle contract
-PYNIX-GUI-003  render/host operation
-PYNIX-GUI-004  event processing
-PYNIX-GUI-005  layout/view structure
-PYNIX-GUI-006  control/event contract
-PYNIX-GUI-007  theme contract
-PYNIX-GUI-008  commands/transient UI
-PYNIX-GUI-009  Tree/Table
-PYNIX-GUI-010  Drag/Drop/Docking
-PYNIX-GUI-011  Canvas 2D
-PYNIX-GUI-012  Rich Editor
-PYNIX-GUI-013  resources
+UY-GUI-001  capability unavailable
+UY-GUI-002  window/lifecycle contract
+UY-GUI-003  render/host operation
+UY-GUI-004  event processing
+UY-GUI-005  layout/view structure
+UY-GUI-006  control/event contract
+UY-GUI-007  theme contract
+UY-GUI-008  commands/transient UI
+UY-GUI-009  Tree/Table
+UY-GUI-010  Drag/Drop/Docking
+UY-GUI-011  Canvas 2D
+UY-GUI-012  Rich Editor
+UY-GUI-013  resources
+UY-GUI-014  composition components
 ```
 
 ## Platform boundary

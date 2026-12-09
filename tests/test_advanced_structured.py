@@ -61,7 +61,7 @@ def test_adv02_tree_nodes_require_globally_unique_identity():
     with pytest.raises(GUIError) as failure:
         tree("project", duplicate)
 
-    assert failure.value.code == "PYNIX-GUI-009"
+    assert failure.value.code == "UY-GUI-009"
 
 
 def test_adv02_tree_controlled_expansion_and_selection_validate_identity():
