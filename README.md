@@ -1,31 +1,32 @@
-# Zunyite GUI
+# Uyava GUI
 
-Commercial-grade desktop GUI toolkit for the Zunyite programming language.
+Desktop GUI toolkit for the Uyava programming language.
 
-> **Status:** macOS reference backend and Zunyite language integration are accepted through
-> 0.1.6-dev. Text Layout V1–V4, Product Gallery, Responsive Workspace V2,
-> Responsive Content V1 and Advanced Components Quality V1 are implemented and
-> have macOS user acceptance. Automated CI runs on macOS, Windows and Ubuntu;
-> interactive Windows/Qt parity remains pending.
+> **Status:** historical macOS reference-backend and Python-compiler acceptance through
+> 0.1.6-dev is retained at its original commits. Text Layout V1–V4, Product Gallery,
+> Responsive Workspace V2, Responsive Content V1 and Advanced Components Quality V1
+> have historical macOS acceptance. The current identity migration is being verified
+> on macOS ARM64 first. Native Uyava compiler integration and current Linux/Windows
+> native acceptance are not established by the namespace migration.
 >
 > Component version: **0.1.6-dev**
 
-Zunyite GUI is a first-class product of the Zunyite ecosystem. It owns the platform-independent
-GUI model, deterministic layout engine, Zunyite Standard design system, advanced desktop
+Uyava GUI is a first-class product of the Uyava ecosystem. It owns the platform-independent
+GUI model, deterministic layout engine, Uyava Standard design system, advanced desktop
 controls, platform backends, examples/showcase, documentation, and GUI-specific tests.
 
-The Zunyite language continues to expose the simple public surface:
+The language-level integration targets the simple public surface:
 
-```zunyite
+```uyava
 GUI.button(...)
 GUI.table(...)
 GUI.canvas(...)
 ```
 
-Repository separation is an internal engineering boundary. It must not make Zunyite source
+Repository separation is an internal engineering boundary. It must not make Uyava source
 code more complicated.
 
-> **Naming migration status (2026-11-07):** Distribution `uyava-gui` and public Python namespace `uyava_gui` are canonical. Zunyite source uses `.uny` and `zunyite.toml`; `.pnx` and `pynix.toml` remain supported for legacy projects. Native Workspace V4 and real compiler/IDE Core integration have passed local macOS regression and live bridge checks. The internal `uyava_gui` namespace, WebView bridge identifiers, and versioned `pynix-*` protocol IDs are retained as compatibility contracts; internal-module renaming and shipped-product consolidation are **not complete**. Cross-platform GUI visual parity is not yet verified.
+> **Identity migration (2026-12-09):** `uyava-gui` is the distribution name and `uyava_gui` is the sole Python source namespace on `work/uyava-identity`. The namespace checkpoint `b7ebe4e3caeb044368cd0848a05db000a47c69de` passed 969 local tests and retained 145 public exports and 1,653 resource files. The target source format is `.uy` with `uyava.toml`. External protocol, launcher, settings and format migration is still open; do not assume that the current workspace prototype can consume the renamed compiler. Historical integration evidence is not current native Uyava acceptance. See [identity migration gate](docs/UYAVA_IDENTITY_GATE.md).
 
 ## Product principles
 
@@ -67,21 +68,22 @@ Advanced desktop capabilities are built on top of that foundation:
 
 ## Repository extraction
 
-The accepted GUI implementation is being migrated from
-`Sergey-Bulavka/Zunyite` without a rewrite. During extraction both repositories retain
-compatibility coverage until Zunyite can consume this package through a narrow adapter.
+The GUI implementation was extracted from the historical Python compiler, now maintained
+as [Uyava-Legacy](https://github.com/Sergey-Bulavka/Uyava-Legacy). The independent GUI
+package and the native [Uyava](https://github.com/Sergey-Bulavka/Uyava) compiler require
+separate integration acceptance.
 
 The accepted macOS reference-backend component version is **0.1.6-dev**:
 ADV-04 Canvas 2D, ADV-05 Rich Editor, logical resources, macOS product polish and real
-Zunyite-language integration are accepted. The active Commercial Product Pass adds Design
+historical Python-language integration were accepted. The historical Commercial Product Pass adds Design
 System 2, a high-level composition layer and the Product Gallery before the final Windows
 native parity gate.
 
 ## Active IDE workspace and prototype boundaries (2026-10-13)
 
 The interactive **Workspace V4** currently lives on
-`feature/icon-system-v4`, in `examples/ide_native_v4.py`. It is a macOS
-WKWebView-based **integration/acceptance prototype**, not the shipped Zunyite_IDE
+`feature/icon-system-v4` and its identity-migration descendant, in `examples/ide_native_v4.py`. It is a macOS
+WKWebView-based **integration/acceptance prototype**, not the shipped Uyava IDE
 application or the public cross-platform GUI widget API. It uses
 `examples/icon_direction_preview.html`, `uyava_gui/ide_workspace_session.py`,
 `uyava_gui/ide_workspace_preview.py`, and the existing navigation/diagnostics
@@ -93,20 +95,16 @@ The native File/Edit/Navigate menu is installed by
 actions. The menu foundation in `uyava_gui/commands.py` remains the general
 GUI toolkit contract and must not be replaced by an IDE-specific version.
 
-Launch from this branch on macOS using the canonical script:
-
-```bash
-bash scripts/run_ide_workspace.sh "$HOME/PycharmProjects/Zunyite" \
-  --compiler-python "$HOME/PycharmProjects/Zunyite/.venv/bin/python"
-```
-
-This script is the **active workspace preview launcher**; it does not replace
-Zunyite_IDE's official application entry point.
+The active workspace preview launcher is `scripts/run_ide_workspace.sh`. Its compiler
+and IDE Core discovery contracts are being migrated. A verified command for the renamed
+compiler and IDE will be documented after cross-repository acceptance; the old launch
+command is not valid evidence for the current identity branch. The preview is not the
+official IDE application entry point.
 
 The old `examples/ide_native_visual_shell.py` is a historical visual
 prototype; `examples/adv_01_commands_smoke.py` is an essential menu regression
-smoke, **not** an IDE window. `Zunyite_IDE/src/gui.uny` is an older standalone
-Desktop frontend retained for compatibility and tests.
+smoke, **not** an IDE window. The historical IDE's standalone Desktop frontend is retained for its own migration and
+acceptance; it is not the current GUI package's public entry point.
 
 **Next engineering work:** verify the new V4 menu on macOS; preserve its
 existing shortcuts and command behavior; add tests for enabled/disabled states,

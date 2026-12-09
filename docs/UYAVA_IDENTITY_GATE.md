@@ -1,0 +1,49 @@
+# Uyava GUI identity migration gate
+
+Status: OPEN — macOS-first identity migration, 2026-12-09.
+
+## Scope and evidence
+
+The GUI is an independent toolkit. Preserve its existing architecture, behavior,
+145 public exports and 1,653 resource files. The local namespace checkpoint
+`b7ebe4e3caeb044368cd0848a05db000a47c69de` passed 969 tests and reduced the two old Python namespaces to one.
+The accepted historical parent is `52329573442d40e8a828d263ba83cc2d28e4a1c6`.
+No current native Uyava compiler integration or Windows/Linux native acceptance
+is inferred from those results.
+
+## Canonical identity
+
+- Repository target: `Sergey-Bulavka/Uyava_GUI`.
+- Python distribution: `uyava-gui`; sole import root: `uyava_gui`.
+- Native language CLI: `uy`. Historical Python compiler: `Uyava-Legacy`, CLI
+  `uy-legacy`.
+- Target source files and manifest: `.uy`, `uyava.toml`.
+- Target diagnostic prefix: `UY-GUI-`; keep numeric meanings.
+- External compiler protocol names must be verified against the actual
+  Uyava-Legacy provider; same naming does not establish native compatibility.
+
+## Work sequence
+
+1. Preserve the accepted namespace checkpoint; repair distribution verification
+   so it checks the installed wheel and not duplicate imports from the checkout.
+2. Migrate diagnostics and coordinated GUI-owned WebView/JS/CSS identifiers,
+   updating their producers, consumers, and tests together.
+3. Migrate source formats, manifest discovery, tooling/debugger protocols and
+   launcher dependencies. Handle old-format negative tests as explicit tests,
+   not aliases. Distinguish historical Python and native compiler providers.
+4. Audit persistent settings and external credentials. Preserve user data;
+   document any explicit migration requirement. Existing secret names are
+   configuration, not automatically renamed source strings.
+5. Update documentation, examples, filenames and workflow checkout references.
+   Keep historical acceptance tied to original commits and preserve third-party
+   copyright and resource provenance. Coordinate resource filename changes with
+   all callers and verify payload hashes.
+6. Verify complete local regression, wheel/sdist structure and installed imports,
+   real Uyava-Legacy integration, and the appropriate native macOS smoke checks.
+   Linux and Windows require later separate acceptance.
+7. Push only the identity branch, then rename the repository and local directory
+   after acceptance. Keep historical main and refs unchanged. Do not start CI
+   without authorization.
+
+Current phase: distribution identity and verification repair. The full migration
+and package acceptance remain OPEN.
