@@ -167,3 +167,27 @@ work (HIST-4D.4E.3.2B). Local acceptance of this commit is OPEN.
 Owner acceptance at `9f3052e2d7cdfc9fde397ce76de7852bc013633c`: 986 GUI tests passed; real Core recovery, Run Current File, debugger, diagnostics, symbols and console passed without manually supplied PYTHONPATH. HIST-4D.4E.3.2A CLOSED.
 
 Canonical environment: UYAVA_LEGACY_ROOT, UYAVA_LEGACY_PYTHON, UYAVA_IDE_CORE. Default sibling IDE directory is Uyava_IDE; set the latter explicitly while the historical directory still exists. The quick stack gate uses the actual migrated compiler test filename, removes ambient PYTHONPATH and binds the IDE test interpreter explicitly. The external debugger workflow points at Uyava-Legacy identity branch; secret name and trigger are preserved; no CI run is requested. Internal/historical filenames remain for later naming cleanup. Local acceptance OPEN.
+
+
+## Persistent file identity (HIST-4D.4F.1)
+
+Owner evidence at GUI `6512e892922d81293ceaf1c5a2b74f1a5c8e7032`:
+988 GUI tests, 199 IDE Core tests at `c2681b5d9c7c3399fe5b99ab13df99e62c80c0c7`,
+12 compiler contract tests at `31857e81484793bc6e1b6fe4c821d581f3294d7b`,
+6 shell syntax checks, 142 GUI integration selectors, 114 IDE integration
+selectors, real buffer recovery, run and debugger passed on macOS ARM64.
+HIST-4D.4E.3.2B CLOSED; manual native UI and other platforms are OPEN.
+
+Settings file: Library/Application Support/Uyava/ide-settings-v1.json.
+Services: ~/.config/uyava/ide-services/<existing-project-digest>.json.
+Read precedence is Uyava, Zunyite, PYNIX. Read has no side effects.
+Explicit mutation writes only the canonical path; legacy files remain
+unchanged. Existing canonical empty/corrupt files are authoritative for
+selection (normal validation/default behavior); do not revive older data.
+Explicit caller-provided paths remain isolated. Never merge distinct
+historical profiles silently. Settings keys, JSON schema, project digest,
+service IDs, endpoints and connection policy are unchanged. Directory moves
+change the existing path-based project digest; transferring those profiles
+is a separate explicit relocation task, not an implicit identity migration.
+Browser storage keys and transient event names are a separate gate.
+Local acceptance of this commit is OPEN.

@@ -453,41 +453,65 @@ def test_services_tree_shortcut_uses_mac_key_glyphs_not_one_font_fallback_run():
     assert "font:400 13px/18px" in menu  # Main menu typography is unchanged.
 
 
-def test_default_services_store_is_zunyite_for_new_profiles(monkeypatch, tmp_path):
+def test_default_services_store_is_uyava_for_new_profiles(monkeypatch, tmp_path):
     monkeypatch.setattr(Path, "home", lambda: tmp_path)
     services = ProjectServices(tmp_path / "project")
-    expected = tmp_path / ".config" / "zunyite" / "ide-services"
+    expected = tmp_path / ".config" / "uyava" / "ide-services"
     assert services.path.parent == expected
     profile = services.add("Local", "http://localhost:8765/sse")
     assert services.path.is_file()
     assert profile["name"] == "Local"
 
 
-def test_services_read_legacy_profiles_without_relocating(monkeypatch, tmp_path):
+@pytest.mark.parametrize("brand", ["zunyite", "pynix"])
+def test_services_read_legacy_and_write_only_canonical(monkeypatch, tmp_path, brand):
     monkeypatch.setattr(Path, "home", lambda: tmp_path)
     project = tmp_path / "project"
-    legacy_dir = tmp_path / ".config" / "pynix" / "ide-services"
-    original = ProjectServices(project, config_dir=legacy_dir)
-    original.add("Previous", "http://localhost:8765/sse")
+    original = ProjectServices(project, config_dir=tmp_path / ".config" / brand / "ide-services")
+    previous = original.add("Previous", "http://localhost:8765/sse")
     old_path = original.path
+    old_bytes = old_path.read_bytes()
 
     reopened = ProjectServices(project)
-    assert reopened.path == old_path
-    assert reopened.list()["services"][0]["name"] == "Previous"
-    reopened.add("New", "https://example.org/sse")
+    assert reopened.path == tmp_path / ".config" / "uyava" / "ide-services" / old_path.name
+    assert reopened.list()["services"][0]["id"] == previous["id"]
+    assert not reopened.path.exists()
+    added = reopened.add("New", "https://example.org/sse")
     assert len(ProjectServices(project).list()["services"]) == 2
-    assert not (tmp_path / ".config" / "zunyite" / "ide-services" / old_path.name).exists()
+    assert old_path.read_bytes() == old_bytes
+    reopened.remove(previous["id"])
+    reopened.remove(added["id"])
+    assert ProjectServices(project).list()["services"] == []
+    assert json.loads(reopened.path.read_text()) == []
+    assert old_path.read_bytes() == old_bytes
 
 
-def test_modern_services_store_wins_when_both_profiles_exist(monkeypatch, tmp_path):
+def test_services_precedence_and_no_legacy_resurrection(monkeypatch, tmp_path):
     monkeypatch.setattr(Path, "home", lambda: tmp_path)
     project = tmp_path / "project"
     root = tmp_path / ".config"
     old = ProjectServices(project, config_dir=root / "pynix" / "ide-services")
-    new = ProjectServices(project, config_dir=root / "zunyite" / "ide-services")
+    modern = ProjectServices(project, config_dir=root / "zunyite" / "ide-services")
     old.add("Previous", "http://localhost:8765/sse")
-    new.add("Modern", "http://localhost:8765/sse")
-
+    modern.add("Modern", "http://localhost:8765/sse")
     reopened = ProjectServices(project)
-    assert reopened.path == new.path
     assert [entry["name"] for entry in reopened.list()["services"]] == ["Modern"]
+    assert not reopened.path.exists()
+    canonical = ProjectServices(project, config_dir=root / "uyava" / "ide-services")
+    canonical.add("Canonical", "http://localhost:8765/sse")
+    assert [entry["name"] for entry in ProjectServices(project).list()["services"]] == ["Canonical"]
+    canonical.path.write_text("{broken", encoding="utf-8")
+    assert ProjectServices(project).list()["services"] == []
+    assert canonical.path.read_text() == "{broken"
+    assert old.list()["services"][0]["name"] == "Previous"
+    assert modern.list()["services"][0]["name"] == "Modern"
+
+
+def test_explicit_services_path_does_not_read_default_profiles(monkeypatch, tmp_path):
+    monkeypatch.setattr(Path, "home", lambda: tmp_path)
+    project = tmp_path / "project"
+    previous = ProjectServices(project, config_dir=tmp_path / ".config" / "zunyite" / "ide-services")
+    previous.add("Old", "http://localhost:8765/sse")
+    custom = ProjectServices(project, config_dir=tmp_path / "custom")
+    assert custom.list()["services"] == []
+    assert not custom.path.exists()

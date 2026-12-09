@@ -12,6 +12,8 @@ import os
 import tempfile
 from pathlib import Path
 
+from ._identity_storage import preferred_read_path
+
 
 DEFAULTS = {"editor.font_size": 13.0, "editor.line_height": 1.2}
 CATEGORIES = (
@@ -50,17 +52,16 @@ def validate_editor_settings(payload: object) -> dict[str, float]:
 class SettingsStore:
     def __init__(self, path: Path | None = None):
         support = Path.home() / "Library" / "Application Support"
-        self.path = path if path is not None else support / "Zunyite" / "ide-settings-v1.json"
-        self._legacy_path = (
-            support / "PYNIX" / "ide-settings-v1.json"
-            if path is None else None
+        self.path = path if path is not None else support / "Uyava" / "ide-settings-v1.json"
+        self._legacy_paths = (
+            (support / "Zunyite" / "ide-settings-v1.json",
+             support / "PYNIX" / "ide-settings-v1.json")
+            if path is None else ()
         )
 
     def read(self) -> dict[str, float]:
         try:
-            source = self.path
-            if not source.exists() and self._legacy_path is not None:
-                source = self._legacy_path
+            source = preferred_read_path(self.path, self._legacy_paths)
             raw = json.loads(source.read_text(encoding="utf-8"))
             return validate_editor_settings(raw)
         except (OSError, UnicodeError, ValueError, TypeError):
@@ -73,7 +74,7 @@ class SettingsStore:
         try:
             with tempfile.NamedTemporaryFile(
                 mode="w", encoding="utf-8", dir=self.path.parent,
-                prefix=".zunyite-settings-", suffix=".tmp", delete=False
+                prefix=".uyava-settings-", suffix=".tmp", delete=False
             ) as stream:
                 temporary = Path(stream.name)
                 # POSIX file mode is not available on Windows (NTFS uses ACLs).

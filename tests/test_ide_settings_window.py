@@ -164,18 +164,19 @@ def test_settings_store_atomic_write_keeps_valid_config_on_failed_input(tmp_path
     assert store.read() == previous
 
 
-def test_default_settings_path_uses_zunyite_and_migrates_legacy_read(tmp_path, monkeypatch):
+@pytest.mark.parametrize("brand", ["Zunyite", "PYNIX"])
+def test_default_settings_path_uses_uyava_and_migrates_legacy_read(tmp_path, monkeypatch, brand):
     monkeypatch.setattr(
         "uyava_gui.ide_settings_window.Path.home", lambda: tmp_path
     )
     support = tmp_path / "Library" / "Application Support"
-    old = support / "PYNIX" / "ide-settings-v1.json"
+    old = support / brand / "ide-settings-v1.json"
     old.parent.mkdir(parents=True)
     previous = {"editor.font_size": 16.0, "editor.line_height": 1.4}
     old.write_text(json.dumps(previous), encoding="utf-8")
 
     store = SettingsStore()
-    assert store.path == support / "Zunyite" / "ide-settings-v1.json"
+    assert store.path == support / "Uyava" / "ide-settings-v1.json"
     assert store.read() == previous
     assert not store.path.exists()
 
@@ -183,3 +184,34 @@ def test_default_settings_path_uses_zunyite_and_migrates_legacy_read(tmp_path, m
     assert store.write(updated) == updated
     assert store.read() == updated
     assert json.loads(old.read_text(encoding="utf-8")) == previous
+
+
+def test_settings_precedence_and_corrupt_canonical_do_not_revive_old_values(tmp_path, monkeypatch):
+    monkeypatch.setattr(Path, "home", lambda: tmp_path)
+    support = tmp_path / "Library" / "Application Support"
+    old = {"editor.font_size": 15.0, "editor.line_height": 1.3}
+    newer = {"editor.font_size": 19.0, "editor.line_height": 1.5}
+    for brand, values in (("PYNIX", old), ("Zunyite", newer)):
+        path = support / brand / "ide-settings-v1.json"
+        path.parent.mkdir(parents=True)
+        path.write_text(json.dumps(values), encoding="utf-8")
+    store = SettingsStore()
+    assert store.read() == newer
+    assert not store.path.exists()
+    store.write(DEFAULTS)
+    assert SettingsStore().read() == DEFAULTS
+    store.path.write_text("{broken", encoding="utf-8")
+    assert SettingsStore().read() == DEFAULTS
+    assert store.path.read_text(encoding="utf-8") == "{broken"
+    assert json.loads((support / "Zunyite" / store.path.name).read_text()) == newer
+    assert json.loads((support / "PYNIX" / store.path.name).read_text()) == old
+
+
+def test_explicit_settings_path_does_not_read_default_legacy(tmp_path, monkeypatch):
+    monkeypatch.setattr(Path, "home", lambda: tmp_path)
+    old = tmp_path / "Library" / "Application Support" / "Zunyite" / "ide-settings-v1.json"
+    old.parent.mkdir(parents=True)
+    old.write_text('{"editor.font_size":20,"editor.line_height":1.5}')
+    store = SettingsStore(tmp_path / "custom.json")
+    assert store.read() == DEFAULTS
+    assert not store.path.exists()

@@ -21,6 +21,8 @@ import uuid
 from collections import deque
 from pathlib import Path
 
+from ._identity_storage import preferred_read_path
+
 
 class ServicesError(ValueError):
     pass
@@ -65,13 +67,14 @@ class ProjectServices:
         digest = hashlib.sha256(os.fsencode(self.root)).hexdigest()[:24]
         if config_dir is not None:
             self.path = Path(config_dir) / f"{digest}.json"
+            self._legacy_paths = ()
         else:
             config_root = Path.home() / ".config"
-            modern = config_root / "zunyite" / "ide-services" / f"{digest}.json"
-            legacy = config_root / "pynix" / "ide-services" / f"{digest}.json"
-            # Keep an existing profile in its original location. New profiles
-            # use Zunyite; no automatic move or conflicting duplicate writes.
-            self.path = modern if modern.exists() or not legacy.exists() else legacy
+            self.path = config_root / "uyava" / "ide-services" / f"{digest}.json"
+            self._legacy_paths = tuple(
+                config_root / brand / "ide-services" / f"{digest}.json"
+                for brand in ("zunyite", "pynix")
+            )
         self._lock = threading.RLock()
         self._connections: dict[str, dict] = {}
         self._profiles = self._read()
@@ -79,7 +82,8 @@ class ProjectServices:
 
     def _read(self) -> list[dict]:
         try:
-            data = json.loads(self.path.read_text(encoding="utf-8"))
+            source = preferred_read_path(self.path, self._legacy_paths)
+            data = json.loads(source.read_text(encoding="utf-8"))
         except (FileNotFoundError, ValueError, OSError):
             return []
         if not isinstance(data, list):
