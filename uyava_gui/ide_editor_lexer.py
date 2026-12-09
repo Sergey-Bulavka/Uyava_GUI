@@ -63,7 +63,7 @@ EDITOR_LEXER_JS = r"""(() => {
  const tokenize=(value,filename)=>{
   if(typeof value!=='string')return [];
   const isPython=/\.pyi?$/i.test(filename||'');
-  const isUyava=/\.(?:uny|pnx)$/i.test(filename||'');
+  const isUyava=/\.uy$/i.test(filename||'');
   if(!isPython&&!isUyava)return [];
   const result=[];
   const push=(start,end,kind)=>{

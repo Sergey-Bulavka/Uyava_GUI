@@ -32,11 +32,11 @@ class PersistentCoreReader:
     def start(self) -> dict:
         if self._process is not None:
             raise CoreSnapshotError("IDE Core is already running")
-        source_suffix = ".uny" if (self.ide_repo / "src" / "workspace_read_host.uny").is_file() else ".pnx"
+        source_suffix = ".uy"
         if not (self.ide_repo / "src" / f"workspace_read_host{source_suffix}").is_file():
-            raise CoreSnapshotError("Persistent IDE Core host is missing; update Zunyite_IDE")
-        if not any((self.project / name).is_file() for name in ("zunyite.toml", "pynix.toml")):
-            raise CoreSnapshotError("Project manifest missing")
+            raise CoreSnapshotError("Canonical .uy IDE Core host is missing; migrate the IDE Core checkout first")
+        if not (self.project / "uyava.toml").is_file():
+            raise CoreSnapshotError("Project manifest uyava.toml missing")
         if not self.compiler_python.is_file():
             raise CoreSnapshotError("Compiler interpreter missing")
         # A previous process leaves an EOF sentinel in its response queue.
@@ -49,7 +49,7 @@ class PersistentCoreReader:
             source_dir.mkdir()
             for filename in (f"workspace_read_host{source_suffix}", f"ide_session{source_suffix}", f"project{source_suffix}", f"tooling{source_suffix}"):
                 shutil.copy2(self.ide_repo / "src" / filename, source_dir / filename)
-            (root / ("zunyite.toml" if source_suffix == ".uny" else "pynix.toml")).write_text(
+            (root / "uyava.toml").write_text(
                 f'[project]\nname = "zunyite-ide-core"\nsource = "src"\nentry = "workspace_read_host{source_suffix}"\n',
                 encoding="utf-8",
             )
@@ -107,7 +107,7 @@ class PersistentCoreReader:
         return result["value"]
 
     def open_source(self, source: str) -> dict:
-        if (not isinstance(source, str) or not source.endswith((".uny", ".pnx"))
+        if (not isinstance(source, str) or not source.endswith(".uy")
                 or not (self.project / source).resolve().is_relative_to(self.project)
                 or not (self.project / source).is_file()):
             raise CoreSnapshotError("Invalid project source")
@@ -118,7 +118,7 @@ class PersistentCoreReader:
 
     def read_source(self, source: str) -> dict:
         """Read the authoritative, in-memory Core buffer without touching disk."""
-        if (not isinstance(source, str) or not source.endswith((".uny", ".pnx"))
+        if (not isinstance(source, str) or not source.endswith(".uy")
                 or not (self.project / source).resolve().is_relative_to(self.project)
                 or not (self.project / source).is_file()):
             raise CoreSnapshotError("Invalid project source")
@@ -136,7 +136,7 @@ class PersistentCoreReader:
     def update_source(self, source: str, content: str, revision: int = 1) -> dict:
         if not isinstance(content, str) or len(content.encode("utf-8")) > 1_000_000:
             raise CoreSnapshotError("Invalid source content")
-        if (not isinstance(source, str) or not source.endswith((".uny", ".pnx"))
+        if (not isinstance(source, str) or not source.endswith(".uy")
                 or not (self.project / source).resolve().is_relative_to(self.project)
                 or not (self.project / source).is_file()):
             raise CoreSnapshotError("Invalid project source")
@@ -151,7 +151,7 @@ class PersistentCoreReader:
         return snapshot
 
     def acknowledge_saved_source(self, source: str, content: str) -> dict:
-        if (not isinstance(source, str) or not source.endswith((".uny", ".pnx"))
+        if (not isinstance(source, str) or not source.endswith(".uy")
                 or not (self.project / source).resolve().is_relative_to(self.project)
                 or not (self.project / source).is_file()
                 or not isinstance(content, str)):
@@ -166,7 +166,7 @@ class PersistentCoreReader:
 
     def close_source(self, source: str) -> bool:
         """Close a clean Core document; dirty documents are refused by Core."""
-        if (not isinstance(source, str) or not source.endswith((".uny", ".pnx"))
+        if (not isinstance(source, str) or not source.endswith(".uy")
                 or not (self.project / source).resolve().is_relative_to(self.project)
                 or not (self.project / source).is_file()):
             raise CoreSnapshotError("Invalid source close")
@@ -178,7 +178,7 @@ class PersistentCoreReader:
         return value["closed"]
 
     def discard_source(self, source: str) -> dict:
-        if (not isinstance(source, str) or not source.endswith((".uny", ".pnx"))
+        if (not isinstance(source, str) or not source.endswith(".uy")
                 or not (self.project / source).resolve().is_relative_to(self.project)
                 or not (self.project / source).is_file()):
             raise CoreSnapshotError("Invalid source discard")
@@ -207,7 +207,7 @@ class PersistentCoreReader:
             content = item.get("content")
             revision = item.get("revision")
             if (not isinstance(source, str) or source in seen
-                    or not source.endswith((".uny", ".pnx"))
+                    or not source.endswith(".uy")
                     or not (self.project / source).resolve().is_relative_to(self.project)
                     or not (self.project / source).is_file()
                     or not isinstance(content, str)

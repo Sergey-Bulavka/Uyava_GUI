@@ -6,22 +6,22 @@ from uyava_gui.ide_navigation_bridge import (
 
 
 def test_valid_selection_for_tooling():
-    sources = {"examples/hello.pnx", "compiler/tooling.py"}
-    assert validate_request({"command": "definition", "source": "examples/hello.pnx",
+    sources = {"examples/hello.uy", "compiler/tooling.py"}
+    assert validate_request({"command": "definition", "source": "examples/hello.uy",
                              "line": 1, "column": 9}, sources) == (
-                             "definition", "examples/hello.pnx", 1, 9)
+                             "definition", "examples/hello.uy", 1, 9)
 
 
 @pytest.mark.parametrize("message", [
-    {}, {"command": "run", "source": "examples/hello.pnx", "line": 1, "column": 1},
-    {"command": "definition", "source": "../private.pnx", "line": 1, "column": 1},
+    {}, {"command": "run", "source": "examples/hello.uy", "line": 1, "column": 1},
+    {"command": "definition", "source": "../private.uy", "line": 1, "column": 1},
     {"command": "references", "source": "compiler/tooling.py", "line": 1, "column": 1},
-    {"command": "definition", "source": "examples/hello.pnx", "line": True, "column": 1},
-    {"command": "definition", "source": "examples/hello.pnx", "line": 0, "column": 1},
+    {"command": "definition", "source": "examples/hello.uy", "line": True, "column": 1},
+    {"command": "definition", "source": "examples/hello.uy", "line": 0, "column": 1},
 ])
 def test_invalid_navigation_never_reaches_tooling(message):
     with pytest.raises(ValueError):
-        validate_request(message, {"examples/hello.pnx", "compiler/tooling.py"})
+        validate_request(message, {"examples/hello.uy", "compiler/tooling.py"})
 
 
 def test_result_serialization_is_script_safe():
@@ -69,11 +69,11 @@ def test_webkit_numeric_bridge_normalizes_objective_c_number_like_values():
     class ObjCNumber:
         def __int__(self): return 4
         def __str__(self): return "4"
-    raw = {"command":"definition","source":"examples/hello.pnx",
+    raw = {"command":"definition","source":"examples/hello.uy",
            "line":ObjCNumber(),"column":ObjCNumber()}
     normalized = normalize_webkit_request(raw)
-    assert validate_request(normalized,{"examples/hello.pnx"}) == (
-        "definition","examples/hello.pnx",4,4)
+    assert validate_request(normalized,{"examples/hello.uy"}) == (
+        "definition","examples/hello.uy",4,4)
 
 
 def test_webkit_numeric_bridge_rejects_bad_positions():

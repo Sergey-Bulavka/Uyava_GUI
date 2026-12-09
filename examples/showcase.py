@@ -79,12 +79,12 @@ TREE = [
         "src",
         "src",
         [
-            tree_node("main", "main.uny"),
+            tree_node("main", "main.uy"),
             tree_node(
                 "ui",
                 "ui",
                 [
-                    tree_node("components", "components.uny"),
+                    tree_node("components", "components.uy"),
                 ],
             ),
         ],
@@ -754,7 +754,7 @@ def ide_app_page(state):
                 "Keyboard-navigable project structure.",
             ), 320, 900),
             fill(card(
-                "main.uny",
+                "main.uy",
                 advanced_viewport(
                     rich_editor(
                         "ide-editor",
@@ -780,8 +780,8 @@ def ide_app_page(state):
                         table_column("file", "File", 180),
                     ],
                     [
-                        table_row("p1", ["Info", "Workspace is ready", "main.uny"]),
-                        table_row("p2", ["Hint", "Commercial Product Pass active", "gallery.uny"]),
+                        table_row("p1", ["Info", "Workspace is ready", "main.uy"]),
+                        table_row("p2", ["Hint", "Commercial Product Pass active", "gallery.uy"]),
                     ],
                     selected_id="p1",
                 ),
@@ -853,11 +853,11 @@ FILE_MANAGER_FOLDER_CONTENTS = {
         ("f-tests", "tests", "Folder", "—"),
     ],
     "src": [
-        ("f-main", "main.uny", "Zunyite", "4 KB"),
+        ("f-main", "main.uy", "Zunyite", "4 KB"),
         ("f-ui", "ui", "Folder", "—"),
     ],
     "ui": [
-        ("f-components", "components.uny", "Zunyite", "8 KB"),
+        ("f-components", "components.uy", "Zunyite", "8 KB"),
     ],
     "assets": [],
     "tests": [],

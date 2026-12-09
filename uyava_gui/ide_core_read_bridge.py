@@ -24,15 +24,15 @@ def read_core_snapshot(ide_repo: Path, project: Path, compiler_python: Path,
     ide_repo = Path(ide_repo).resolve()
     project = Path(project).resolve()
     compiler_python = Path(compiler_python).resolve()
-    source_suffix = ".uny" if (ide_repo / "src" / "ide_session.uny").is_file() else ".pnx"
+    source_suffix = ".uy"
     if not (ide_repo / "src" / f"ide_session{source_suffix}").is_file():
-        raise CoreSnapshotError("Official IDE Core repository is unavailable")
-    if not any((project / name).is_file() for name in ("zunyite.toml", "pynix.toml")):
-        raise CoreSnapshotError("Snapshot project must have a zunyite.toml or legacy pynix.toml")
+        raise CoreSnapshotError("Canonical .uy IDE Core sources are unavailable")
+    if not (project / "uyava.toml").is_file():
+        raise CoreSnapshotError("Snapshot project must have a uyava.toml")
     if not compiler_python.is_file():
         raise CoreSnapshotError("Zunyite compiler interpreter is unavailable")
     if source is not None:
-        if (not source or not source.endswith((".uny", ".pnx"))
+        if (not source or not source.endswith(".uy")
                 or not (project / source).resolve().is_relative_to(project)
                 or not (project / source).is_file()):
             raise CoreSnapshotError("Source must be a Zunyite file inside project")
@@ -42,7 +42,7 @@ def read_core_snapshot(ide_repo: Path, project: Path, compiler_python: Path,
         dest.mkdir()
         for filename in (f"ide_session{source_suffix}", f"project{source_suffix}", f"tooling{source_suffix}"):
             shutil.copy2(ide_repo / "src" / filename, dest / filename)
-        (root / ("zunyite.toml" if source_suffix == ".uny" else "pynix.toml")).write_text(
+        (root / "uyava.toml").write_text(
             f'[project]\nname = "zunyite-ide-read"\nsource = "src"\nentry = "main{source_suffix}"\n',
             encoding="utf-8",
         )

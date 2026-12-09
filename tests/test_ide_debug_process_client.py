@@ -8,7 +8,7 @@ def test_client_rejects_bad_debug_sources(tmp_path):
     executable = tmp_path / "python"
     executable.write_text("", encoding="utf-8")
     client = DebugProcessClient(tmp_path, executable)
-    for source in ("../escape.pnx", "missing.pnx", "/tmp/source.pnx"):
+    for source in ("../escape.uy", "missing.uy", "/tmp/source.uy"):
         with pytest.raises(DebugClientError):
             client.launch(source)
 
@@ -139,18 +139,18 @@ def test_debugger_navigation_requires_paused_valid_project_location():
 
 
 def test_client_rejects_breakpoints_outside_project(tmp_path):
-    (tmp_path / "main.pnx").write_text("pass", encoding="utf-8")
+    (tmp_path / "main.uy").write_text("pass", encoding="utf-8")
     client = DebugProcessClient(tmp_path, tmp_path / "python")
-    for entries in ([{"source": "../escape.pnx", "line": 1}],
-                    [{"source": "/tmp/test.pnx", "line": 1}],
-                    [{"source": "main.pnx", "line": True}],
+    for entries in ([{"source": "../escape.uy", "line": 1}],
+                    [{"source": "/tmp/test.uy", "line": 1}],
+                    [{"source": "main.uy", "line": True}],
                     [{}], [{}] * 257):
         with pytest.raises(DebugClientError):
             client.set_breakpoints(entries)
 
 
 def test_client_transmits_project_breakpoints(tmp_path):
-    (tmp_path / "main.pnx").write_text("pass", encoding="utf-8")
+    (tmp_path / "main.uy").write_text("pass", encoding="utf-8")
     class Worker:
         def __init__(self):
             self.packet = None
@@ -162,7 +162,7 @@ def test_client_transmits_project_breakpoints(tmp_path):
     client = DebugProcessClient(tmp_path, tmp_path / "python")
     client._worker = Worker()
     client._session = "s1"
-    result = client.set_breakpoints([{"source": "main.pnx", "line": 1}])
+    result = client.set_breakpoints([{"source": "main.uy", "line": 1}])
     assert result["breakpoints"] == 1
     assert client._worker.packet["session"] == "s1"
     assert client._worker.packet["command"] == "setBreakpoints"
@@ -259,7 +259,7 @@ def test_debugger_program_output_is_bounded_and_rendered_as_text():
 def test_client_does_not_retain_worker_if_program_finishes_during_launch(tmp_path, monkeypatch):
     from uyava_gui import ide_debug_process_client as bridge
 
-    source = tmp_path / "main.pnx"
+    source = tmp_path / "main.uy"
     source.write_text("function main()\\n    print(1)\n", encoding="utf-8")
     created = []
 
@@ -283,12 +283,12 @@ def test_client_does_not_retain_worker_if_program_finishes_during_launch(tmp_pat
 
     monkeypatch.setattr(bridge, "_Worker", FinishedWorker)
     client = DebugProcessClient(tmp_path, tmp_path / "python")
-    first = client.launch("main.pnx")
+    first = client.launch("main.uy")
     assert first["output"] == "1"
     assert created[0].closed
     assert client._worker is None
     assert client._session is None
-    second = client.launch("main.pnx")
+    second = client.launch("main.uy")
     assert second["state"] == "finished"
     assert created[1].closed
 
@@ -735,7 +735,7 @@ def test_project_toolbar_context_does_not_overlap_or_show_demo_read_only_label()
     root = Path(__file__).resolve().parents[1]
     source = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     css = (root / "examples/icon_direction_preview.html").read_text(encoding="utf-8")
-    assert '"▾ main.pnx", "▾ Current File", 1' in source
+    assert '"▾ main.uy", "▾ Current File", 1' in source
     assert '"⑂ main · 1 modified", escaped_name, 1' in source
     assert ".workspace-mode .workspace-toolbar>.current-branch{flex:0 1 185px!important" in css
     assert "text-overflow:ellipsis!important" in css

@@ -202,7 +202,7 @@ def test_debugger_worker_patch_is_visible_to_launch(tmp_path, monkeypatch):
     import uyava_gui.ide_debug_process_client as debug
     from uyava_gui.ide_debug_process_client import DebugProcessClient
 
-    source = tmp_path / "main.uny"
+    source = tmp_path / "main.uy"
     source.write_text("function main()\n    print(1)\n", encoding="utf-8")
     used = []
 
@@ -225,7 +225,7 @@ def test_debugger_worker_patch_is_visible_to_launch(tmp_path, monkeypatch):
             self.closed = True
 
     monkeypatch.setattr(debug, "_Worker", FakeWorker)
-    reply = DebugProcessClient(tmp_path, tmp_path / "compiler_python").launch("main.uny")
+    reply = DebugProcessClient(tmp_path, tmp_path / "compiler_python").launch("main.uy")
     assert reply["state"] == "finished"
     assert len(used) == 1 and used[0].closed
 
@@ -281,8 +281,10 @@ def test_native_ide_uses_canonical_read_only_git_adapters():
 def test_file_icon_registry_recognizes_source_files():
     from uyava_gui.ide_file_icons import ICON_TINT, file_icon_type
 
-    assert file_icon_type("src/main.uny") == file_icon_type("src/old.pnx")
-    assert file_icon_type("src/main.uny") in ICON_TINT
+    assert file_icon_type("src/main.uy") in ICON_TINT
+    assert file_icon_type("src/main.uy") != "file"
+    assert file_icon_type("src/old.pnx") == "file"
+    assert file_icon_type("src/old.uny") == "file"
     assert file_icon_type.__module__ == "uyava_gui.ide_file_icons"
 
 

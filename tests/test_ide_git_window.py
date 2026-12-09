@@ -28,11 +28,11 @@ def repo(tmp_path):
     git(tmp_path,"init","-q")
     git(tmp_path,"config","user.name","PYNIX Git Test")
     git(tmp_path,"config","user.email","git@example.invalid")
-    (tmp_path/"main.pnx").write_text("first\n",encoding="utf-8")
-    git(tmp_path,"add","main.pnx")
+    (tmp_path/"main.uy").write_text("first\n",encoding="utf-8")
+    git(tmp_path,"add","main.uy")
     git(tmp_path,"commit","-qm","Initial PYNIX project")
-    (tmp_path/"main.pnx").write_text("first\nsecond\n",encoding="utf-8")
-    git(tmp_path,"add","main.pnx")
+    (tmp_path/"main.uy").write_text("first\nsecond\n",encoding="utf-8")
+    git(tmp_path,"add","main.uy")
     git(tmp_path,"commit","-qm","Update PYNIX source")
     git(tmp_path,"branch","feature/read-only")
     return tmp_path
@@ -58,8 +58,8 @@ def test_real_branches_commits_worktrees_and_filtering(tmp_path):
     assert len(read_git_log(root,user="PYNIX Git Test")["commits"])==2
     ref="refs/heads/feature/read-only"
     assert len(read_git_log(root,branch=ref)["commits"])==2
-    assert len(read_git_log(root,path="main.pnx")["commits"])==2
-    assert not read_git_log(root,path="unknown.pnx")["commits"]
+    assert len(read_git_log(root,path="main.uy")["commits"])==2
+    assert not read_git_log(root,path="unknown.uy")["commits"]
     full_sha=git(root,"rev-parse","HEAD")
     assert [c["sha"] for c in read_git_log(root,text=full_sha)["commits"]]==[full_sha]
 
@@ -70,10 +70,10 @@ def test_selected_commit_files_and_safe_unified_diff(tmp_path):
     entry=read_git_commit(root,sha)
     assert entry["sha"]==sha
     assert entry["author"]=="PYNIX Git Test"
-    assert any(f["path"]=="main.pnx" for f in entry["files"])
-    patch=read_git_diff(root,sha,"main.pnx")
+    assert any(f["path"]=="main.uy" for f in entry["files"])
+    patch=read_git_diff(root,sha,"main.uy")
     assert patch["sha"]==sha
-    assert patch["path"]=="main.pnx"
+    assert patch["path"]=="main.uy"
     assert "+second" in patch["diff"]
 
 
@@ -87,7 +87,7 @@ def test_untrusted_git_revisions_and_paths_are_rejected(tmp_path):
         with pytest.raises(GitLogError):
             read_git_diff(root,sha,bad)
     with pytest.raises(GitLogError):
-        read_git_diff(root,sha,"not-in-commit.pnx")
+        read_git_diff(root,sha,"not-in-commit.uy")
     with pytest.raises(GitLogError):
         read_git_log(root,branch="--all")
     with pytest.raises(GitLogError):

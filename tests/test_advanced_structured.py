@@ -23,12 +23,12 @@ def sample_tree():
             "src",
             "src",
             [
-                tree_node("main", "main.pnx"),
+                tree_node("main", "main.uy"),
                 tree_node(
                     "ui",
                     "ui",
                     [
-                        tree_node("window", "window.pnx"),
+                        tree_node("window", "window.uy"),
                     ],
                 ),
             ],
@@ -47,8 +47,8 @@ def sample_columns():
 
 def sample_rows():
     return [
-        table_row("r1", ["main.pnx", "PYNIX", "4 KB"]),
-        table_row("r2", ["window.pnx", "PYNIX", "9 KB"]),
+        table_row("r1", ["main.uy", "PYNIX", "4 KB"]),
+        table_row("r2", ["window.uy", "PYNIX", "9 KB"]),
     ]
 
 
@@ -383,7 +383,7 @@ def test_adv02_table_intrinsic_width_honors_declared_columns():
             table_column("state", "State", 120),
         ],
         [
-            table_row("one", ["main.pnx", "PYNIX", "Modified"]),
+            table_row("one", ["main.uy", "PYNIX", "Modified"]),
         ],
     )
 

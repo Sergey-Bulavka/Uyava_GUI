@@ -24,13 +24,13 @@ TREE_NODES = [
         "src",
         "src",
         [
-            tree_node("main", "main.uny"),
+            tree_node("main", "main.uy"),
             tree_node(
                 "ui",
                 "ui",
                 [
-                    tree_node("window", "window.uny"),
-                    tree_node("controls", "controls.uny"),
+                    tree_node("window", "window.uy"),
+                    tree_node("controls", "controls.uy"),
                 ],
             ),
         ],
@@ -39,8 +39,8 @@ TREE_NODES = [
         "tests",
         "tests",
         [
-            tree_node("test-main", "test_main.uny"),
-            tree_node("test-ui", "test_ui.uny"),
+            tree_node("test-main", "test_main.uy"),
+            tree_node("test-ui", "test_ui.uy"),
         ],
     ),
     tree_node("readme", "README.md"),
@@ -53,9 +53,9 @@ TABLE_COLUMNS = [
 ]
 
 TABLE_ROWS = [
-    table_row("file-main", ["main.uny", "Zunyite", "Modified"]),
-    table_row("file-window", ["window.uny", "Zunyite", "Clean"]),
-    table_row("file-controls", ["controls.uny", "Zunyite", "Clean"]),
+    table_row("file-main", ["main.uy", "Zunyite", "Modified"]),
+    table_row("file-window", ["window.uy", "Zunyite", "Clean"]),
+    table_row("file-controls", ["controls.uy", "Zunyite", "Clean"]),
     table_row("file-readme", ["README.md", "Markdown", "Clean"]),
 ]
 

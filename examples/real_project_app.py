@@ -88,7 +88,7 @@ def build(explorer, state):
     rows = [
         table_row(entry.path, [
             entry.name,
-            "Folder" if entry.is_directory else ("Zunyite" if entry.name.lower().endswith((".uny", ".pnx")) else "File"),
+            "Folder" if entry.is_directory else ("Zunyite" if entry.name.lower().endswith(".uy") else "File"),
             "—" if entry.size is None else str(entry.size) + " B",
         ])
         for entry in entries
@@ -195,8 +195,8 @@ def _open(explorer, state, item_id):
     if path is None:
         state["message"] = "Folder: " + (explorer.folder or explorer.root.name)
         return
-    if not path.lower().endswith((".uny", ".pnx")):
-        state["message"] = "Only .uny or legacy .pnx files can be previewed."
+    if not path.lower().endswith(".uy"):
+        state["message"] = "Only .uy files can be previewed."
         return
     state["preview"] = explorer.read_source(path)
     state["message"] = "Preview: " + path + " (read-only)"

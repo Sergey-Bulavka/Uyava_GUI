@@ -7,7 +7,7 @@ from uyava_gui.ide_tooling_symbols import read_symbols
 
 
 def test_symbols_adapter_accepts_public_protocol_and_bounds_entries(tmp_path, monkeypatch):
-    (tmp_path / "pynix.toml").write_text("[project]\nname='demo'\n", encoding="utf-8")
+    (tmp_path / "uyava.toml").write_text("[project]\nname='demo'\n", encoding="utf-8")
     interpreter = tmp_path / "python"
     interpreter.write_text("", encoding="utf-8")
     payload = {
@@ -34,7 +34,7 @@ def test_symbols_adapter_accepts_public_protocol_and_bounds_entries(tmp_path, mo
 
 
 def test_symbols_adapter_rejects_unknown_protocol(tmp_path, monkeypatch):
-    (tmp_path / "pynix.toml").write_text("[project]", encoding="utf-8")
+    (tmp_path / "uyava.toml").write_text("[project]", encoding="utf-8")
     interpreter = tmp_path / "python"
     interpreter.write_text("", encoding="utf-8")
     def fake_run(command, **kwargs):

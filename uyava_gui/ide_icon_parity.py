@@ -94,7 +94,7 @@ TREE_ICON_BINDINGS = (
     (".workspace-mode .project-glyph[data-uyava-semantic='generic']", "fileTypes/text", True),
 )
 # Extension-specific icons are painted in both the Project tree and tabs.
-# Do not replace Zunyite (.uny and legacy .pnx) or Python (.py/.pyi) identity marks.
+# Do not replace Zunyite (.uy) or Python (.py/.pyi) identity marks.
 # Bind generic fallback before specific extensions, and do not overwrite a
 # previously matched specific glyph on the next MutationObserver pass.
 TREE_EXTENSION_BINDINGS = tuple(

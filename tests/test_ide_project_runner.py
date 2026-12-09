@@ -15,7 +15,7 @@ def test_runner_rejects_project_without_manifest(tmp_path):
 
 
 def test_runner_invokes_compiler_without_shell(tmp_path, monkeypatch):
-    (tmp_path / "pynix.toml").write_text("[project]\nname='demo'\n")
+    (tmp_path / "uyava.toml").write_text("[project]\nname='demo'\n")
     python = tmp_path / "python"
     python.write_text("", encoding="utf-8")
     captured = []
@@ -89,7 +89,7 @@ def test_run_error_locations_are_clickable_and_bounded():
 
 def test_runner_check_configuration_uses_pinned_compiler(tmp_path, monkeypatch):
     from io import StringIO
-    (tmp_path / "pynix.toml").write_text("[project]\nname='demo'\n", encoding="utf-8")
+    (tmp_path / "uyava.toml").write_text("[project]\nname='demo'\n", encoding="utf-8")
     python = tmp_path / "python"
     python.write_text("", encoding="utf-8")
     commands = []
@@ -125,8 +125,8 @@ def test_run_configuration_is_restricted_at_native_and_ui_boundaries():
     assert "const source=prior?(prior.source||null)" in preview
 
 
-def test_run_current_pynix_file_invokes_single_file_compiler(tmp_path, monkeypatch):
-    source = tmp_path / "src" / "main.pnx"
+def test_run_current_uyava_file_invokes_single_file_compiler(tmp_path, monkeypatch):
+    source = tmp_path / "src" / "main.uy"
     source.parent.mkdir()
     source.write_text('print("hello")', encoding="utf-8")
     python = tmp_path / "compiler_python"
@@ -144,7 +144,7 @@ def test_run_current_pynix_file_invokes_single_file_compiler(tmp_path, monkeypat
         lambda command, **kwargs: (calls.append((command, kwargs)) or FakeProcess()),
     )
     runner = ProjectRunner(tmp_path, python)
-    runner.start(source="src/main.pnx")
+    runner.start(source="src/main.uy")
     assert calls[0][0] == [
         str(python), "-u", "-m", "compiler", "run", str(source), "--single-file"
     ]
@@ -179,8 +179,8 @@ def test_run_current_python_file_uses_project_interpreter(tmp_path, monkeypatch)
 
 
 @pytest.mark.parametrize("source", [
-    "../outside.py", "/tmp/outside.py", "missing.pnx",
-    "project/config.toml", "main.pnx;rm -rf .", "",
+    "../outside.py", "/tmp/outside.py", "missing.uy",
+    "project/config.toml", "main.uy;rm -rf .", "",
 ])
 def test_run_current_rejects_untrusted_source_paths(tmp_path, source):
     python = tmp_path / "python"
@@ -218,12 +218,12 @@ def test_native_run_buttons_select_current_file_and_output_window():
     assert "['run','Run Project']" in chrome
 
 
-def test_run_output_links_support_python_tracebacks_and_pynix_locations():
+def test_run_output_links_support_python_tracebacks_and_uyava_locations():
     preview = (
         Path(__file__).resolve().parents[1] /
         "uyava_gui" / "ide_workspace_preview.py"
     ).read_text(encoding="utf-8")
-    assert r"\\.(?:uny|pnx|py)" in preview
+    assert r"\\.(?:uy|py)" in preview
     assert 'line.match(/File ["\']' in preview
     assert "new CustomEvent('pynix:navigate'" in preview
 
@@ -259,13 +259,13 @@ def test_current_file_regex_has_valid_python_string_escape():
     preview_file = root / "uyava_gui/ide_workspace_preview.py"
     source = preview_file.read_text(encoding="utf-8")
     ast.parse(source)
-    assert r"if(!/\\.(uny|pnx|py)$/i.test(source)" in source
-    assert r"if(!/\.(uny|pnx|py)$/i.test(source)" not in source
+    assert r"if(!/\\.(uy|py)$/i.test(source)" in source
+    assert r"if(!/\.(uy|py)$/i.test(source)" not in source
 
 
-def test_run_current_file_and_error_navigation_include_canonical_uny():
+def test_run_current_file_and_error_navigation_include_canonical_uy():
     root = Path(__file__).resolve().parents[1]
     preview = (root / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
-    assert r"if(!/\\.(uny|pnx|py)$/i.test(source)" in preview
-    assert r"\\.(?:uny|pnx|py)):(\\d+)" in preview
-    assert "Run supports saved .uny, .pnx and .py project files." in preview
+    assert r"if(!/\\.(uy|py)$/i.test(source)" in preview
+    assert r"\\.(?:uy|py)):(\\d+)" in preview
+    assert "Run supports saved .uy and .py project files." in preview

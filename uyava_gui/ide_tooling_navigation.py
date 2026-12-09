@@ -17,8 +17,8 @@ def query_navigation(root: Path, python: Path, command: str, source: str,
     root = Path(root).resolve()
     python = Path(python).resolve()
     requested = (root / source).resolve()
-    if not requested.is_relative_to(root) or requested.suffix not in (".uny", ".pnx") or not requested.is_file():
-        raise ValueError("Select a Zunyite source (.uny or legacy .pnx) inside the project")
+    if not requested.is_relative_to(root) or requested.suffix != ".uy" or not requested.is_file():
+        raise ValueError("Select a Uyava source (.uy) inside the project")
     if line < 1 or column < 1:
         raise ValueError("Line and column are one-based")
     if not python.is_file():
@@ -35,9 +35,9 @@ def query_navigation(root: Path, python: Path, command: str, source: str,
                 detail = detail[-1200:]
             if "source does not belong to the compiled project" in detail:
                 return {"error": ("Selected file is outside the compiled module graph. "
-                                  "The project entry is defined by zunyite.toml or pynix.toml; "
+                                  "The project entry is defined by uyava.toml; "
                                   "open a module imported by that entry or use a "
-                                  "separate Zunyite project manifest for this example.")}
+                                  "separate Uyava project manifest for this example.")}
             return {"error": ("Compiler tooling failed: " + detail) if detail
                     else f"Compiler tooling exited with code {result.returncode}"}
         data = json.loads(result.stdout)

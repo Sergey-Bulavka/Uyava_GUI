@@ -10,19 +10,19 @@ from uyava_gui import ide_core_read_bridge as bridge
 def test_read_snapshot_runs_official_core_in_isolated_temp_project(tmp_path, monkeypatch):
     ide = tmp_path / "PYNIX_IDE"
     (ide / "src").mkdir(parents=True)
-    for name in ("ide_session.pnx", "project.pnx", "tooling.pnx"):
+    for name in ("ide_session.uy", "project.uy", "tooling.uy"):
         (ide / "src" / name).write_text("placeholder", encoding="utf-8")
     target = tmp_path / "target"
     target.mkdir()
-    (target / "pynix.toml").write_text("[project]", encoding="utf-8")
-    (target / "main.pnx").write_text("function main()\n", encoding="utf-8")
+    (target / "uyava.toml").write_text("[project]", encoding="utf-8")
+    (target / "main.uy").write_text("function main()\n", encoding="utf-8")
     python = tmp_path / "python"
     python.write_text("", encoding="utf-8")
     observed = {}
 
     def fake_run(argv, **kw):
         root = Path(kw["cwd"])
-        program = (root / "src" / "main.pnx").read_text(encoding="utf-8")
+        program = (root / "src" / "main.uy").read_text(encoding="utf-8")
         observed["program"] = program
         assert "ide.workspaceReadSnapshot()" in program
         assert "ide.openSource(" in program
@@ -31,22 +31,22 @@ def test_read_snapshot_runs_official_core_in_isolated_temp_project(tmp_path, mon
         ) + "\n")
 
     monkeypatch.setattr(bridge.subprocess, "run", fake_run)
-    got = bridge.read_core_snapshot(ide, target, python, source="main.pnx")
+    got = bridge.read_core_snapshot(ide, target, python, source="main.uy")
     assert got["projectOpen"] is True
-    assert "main.pnx" in observed["program"]
+    assert "main.uy" in observed["program"]
 
 
 def test_read_snapshot_refuses_outside_paths(tmp_path):
     ide = tmp_path / "IDE"
     (ide / "src").mkdir(parents=True)
-    (ide / "src" / "ide_session.pnx").write_text("", encoding="utf-8")
+    (ide / "src" / "ide_session.uy").write_text("", encoding="utf-8")
     project = tmp_path / "project"
     project.mkdir()
-    (project / "pynix.toml").write_text("", encoding="utf-8")
+    (project / "uyava.toml").write_text("", encoding="utf-8")
     python = tmp_path / "python"
     python.write_text("", encoding="utf-8")
     with pytest.raises(bridge.CoreSnapshotError):
-        bridge.read_core_snapshot(ide, project, python, source="../escape.pnx")
+        bridge.read_core_snapshot(ide, project, python, source="../escape.uy")
 
 
 def test_v4_integrates_core_snapshot_without_replacing_editor():

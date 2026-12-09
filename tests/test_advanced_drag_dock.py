@@ -72,14 +72,14 @@ def state():
 
 
 def test_adv03_drag_payload_is_logical_and_operation_limited():
-    payload = drag_payload("file", "src/main.pnx", ["copy", "move"])
+    payload = drag_payload("file", "src/main.uy", ["copy", "move"])
 
     assert payload.kind == "file"
-    assert payload.value == "src/main.pnx"
+    assert payload.value == "src/main.uy"
     assert payload.operations == ("copy", "move")
 
     with pytest.raises(GUIError) as failure:
-        drag_payload("file", "src/main.pnx", ["link"])
+        drag_payload("file", "src/main.uy", ["link"])
     assert failure.value.code == "UY-GUI-010"
 
 
@@ -88,7 +88,7 @@ def test_adv03_drag_and_drop_wrappers_are_geometry_neutral():
     source = draggable(
         content,
         "source",
-        drag_payload("file", "main.pnx"),
+        drag_payload("file", "main.uy"),
     )
     target = drop_target(
         content,
@@ -109,12 +109,12 @@ def test_adv03_drop_event_contains_only_logical_payload():
         target="destination",
         source_id="source",
         payload_kind="file",
-        payload_value="main.pnx",
+        payload_value="main.uy",
         operation="move",
     )
 
     assert event.target == "destination"
-    assert event.payload_value == "main.pnx"
+    assert event.payload_value == "main.uy"
 
     with pytest.raises(GUIError):
         GUIEvent(
@@ -122,7 +122,7 @@ def test_adv03_drop_event_contains_only_logical_payload():
             target="destination",
             source_id="source",
             payload_kind="file",
-            payload_value="main.pnx",
+            payload_value="main.uy",
             operation="link",
         )
 
@@ -224,7 +224,7 @@ def test_adv03_backend_normalizes_generic_drop_event():
         _uyava_dock_region=None,
     )
     info = FakeDragInfo(
-        '{"source_id":"source","kind":"file","value":"main.pnx","operations":["move"]}'
+        '{"source_id":"source","kind":"file","value":"main.uy","operations":["move"]}'
     )
 
     assert backend._queue_drop_from_info(window, target, info) is True
@@ -233,7 +233,7 @@ def test_adv03_backend_normalizes_generic_drop_event():
         target="destination",
         source_id="source",
         payload_kind="file",
-        payload_value="main.pnx",
+        payload_value="main.uy",
         operation="move",
     )
 
@@ -267,7 +267,7 @@ def test_adv03_backend_rejects_unaccepted_payload_kind():
         _uyava_accepted_operations=("copy",),
     )
     info = FakeDragInfo(
-        '{"source_id":"source","kind":"file","value":"main.pnx","operations":["copy"]}'
+        '{"source_id":"source","kind":"file","value":"main.uy","operations":["copy"]}'
     )
 
     assert backend._drop_operation_for_info(target, info) == 0

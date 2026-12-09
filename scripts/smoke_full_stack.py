@@ -31,63 +31,63 @@ def main() -> None:
     with tempfile.TemporaryDirectory(prefix="zunyite-full-stack-") as temp:
         project = Path(temp)
         (project / "src").mkdir()
-        (project / "zunyite.toml").write_text(
-            '[project]\nname = "acceptance"\nsource = "src"\nentry = "main.uny"\n',
+        (project / "uyava.toml").write_text(
+            '[project]\nname = "acceptance"\nsource = "src"\nentry = "main.uy"\n',
             encoding="utf-8",
         )
         original = 'function main()\n    print("ZUNYITE_RUN_OK")\n'
-        source = project / "src" / "main.uny"
+        source = project / "src" / "main.uy"
         source.write_text(original, encoding="utf-8")
-        legacy = project / "src" / "legacy.pnx"
-        legacy.write_text('function helper()\n    pass\n', encoding="utf-8")
+        secondary = project / "src" / "secondary.uy"
+        secondary.write_text('function helper()\n    pass\n', encoding="utf-8")
 
         session = WorkspaceSession(project)
-        assert session.open("src/main.uny").text == original
-        assert session.open("src/legacy.pnx").text == legacy.read_text(encoding="utf-8")
-        session.create_file("src/new_file.uny", content="function hello()\n    pass\n")
-        assert (project / "src" / "new_file.uny").is_file()
-        print("PASS: isolated .uny create + .pnx compatibility", flush=True)
+        assert session.open("src/main.uy").text == original
+        assert session.open("src/secondary.uy").text == secondary.read_text(encoding="utf-8")
+        session.create_file("src/new_file.uy", content="function hello()\n    pass\n")
+        assert (project / "src" / "new_file.uy").is_file()
+        print("PASS: isolated .uy create and open", flush=True)
 
         core = PersistentCoreReader(ide_core, project, compiler_python)
         try:
             snapshot = core.start()
             assert isinstance(snapshot, dict)
-            core.open_source("src/main.uny")
-            first = core.read_source("src/main.uny")
+            core.open_source("src/main.uy")
+            first = core.read_source("src/main.uy")
             assert first["content"] == original, first
             edited = 'function main()\n    print("UNSAVED_BUFFER")\n'
             revision = first["revision"] + 1
-            core.update_source("src/main.uny", edited, revision)
-            state = core.read_source("src/main.uny")
+            core.update_source("src/main.uy", edited, revision)
+            state = core.read_source("src/main.uy")
             assert state["content"] == edited and state["dirty"], state
             assert source.read_text(encoding="utf-8") == original
-            print("PASS: Core mirrors unsaved .uny edits without disk writes", flush=True)
+            print("PASS: Core mirrors unsaved .uy edits without disk writes", flush=True)
 
             restored = core.restart_with_buffers([
-                {"source": "src/main.uny", "content": edited, "revision": revision},
+                {"source": "src/main.uy", "content": edited, "revision": revision},
             ])
             assert restored["restored"] == 1, restored
-            state = core.read_source("src/main.uny")
+            state = core.read_source("src/main.uy")
             assert state["content"] == edited and state["dirty"], state
             assert source.read_text(encoding="utf-8") == original
             print("PASS: Core restart restores unsaved editor buffer", flush=True)
 
-            core.discard_source("src/main.uny")
-            assert core.read_source("src/main.uny")["content"] == original
-            assert not core.read_source("src/main.uny")["dirty"]
-            assert core.close_source("src/main.uny")
-            core.open_source("src/legacy.pnx")
-            assert core.read_source("src/legacy.pnx")["content"] == legacy.read_text(encoding="utf-8")
-            print("PASS: Core discard, close and legacy .pnx read", flush=True)
+            core.discard_source("src/main.uy")
+            assert core.read_source("src/main.uy")["content"] == original
+            assert not core.read_source("src/main.uy")["dirty"]
+            assert core.close_source("src/main.uy")
+            core.open_source("src/secondary.uy")
+            assert core.read_source("src/secondary.uy")["content"] == secondary.read_text(encoding="utf-8")
+            print("PASS: Core discard, close and second .uy source read", flush=True)
         finally:
             core.close()
 
         runner = ProjectRunner(project, compiler_python)
         try:
-            runner.start(source="src/main.uny")
+            runner.start(source="src/main.uy")
             result = runner.collect(timeout=30)
             assert result["exitCode"] == 0 and "ZUNYITE_RUN_OK" in result["output"], result
-            print("PASS: real .uny Run Current File", flush=True)
+            print("PASS: real .uy Run Current File", flush=True)
         finally:
             runner.close()
 

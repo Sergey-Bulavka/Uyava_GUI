@@ -26,7 +26,7 @@ def _launch(tmp_path, *, with_core=False, extra=(), env=None):
     project.mkdir()
     core = tmp_path / "Zunyite_IDE"
     if with_core:
-        host = core / "src" / "workspace_read_host.uny"
+        host = core / "src" / "workspace_read_host.uy"
         host.parent.mkdir(parents=True)
         host.write_text("pass\n", encoding="utf-8")
     environment = os.environ.copy()

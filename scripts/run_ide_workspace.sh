@@ -31,7 +31,7 @@ for arg in "$@"; do
     break
   fi
 done
-if [[ "$EXPLICIT_CORE" == false && "$CORE" != off && -f "$CORE/src/workspace_read_host.uny" ]]; then
+if [[ "$EXPLICIT_CORE" == false && "$CORE" != off && -f "$CORE/src/workspace_read_host.uy" ]]; then
   CORE="$(cd "$CORE" && pwd -P)"
   echo "Connecting Zunyite IDE Core: $CORE"
   cd "$ROOT"

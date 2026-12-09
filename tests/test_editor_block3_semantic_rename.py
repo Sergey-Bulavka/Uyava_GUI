@@ -9,9 +9,9 @@ from uyava_gui.ide_semantic_rename import RenamePlanError, plan_semantic_rename
 def _project(tmp_path):
     src = tmp_path / "src"
     src.mkdir()
-    (tmp_path / "pynix.toml").write_text("[project]\nname='example'\n", encoding="utf-8")
-    main = src / "main.pnx"
-    util = src / "util.pnx"
+    (tmp_path / "uyava.toml").write_text("[project]\nname='example'\n", encoding="utf-8")
+    main = src / "main.uy"
+    util = src / "util.uy"
     main.write_text(
         'import util\nfunction main()\n    let value = util.helper()\n', encoding="utf-8")
     util.write_text(
@@ -45,14 +45,14 @@ def test_semantic_rename_updates_only_compiler_verified_cross_file_spans(tmp_pat
         "uyava_gui.ide_semantic_rename.query_navigation",
         lambda *args: payload,
     )
-    plan = plan_semantic_rename(tmp_path, tmp_path / "python", "src/main.pnx", 3, 22, "renamed")
+    plan = plan_semantic_rename(tmp_path, tmp_path / "python", "src/main.uy", 3, 22, "renamed")
     assert plan["symbol"] == "helper"
     assert plan["occurrences"] == 3
     edits = {entry["source"]: entry for entry in plan["files"]}
-    assert set(edits) == {"src/main.pnx", "src/util.pnx"}
-    assert "util.renamed()" in edits["src/main.pnx"]["after"]
-    assert "public function renamed()" in edits["src/util.pnx"]["after"]
-    assert "    renamed()" in edits["src/util.pnx"]["after"]
+    assert set(edits) == {"src/main.uy", "src/util.uy"}
+    assert "util.renamed()" in edits["src/main.uy"]["after"]
+    assert "public function renamed()" in edits["src/util.uy"]["after"]
+    assert "    renamed()" in edits["src/util.uy"]["after"]
     assert main.read_text(encoding="utf-8") == first
     assert util.read_text(encoding="utf-8") == second
 
@@ -68,14 +68,14 @@ def test_semantic_rename_fails_closed_on_incorrect_compiler_offset(tmp_path, mon
                             "start": {"offset": 0}, "end": {"offset": 5}}],
         })
     with pytest.raises(RenamePlanError, match="differs from target"):
-        plan_semantic_rename(tmp_path, tmp_path / "python", "src/main.pnx", 3, 22, "renamed")
+        plan_semantic_rename(tmp_path, tmp_path / "python", "src/main.uy", 3, 22, "renamed")
 
 
 def test_semantic_rename_rejects_keyword_and_outside_project(tmp_path, monkeypatch):
     _, util = _project(tmp_path)
     with pytest.raises(RenamePlanError, match="non-keyword"):
-        plan_semantic_rename(tmp_path, tmp_path / "python", "src/main.pnx", 1, 1, "return")
-    outside = tmp_path.parent / "outside.pnx"
+        plan_semantic_rename(tmp_path, tmp_path / "python", "src/main.uy", 1, 1, "return")
+    outside = tmp_path.parent / "outside.uy"
     outside.write_text("function external()\n    pass\n", encoding="utf-8")
     monkeypatch.setattr(
         "uyava_gui.ide_semantic_rename.query_navigation", lambda *args: {
@@ -85,4 +85,4 @@ def test_semantic_rename_rejects_keyword_and_outside_project(tmp_path, monkeypat
             "references": [],
         })
     with pytest.raises(RenamePlanError, match="outside indexed"):
-        plan_semantic_rename(tmp_path, tmp_path / "python", "src/main.pnx", 1, 1, "renamed")
+        plan_semantic_rename(tmp_path, tmp_path / "python", "src/main.uy", 1, 1, "renamed")

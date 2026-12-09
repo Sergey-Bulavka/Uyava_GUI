@@ -12,16 +12,16 @@ def test_persistent_reader_reuses_one_running_process(tmp_path):
     project = tmp_path / "project"
     project.mkdir()
     (project / "src").mkdir()
-    (project / "src" / "main.pnx").write_text("function main()\n", encoding="utf-8")
+    (project / "src" / "main.uy").write_text("function main()\n", encoding="utf-8")
     reader = PersistentCoreReader(tmp_path, project, tmp_path / "python")
     reader._process = SimpleNamespace(poll=lambda: None, stdin=SimpleNamespace(
         write=lambda value: None, flush=lambda: None))
     reader._lines.put({"ok": True, "kind": "snapshot", "value": {"projectOpen": True}})
     assert reader.snapshot()["projectOpen"] is True
     reader._lines.put({"ok": True, "kind": "snapshot", "value": {
-        "activeSourcePath": str(project / "src/main.pnx"),
+        "activeSourcePath": str(project / "src/main.uy"),
     }})
-    assert "main.pnx" in reader.open_source("src/main.pnx")["activeSourcePath"]
+    assert "main.uy" in reader.open_source("src/main.uy")["activeSourcePath"]
 
 
 def test_persistent_reader_denies_outside_project(tmp_path):
@@ -29,7 +29,7 @@ def test_persistent_reader_denies_outside_project(tmp_path):
     project.mkdir()
     reader = PersistentCoreReader(tmp_path, project, tmp_path / "python")
     with pytest.raises(CoreSnapshotError):
-        reader.open_source("../outside.pnx")
+        reader.open_source("../outside.uy")
 
 
 def test_v4_releases_persistent_core_and_does_not_delegate_saves():
@@ -45,7 +45,7 @@ def test_unsaved_buffer_mirrored_without_disk_write(tmp_path):
     project = tmp_path / "project"
     project.mkdir()
     (project / "src").mkdir()
-    source = project / "src" / "main.pnx"
+    source = project / "src" / "main.uy"
     source.write_text("original", encoding="utf-8")
     reader = PersistentCoreReader(tmp_path, project, tmp_path / "python")
     written = []
@@ -55,7 +55,7 @@ def test_unsaved_buffer_mirrored_without_disk_write(tmp_path):
     reader._lines.put({"ok": True, "kind": "snapshot", "value": {
         "activeSourceContent": content, "activeSourceDirty": True, "revision": 1,
     }})
-    result = reader.update_source("src/main.pnx", content)
+    result = reader.update_source("src/main.uy", content)
     assert result["activeSourceDirty"] is True
     assert '"command": "updateSource"' in written[0]
     assert source.read_text(encoding="utf-8") == "original"
@@ -74,7 +74,7 @@ def test_v4_publishes_unsaved_buffers_on_input():
 def test_core_clean_baseline_requires_confirmed_ack(tmp_path):
     project = tmp_path / "project"
     (project / "src").mkdir(parents=True)
-    target = project / "src" / "main.pnx"
+    target = project / "src" / "main.uy"
     target.write_text("saved text", encoding="utf-8")
     reader = PersistentCoreReader(tmp_path, project, tmp_path / "python")
     sent = []
@@ -84,7 +84,7 @@ def test_core_clean_baseline_requires_confirmed_ack(tmp_path):
     reader._lines.put({"ok": True, "kind": "snapshot", "value": {
         "activeSourceContent": "saved text", "activeSourceDirty": False,
     }})
-    snapshot = reader.acknowledge_saved_source("src/main.pnx", "saved text")
+    snapshot = reader.acknowledge_saved_source("src/main.uy", "saved text")
     assert snapshot["activeSourceDirty"] is False
     assert '"command": "ackSavedSource"' in sent[0]
     assert target.read_text(encoding="utf-8") == "saved text"
@@ -100,7 +100,7 @@ def test_native_save_waits_for_v4_disk_write_before_core_ack():
 def test_rejects_revision_mismatch(tmp_path):
     project = tmp_path / "project"
     (project / "src").mkdir(parents=True)
-    (project / "src" / "main.pnx").write_text("old", encoding="utf-8")
+    (project / "src" / "main.uy").write_text("old", encoding="utf-8")
     reader = PersistentCoreReader(tmp_path, project, tmp_path / "python")
     reader._process = SimpleNamespace(poll=lambda: None, stdin=SimpleNamespace(
         write=lambda value: None, flush=lambda: None))
@@ -108,7 +108,7 @@ def test_rejects_revision_mismatch(tmp_path):
         "activeSourceContent": "new", "revision": 1,
     }})
     with pytest.raises(CoreSnapshotError, match="differs|Invalid"):
-        reader.update_source("src/main.pnx", "new", 2)
+        reader.update_source("src/main.uy", "new", 2)
 
 
 def test_v4_tracks_revisions_per_source():
@@ -122,7 +122,7 @@ def test_v4_tracks_revisions_per_source():
 def test_discard_source_clears_only_core_mirror(tmp_path):
     project = tmp_path / "project"
     (project / "src").mkdir(parents=True)
-    original = project / "src" / "main.pnx"
+    original = project / "src" / "main.uy"
     original.write_text("untouched", encoding="utf-8")
     reader = PersistentCoreReader(tmp_path, project, tmp_path / "python")
     outgoing = []
@@ -132,7 +132,7 @@ def test_discard_source_clears_only_core_mirror(tmp_path):
     reader._lines.put({"ok": True, "kind": "snapshot", "value": {
         "activeSourceContent": "untouched", "activeSourceDirty": False,
     }})
-    response = reader.discard_source("src/main.pnx")
+    response = reader.discard_source("src/main.uy")
     assert response["activeSourceDirty"] is False
     assert '"command": "discardSource"' in outgoing[0]
     assert original.read_text(encoding="utf-8") == "untouched"
@@ -216,7 +216,7 @@ def test_webkit_restoration_suppresses_deferred_selection_and_scroll_events():
 def test_core_authoritative_source_readback(tmp_path):
     project = tmp_path / "project"
     (project / "src").mkdir(parents=True)
-    target = project / "src" / "main.pnx"
+    target = project / "src" / "main.uy"
     target.write_text("original", encoding="utf-8")
     reader = PersistentCoreReader(tmp_path, project, tmp_path / "python")
     writes = []
@@ -224,12 +224,12 @@ def test_core_authoritative_source_readback(tmp_path):
         poll=lambda: None,
         stdin=SimpleNamespace(write=writes.append, flush=lambda: None))
     reader._lines.put({"ok": True, "kind": "sourceState", "value": {
-        "source": "src/main.pnx", "content": "unsaved",
+        "source": "src/main.uy", "content": "unsaved",
         "dirty": True, "revision": 4,
     }})
-    state = reader.read_source("src/main.pnx")
+    state = reader.read_source("src/main.uy")
     assert state == {
-        "source": "src/main.pnx", "content": "unsaved",
+        "source": "src/main.uy", "content": "unsaved",
         "dirty": True, "revision": 4,
     }
     assert '"command": "readSource"' in writes[0]
@@ -239,17 +239,17 @@ def test_core_authoritative_source_readback(tmp_path):
 def test_core_readback_rejects_invalid_revision(tmp_path):
     project = tmp_path / "project"
     (project / "src").mkdir(parents=True)
-    (project / "src" / "main.pnx").write_text("disk", encoding="utf-8")
+    (project / "src" / "main.uy").write_text("disk", encoding="utf-8")
     reader = PersistentCoreReader(tmp_path, project, tmp_path / "python")
     reader._process = SimpleNamespace(
         poll=lambda: None, stdin=SimpleNamespace(
             write=lambda value: None, flush=lambda: None))
     reader._lines.put({"ok": True, "kind": "sourceState", "value": {
-        "source": "src/main.pnx", "content": "disk",
+        "source": "src/main.uy", "content": "disk",
         "dirty": False, "revision": "5",
     }})
     with pytest.raises(CoreSnapshotError, match="source state"):
-        reader.read_source("src/main.pnx")
+        reader.read_source("src/main.uy")
 
 
 def test_save_requires_authoritative_core_readback_before_disk_write():
@@ -281,7 +281,7 @@ def test_editor_sync_verifies_core_readback_and_tracks_tab_dirty_state():
 def test_core_close_clean_source_and_native_tab_lifecycle(tmp_path):
     project = tmp_path / "project"
     (project / "src").mkdir(parents=True)
-    target = project / "src" / "main.pnx"
+    target = project / "src" / "main.uy"
     target.write_text("saved", encoding="utf-8")
     reader = PersistentCoreReader(tmp_path, project, tmp_path / "python")
     outgoing = []
@@ -289,9 +289,9 @@ def test_core_close_clean_source_and_native_tab_lifecycle(tmp_path):
         poll=lambda: None,
         stdin=SimpleNamespace(write=outgoing.append, flush=lambda: None))
     reader._lines.put({"ok": True, "kind": "sourceClosed", "value": {
-        "source": "src/main.pnx", "closed": True,
+        "source": "src/main.uy", "closed": True,
     }})
-    assert reader.close_source("src/main.pnx") is True
+    assert reader.close_source("src/main.uy") is True
     assert '"command": "closeSource"' in outgoing[0]
     assert target.read_text(encoding="utf-8") == "saved"
     root = Path(__file__).resolve().parents[1]
@@ -324,8 +324,8 @@ def test_late_core_and_file_responses_cannot_resurrect_closed_tabs():
 def test_core_recovery_replays_all_open_buffers_without_disk_writes(tmp_path, monkeypatch):
     project = tmp_path / "project"
     (project / "src").mkdir(parents=True)
-    first = project / "src" / "first.pnx"
-    second = project / "src" / "second.pnx"
+    first = project / "src" / "first.uy"
+    second = project / "src" / "second.uy"
     first.write_text("saved 1", encoding="utf-8")
     second.write_text("saved 2", encoding="utf-8")
     reader = PersistentCoreReader(tmp_path, project, tmp_path / "python")
@@ -337,17 +337,17 @@ def test_core_recovery_replays_all_open_buffers_without_disk_writes(tmp_path, mo
                             ("update", source, content, revision)))
     monkeypatch.setattr(reader, "read_source",
                         lambda source: {"source": source,
-                                        "content": "edited 1" if source.endswith("first.pnx") else "edited 2",
-                                        "revision": 4 if source.endswith("first.pnx") else 9})
+                                        "content": "edited 1" if source.endswith("first.uy") else "edited 2",
+                                        "revision": 4 if source.endswith("first.uy") else 9})
     result = reader.restart_with_buffers([
-        {"source": "src/first.pnx", "content": "edited 1", "revision": 4},
-        {"source": "src/second.pnx", "content": "edited 2", "revision": 9},
+        {"source": "src/first.uy", "content": "edited 1", "revision": 4},
+        {"source": "src/second.uy", "content": "edited 2", "revision": 9},
     ])
     assert result == {"restored": 2}
     assert events == [
         "close", "start",
-        ("update", "src/first.pnx", "edited 1", 4),
-        ("update", "src/second.pnx", "edited 2", 9)]
+        ("update", "src/first.uy", "edited 1", 4),
+        ("update", "src/second.uy", "edited 2", 9)]
     assert first.read_text(encoding="utf-8") == "saved 1"
     assert second.read_text(encoding="utf-8") == "saved 2"
 
@@ -355,14 +355,14 @@ def test_core_recovery_replays_all_open_buffers_without_disk_writes(tmp_path, mo
 def test_core_recovery_rejects_invalid_batch_before_stopping_process(tmp_path, monkeypatch):
     project = tmp_path / "project"
     (project / "src").mkdir(parents=True)
-    (project / "src" / "main.pnx").write_text("saved", encoding="utf-8")
+    (project / "src" / "main.uy").write_text("saved", encoding="utf-8")
     reader = PersistentCoreReader(tmp_path, project, tmp_path / "python")
     stopped = []
     monkeypatch.setattr(reader, "close", lambda: stopped.append(True))
     with pytest.raises(CoreSnapshotError, match="recovery buffer"):
         reader.restart_with_buffers([
-            {"source": "src/main.pnx", "content": "first", "revision": 1},
-            {"source": "src/main.pnx", "content": "second", "revision": 2},
+            {"source": "src/main.uy", "content": "first", "revision": 1},
+            {"source": "src/main.uy", "content": "second", "revision": 2},
         ])
     assert stopped == []
 
@@ -545,9 +545,9 @@ def test_configured_core_never_silently_falls_back_to_disk_only_save():
     native = (root / "examples" / "ide_native_v4.py").read_text(encoding="utf-8")
     save = native.split("class FileSaveHandler(NSObject):", 1)[1].split(
         "class ProjectSearchHandler(NSObject):", 1)[0]
-    assert 'if args.ide_core is not None and source.endswith((".uny", ".pnx")) and core_reader is None:' in save
-    assert "IDE Core is unavailable; cannot save Zunyite source (.uny or .pnx)" in save
-    assert save.index("IDE Core is unavailable; cannot save Zunyite source (.uny or .pnx)") < save.index("session.save(source)")
+    assert 'if args.ide_core is not None and source.endswith(".uy") and core_reader is None:' in save
+    assert "IDE Core is unavailable; cannot save Zunyite source (.uy)" in save
+    assert save.index("IDE Core is unavailable; cannot save Zunyite source (.uy)") < save.index("session.save(source)")
 
 
 def test_recovery_listener_works_for_native_indicator_inserted_after_bootstrap():

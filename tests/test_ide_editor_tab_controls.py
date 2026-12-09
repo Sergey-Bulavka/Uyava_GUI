@@ -39,7 +39,7 @@ console.log(JSON.stringify([
 
 
 def test_runtime_uses_real_tab_identity_and_native_close_safety(tmp_path):
-    (tmp_path/"main.pnx").write_text("function main()\n",encoding="utf-8")
+    (tmp_path/"main.uy").write_text("function main()\n",encoding="utf-8")
     script=workspace_bootstrap(WorkspaceSession(tmp_path))
     for text in (
         "const planTabOverflow=",
@@ -114,7 +114,7 @@ def test_js_bundle_compiles_as_single_workspace_script(tmp_path):
     node=shutil.which("node")
     if not node:
         pytest.skip("Node.js unavailable")
-    (tmp_path/"main.pnx").write_text("function main()\n",encoding="utf-8")
+    (tmp_path/"main.uy").write_text("function main()\n",encoding="utf-8")
     html=workspace_bootstrap(WorkspaceSession(tmp_path))
     script=html.split("<script>",1)[1].split("</script>",1)[0]
     result=subprocess.run([node,"--check"],input=script,capture_output=True,

@@ -80,7 +80,7 @@ def test_project_header_height_does_not_change_when_rebuilding_tree():
 
     with tempfile.TemporaryDirectory() as folder:
         root = Path(folder)
-        (root / "main.pnx").write_text("function main()\n", encoding="utf-8")
+        (root / "main.uy").write_text("function main()\n", encoding="utf-8")
         js = workspace_bootstrap(WorkspaceSession(root))
         assert "heading.className='tree-title uyava-project-header';" in js
         assert "tree.replaceChildren();" in js

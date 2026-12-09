@@ -71,7 +71,7 @@ def test_problems_js_is_valid_and_supports_file_project_and_navigation(tmp_path)
 
 
 def test_workspace_connects_file_switch_save_and_preview(tmp_path):
-    (tmp_path/"main.pnx").write_text("function main()\n",encoding="utf-8")
+    (tmp_path/"main.uy").write_text("function main()\n",encoding="utf-8")
     markup=workspace_bootstrap(WorkspaceSession(tmp_path))
     assert "window.uyavaGetActiveSource=()=>current;" in markup
     assert "window.uyavaGetProblemPreview=source=>" in markup
@@ -92,14 +92,14 @@ def test_native_installs_problems_after_chrome_and_runs_diagnostics_async():
 
 
 def test_diagnostic_severity_from_tooling_is_preserved(monkeypatch,tmp_path):
-    (tmp_path/"pynix.toml").write_text("[project]\n",encoding="utf-8")
+    (tmp_path/"uyava.toml").write_text("[project]\n",encoding="utf-8")
     interpreter=tmp_path/"python"
     interpreter.write_text("",encoding="utf-8")
     packet={"protocol":"pynix-tooling","version":1,"kind":"diagnostics",
             "diagnostics":[
-                {"source":"main.pnx","code":"W101","message":"Unused name",
+                {"source":"main.uy","code":"W101","message":"Unused name",
                  "severity":"warning","start":{"line":3,"column":4}},
-                {"source":"main.pnx","code":"E102","message":"Unknown name",
+                {"source":"main.uy","code":"E102","message":"Unknown name",
                  "start":{"line":7,"column":8}}]}
     monkeypatch.setattr("uyava_gui.ide_tooling_diagnostics.subprocess.run",
                         lambda *args,**kwargs: SimpleNamespace(
@@ -107,25 +107,25 @@ def test_diagnostic_severity_from_tooling_is_preserved(monkeypatch,tmp_path):
     snapshot=read_diagnostics(tmp_path,interpreter)
     assert snapshot.error==""
     assert snapshot.problems==(
-        Problem("main.pnx",3,4,"W101","Unused name","warning"),
-        Problem("main.pnx",7,8,"E102","Unknown name","error"),
+        Problem("main.uy",3,4,"W101","Unused name","warning"),
+        Problem("main.uy",7,8,"E102","Unknown name","error"),
     )
 
 
 def test_diagnostics_normalizes_absolute_sources_but_ignores_escape(monkeypatch,tmp_path):
-    (tmp_path/"pynix.toml").write_text("[project]\n",encoding="utf-8")
+    (tmp_path/"uyava.toml").write_text("[project]\n",encoding="utf-8")
     compiler=tmp_path/"python"
     compiler.write_text("",encoding="utf-8")
-    inner=tmp_path/"src"/"main.pnx"
+    inner=tmp_path/"src"/"main.uy"
     inner.parent.mkdir()
     inner.write_text("function main()\n",encoding="utf-8")
     payload={"protocol":"pynix-tooling","version":1,"kind":"diagnostics",
              "diagnostics":[
                  {"source":str(inner),"code":"E1","message":"Valid"},
-                 {"source":str(tmp_path.parent/"outside.pnx"),"code":"E2","message":"Outside"},
-                 {"source":"../outside.pnx","code":"E3","message":"Traversal"}]}
+                 {"source":str(tmp_path.parent/"outside.uy"),"code":"E2","message":"Outside"},
+                 {"source":"../outside.uy","code":"E3","message":"Traversal"}]}
     monkeypatch.setattr("uyava_gui.ide_tooling_diagnostics.subprocess.run",
                         lambda *args,**kwargs: SimpleNamespace(
                             returncode=0,stdout=json.dumps(payload)))
     result=read_diagnostics(tmp_path,compiler)
-    assert result.problems==(Problem("src/main.pnx",1,1,"E1","Valid"),)
+    assert result.problems==(Problem("src/main.uy",1,1,"E1","Valid"),)

@@ -39,8 +39,8 @@ def validate_request(value: object, available: set[str]) -> tuple[str, str, int,
         raise ValueError("Unknown navigation action or unopened source")
     if type(line) is not int or type(column) is not int or not (1 <= line <= 1_000_000 and 1 <= column <= 100_000):
         raise ValueError("Invalid source position")
-    if not source.lower().endswith((".uny", ".pnx")):
-        raise ValueError("Language navigation requires a .uny or .pnx file")
+    if not source.lower().endswith(".uy"):
+        raise ValueError("Language navigation requires a .uy file")
     return command, source, line, column
 
 
@@ -92,14 +92,14 @@ def navigation_controls() -> str:
    button.title='Query compiler at selected file and code position';
    button.addEventListener('click',()=>{
      const live=window.uyavaActiveSource||source;
-     if(editor&&!editor.hidden&&live&&live.match(/\\.(?:uny|pnx)$/)){
+     if(editor&&!editor.hidden&&live&&live.match(/\\.uy$/)){
        source=live;
        const before=editor.value.slice(0,editor.selectionStart);
        line=before.split('\\n').length;
        column=before.length-before.lastIndexOf('\\n');
        ready=true;
      }
-     if(!source || !source.match(/\\.(?:uny|pnx)$/)) {
+     if(!source || !source.match(/\\.uy$/)) {
        window.uyavaNavigationResult({command,result:{error:'Open a Zunyite source file first'}});
        return;
      }

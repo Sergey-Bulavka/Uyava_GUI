@@ -12,7 +12,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from uyava_gui.ide_debug_process_client import DebugProcessClient
 
 
-def test_real_debugger(suffix: str = '.pnx'):
+def test_real_debugger():
+    suffix = '.uy'
     with TemporaryDirectory(prefix="zunyite-debug-smoke-") as directory:
         root = Path(directory)
         (root / f"main{suffix}").write_text(
@@ -51,7 +52,6 @@ def test_real_debugger(suffix: str = '.pnx'):
 
 
 if __name__ == "__main__":
-    for suffix in (".uny", ".pnx"):
-        test_real_debugger(suffix)
-        print(f"PASS: real debugger bridge for {suffix}")
+    test_real_debugger()
+    print("PASS: real debugger bridge for .uy")
     print("Real Zunyite debugger IDE bridge smoke passed")

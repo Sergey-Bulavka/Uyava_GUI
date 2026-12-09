@@ -57,7 +57,7 @@ def test_embedded_workspace_script_is_valid_javascript(tmp_path):
     node=shutil.which("node")
     if not node:
         pytest.skip("Node unavailable")
-    (tmp_path/"main.pnx").write_text("function main()\n",encoding="utf-8")
+    (tmp_path/"main.uy").write_text("function main()\n",encoding="utf-8")
     document=workspace_bootstrap(WorkspaceSession(tmp_path))
     script=document.split("<script>",1)[1].split("</script>",1)[0]
     result=subprocess.run([node,"--check"],text=True,encoding="utf-8",
@@ -71,13 +71,13 @@ def test_compiler_console_commands_are_isolated_and_validate_project_paths(tmp_p
     compiler=tmp_path/"compiler";compiler.mkdir()
     (compiler/"__main__.py").write_text(
         "import sys\nprint('PYNIX-RUN',sys.argv[1:])\n",encoding="utf-8")
-    (tmp_path/"hello.pnx").write_text("function main()\n",encoding="utf-8")
+    (tmp_path/"hello.uy").write_text("function main()\n",encoding="utf-8")
     console=PynixCommandConsole(tmp_path,Path(sys.executable))
     assert "not a Python shell" in console.execute("help")
     assert str(tmp_path) == console.execute("pwd")
-    assert "hello.pnx" in console.execute("files")
-    assert "PYNIX-RUN" in console.execute("run hello.pnx")
-    assert "outside" in console.execute("run ../outside.pnx") or "Only existing" in console.execute("run ../outside.pnx")
+    assert "hello.uy" in console.execute("files")
+    assert "PYNIX-RUN" in console.execute("run hello.uy")
+    assert "outside" in console.execute("run ../outside.uy") or "Only existing" in console.execute("run ../outside.uy")
     assert "Unknown" in console.execute("import os")
     assert "Unknown" in console.execute("rm -rf .")
 

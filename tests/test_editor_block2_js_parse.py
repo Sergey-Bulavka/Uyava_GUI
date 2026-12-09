@@ -13,7 +13,7 @@ def test_generated_editor_javascript_parses_with_node_when_available(tmp_path):
     node = shutil.which("node")
     if node is None:
         pytest.skip("Node.js not installed; macOS WKWebView acceptance still required")
-    (tmp_path / "main.pnx").write_text("function main()\n    print(\"hello\")\n", encoding="utf-8")
+    (tmp_path / "main.uy").write_text("function main()\n    print(\"hello\")\n", encoding="utf-8")
     html = workspace_bootstrap(WorkspaceSession(tmp_path))
     assert html.startswith("<script>")
     assert html.endswith("</script>")
@@ -33,7 +33,7 @@ def test_bracket_matching_and_indentation_folding_behavior_with_node(tmp_path):
     node = shutil.which("node")
     if node is None:
         pytest.skip("Node.js not installed; behavior is checked in macOS acceptance")
-    (tmp_path / "main.pnx").write_text("function main()\n    print(1)\n", encoding="utf-8")
+    (tmp_path / "main.uy").write_text("function main()\n    print(1)\n", encoding="utf-8")
     html = workspace_bootstrap(WorkspaceSession(tmp_path))
     matching = html.split(" function matchingBracketPositions(value,caret){", 1)[1].split(
         " function recolorSource(){", 1)[0]

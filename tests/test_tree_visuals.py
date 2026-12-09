@@ -6,14 +6,14 @@ from uyava_gui.tree_visuals import tree_node_kind, compact_tree_label_width, tre
 
 
 def test_folder_and_document_visually_distinguishable():
-    model = tree_node("folder", "src", [tree_node("file", "main.pnx")])
+    model = tree_node("folder", "src", [tree_node("file", "main.uy")])
     assert tree_node_kind(model) == "folder"
     assert tree_node_kind(model.children[0]) == "file"
 
 
 def test_compact_tree_labels_never_stretch_to_fill_wide_row():
     assert compact_tree_label_width("src", 650) < 120
-    assert compact_tree_label_width("main.pnx", 650) < 180
+    assert compact_tree_label_width("main.uy", 650) < 180
     assert compact_tree_label_width("a very long document filename", 105) == 105
     assert compact_tree_label_width("document", -2) == 0
 
@@ -34,10 +34,12 @@ def test_disclosure_chevron_scales_with_tree_row_and_font():
 
 
 def test_file_icons_choose_pnx_and_fallback_consistently():
-    assert tree_file_icon_kind("main.uny", False) == "pnx"
-    assert tree_file_icon_kind("MAIN.UNY", False) == "pnx"
-    assert tree_file_icon_kind("main.pnx", False) == "pnx"
-    assert tree_file_icon_kind("MAIN.PNX", False) == "pnx"
+    assert tree_file_icon_kind("main.uy", False) == "pnx"
+    assert tree_file_icon_kind("MAIN.UY", False) == "pnx"
+    assert tree_file_icon_kind("main.uny", False) == "file"
+    assert tree_file_icon_kind("MAIN.UNY", False) == "file"
+    assert tree_file_icon_kind("main.pnx", False) == "file"
+    assert tree_file_icon_kind("MAIN.PNX", False) == "file"
     assert tree_file_icon_kind("notes.txt", False) == "file"
     assert tree_file_icon_kind("src", True) == "folder"
     assert pnx_icon_path().is_file()

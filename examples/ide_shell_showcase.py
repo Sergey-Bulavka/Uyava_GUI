@@ -14,20 +14,20 @@ from uyava_gui.ide_components import ide_command_bar, ide_editor_tab_strip, ide_
 from uyava_gui.backends import default_backend
 
 SOURCES = {
-    "main.uny": 'function main()\n    message = "Hello from Zunyite"\n    count = 3\n    print(message)\n',
-    "gui.uny": 'import ui\n\nfunction render()\n    return ui.column([])\n',
-    "tooling.uny": 'function inspect(source: String)\n    return source.len\n',
-    "test_main.uny": 'function test_main()\n    assert 1 + 1 == 2\n',
+    "main.uy": 'function main()\n    message = "Hello from Zunyite"\n    count = 3\n    print(message)\n',
+    "gui.uy": 'import ui\n\nfunction render()\n    return ui.column([])\n',
+    "tooling.uy": 'function inspect(source: String)\n    return source.len\n',
+    "test_main.uy": 'function test_main()\n    assert 1 + 1 == 2\n',
 }
-SOURCE = SOURCES["main.uny"]
+SOURCE = SOURCES["main.uy"]
 FILES = [
     tree_node("src", "src", [
-        tree_node("main.uny", "main.uny"),
-        tree_node("gui.uny", "gui.uny"),
-        tree_node("tooling.uny", "tooling.uny"),
+        tree_node("main.uy", "main.uy"),
+        tree_node("gui.uy", "gui.uy"),
+        tree_node("tooling.uy", "tooling.uy"),
     ], kind="folder"),
     tree_node("tests", "tests", [
-        tree_node("test_main.uny", "test_main.uny"),
+        tree_node("test_main.uy", "test_main.uy"),
     ], kind="folder"),
 ]
 
@@ -35,8 +35,8 @@ FILES = [
 def initial_state():
     return {
         "sidebar": True, "bottom": True, "editor": True, "inspector": False,
-        "expanded": ["src"], "selected": "main.uny", "active": "main.uny",
-        "tabs": ["main.uny"], "source": SOURCE,
+        "expanded": ["src"], "selected": "main.uy", "active": "main.uy",
+        "tabs": ["main.uy"], "source": SOURCE,
         "tool_tab": "Terminal",
         "tool_message": "pynix$  Ready — visual preview, no live subprocess",
         "search": "", "activity": "Explorer", "message": "Ready",

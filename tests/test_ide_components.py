@@ -17,14 +17,14 @@ def test_design_metrics_have_stable_reference_dimensions():
 def test_ide_compositions_validate_independently():
     for view in (
         ide_command_bar("PYNIX / workspace"),
-        ide_editor_tab_strip(["main.pnx", "gui.pnx"], "main.pnx"),
+        ide_editor_tab_strip(["main.uy", "gui.uy"], "main.uy"),
         ide_tool_window_header("Terminal"),
-        ide_status_strip("Ready", "main.pnx"),
+        ide_status_strip("Ready", "main.uy"),
     ):
         validate_view(view)
 
 
 def test_ide_tab_strip_reflects_active_tab():
-    first = ide_editor_tab_strip(["main.pnx", "gui.pnx"], "main.pnx")
-    second = ide_editor_tab_strip(["main.pnx", "gui.pnx"], "gui.pnx")
+    first = ide_editor_tab_strip(["main.uy", "gui.uy"], "main.uy")
+    second = ide_editor_tab_strip(["main.uy", "gui.uy"], "gui.uy")
     assert first != second

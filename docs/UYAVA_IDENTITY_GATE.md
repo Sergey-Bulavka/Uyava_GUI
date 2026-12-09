@@ -84,3 +84,23 @@ and source formats, persisted settings and external credentials are separate
 migration boundaries. A temporary IDE-read workspace prefix is also unified.
 Historical acceptance is not promoted to current native acceptance; full
 regression, live macOS UI checks and the remaining identity gates stay OPEN.
+
+## Canonical source formats (HIST-4D.4D)
+
+Implemented; local and cross-repository acceptance remain OPEN. The active
+language-specific source contract uses `.uy` and `uyava.toml`. Editor
+highlighting, file icons, project execution, navigation, symbols, semantic
+rename, debugger launch/breakpoints, IDE Core snapshot/persistent hosts, the
+language terminal, first-party examples and acceptance fixtures use the
+canonical format. The IDE Core adapter requires canonical .uy host sources
+and does not silently fall back to the historical host. General filesystem
+operations remain format-agnostic; old source files can be retained as data
+or plain text, not treated as canonical language input. Explicit negative
+tests cover retired suffixes and manifests. No user project is converted.
+
+The logical icon resource keys and icon filenames, legacy provider protocol
+IDs and compiler/IDE checkout discovery remain separate migration boundaries.
+The Python adapters still require the appropriate Python compiler provider;
+real Uyava-Legacy debugger/tooling integration and migrated IDE Core sources
+are prerequisites for full-stack acceptance. Historical main and all asset
+payloads are preserved. No current native compiler acceptance is inferred.

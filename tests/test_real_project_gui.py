@@ -10,7 +10,7 @@ from examples.real_project_app import build, dispatch
 
 def _setup(tmp_path):
     (tmp_path / "src").mkdir()
-    (tmp_path / "src" / "main.pnx").write_text("print(12)\n", encoding="utf-8")
+    (tmp_path / "src" / "main.uy").write_text("print(12)\n", encoding="utf-8")
     explorer = ProjectExplorer(tmp_path)
     state = {"expanded": ["__project_root__"], "preview": "", "message": "Ready"}
     return explorer, state
@@ -27,7 +27,7 @@ def test_real_project_view_is_valid(tmp_path):
 def test_real_project_preview_is_read_only(tmp_path):
     explorer, state = _setup(tmp_path)
     dispatch(explorer, state, GUIEvent("OPEN", target="real-project-files", item_id="src"))
-    dispatch(explorer, state, GUIEvent("OPEN", target="real-project-files", item_id="src/main.pnx"))
+    dispatch(explorer, state, GUIEvent("OPEN", target="real-project-files", item_id="src/main.uy"))
     assert state["preview"] == "print(12)\n"
     assert explorer.folder == "src"
     view = build(explorer, state)
@@ -66,16 +66,16 @@ def test_tree_does_not_render_source_files_or_stale_expansion(tmp_path):
         for node in nodes:
             yield node.node_id
             yield from ids(node.children)
-    assert "src/main.pnx" not in set(ids(tree_view.data))
+    assert "src/main.uy" not in set(ids(tree_view.data))
 
 
 def test_refresh_updates_real_files(tmp_path):
     explorer, state = _setup(tmp_path)
-    (tmp_path / "new.pnx").write_text("new", encoding="utf-8")
+    (tmp_path / "new.uy").write_text("new", encoding="utf-8")
     dispatch(explorer, state, GUIEvent("ACTIVATE", target="real-project-refresh"))
     view = build(explorer, state)
     validate_view(view)
-    assert any(entry.path == "new.pnx" for entry in explorer.entries())
+    assert any(entry.path == "new.uy" for entry in explorer.entries())
 
 
 def test_hidden_directories_are_opt_in(tmp_path):
@@ -117,11 +117,11 @@ def test_explorer_sidebar_is_present_in_workspace_layout(tmp_path):
 
 def test_real_project_gui_previews_canonical_uny(tmp_path):
     explorer, state = _setup(tmp_path)
-    (tmp_path / "src" / "modern.uny").write_text(
+    (tmp_path / "src" / "modern.uy").write_text(
         'function main()\n    print("Zunyite")\n', encoding="utf-8"
     )
     dispatch(explorer, state, GUIEvent("OPEN", target="real-project-files", item_id="src"))
-    dispatch(explorer, state, GUIEvent("OPEN", target="real-project-files", item_id="src/modern.uny"))
+    dispatch(explorer, state, GUIEvent("OPEN", target="real-project-files", item_id="src/modern.uy"))
     assert "Zunyite" in state["preview"]
-    assert state["message"] == "Preview: src/modern.uny (read-only)"
+    assert state["message"] == "Preview: src/modern.uy (read-only)"
     validate_view(build(explorer, state))

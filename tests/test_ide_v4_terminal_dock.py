@@ -57,7 +57,7 @@ def test_project_tree_and_editor_reclaim_space_when_dock_hidden():
 
 
 def test_real_workspace_mounts_only_one_dock_controller(tmp_path):
-    (tmp_path/"main.pnx").write_text("function main()\n",encoding="utf-8")
+    (tmp_path/"main.uy").write_text("function main()\n",encoding="utf-8")
     html=workspace_bootstrap(WorkspaceSession(tmp_path))
     assert "__UYAVA_TERMINAL_DOCK__" not in html
     assert html.count("window.uyavaTerminalDock={")==1
@@ -73,7 +73,7 @@ def test_full_workspace_javascript_is_valid(tmp_path):
     node=shutil.which("node")
     if not node:
         pytest.skip("Node not available")
-    (tmp_path/"main.pnx").write_text("function main()\n",encoding="utf-8")
+    (tmp_path/"main.uy").write_text("function main()\n",encoding="utf-8")
     page=workspace_bootstrap(WorkspaceSession(tmp_path))
     source=page.split("<script>",1)[1].split("</script>",1)[0]
     run=subprocess.run([node,"--check"],input=source,text=True,

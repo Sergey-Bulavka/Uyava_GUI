@@ -110,7 +110,7 @@ def test_strings_comments_and_triple_docstrings_do_not_leak_nested_tokens():
 
 def test_pynix_lexer_is_language_specific_and_unknown_files_remain_plain():
     source='function main() {\n  print("from import") // comment\n  return true\n}'
-    tokens=_node_tokens(source,"main.pnx")
+    tokens=_node_tokens(source,"main.uy")
     kinds=[(source[t["start"]:t["end"]],t["kind"]) for t in tokens]
     assert ("function","keyword") in kinds
     assert ("main","definition") in kinds

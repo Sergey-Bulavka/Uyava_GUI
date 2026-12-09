@@ -14,8 +14,8 @@ def test_two_recovered_editor_snapshots_save_atomically_without_loss(tmp_path):
     src = tmp_path / "src"
     src.mkdir()
     originals = {
-        "src/first.pnx": "function main()\n    print(\"one\")\n",
-        "src/second.pnx": "function second()\n    print(\"two\")\n",
+        "src/first.uy": "function main()\n    print(\"one\")\n",
+        "src/second.uy": "function second()\n    print(\"two\")\n",
     }
     recovered = {
         key: value + "// recovered unsaved editor change\n"
@@ -42,13 +42,13 @@ def test_two_recovered_editor_snapshots_save_atomically_without_loss(tmp_path):
 
 
 def test_external_disk_change_after_recovery_is_never_overwritten(tmp_path):
-    path = tmp_path / "first.pnx"
+    path = tmp_path / "first.uy"
     path.write_text("original", encoding="utf-8")
     session = WorkspaceSession(tmp_path)
-    session.open("first.pnx")
-    session.update("first.pnx", "recovered unsaved edit")
+    session.open("first.uy")
+    session.update("first.uy", "recovered unsaved edit")
     path.write_text("external edit", encoding="utf-8")
     with pytest.raises(WorkspaceError, match="changed on disk"):
-        session.save("first.pnx")
+        session.save("first.uy")
     assert path.read_text(encoding="utf-8") == "external edit"
-    assert session.documents["first.pnx"].text == "recovered unsaved edit"
+    assert session.documents["first.uy"].text == "recovered unsaved edit"

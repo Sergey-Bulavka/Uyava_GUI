@@ -1,6 +1,6 @@
 """Canonical naming guard for active macOS IDE acceptance launchers.
 
-Compatibility tests for .pnx and historical materials are intentionally exempt.
+Retired format literals are retained only as negative acceptance cases.
 """
 from pathlib import Path
 import shutil
@@ -24,11 +24,11 @@ def test_active_launcher_uses_canonical_zunyite_names(script_name):
     source = (ROOT / "scripts" / script_name).read_text(encoding="utf-8")
     assert "/Users/morphey/" not in source
     assert "/PYNIX/" not in source and "/PYNIX_IDE" not in source
-    assert "pynix.toml" not in source
-    assert ".pnx" not in source or script_name == "accept_workspace_interactive.sh"
+    assert "pynix.toml" not in source and "zunyite.toml" not in source
+    assert ".pnx" not in source and ".uny" not in source
     if script_name.startswith("test_"):
-        assert "zunyite.toml" in source
-        assert ".uny" in source
+        assert "uyava.toml" in source
+        assert ".uy" in source
         assert 'ZUNYITE_COMPILER_PYTHON' in source
         assert 'ZUNYITE_IDE_CORE' in source
 
@@ -98,8 +98,8 @@ def test_user_facing_navigation_errors_name_zunyite():
     snapshot = (ROOT / "uyava_gui" / "ide_core_read_bridge.py").read_text(
         encoding="utf-8"
     )
-    assert "Select a Zunyite source (.uny or legacy .pnx)" in navigation
-    assert "separate Zunyite project manifest" in navigation
-    assert "Snapshot project must have a zunyite.toml or legacy pynix.toml" in snapshot
+    assert "Select a Uyava source (.uy)" in navigation
+    assert "separate Uyava project manifest" in navigation
+    assert "Snapshot project must have a uyava.toml" in snapshot
     # Do not rewrite the versioned compiler tooling protocol identifier.
     assert '"pynix-tooling"' in navigation

@@ -54,7 +54,7 @@ def workspace_bootstrap(session: WorkspaceSession, *, max_files: int = 120,
         except (OSError, ValueError):
             continue
         records.append({"name": name, "text": doc.text,
-                        "tokens": highlight_document(doc.text) if name.endswith((".uny", ".pnx")) else None,
+                        "tokens": highlight_document(doc.text) if name.endswith(".uy") else None,
                         "icon": file_icon_type(name)})
     session.documents.clear()
     session.active = None
@@ -1041,11 +1041,11 @@ __UYAVA_DISPLAY_LEXER__
    const mode=prior?.mode||(runModeSelect.value==='file'?'run':runModeSelect.value);
    const isFile=!!source;
    if(runModeSelect.value==='file'&&!prior&&!source){
-     window.alert('Open a .uny, .pnx or .py file before running.');return;
+     window.alert('Open a .uy or .py file before running.');return;
    }
    if(isFile){
-     if(!/\\.(uny|pnx|py)$/i.test(source)||!byName.has(source)){
-       window.alert('Run supports saved .uny, .pnx and .py project files.');return;
+     if(!/\\.(uy|py)$/i.test(source)||!byName.has(source)){
+       window.alert('Run supports saved .uy and .py project files.');return;
      }
      if(byName.get(source).dirty){
        window.alert('Save '+source+' before running.');return;
@@ -1076,7 +1076,7 @@ __UYAVA_DISPLAY_LEXER__
    for(const line of String(output||'').split('\\n').slice(0,4000)){
      const row=document.createElement('div');
      row.className='uyava-run-output-line';
-     const match=line.match(/([^\\s:()]+\\.(?:uny|pnx|py)):(\\d+)(?::(\\d+))?/) ||
+     const match=line.match(/([^\\s:()]+\\.(?:uy|py)):(\\d+)(?::(\\d+))?/) ||
        line.match(/File ["']([^"']+\\.py)["'], line (\\d+)/);
      const source=match&&(known.includes(match[1])?match[1]:
        known.find(item=>match[1].endsWith('/'+item)));
@@ -1434,7 +1434,7 @@ editorInput.addEventListener('keydown',event=>{
  semanticRenameButton.title='Compiler-verified cross-file rename (F2); review unsaved buffers before saving';
  document.querySelector('.workspace-toolbar')?.appendChild(semanticRenameButton);
  function requestSemanticRename(){
-   if(!current||!current.match(/\\.(?:uny|pnx)$/)||!editing||editorInput.hidden)return;
+   if(!current||!current.match(/\\.uy$/)||!editing||editorInput.hidden)return;
    persistBuffer();
    if([...byName.values()].some(file=>file.dirty)){
      window.alert('Save all modified files before semantic rename.');return;
@@ -1844,7 +1844,7 @@ editorInput.addEventListener('keydown',event=>{
    const buffers=[];
    for(const source of openTabs){
      const file=byName.get(source);
-     if(!source.match(/\\.(?:uny|pnx)$/)||!file||file.unloaded)continue;
+     if(!source.match(/\\.uy$/)||!file||file.unloaded)continue;
      cancelCoreBufferSync(source);
      const revision=(coreRevisions.get(source)||0)+1;
      coreRevisions.set(source,revision);
@@ -1896,7 +1896,7 @@ editorInput.addEventListener('keydown',event=>{
    if(event.target?.closest?.('.uyava-core-bridge-indicator'))recoverCoreBuffers();
  });
  function scheduleCoreBufferSync(){
-   if(!current||!current.match(/\\.(?:uny|pnx)$/))return;
+   if(!current||!current.match(/\\.uy$/))return;
    const source=current;
    const content=editorInput.value;
    const bridge=window.webkit?.messageHandlers?.uyavaCoreBuffer;
@@ -1927,7 +1927,7 @@ editorInput.addEventListener('keydown',event=>{
    // and allocate a newer revision for the exact bytes being saved.
    cancelCoreBufferSync(source);
    let revision=null;
-   if(source.match(/\\.(?:uny|pnx)$/)){
+   if(source.match(/\\.uy$/)){
      revision=(coreRevisions.get(source)||0)+1;
      coreRevisions.set(source,revision);
    }
@@ -2290,7 +2290,7 @@ editorInput.addEventListener('keydown',event=>{
    if(!openTabs.includes(name)||pendingCoreClose.has(name))return;
    cancelCoreBufferSync(name);
    const bridge=window.webkit?.messageHandlers?.uyavaCoreClose;
-   if(name.match(/\\.(?:uny|pnx)$/)&&bridge){
+   if(name.match(/\\.uy$/)&&bridge){
      const file=byName.get(name);
      pendingCoreClose.set(name,{discard,revision:coreRevisions.get(name)||0,text:file?.text});
      bridge.postMessage({source:name,discard});
@@ -2434,7 +2434,7 @@ editorInput.addEventListener('keydown',event=>{
  function show(name) {
    if (!byName.has(name)) return;
    persistBuffer();
-   if(current && current!==name && byName.get(current)?.dirty && current.match(/\\.(?:uny|pnx)$/)){
+   if(current && current!==name && byName.get(current)?.dirty && current.match(/\\.uy$/)){
      // Flush the previous tab's pending buffer before opening another Core source.
      const source=current;
      if(coreSyncTimers.has(source)){
@@ -2536,16 +2536,16 @@ editorInput.addEventListener('keydown',event=>{
  const newSourceButton=document.createElement('button');
  newSourceButton.type='button';
  newSourceButton.className='nav-action uyava-new-source';
- newSourceButton.textContent='New .uny';
+ newSourceButton.textContent='New .uy';
  newSourceButton.title='Create a new Zunyite file inside the current project';
  document.querySelector('.workspace-toolbar')?.appendChild(newSourceButton);
  newSourceButton.addEventListener('click',()=>{
    const selected=selectedPath||current||'';
    const base=selected.includes('/')?selected.slice(0,selected.lastIndexOf('/')+1):'';
-   const proposed=window.prompt('New Zunyite file (project-relative path):',base+'new_file.uny');
+   const proposed=window.prompt('New Zunyite file (project-relative path):',base+'new_file.uy');
    if(proposed===null)return;
-   if(!/^[A-Za-z0-9_./-]+\\.(?:uny|pnx)$/.test(proposed)){
-     window.alert('Use a project-relative .uny or .pnx path without spaces');return;
+   if(!/^[A-Za-z0-9_./-]+\\.uy$/.test(proposed)){
+     window.alert('Use a project-relative .uy path without spaces');return;
    }
    const bridge=window.webkit?.messageHandlers?.uyavaProjectCreate;
    if(!bridge){window.alert('File creation requires native macOS workspace');return;}
@@ -2587,7 +2587,7 @@ editorInput.addEventListener('keydown',event=>{
      selected.includes('/')?selected.slice(0,selected.lastIndexOf('/')+1):'';
    const proposed=window.prompt(
      kind==='directory'?'New directory (project-relative):':'New file (project-relative):',
-     base+(kind==='directory'?'new_directory':'new_file.uny'));
+     base+(kind==='directory'?'new_directory':'new_file.uy'));
    if(proposed===null)return;
    if(!proposed||proposed.startsWith('/')||proposed.split('/').some(
      part=>!part||part==='.'||part==='..')){
@@ -2661,7 +2661,7 @@ editorInput.addEventListener('keydown',event=>{
  function requestProjectFileAction(action){
    persistBuffer();
    const source=selectedPath||current;
-   if(!source||!byName.has(source)||!source.match(/\\.(?:uny|pnx)$/))return;
+   if(!source||!byName.has(source)||!source.match(/\\.uy$/))return;
    if(openTabs.includes(source)){
      window.alert('Close the file tab before renaming or deleting it. Save any changes first.');
      return;
@@ -2675,8 +2675,8 @@ editorInput.addEventListener('keydown',event=>{
    if(action==='rename'){
      const destination=window.prompt('Rename project file:',source);
      if(destination===null||destination===source)return;
-     if(!/^[A-Za-z0-9_./-]+\\.(?:uny|pnx)$/.test(destination)){
-       window.alert('Use a safe project-relative .uny or .pnx filename');return;
+     if(!/^[A-Za-z0-9_./-]+\\.uy$/.test(destination)){
+       window.alert('Use a safe project-relative .uy filename');return;
      }
      bridge.postMessage({action,source,destination});
    } else {
@@ -2762,7 +2762,7 @@ editorInput.addEventListener('keydown',event=>{
    return true;
  };
  // Do not open an image/archive as the initial editor tab.
- const initial=files.find(file=>file.name.match(/\\.(?:uny|pnx)$/)&&!file.unloaded)||
+ const initial=files.find(file=>file.name.match(/\\.uy$/)&&!file.unloaded)||
    files.find(file=>!file.nonText)||files[0];
  show(initial.name);
 })();
@@ -2784,8 +2784,7 @@ def attach_workspace(html_source: str, session: WorkspaceSession) -> str:
     )
     html_source = html_source.replace("⑂ feature/icon-system-v4",
                                       project_chevron + escaped_name, 1)
-    html_source = html_source.replace("▾ main.uny", "▾ Current File", 1)
-    html_source = html_source.replace("▾ main.pnx", "▾ Current File", 1)  # legacy gallery
+    html_source = html_source.replace("▾ main.uy", "▾ Current File", 1)
     html_source = html_source.replace("⑂ main · 1 modified", escaped_name, 1)
     # The live cursor status is populated by the workspace editor. Drop the
     # gallery's static sample "Ln 7" rather than duplicating line indicators.

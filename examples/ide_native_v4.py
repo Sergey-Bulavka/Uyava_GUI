@@ -354,7 +354,7 @@ def main() -> None:
                         help="Opt in to icon rendering (native IDE defaults to no icons)")
     parser.add_argument("--compiler-python", type=Path, help="Interpreter with the Zunyite compiler installed")
     parser.add_argument("--nav-command", choices=("definition", "references", "type-at"))
-    parser.add_argument("--nav-source", help="Relative .uny or .pnx path for navigation")
+    parser.add_argument("--nav-source", help="Relative .uy path for navigation")
     parser.add_argument("--nav-line", type=int, default=1)
     parser.add_argument("--nav-column", type=int, default=1)
     args = parser.parse_args()
@@ -516,7 +516,7 @@ def main() -> None:
                     raise RunError("Unsupported run configuration")
                 if source is not None and (
                     not isinstance(source, str) or source not in available_sources
-                    or not source.endswith((".uny", ".pnx", ".py"))
+                    or not source.endswith((".uy", ".py"))
                 ):
                     raise RunError("Unknown or unsupported file for Run")
                 if action == "run":
@@ -552,10 +552,10 @@ def main() -> None:
                 if action not in {"rename", "delete"} or not isinstance(source, str) or source not in available_sources:
                     raise WorkspaceError("Unknown project file action")
                 if action == "rename" and (not isinstance(destination, str) or
-                                           not destination.endswith((".uny", ".pnx")) or
+                                           not destination.endswith(".uy") or
                                            destination in available_sources):
                     raise WorkspaceError("Invalid destination for Zunyite source rename")
-                if not source.endswith((".uny", ".pnx")):
+                if not source.endswith(".uy"):
                     raise WorkspaceError("Only Zunyite source files can be modified")
                 if core_reader is not None:
                     core_reader.open_source(source)
@@ -737,7 +737,7 @@ def main() -> None:
                 file_path = session.resolve_file(source)
                 if file_path.stat().st_size > 1_000_000:
                     raise ValueError("File is too large for this preview")
-                if core_reader is not None and source.endswith((".uny", ".pnx")):
+                if core_reader is not None and source.endswith(".uy"):
                     core_reader.open_source(source)
                     state = core_reader.read_source(source)
                     text = state["content"]
@@ -748,7 +748,7 @@ def main() -> None:
                 else:
                     text = file_path.read_text(encoding="utf-8")
                 response["text"] = text
-                response["tokens"] = highlight_document(text) if source.endswith((".uny", ".pnx")) else None
+                response["tokens"] = highlight_document(text) if source.endswith(".uy") else None
             except (OSError, UnicodeError, ValueError, CoreSnapshotError) as error:
                 response["error"] = str(error)
             serialized = json.dumps(response, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
@@ -830,7 +830,7 @@ def main() -> None:
             try:
                 if not isinstance(source, str) or source not in available_sources:
                     raise ValueError("Unindexed source")
-                if core_reader is not None and source.endswith((".uny", ".pnx")):
+                if core_reader is not None and source.endswith(".uy"):
                     if discard:
                         core_reader.discard_source(source)
                     if not core_reader.close_source(source):
@@ -867,11 +867,11 @@ def main() -> None:
                     raise ValueError("Source is outside the indexed project")
                 if not isinstance(content, str) or len(content.encode("utf-8")) > 1_000_000:
                     raise ValueError("Source content exceeds the editor limit")
-                if args.ide_core is not None and source.endswith((".uny", ".pnx")) and core_reader is None:
-                    raise CoreSnapshotError("IDE Core is unavailable; cannot save Zunyite source (.uny or .pnx). Preserve editor text and restore Core.")
-                # Core is the authoritative in-memory buffer for .uny and legacy .pnx saves.
+                if args.ide_core is not None and source.endswith(".uy") and core_reader is None:
+                    raise CoreSnapshotError("IDE Core is unavailable; cannot save Zunyite source (.uy). Preserve editor text and restore Core.")
+                # Core is the authoritative in-memory buffer for .uy saves.
                 # Reconcile this exact revision before the V4 atomic disk write.
-                if core_reader is not None and source.endswith((".uny", ".pnx")):
+                if core_reader is not None and source.endswith(".uy"):
                     revision = request.get("revision")
                     if not isinstance(revision, bool) and hasattr(revision, "integerValue"):
                         whole = int(revision.integerValue())
@@ -889,7 +889,7 @@ def main() -> None:
                 session.save(source)
                 response["saved"] = True
                 response["savedText"] = content
-                if core_reader is not None and source.endswith((".uny", ".pnx")):
+                if core_reader is not None and source.endswith(".uy"):
                     try:
                         core_reader.acknowledge_saved_source(source, content)
                     except CoreSnapshotError as exc:
@@ -923,7 +923,7 @@ def main() -> None:
                 for source in sorted(available_sources):
                     if len(matches) >= 300:
                         break
-                    if not source.endswith((".uny", ".pnx", ".py", ".html", ".css", ".js", ".json", ".md")):
+                    if not source.endswith((".uy", ".py", ".html", ".css", ".js", ".json", ".md")):
                         continue
                     file_path = session.resolve_file(source)
                     if file_path.stat().st_size > 512_000:

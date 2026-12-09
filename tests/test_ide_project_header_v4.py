@@ -13,7 +13,7 @@ from uyava_gui.ide_workspace_session import WorkspaceSession
 def test_root_shows_actual_local_project_path_with_safe_js_quoting(tmp_path):
     root=tmp_path / "PYNIX"
     root.mkdir()
-    (root / "main.pnx").write_text("function main()\n",encoding="utf-8")
+    (root / "main.uy").write_text("function main()\n",encoding="utf-8")
     js=workspace_bootstrap(WorkspaceSession(root))
     assert "const PROJECT_PATH = " in js
     import json
@@ -96,9 +96,9 @@ def test_native_creates_file_and_directory_through_safe_workspace_api(tmp_path):
     session=WorkspaceSession(root)
     session.create_directory("src")
     assert (root / "src").is_dir()
-    document=session.create_file("src/new_file.pnx")
+    document=session.create_file("src/new_file.uy")
     assert document.text == ""
-    assert (root / "src" / "new_file.pnx").is_file()
+    assert (root / "src" / "new_file.uy").is_file()
     native=(Path(__file__).resolve().parents[1] /
             "examples/ide_native_v4.py").read_text(encoding="utf-8")
     assert 'kind = request.get("kind", "file")' in native

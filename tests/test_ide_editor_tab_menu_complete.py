@@ -98,7 +98,7 @@ def test_integrated_workspace_javascript_parses_under_node(tmp_path):
     node=shutil.which("node")
     if not node:
         pytest.skip("Node.js unavailable")
-    (tmp_path/"main.pnx").write_text("function main()\n",encoding="utf-8")
+    (tmp_path/"main.uy").write_text("function main()\n",encoding="utf-8")
     js=workspace_bootstrap(WorkspaceSession(tmp_path))
     assert "__UYAVA_ADVANCED_TABS__" not in js
     assert "const bookmarked=" not in js  # declared with let for deletion/reordering

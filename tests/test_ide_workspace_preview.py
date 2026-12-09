@@ -5,13 +5,13 @@ from uyava_gui.ide_workspace_session import WorkspaceSession
 
 
 def test_real_source_embeds_only_project_files(tmp_path):
-    (tmp_path / "main.pnx").write_text('print("<script>alert(1)</script>")', encoding="utf-8")
+    (tmp_path / "main.uy").write_text('print("<script>alert(1)</script>")', encoding="utf-8")
     (tmp_path / "sub").mkdir()
-    (tmp_path / "sub" / "gui.pnx").write_text("function gui()", encoding="utf-8")
+    (tmp_path / "sub" / "gui.uy").write_text("function gui()", encoding="utf-8")
     session = WorkspaceSession(tmp_path)
     js = workspace_bootstrap(session)
-    assert "main.pnx" in js
-    assert "sub/gui.pnx" in js
+    assert "main.uy" in js
+    assert "sub/gui.uy" in js
     assert "<script>alert(1)</script>" not in js
     assert "\\u003cscript" in js
     assert session.documents == {}
@@ -19,23 +19,23 @@ def test_real_source_embeds_only_project_files(tmp_path):
 
 
 def test_attach_workspace_replaces_only_body_end(tmp_path):
-    (tmp_path / "a.pnx").write_text("hello", encoding="utf-8")
+    (tmp_path / "a.uy").write_text("hello", encoding="utf-8")
     html = "<html><body class=\"workspace-mode\">old</body></html>"
     output = attach_workspace(html, WorkspaceSession(tmp_path))
     assert output.startswith("<html><body")
-    assert "a.pnx" in output
+    assert "a.uy" in output
     assert output.endswith("</body></html>")
 
 
 def test_binary_and_oversized_documents_skipped(tmp_path):
-    (tmp_path / "binary.pnx").write_bytes(bytes([0xff]))
-    (tmp_path / "huge.pnx").write_text("x" * 1001)
-    (tmp_path / "fine.pnx").write_text("working")
+    (tmp_path / "binary.uy").write_bytes(bytes([0xff]))
+    (tmp_path / "huge.uy").write_text("x" * 1001)
+    (tmp_path / "fine.uy").write_text("working")
     result = workspace_bootstrap(WorkspaceSession(tmp_path), max_bytes=1000)
-    assert "fine.pnx" in result
-    assert '"name": "huge.pnx"' in result
+    assert "fine.uy" in result
+    assert '"name": "huge.uy"' in result
     assert '"unloaded": true' in result
-    assert "binary.pnx" not in result
+    assert "binary.uy" not in result
 
 
 def test_native_v4_supports_explicit_project_argument():
@@ -47,22 +47,22 @@ def test_native_v4_supports_explicit_project_argument():
 
 def test_v43_nested_tree_and_selection_binding(tmp_path):
     (tmp_path / "src" / "ui").mkdir(parents=True)
-    (tmp_path / "src" / "main.pnx").write_text("main()", encoding="utf-8")
-    (tmp_path / "src" / "ui" / "view.pnx").write_text("view()", encoding="utf-8")
+    (tmp_path / "src" / "main.uy").write_text("main()", encoding="utf-8")
+    (tmp_path / "src" / "ui" / "view.uy").write_text("view()", encoding="utf-8")
     js = workspace_bootstrap(WorkspaceSession(tmp_path))
     assert "function buildTree()" in js
     assert "function visit(node,depth)" in js
     assert "expanded.add(segments.slice(0,i).join('/'))" in js
     assert "entry.path===(selectedPath??current)" in js
     assert "line.classList.add('workspace-selected')" in js
-    assert "src/ui/view.pnx" in js
+    assert "src/ui/view.uy" in js
     assert "folder-open" in js
     assert "file-code" in js
     assert "project-glyph" in js
 
 
 def test_v43_uses_original_vector_assets_and_restores_explorer(tmp_path):
-    (tmp_path / "main.pnx").write_text("hello", encoding="utf-8")
+    (tmp_path / "main.uy").write_text("hello", encoding="utf-8")
     js = workspace_bootstrap(WorkspaceSession(tmp_path))
     assert "xmlns='http://www.w3.org/2000/svg'" in js
     assert "explorerControl?.addEventListener('click'" in js
@@ -72,7 +72,7 @@ def test_v43_uses_original_vector_assets_and_restores_explorer(tmp_path):
 def test_v43_header_escapes_project_title(tmp_path):
     project = tmp_path / "Example & Project"
     project.mkdir()
-    (project / "main.pnx").write_text("ok", encoding="utf-8")
+    (project / "main.uy").write_text("ok", encoding="utf-8")
     output = attach_workspace(
         "<body><b>Zunyite</b> / Icon System</body>",
         WorkspaceSession(project))
@@ -82,7 +82,7 @@ def test_v43_header_escapes_project_title(tmp_path):
 
 def test_v43_root_and_nested_folders_share_disclosure_renderer(tmp_path):
     (tmp_path / "src").mkdir()
-    (tmp_path / "src" / "main.pnx").write_text("hello", encoding="utf-8")
+    (tmp_path / "src" / "main.uy").write_text("hello", encoding="utf-8")
     js = workspace_bootstrap(WorkspaceSession(tmp_path))
     assert "function appendRow(entry, depth, isRoot=false)" in js
     assert "appendRow({name:PROJECT_NAME,path:'',folder:true},0,true)" in js
@@ -109,7 +109,7 @@ def test_v4_generated_project_javascript_parses_with_node_if_available(tmp_path)
     node = shutil.which("node")
     if node is None:
         pytest.skip("Node.js unavailable; JS syntax validation requires a JavaScript engine")
-    (tmp_path / "main.pnx").write_text("print('test')", encoding="utf-8")
+    (tmp_path / "main.uy").write_text("print('test')", encoding="utf-8")
     source = workspace_bootstrap(WorkspaceSession(tmp_path))
     match = re.fullmatch(r"<script>\s*(.*?)\s*</script>", source, re.S)
     assert match is not None
@@ -125,7 +125,7 @@ def test_v4_generated_project_javascript_parses_with_node_if_available(tmp_path)
 def test_explorer_includes_empty_and_unscanned_directory_nodes(tmp_path):
     (tmp_path / "empty").mkdir()
     (tmp_path / "src").mkdir()
-    (tmp_path / "src" / "main.pnx").write_text("function main()")
+    (tmp_path / "src" / "main.uy").write_text("function main()")
     (tmp_path / ".venv").mkdir()
     (tmp_path / ".venv" / "lib").mkdir()
     result = workspace_bootstrap(WorkspaceSession(tmp_path), max_files=1)
@@ -137,17 +137,17 @@ def test_explorer_includes_empty_and_unscanned_directory_nodes(tmp_path):
 
 
 def test_explorer_file_metadata_survives_preview_content_limit(tmp_path):
-    (tmp_path / "one.pnx").write_text("first")
-    (tmp_path / "two.pnx").write_text("second")
+    (tmp_path / "one.uy").write_text("first")
+    (tmp_path / "two.uy").write_text("second")
     result = workspace_bootstrap(WorkspaceSession(tmp_path), max_files=1)
-    assert '"one.pnx"' in result
-    assert '"two.pnx"' in result
+    assert '"one.uy"' in result
+    assert '"two.uy"' in result
     assert '"unloaded": true' in result
 
 
 def test_single_pointer_press_and_lazy_file_open_bridge(tmp_path):
-    (tmp_path / "first.pnx").write_text("first")
-    (tmp_path / "second.pnx").write_text("second")
+    (tmp_path / "first.uy").write_text("first")
+    (tmp_path / "second.uy").write_text("second")
     bootstrap = workspace_bootstrap(WorkspaceSession(tmp_path), max_files=1)
     assert "line.addEventListener('dblclick'" in bootstrap
     assert "if(e.button!==0)return" in bootstrap
@@ -166,7 +166,7 @@ def test_mac_host_has_bounded_lazy_source_reader():
 
 
 def test_single_click_selects_and_double_click_opens_file(tmp_path):
-    (tmp_path / "main.pnx").write_text("function main()")
+    (tmp_path / "main.uy").write_text("function main()")
     js = workspace_bootstrap(WorkspaceSession(tmp_path))
     assert "let selectedPath = null" in js
     assert "selectedPath=entry.path;\n         renderTree();" in js
@@ -178,7 +178,7 @@ def test_single_click_selects_and_double_click_opens_file(tmp_path):
 
 
 def test_native_editor_has_caret_save_and_dirty_tracking(tmp_path):
-    (tmp_path / "main.pnx").write_text("main()")
+    (tmp_path / "main.uy").write_text("main()")
     js = workspace_bootstrap(WorkspaceSession(tmp_path))
     assert "uyava-source-input" in js
     assert "editorInput.addEventListener('input'" in js
@@ -197,7 +197,7 @@ def test_native_save_host_uses_session_guard(tmp_path):
 
 
 def test_editor_tabs_can_close_and_reload_sources(tmp_path):
-    (tmp_path / "main.pnx").write_text("function main()")
+    (tmp_path / "main.uy").write_text("function main()")
     js = workspace_bootstrap(WorkspaceSession(tmp_path))
     assert "function renderTabs()" in js
     assert "close.setAttribute('aria-label','Close '+fileName)" in js
@@ -210,7 +210,7 @@ def test_editor_tabs_can_close_and_reload_sources(tmp_path):
 
 
 def test_editor_has_live_syntax_overlay(tmp_path):
-    (tmp_path / "main.pnx").write_text("function main()")
+    (tmp_path / "main.uy").write_text("function main()")
     js = workspace_bootstrap(WorkspaceSession(tmp_path))
     assert "function recolorSource()" in js
     assert "uyava-edit-highlight" in js
@@ -219,7 +219,7 @@ def test_editor_has_live_syntax_overlay(tmp_path):
 
 
 def test_workspace_opens_in_edit_mode_with_compact_tree(tmp_path):
-    (tmp_path / "main.pnx").write_text("function main()")
+    (tmp_path / "main.uy").write_text("function main()")
     js = workspace_bootstrap(WorkspaceSession(tmp_path))
     assert "let editing=true;" in js
     assert "   editing=true;\n   if(file.unloaded)" in js
@@ -228,7 +228,7 @@ def test_workspace_opens_in_edit_mode_with_compact_tree(tmp_path):
 
 
 def test_editable_gutter_and_cursor_are_kept_per_file(tmp_path):
-    (tmp_path / "main.pnx").write_text("function main()\n    return 1\n")
+    (tmp_path / "main.uy").write_text("function main()\n    return 1\n")
     js = workspace_bootstrap(WorkspaceSession(tmp_path))
     assert "uyava-edit-gutter" in js
     assert "cursorStatus.textContent='Ln '" in js
@@ -239,7 +239,7 @@ def test_editable_gutter_and_cursor_are_kept_per_file(tmp_path):
 
 
 def test_v418_editor_lexer_comments_and_strings_are_atomic(tmp_path):
-    (tmp_path / "main.pnx").write_text('// 123 comment\\nfunction main()')
+    (tmp_path / "main.uy").write_text('// 123 comment\\nfunction main()')
     js = workspace_bootstrap(WorkspaceSession(tmp_path))
     assert "value[i]==='#'||(isUyava&&value.startsWith('//',i))" in js
     assert "push(start,i,isPython?'python-comment':'comment')" in js
@@ -250,7 +250,7 @@ def test_v418_editor_lexer_comments_and_strings_are_atomic(tmp_path):
 
 
 def test_v418_indent_and_selected_line_shortcuts(tmp_path):
-    (tmp_path / "main.pnx").write_text("function main()")
+    (tmp_path / "main.uy").write_text("function main()")
     js = workspace_bootstrap(WorkspaceSession(tmp_path))
     assert "function indentSelectedLines(outdent)" in js
     assert "if(e.key==='Tab')" in js
@@ -261,7 +261,7 @@ def test_v418_indent_and_selected_line_shortcuts(tmp_path):
 
 
 def test_v418_refresh_diagnostics_only_after_save(tmp_path):
-    (tmp_path / "main.pnx").write_text("function main()")
+    (tmp_path / "main.uy").write_text("function main()")
     js = workspace_bootstrap(WorkspaceSession(tmp_path))
     assert "Diagnostics require save" in js
     assert "payload.diagnostics||[]" in js
@@ -270,7 +270,7 @@ def test_v418_refresh_diagnostics_only_after_save(tmp_path):
 
 
 def test_active_line_uses_computed_font_metrics(tmp_path):
-    (tmp_path / "main.pnx").write_text("function main()")
+    (tmp_path / "main.uy").write_text("function main()")
     js = workspace_bootstrap(WorkspaceSession(tmp_path))
     assert "const metrics=getComputedStyle(editorInput)" in js
     assert "parseFloat(metrics.lineHeight)" in js
@@ -280,7 +280,7 @@ def test_active_line_uses_computed_font_metrics(tmp_path):
 
 
 def test_edit_lexer_distinguishes_comments_and_calls(tmp_path):
-    (tmp_path / "main.pnx").write_text("// number 123\\nfunction main()")
+    (tmp_path / "main.uy").write_text("// number 123\\nfunction main()")
     js = workspace_bootstrap(WorkspaceSession(tmp_path))
     assert "value[i]==='#'||(isUyava&&value.startsWith('//',i))" in js
     assert "return 'call';" in js
@@ -288,7 +288,7 @@ def test_edit_lexer_distinguishes_comments_and_calls(tmp_path):
 
 
 def test_v420_per_file_undo_redo_and_automatic_indents(tmp_path):
-    (tmp_path / "main.pnx").write_text("function main()")
+    (tmp_path / "main.uy").write_text("function main()")
     js = workspace_bootstrap(WorkspaceSession(tmp_path))
     assert "function pushUndo(file)" in js
     assert "function restoreHistory(direction)" in js
@@ -300,7 +300,7 @@ def test_v420_per_file_undo_redo_and_automatic_indents(tmp_path):
 
 
 def test_fixed_height_custom_caret_is_independent_of_native_webkit_caret(tmp_path):
-    (tmp_path / "main.pnx").write_text("function main()")
+    (tmp_path / "main.uy").write_text("function main()")
     js = workspace_bootstrap(WorkspaceSession(tmp_path))
     assert "uyava-custom-caret" in js
     assert "editorInput.wrap='off'" in js
@@ -311,7 +311,7 @@ def test_fixed_height_custom_caret_is_independent_of_native_webkit_caret(tmp_pat
 
 
 def test_v423_find_in_editor_shortcuts_and_navigation(tmp_path):
-    (tmp_path / "main.pnx").write_text("function main()")
+    (tmp_path / "main.uy").write_text("function main()")
     js = workspace_bootstrap(WorkspaceSession(tmp_path))
     assert "uyava-find-bar" in js
     assert "function findMatches()" in js
@@ -324,7 +324,7 @@ def test_v423_find_in_editor_shortcuts_and_navigation(tmp_path):
 
 
 def test_find_navigation_does_not_steal_search_focus(tmp_path):
-    (tmp_path / "main.pnx").write_text("function main()")
+    (tmp_path / "main.uy").write_text("function main()")
     js = workspace_bootstrap(WorkspaceSession(tmp_path))
     part = js.split("function navigateFind(step=1,reset=false)", 1)[1].split("function openFind()", 1)[0]
     assert "editorInput.focus()" not in part
@@ -334,7 +334,7 @@ def test_find_navigation_does_not_steal_search_focus(tmp_path):
 
 
 def test_find_matches_are_decorated_in_source_highlight_without_focus_change(tmp_path):
-    (tmp_path / "main.pnx").write_text("function main()")
+    (tmp_path / "main.uy").write_text("function main()")
     js = workspace_bootstrap(WorkspaceSession(tmp_path))
     assert "function decorateFindMatches()" in js
     assert "document.createTreeWalker(coloredSource,NodeFilter.SHOW_TEXT)" in js
@@ -345,7 +345,7 @@ def test_find_matches_are_decorated_in_source_highlight_without_focus_change(tmp
 
 
 def test_v425_replace_and_go_to_line_controls(tmp_path):
-    (tmp_path / "main.pnx").write_text("function main()")
+    (tmp_path / "main.uy").write_text("function main()")
     js = workspace_bootstrap(WorkspaceSession(tmp_path))
     assert "function openReplace()" in js
     assert "function replaceCurrent()" in js
@@ -356,7 +356,7 @@ def test_v425_replace_and_go_to_line_controls(tmp_path):
 
 
 def test_v425_project_search_navigates_after_lazy_open(tmp_path):
-    (tmp_path / "main.pnx").write_text("function main()")
+    (tmp_path / "main.uy").write_text("function main()")
     js = workspace_bootstrap(WorkspaceSession(tmp_path))
     assert "uyavaProjectSearch" in js
     assert "window.uyavaProjectSearchResult=payload=>" in js
@@ -366,7 +366,7 @@ def test_v425_project_search_navigates_after_lazy_open(tmp_path):
 
 
 def test_v425_project_results_are_positioned_below_search_and_escape_closes(tmp_path):
-    (tmp_path / "main.pnx").write_text("function main()")
+    (tmp_path / "main.uy").write_text("function main()")
     js = workspace_bootstrap(WorkspaceSession(tmp_path))
     assert "document.body.appendChild(projectResults)" in js
     assert "function positionProjectResults()" in js
@@ -378,7 +378,7 @@ def test_v425_project_results_are_positioned_below_search_and_escape_closes(tmp_
 
 
 def test_editor_middle_click_uses_guarded_close_lifecycle(tmp_path):
-    (tmp_path / "example.pnx").write_text("print(1)", encoding="utf-8")
+    (tmp_path / "example.uy").write_text("print(1)", encoding="utf-8")
     js = workspace_bootstrap(WorkspaceSession(tmp_path))
     assert "wrap.addEventListener('auxclick',event=>" in js
     assert "if(event.button!==1)return;" in js
@@ -388,8 +388,8 @@ def test_editor_middle_click_uses_guarded_close_lifecycle(tmp_path):
 
 
 def test_editor_tabs_support_focus_preserving_arrow_navigation(tmp_path):
-    (tmp_path / "one.pnx").write_text("one", encoding="utf-8")
-    (tmp_path / "two.pnx").write_text("two", encoding="utf-8")
+    (tmp_path / "one.uy").write_text("one", encoding="utf-8")
+    (tmp_path / "two.uy").write_text("two", encoding="utf-8")
     js = workspace_bootstrap(WorkspaceSession(tmp_path))
     assert "label.className='uyava-editor-tab-label';" in js
     assert "['ArrowLeft','ArrowRight','Home','End'].includes(event.key)" in js
@@ -400,7 +400,7 @@ def test_editor_tabs_support_focus_preserving_arrow_navigation(tmp_path):
 
 
 def test_readonly_editor_uses_separate_gutter_and_code_scroll(tmp_path):
-    (tmp_path / "long.pnx").write_text("x" * 300, encoding="utf-8")
+    (tmp_path / "long.uy").write_text("x" * 300, encoding="utf-8")
     js = workspace_bootstrap(WorkspaceSession(tmp_path))
     assert "viewport.className='uyava-editor-viewport'" in js
     assert "gutterPane.className='uyava-editor-gutter'" in js
@@ -411,7 +411,7 @@ def test_readonly_editor_uses_separate_gutter_and_code_scroll(tmp_path):
 
 
 def test_project_dropdown_uses_crisp_svg_instead_of_font_chevron(tmp_path):
-    (tmp_path / "main.pnx").write_text("print(1)", encoding="utf-8")
+    (tmp_path / "main.uy").write_text("print(1)", encoding="utf-8")
     template = (
         '<html><body><span class="current-branch">'
         '⑂ feature/icon-system-v4</span></body></html>'
@@ -425,7 +425,7 @@ def test_project_dropdown_uses_crisp_svg_instead_of_font_chevron(tmp_path):
 
 
 def test_scrollable_editor_viewport_keeps_custom_caret_aligned_with_fixed_gutter(tmp_path):
-    (tmp_path / "wide.pnx").write_text("print(" + "x"*250 + ")", encoding="utf-8")
+    (tmp_path / "wide.uy").write_text("print(" + "x"*250 + ")", encoding="utf-8")
     js=workspace_bootstrap(WorkspaceSession(tmp_path))
     assert "editorInput.offsetLeft+parseFloat(metrics.paddingLeft)" in js
     assert "editorInput.scrollLeft" in js
@@ -435,7 +435,7 @@ def test_scrollable_editor_viewport_keeps_custom_caret_aligned_with_fixed_gutter
 
 
 def test_editor_line_numbers_have_no_fake_leading_spaces_and_folds_are_independent(tmp_path):
-    (tmp_path / "fold.pnx").write_text(
+    (tmp_path / "fold.uy").write_text(
         "function f():\n    print(1)\n    print(2)\n", encoding="utf-8"
     )
     js = workspace_bootstrap(WorkspaceSession(tmp_path))
@@ -457,7 +457,7 @@ def test_editor_line_numbers_have_no_fake_leading_spaces_and_folds_are_independe
 def test_editor_tabs_reuse_known_file_types_without_changing_navigation(tmp_path):
     (tmp_path / "readme.md").write_text("# Title", encoding="utf-8")
     (tmp_path / "settings.json").write_text('{"debug": true}', encoding="utf-8")
-    (tmp_path / "main.pnx").write_text("let x=2", encoding="utf-8")
+    (tmp_path / "main.uy").write_text("let x=2", encoding="utf-8")
     js = workspace_bootstrap(WorkspaceSession(tmp_path))
     assert "const tabGlyph=document.createElement('span');" in js
     assert "tabGlyph.className='uyava-tab-file-glyph file-'+tabFileType;" in js
@@ -470,7 +470,7 @@ def test_editor_tabs_reuse_known_file_types_without_changing_navigation(tmp_path
 
 
 def test_workspace_status_strip_does_not_duplicate_sample_line_number(tmp_path):
-    (tmp_path / "main.pnx").write_text("let x=2", encoding="utf-8")
+    (tmp_path / "main.uy").write_text("let x=2", encoding="utf-8")
     template = (
         '<html><body><div class="bottom">'
         '<span>⑂ main · 1 modified</span>'
@@ -488,7 +488,7 @@ def test_project_and_editor_tabs_expose_extensions_for_jetbrains_icons(tmp_path)
     (tmp_path / "script.js").write_text("let a=1;", encoding="utf-8")
     (tmp_path / "styles.css").write_text("body{}", encoding="utf-8")
     (tmp_path / "config.toml").write_text("enabled=true", encoding="utf-8")
-    (tmp_path / "main.pnx").write_text("let main=1", encoding="utf-8")
+    (tmp_path / "main.uy").write_text("let main=1", encoding="utf-8")
     js = workspace_bootstrap(WorkspaceSession(tmp_path))
     assert "glyph.dataset.extension=extension;" in js
     assert "tabGlyph.dataset.extension=fileName.split('.').pop().toLowerCase();" in js
