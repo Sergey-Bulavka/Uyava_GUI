@@ -435,3 +435,7 @@ Local acceptance OPEN. Native Windows and visual acceptance remain OPEN.
 Owner macOS acceptance at `eb55423e7c9512fc3abe560732235d149017c40c`: 1007 GUI tests passed, 1653 resource blobs preserved, LICENSE unchanged and clean worktree. G.4B CLOSED.
 
 The IDE Core integration script is now scripts/verify_uyava_integration.py at IDE checkpoint `109b4a8795c6ce96419340035fed601254332f17`. Update the sole active full-stack selector and remove its temporary exception from the identity guard. Coordinated local acceptance OPEN. No changes to GUI runtime or resources.
+
+## H.1 owner acceptance (2026-12-09)
+
+CLOSED at GUI `de10d1492b8fd952e091ff7eea25f9b525c912f8` and IDE `109b4a8795c6ce96419340035fed601254332f17`: 1007 GUI and 199 IDE tests passed, compiler contract 12, GUI focused 142, IDE integration 114 (overlapping). Actual compiler/Core integration, buffer recovery, run and debugger smoke passed. All three worktrees clean. Provider `31857e81484793bc6e1b6fe4c821d581f3294d7b` unchanged. Documentation and relocation gate H.2 follow; manual interaction remains OPEN.

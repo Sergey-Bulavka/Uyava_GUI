@@ -1,0 +1,29 @@
+# Repository relocation gate — H.2
+
+Status: plan only; no local move, repository rename, settings write or deletion authorized by this document.
+
+## Scope and accepted checkpoints
+
+- Uyava-Legacy: 31857e81484793bc6e1b6fe4c821d581f3294d7b (no directory move).
+- IDE: 109b4a8795c6ce96419340035fed601254332f17, current Zunyite_IDE, target Uyava_IDE.
+- GUI: de10d1492b8fd952e091ff7eea25f9b525c912f8, current Zunyite_GUI, target Uyava_GUI.
+- Work branch: work/uyava-identity. No main merge or native Uyava changes.
+
+## Required safeguards
+
+1. Close IDE/GUI sessions after explicitly saving or exporting dirty buffers. Core recovery within a live host is not durable recovery across application exit. Record clean Git states, exact refs and origin URLs. Keep independent backups of user files outside the repositories.
+2. Verify target directory and remote names are free; do not overwrite an existing checkout. Preserve Git history, untracked/ignored user files and repository settings. Rename remote repositories only at the explicit rename gate, verify identity and update remotes; keep historical source references as evidence.
+3. Python venv launchers, editable installs, shebangs and package metadata can embed absolute paths. Do not rely on moving an existing venv. Record the interpreter version, base interpreter and installed packages; preserve the original environment, rebuild in the new path and verify imports and installed distributions. Do not silently upgrade dependencies.
+4. GUI global preferences read Uyava first, then historical Zunyite/PYNIX only when the canonical file is absent. Do not overwrite global settings or delete fallback files.
+5. ProjectServices hashes os.fsencode(Path(project).resolve()) with SHA-256, first 24 hexadecimal digits, for the JSON filename under ~/.config/<brand>/ide-services. Only projects whose absolute paths change need relocation. Inspect all three brands for both old and new project roots. Keep canonical precedence, retain old files, never merge or overwrite a destination automatically; conflicts and invalid JSON require explicit resolution. Back up exact bytes before any authorized copy. Do not print service endpoints or file contents in diagnostic logs.
+6. WebKit editor tab options use uyava.ide.tabs.v1:<absolute project path>, with a historical read fallback. The document base URL also depends on GUI checkout location. An unchanged key alone does not prove origin/store continuity. Before moving, inspect/export actual localStorage in the live WKWebView; after moving, verify origin/store availability, restore only explicitly approved keys with no-overwrite policy. Other preferences may share the same origin. If storage cannot be inspected or exported, keep old checkout and defer destructive relocation. Do not edit WebKit database files directly.
+7. Verify project-relative paths and any absolute path fields (bookmarks, services, IDE configuration) before copying. Do not replace text globally in user data.
+
+## Acceptance order
+
+- Read-only local inventory and user-data preservation evidence.
+- Final pre-move full regression, distribution build and installed import (145 exports, 1653 resource blobs), actual Workspace V4 interaction.
+- Coordinated remote and local rename with rollback checkpoints and verified environment recreation.
+- Post-move full-stack smoke and actual UI/storage checks; verify Git origins, clean trees and exact accepted source lineage.
+
+The native Rust compiler and native Linux/Windows platform acceptance are not established by this historical migration.
