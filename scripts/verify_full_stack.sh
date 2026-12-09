@@ -71,7 +71,7 @@ else
 fi
 
 step "Real compiler + official IDE Core integration"
-"$COMPILER_PY" "$IDE/scripts/verify_zunyite_integration.py" \
+"$COMPILER_PY" "$IDE/scripts/verify_uyava_integration.py" \
   --compiler "$COMPILER" --python "$COMPILER_PY"
 
 step "Isolated live Core buffer/recovery + Run Current File"

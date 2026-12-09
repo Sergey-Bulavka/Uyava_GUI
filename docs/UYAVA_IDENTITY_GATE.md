@@ -428,3 +428,10 @@ persistent read fallback, external CI configuration, historical
 copyright, negative packaging checks and the pending IDE integration
 script rename. No changes to third-party assets or license notices.
 Local acceptance OPEN. Native Windows and visual acceptance remain OPEN.
+
+
+## Coordinated IDE integration script (HIST-4D.4H.1)
+
+Owner macOS acceptance at `eb55423e7c9512fc3abe560732235d149017c40c`: 1007 GUI tests passed, 1653 resource blobs preserved, LICENSE unchanged and clean worktree. G.4B CLOSED.
+
+The IDE Core integration script is now scripts/verify_uyava_integration.py at IDE checkpoint `109b4a8795c6ce96419340035fed601254332f17`. Update the sole active full-stack selector and remove its temporary exception from the identity guard. Coordinated local acceptance OPEN. No changes to GUI runtime or resources.

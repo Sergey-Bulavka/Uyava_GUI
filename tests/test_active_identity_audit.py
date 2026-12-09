@@ -12,7 +12,7 @@ SUFFIXES = {".py", ".html", ".js", ".css", ".sh", ".ps1", ".yml", ".yaml", ".tom
 
 # Exact contextual exceptions, not unrestricted file-level exclusions.
 # Historical license notices, vendor assets, docs and negative tests are
-# outside the active source scope. The IDE script reference is temporary.
+# outside the active source scope.
 ALLOWED = {
     ".github/workflows/uyava-debugger-external.yml": (
         "secrets.PYNIX_CI_READ_TOKEN",
@@ -25,9 +25,6 @@ ALLOWED = {
         '"uyava_gui/assets/icons/pnx-file.png"',
         '"uyava_gui/assets/icons/pynix-terminal.svg"',
         '"uyava_gui/assets/icons/pynix-packages.svg"',
-    ),
-    "scripts/verify_full_stack.sh": (
-        '$IDE/scripts/verify_zunyite_integration.py',
     ),
     "uyava_gui/ide_edge_profile.py": (
         "localStorage.getItem('pynix.services.unpinned')",
