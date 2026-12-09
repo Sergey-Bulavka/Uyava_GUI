@@ -91,7 +91,7 @@ def test_active_debugger_workflow_uses_canonical_checkout_path():
     assert "secrets.PYNIX_CI_READ_TOKEN" in workflow
 
 
-def test_user_facing_navigation_errors_name_zunyite():
+def test_user_facing_navigation_errors_name_uyava():
     navigation = (ROOT / "uyava_gui" / "ide_tooling_navigation.py").read_text(
         encoding="utf-8"
     )
@@ -101,5 +101,7 @@ def test_user_facing_navigation_errors_name_zunyite():
     assert "Select a Uyava source (.uy)" in navigation
     assert "separate Uyava project manifest" in navigation
     assert "Snapshot project must have a uyava.toml" in snapshot
-    # Do not rewrite the versioned compiler tooling protocol identifier.
-    assert '"pynix-tooling"' in navigation
+    # Match the verified Uyava-Legacy v1 provider, not retired wire names.
+    assert '"uyava-tooling"' in navigation
+    assert '"pynix-tooling"' not in navigation
+    assert '"zunyite-tooling"' not in navigation
