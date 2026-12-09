@@ -1,6 +1,6 @@
 # Copyright 2026 Sergii V. Bulavka
 # SPDX-License-Identifier: Apache-2.0
-"""Independent system-shell sessions and Zunyite Console in native IDE V4.
+"""Independent system-shell sessions and Uyava Console in native IDE V4.
 
 The dock host is shared for layout only. The two tools have distinct icons,
 commands, buffers, inputs and lifecycle; stdout from run/debug stays separate.
@@ -57,7 +57,7 @@ TERMINAL_DOCK_JS = r"""
   });
   overflow.append(overflowToggle,overflowPopup);
   const gap=document.createElement('span');gap.className='uyava-terminal-dock-gap';
-  // Run uses the same bottom dock without becoming a shell or Zunyite console.
+  // Run uses the same bottom dock without becoming a shell or Uyava console.
   const runActions=document.createElement('div');
   runActions.className='uyava-run-dock-actions';
   runActions.hidden=true;
@@ -175,8 +175,8 @@ TERMINAL_DOCK_JS = r"""
    return {panel,log,input};
   };
   const system=makePanel('uyava-system-terminal','System Terminal');
-  const pynix=makePanel('uyava-language-terminal','Zunyite Console');
-  pynix.log.textContent='Zunyite Console — type help for supported commands.\n';
+  const pynix=makePanel('uyava-language-terminal','Uyava Console');
+  pynix.log.textContent='Uyava Console — type help for supported commands.\n';
   const shellTabs=new Map();
   let activeId=null,scope='other',serial=0,uyavaBusy=false;
   const uyavaTabs=new Map();let uyavaId=null,uyavaSerial=0,uyavaPending=null,shellCreating=false;
@@ -187,7 +187,7 @@ TERMINAL_DOCK_JS = r"""
    const handler=window.webkit?.messageHandlers?.uyavaTerminalSession;
    if(!handler){
     if(message.scope==='shell')system.log.textContent+='Native macOS terminal unavailable.\n';
-    else pynix.log.textContent+='Zunyite compiler bridge unavailable.\n';
+    else pynix.log.textContent+='Uyava-Legacy compiler bridge unavailable.\n';
     return;
    }
    handler.postMessage(message);
@@ -217,7 +217,7 @@ TERMINAL_DOCK_JS = r"""
    const legacy=document.querySelectorAll('.workspace-mode .rail>.rail-item')[4];
    legacy?.classList.toggle('active',visible&&scope==='system');
    legacy?.setAttribute('aria-pressed',String(visible&&scope==='system'));
-   title.textContent=scope==='pynix'?'Zunyite Console':scope==='system'?'Terminal':(
+   title.textContent=scope==='pynix'?'Uyava Console':scope==='system'?'Terminal':(
     selectedTool==='TERMINAL'?'Run':selectedTool[0]+selectedTool.slice(1).toLowerCase());
    sessions.hidden=scope==='other';
    newSession.hidden=scope==='other'||!showToolbar;
@@ -312,7 +312,7 @@ TERMINAL_DOCK_JS = r"""
    toggle:()=>select('system')
   };
   // One legacy sidebar proxy is kept for keyboard compatibility; its
-  // Zunyite-branded neighbor uses the separate direct edge action.
+  // Uyava-branded neighbor uses the separate direct edge action.
   const legacy=document.querySelectorAll('.workspace-mode .rail>.rail-item')[4];
   legacy?.addEventListener('click',()=>select('system'));
   legacy?.addEventListener('keydown',event=>{
@@ -477,7 +477,7 @@ TERMINAL_DOCK_JS = r"""
     item.className='uyava-terminal-session-tab'+(id===active?' active':'');
     const button=document.createElement('button');button.type='button';
     button.className='uyava-terminal-session-select';button.textContent=tab.label;
-    button.title=isUyava?'Zunyite Console':tab.shell;
+    button.title=isUyava?'Uyava Console':tab.shell;
     button.setAttribute('aria-selected',String(id===active));
     button.addEventListener('click',()=>{
      if(isUyava){if(uyavaTabs.has(uyavaId))uyavaTabs.get(uyavaId).draft=pynix.input.value;uyavaId=id;paintSessions();paintUyava();}
@@ -514,7 +514,7 @@ TERMINAL_DOCK_JS = r"""
    if(uyavaTabs.has(uyavaId))uyavaTabs.get(uyavaId).draft=pynix.input.value;
    const id='pynix-'+(++uyavaSerial);
    uyavaTabs.set(id,{label:uyavaTabs.size===0?'Local':'Local '+uyavaSerial,
-    buffer:'Zunyite Console — type help for supported commands.\n',draft:''});
+    buffer:'Uyava Console — type help for supported commands.\n',draft:''});
    uyavaId=id;paintSessions();paintUyava();pynix.input.focus();
   }
   function createShell(shell){

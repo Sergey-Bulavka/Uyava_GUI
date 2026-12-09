@@ -52,7 +52,7 @@ def test_corrupt_settings_fall_back_safely_without_overwrite(tmp_path):
 
 def test_settings_page_navigation_reuses_real_sections_without_fake_switches():
     html = settings_html(DEFAULTS)
-    assert "<title>Settings — Zunyite</title>" in html
+    assert "<title>Settings — Uyava</title>" in html
     assert 'class="shell"' in html
     assert 'id="filter"' in html
     assert 'id="content"' in html
@@ -72,7 +72,7 @@ def test_settings_page_navigation_reuses_real_sections_without_fake_switches():
     assert "Intentions" in html
     assert "Minimap" in html
     assert "TODO" in html
-    assert "Settings — Zunyite" in html
+    assert "Settings — Uyava" in html
     assert any(group == "Editor" for group, _ in CATEGORIES)
 
 
@@ -103,7 +103,7 @@ def test_native_settings_window_and_topbar_menu_are_connected():
     assert "class SettingsWindowHandler(NSObject):" in native
     assert 'settings_handler, "uyavaIDEWindow"' in native
     assert 'self, "uyavaSettings"' in native
-    assert 'settings_window.setTitle_("Settings — Zunyite")' in native
+    assert 'settings_window.setTitle_("Settings — Uyava")' in native
     assert "settings_html(settings_store.read(), page)" in native
     assert "settings_store.write(dict(request.get(" in native
     assert "editor_font_script(settings_store.read())" in native

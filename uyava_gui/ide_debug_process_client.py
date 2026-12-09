@@ -1,4 +1,4 @@
-"""Safe host-side adapter for experimental Zunyite debugger worker.
+"""Safe host-side adapter for experimental Uyava debugger worker.
 
 Only the native host chooses interpreter, project and source. Browser code
 cannot inject commands or arbitrary paths into the subprocess.
@@ -28,7 +28,7 @@ class DebugProcessClient:
     def __init__(self, root: Path, python: Path):
         self.root = Path(root).resolve()
         # Keep the venv path: resolve() can follow its executable symlink
-        # outside the Zunyite checkout, losing the compiler package root.
+        # outside the Uyava-Legacy checkout, losing the compiler package root.
         self.python = Path(python).expanduser().absolute()
         self._lock = RLock()
         self._worker = None
@@ -40,7 +40,7 @@ class DebugProcessClient:
             if self._worker is not None:
                 raise DebugClientError("Debugger already running")
             if not isinstance(source, str) or not source.endswith(".uy"):
-                raise DebugClientError("Choose a Zunyite source file")
+                raise DebugClientError("Choose a Uyava source file")
             target = (self.root / source).resolve()
             if not target.is_relative_to(self.root) or not target.is_file():
                 raise DebugClientError("Source outside project")
@@ -136,7 +136,7 @@ class _Worker:
 
     def start(self):
         if not self.python.is_file():
-            raise DebugClientError("Zunyite compiler interpreter unavailable")
+            raise DebugClientError("Uyava-Legacy interpreter unavailable")
         import tempfile
         env = legacy_process_environment(self.python)
         self._stderr_file = tempfile.TemporaryFile(mode="w+b")

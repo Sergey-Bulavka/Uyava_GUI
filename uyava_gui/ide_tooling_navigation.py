@@ -1,4 +1,4 @@
-"""Read-only public Zunyite tooling navigation adapter.
+"""Read-only public Uyava-Legacy tooling navigation adapter.
 
 Queries are explicit user actions, never implicit compilation on each click.
 """

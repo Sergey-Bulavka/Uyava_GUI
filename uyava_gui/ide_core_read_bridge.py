@@ -1,6 +1,6 @@
-"""Read-only snapshot transport from the official Zunyite_IDE Core.
+"""Read-only snapshot transport from the official Uyava IDE Core.
 
-A fresh isolated Zunyite process has no knowledge of unsaved V4 buffers.
+A fresh isolated Uyava process has no knowledge of unsaved V4 buffers.
 Never use this snapshot as the V4 editor's authoritative buffer until a
 persistent shared IDE session is implemented in the next milestone.
 """
@@ -31,12 +31,12 @@ def read_core_snapshot(ide_repo: Path, project: Path, compiler_python: Path,
     if not (project / "uyava.toml").is_file():
         raise CoreSnapshotError("Snapshot project must have a uyava.toml")
     if not compiler_python.is_file():
-        raise CoreSnapshotError("Zunyite compiler interpreter is unavailable")
+        raise CoreSnapshotError("Uyava-Legacy interpreter is unavailable")
     if source is not None:
         if (not source or not source.endswith(".uy")
                 or not (project / source).resolve().is_relative_to(project)
                 or not (project / source).is_file()):
-            raise CoreSnapshotError("Source must be a Zunyite file inside project")
+            raise CoreSnapshotError("Source must be a Uyava file inside project")
     with tempfile.TemporaryDirectory(prefix="uyava-ide-read-") as work:
         root = Path(work)
         dest = root / "src"
@@ -44,7 +44,7 @@ def read_core_snapshot(ide_repo: Path, project: Path, compiler_python: Path,
         for filename in (f"ide_session{source_suffix}", f"project{source_suffix}", f"tooling{source_suffix}"):
             shutil.copy2(ide_repo / "src" / filename, dest / filename)
         (root / "uyava.toml").write_text(
-            f'[project]\nname = "zunyite-ide-read"\nsource = "src"\nentry = "main{source_suffix}"\n',
+            f'[project]\nname = "uyava-ide-read"\nsource = "src"\nentry = "main{source_suffix}"\n',
             encoding="utf-8",
         )
         program = [

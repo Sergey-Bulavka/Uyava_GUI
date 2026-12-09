@@ -348,11 +348,11 @@ def main() -> None:
     # instead of a miniature IDE embedded inside the icon gallery.
     parser = argparse.ArgumentParser(description="Zunyite IDE V4 preview")
     parser.add_argument("--project", type=Path, help="Source project to explore")
-    parser.add_argument("--ide-core", type=Path, help="Official Zunyite_IDE checkout for read-only Core snapshot")
-    parser.add_argument("--diagnostics", action="store_true", help="Read Zunyite compiler diagnostics on startup")
+    parser.add_argument("--ide-core", type=Path, help="Official Uyava IDE Core checkout")
+    parser.add_argument("--diagnostics", action="store_true", help="Read Uyava-Legacy compiler diagnostics on startup")
     parser.add_argument("--with-icons", action="store_true",
                         help="Opt in to icon rendering (native IDE defaults to no icons)")
-    parser.add_argument("--compiler-python", type=Path, help="Interpreter with the Zunyite compiler installed")
+    parser.add_argument("--compiler-python", type=Path, help="Interpreter with the Uyava-Legacy compiler installed")
     parser.add_argument("--nav-command", choices=("definition", "references", "type-at"))
     parser.add_argument("--nav-source", help="Relative .uy path for navigation")
     parser.add_argument("--nav-line", type=int, default=1)
@@ -553,9 +553,9 @@ def main() -> None:
                 if action == "rename" and (not isinstance(destination, str) or
                                            not destination.endswith(".uy") or
                                            destination in available_sources):
-                    raise WorkspaceError("Invalid destination for Zunyite source rename")
+                    raise WorkspaceError("Invalid destination for Uyava source rename")
                 if not source.endswith(".uy"):
-                    raise WorkspaceError("Only Zunyite source files can be modified")
+                    raise WorkspaceError("Only Uyava source files can be modified")
                 if core_reader is not None:
                     core_reader.open_source(source)
                     state = core_reader.read_source(source)
@@ -867,7 +867,7 @@ def main() -> None:
                 if not isinstance(content, str) or len(content.encode("utf-8")) > 1_000_000:
                     raise ValueError("Source content exceeds the editor limit")
                 if args.ide_core is not None and source.endswith(".uy") and core_reader is None:
-                    raise CoreSnapshotError("IDE Core is unavailable; cannot save Zunyite source (.uy). Preserve editor text and restore Core.")
+                    raise CoreSnapshotError("IDE Core is unavailable; cannot save Uyava source (.uy). Preserve editor text and restore Core.")
                 # Core is the authoritative in-memory buffer for .uy saves.
                 # Reconcile this exact revision before the V4 atomic disk write.
                 if core_reader is not None and source.endswith(".uy"):
@@ -969,7 +969,7 @@ def main() -> None:
             drag_geometry["areas"] = normalize_toolbar_drag_areas(payload)
             refresh_native_drag_areas()
 
-    # System Terminal and Zunyite Console deliberately have independent native
+    # System Terminal and Uyava Console deliberately have independent native
     # backends. The frontend does not launch a real shell until + or Terminal.
     import atexit
     from uyava_gui.ide_terminal_sessions import (
@@ -1016,7 +1016,7 @@ def main() -> None:
                 elif scope == "pynix" and action == "execute":
                     command = request.get("command", "")
                     if not isinstance(command, str):
-                        raise TerminalSessionError("Zunyite command must be text")
+                        raise TerminalSessionError("Uyava command must be text")
                     def worker():
                         result = pynix_commands.execute(command)
                         publish_terminal_event({"scope": "pynix", "data": result})
@@ -1138,7 +1138,7 @@ def main() -> None:
                     AppKit.NSBackingStoreBuffered,
                     False,
                 )
-                settings_window.setTitle_("Settings — Zunyite")
+                settings_window.setTitle_("Settings — Uyava")
                 settings_window.setMinSize_(AppKit.NSMakeSize(760, 520))
                 settings_window.setReleasedWhenClosed_(False)
                 settings_view = WebKit.WKWebView.alloc().initWithFrame_(

@@ -229,3 +229,22 @@ dispatchers for listener-only events in an identity migration.
 Legacy persistent keys remain read-only fallback; public protocol
 identifiers and assets are not part of this change.
 Local full regression and a complete event-name audit remain OPEN.
+
+
+## Host diagnostics and settings/console labels (HIST-4D.4G.2A)
+
+Owner evidence at `cb577e8600076c46d2a7a859aadcd3fd2ae4fbeb`:
+999 GUI tests passed on macOS ARM64; retired transient event audit and
+asset diff empty; clean worktree. HIST-4D.4G.1 CLOSED.
+Remaining active-source inventory: 94 PYNIX and 294 Zunyite matches,
+including intentional historical references.
+
+This bounded change canonicalizes host-facing diagnostics, temporary Core
+project names, settings window titles/content, and language console labels.
+Provider-specific interpreter messages identify Uyava-Legacy, not the
+native compiler. No change to source schemas, wire protocols, execution
+logic, public Python symbols, terminal scope tokens, storage fallback keys,
+copyright notices, or icon artwork. The debug capabilities descriptor,
+terminal scope/host environment identifiers and coordinated remaining
+workspace/edge/menu branding are separate follow-up work.
+Local acceptance OPEN.

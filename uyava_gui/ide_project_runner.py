@@ -1,4 +1,4 @@
-"""Bounded Zunyite project execution controller for the native IDE.
+"""Bounded Uyava project execution controller for the native IDE.
 
 No shell, no arbitrary executable selected by web content. One process per
 workspace; output is captured and bounded, with explicit stop and cleanup.
@@ -26,13 +26,13 @@ class ProjectRunner:
             raise RunError("Unsupported run configuration")
         with self._lock:
             if self.process is not None and self.process.poll() is None:
-                raise RunError("A Zunyite process is already running")
+                raise RunError("A Uyava process is already running")
             env = None
             if source is None:
                 if not (self.root / "uyava.toml").is_file():
                     raise RunError("A uyava.toml project manifest is required")
                 if not self.python.is_file():
-                    raise RunError("Zunyite compiler interpreter is unavailable")
+                    raise RunError("Uyava-Legacy interpreter is unavailable")
                 env = legacy_process_environment(self.python)
                 command = [str(self.python), "-u", "-m", "compiler", mode, str(self.root)]
             else:
@@ -47,13 +47,13 @@ class ProjectRunner:
                     raise RunError("Run requires a saved .uy or .py file inside the project")
                 if resolved.suffix == ".uy":
                     if not self.python.is_file():
-                        raise RunError("Zunyite compiler interpreter is unavailable")
+                        raise RunError("Uyava-Legacy interpreter is unavailable")
                     env = legacy_process_environment(self.python)
                     command = [str(self.python), "-u", "-m", "compiler", "run",
                                str(resolved), "--single-file"]
                 else:
                     # Python files use the selected project's interpreter when
-                    # available; they must not be sent to the Zunyite compiler.
+                    # available; they must not be sent to the Uyava compiler.
                     import sys
                     project_python = self.root / ".venv" / "bin" / "python"
                     interpreter = project_python if project_python.is_file() else Path(sys.executable)
@@ -72,7 +72,7 @@ class ProjectRunner:
         with self._lock:
             proc = self.process
         if proc is None:
-            raise RunError("No Zunyite process running")
+            raise RunError("No Uyava process running")
         if proc.stdout is None:
             raise RunError("Runner has no output pipe")
         collected: list[str] = []

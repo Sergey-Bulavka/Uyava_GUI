@@ -43,7 +43,7 @@ class PersistentCoreReader:
         # A previous process leaves an EOF sentinel in its response queue.
         # Each start must consume replies only from its own subprocess.
         self._lines = queue.Queue()
-        self._temporary = tempfile.TemporaryDirectory(prefix="zunyite-ide-core-")
+        self._temporary = tempfile.TemporaryDirectory(prefix="uyava-ide-core-")
         try:
             root = Path(self._temporary.name)
             source_dir = root / "src"
@@ -51,7 +51,7 @@ class PersistentCoreReader:
             for filename in (f"workspace_read_host{source_suffix}", f"ide_session{source_suffix}", f"project{source_suffix}", f"tooling{source_suffix}"):
                 shutil.copy2(self.ide_repo / "src" / filename, source_dir / filename)
             (root / "uyava.toml").write_text(
-                f'[project]\nname = "zunyite-ide-core"\nsource = "src"\nentry = "workspace_read_host{source_suffix}"\n',
+                f'[project]\nname = "uyava-ide-core"\nsource = "src"\nentry = "workspace_read_host{source_suffix}"\n',
                 encoding="utf-8",
             )
             env = legacy_process_environment(self.compiler_python)

@@ -1,6 +1,6 @@
 # Copyright 2026 Sergii V. Bulavka
 # SPDX-License-Identifier: Apache-2.0
-"""Real native V4 terminal sessions: PTYs and a separate Zunyite command console.
+"""Real native V4 terminal sessions: PTYs and a separate Uyava command console.
 
 All subprocesses run as the current local user. No shell is started until the
 user explicitly creates a tab. The UI never treats process output as HTML.
@@ -132,7 +132,7 @@ class LocalTerminalSessions:
 
 
 class PynixCommandConsole:
-    """Independent Zunyite CLI console, intentionally NOT a Python REPL.
+    """Independent Uyava CLI console, intentionally NOT a Python REPL.
 
     A proper inline expression REPL needs a separate language Design Gate.
     Here the supported commands execute the actual language/compiler safely
@@ -154,24 +154,24 @@ class PynixCommandConsole:
         if not tokens:
             return ""
         if tokens[0] == "help":
-            return ("Zunyite Console\n"
+            return ("Uyava Console\n"
                     "  help                  Available commands\n"
                     "  pwd                   Current project\n"
                     "  files                 Project .uy files\n"
-                    "  run path/to/file.uy  Compile and run a Zunyite program\n"
-                    "Commands execute in the Zunyite project; this is not a Python shell.")
+                    "  run path/to/file.uy  Compile and run a Uyava program\n"
+                    "Commands execute in the Uyava project; this is not a Python shell.")
         if tokens == ["pwd"]:
             return str(self.root)
         if tokens == ["files"]:
             return "\n".join(str(p.relative_to(self.root)) for p in
                              [p for p in self.root.rglob("*") if p.is_file() and p.suffix == ".uy"][:100])
         if len(tokens) != 2 or tokens[0] != "run":
-            return "Unknown Zunyite command. Type help."
+            return "Unknown Uyava command. Type help."
         path = (self.root / tokens[1]).resolve()
         if not path.is_relative_to(self.root) or path.suffix != ".uy" or not path.is_file():
             return "Only existing .uy files inside the project can be run."
         if not self._lock.acquire(blocking=False):
-            return "Another Zunyite command is still running."
+            return "Another Uyava command is still running."
         try:
             result = subprocess.run(
                 [str(self.python), "-m", "compiler", "run",
@@ -183,6 +183,6 @@ class PynixCommandConsole:
             output = result.stdout + result.stderr
             return (output[-100_000:] or f"Process exited {result.returncode}.")
         except (OSError, subprocess.TimeoutExpired) as exc:
-            return "Zunyite execution failed: " + str(exc)
+            return "Uyava execution failed: " + str(exc)
         finally:
             self._lock.release()

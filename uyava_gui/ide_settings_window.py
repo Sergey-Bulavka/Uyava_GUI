@@ -1,6 +1,6 @@
 # Copyright 2026 Sergii V. Bulavka
 # SPDX-License-Identifier: Apache-2.0
-"""First native PyCharm-style Settings window for Zunyite V4.
+"""First native PyCharm-style Settings window for Uyava V4.
 
 Only editor font settings are editable until the corresponding runtime
 consumers exist. Settings are global; project defaults are not conflated.
@@ -230,12 +230,12 @@ SETTINGS_JS = r"""
    setting('Size (px)', 'editor.font_size', 0.5, 8, 36);
    setting('Line height', 'editor.line_height', 0.1, 1, 2.5);
    const preview=document.createElement('pre');preview.className='preview';
-   preview.textContent='def hello_world():\n    print("Zunyite IDE")\n\n# Editor font preview';
+   preview.textContent='def hello_world():\n    print("Uyava IDE")\n\n# Editor font preview';
    body.appendChild(preview);
    const sync=()=>{preview.style.fontSize=String(draft['editor.font_size'])+'px';preview.style.lineHeight=String(draft['editor.line_height']);};
    body.querySelectorAll('input').forEach(x=>x.addEventListener('input',sync));sync();
   }else if(name==='File Encodings'){
-   paragraph('UTF-8 without BOM is the current Zunyite default.');
+   paragraph('UTF-8 without BOM is the current Uyava default.');
    paragraph('Per-file encoding conversion requires filesystem and unsaved-buffer safeguards and is not yet available.', 'note');
   }else if(name==='Appearance'){
    paragraph('Appearance: dark native IDE theme. Global UI font, menu scaling and theme selection will be connected in the next Settings batch.');
@@ -245,7 +245,7 @@ SETTINGS_JS = r"""
    paragraph('Editable TODO filters will be available once the comment-token index is connected.', 'note');
   }else{
    paragraph('This section follows the PyCharm Settings structure.');
-   paragraph('No editable controls are shown until the corresponding Zunyite runtime feature is implemented.', 'note');
+   paragraph('No editable controls are shown until the corresponding Uyava runtime feature is implemented.', 'note');
   }
  };
  document.getElementById('filter').addEventListener('input',drawTree);
@@ -296,7 +296,7 @@ def settings_html(values: dict[str, float], page: str = "Editor") -> str:
     return (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
-        '<title>Settings — Zunyite</title><style>' + SETTINGS_CSS +
+        '<title>Settings — Uyava</title><style>' + SETTINGS_CSS +
         '</style></head><body><div class="shell">'
         '<aside class="nav"><input id="filter" class="search"'
         ' aria-label="Search settings" placeholder="Search settings…">'
