@@ -145,7 +145,7 @@ const system={input:{focus(){}}},languageConsole={input:{focus(){}}};
 const shellTabs=new Map(),uyavaTabs=new Map();
 let defaultShell='zsh';
 const isVisible=()=>open;
-const createShell=()=>{spawnCount++;};
+const createShell=()=>{spawnCount++;shellTabs.set('shell-'+spawnCount,{});};
 const createUyavaTab=()=>{uyavaTabs.set('uyava-1',{});};
 const packagesOnShow=()=>{};
 const servicesOnShow=()=>{};
@@ -161,9 +161,10 @@ if(!open||scope!=='uyava'||spawnCount!==1)throw Error('Uyava must not inherit sh
 select('uyava');
 if(open||scope!=='uyava')throw Error('second Uyava click must hide');
 select('system');
-if(!open||scope!=='system')throw Error('system must re-open');
+if(!open||scope!=='system'||spawnCount!==1)throw Error('system must re-open without spawning');
+const beforeRetired=JSON.stringify({scope,open,spawnCount,events,shellTabs:[...shellTabs],uyavaTabs:[...uyavaTabs]});
 select('pynix');
-if(!open||scope!=='system'||spawnCount!==1)throw Error('retired scope accepted');
+if(JSON.stringify({scope,open,spawnCount,events,shellTabs:[...shellTabs],uyavaTabs:[...uyavaTabs]})!==beforeRetired)throw Error('retired scope changed state');
 console.log(JSON.stringify(events));
 """
     result=subprocess.run([node,"-e",setup+select_source+assertion],
