@@ -12,7 +12,7 @@ from pathlib import Path
 from .ide_icon_parity import BUNDLED_ICONS
 from .ide_jetbrains_icons import JetBrainsIconCatalog
 
-# The IDE product version, independently documented in PYNIX_IDE/docs/VERSIONING.md.
+# The IDE product version, independently documented in the IDE Core's docs/VERSIONING.md.
 IDE_BETA_VERSION = "1.1.26-dev"
 
 CHROME_STYLE = """<style id="uyava-pycharm-chrome">

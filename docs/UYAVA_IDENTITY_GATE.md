@@ -383,3 +383,28 @@ temporary prefix and MCP thread name; preserve storage read fallbacks,
 historical copyright and resources. External drag producers must migrate
 their built-in dock kind; no compatibility alias is added.
 Local acceptance OPEN.
+
+
+## Remaining active GUI identity (HIST-4D.4G.4A)
+
+Owner acceptance at `0e03ac83cd22886a8e8c49e4ee7bb50853ee79f7`:
+1004 tests passed on macOS ARM64, retired drag transport audit empty,
+resources and LICENSE unchanged, clean worktree. G.3C CLOSED for the
+automated local contract, not native Windows or manual interaction.
+
+Canonicalize icon catalog descriptions, static console prompt, IDE
+version-document reference and workflow labels. Rename the external
+debugger workflow and its own path filter, keeping branch filters,
+jobs, secrets and execution unchanged. Preserve the existing vendor
+concurrency group so old and new branches cannot run the vendor job
+concurrently under different group identities.
+
+UYAVA_JETBRAINS_APP_PATH is the canonical local icon discovery override.
+Read PYNIX_JETBRAINS_APP_PATH only when the canonical key is absent;
+an explicitly empty canonical value suppresses the old override.
+No resource or license bytes are changed. Historical notices,
+persistent-setting fallback keys, negative distribution checks, existing
+CI secret and vendor concurrency group remain intentional exceptions.
+The cross-repository IDE integration script filename still requires
+coordinated migration in the IDE repository. External workflow callers
+must use the new workflow filename. Local acceptance OPEN.

@@ -69,3 +69,19 @@ def test_original_twenty_pixel_toolwindow_vector_is_supported(tmp_path):
     with ZipFile(jar, "w") as archive:
         archive.writestr("icons/expui/toolwindows/endpoints@20x20_dark.svg", svg)
     assert original_endpoints_svg(roots=[app], dark=True) == svg
+
+
+def test_local_ide_override_prefers_canonical_environment(tmp_path, monkeypatch):
+    from uyava_gui.ide_local_jetbrains_icons import _local_ide_roots
+
+    old = tmp_path / "old.jar"
+    new = tmp_path / "new.jar"
+    monkeypatch.delenv("UYAVA_JETBRAINS_APP_PATH", raising=False)
+    monkeypatch.setenv("PYNIX_JETBRAINS_APP_PATH", str(old))
+    assert _local_ide_roots()[0] == old
+    monkeypatch.setenv("UYAVA_JETBRAINS_APP_PATH", str(new))
+    assert _local_ide_roots()[0] == new
+    assert old not in _local_ide_roots()
+    monkeypatch.setenv("UYAVA_JETBRAINS_APP_PATH", "")
+    assert old not in _local_ide_roots()
+    assert new not in _local_ide_roots()

@@ -1,4 +1,4 @@
-"""Smoke tests for bundled JetBrains expui vectors in the live PYNIX IDE."""
+"""Smoke tests for bundled JetBrains expui vectors in the live Uyava IDE."""
 from pathlib import Path
 
 from uyava_gui.ide_icon_parity import (

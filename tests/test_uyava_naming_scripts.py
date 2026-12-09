@@ -83,9 +83,11 @@ def test_public_package_name_remains_canonical():
 
 
 def test_active_debugger_workflow_uses_canonical_checkout_path():
-    active = ROOT / ".github" / "workflows" / "zunyite-debugger-external.yml"
+    active = ROOT / ".github" / "workflows" / "uyava-debugger-external.yml"
     assert active.is_file()
-    assert not (active.parent / "pynix-debugger-external.yml").exists()
+    for retired in ("pynix-debugger-external.yml", "zunyite-debugger-external.yml"):
+        assert not (active.parent / retired).exists()
+    assert ".github/workflows/uyava-debugger-external.yml" in active.read_text(encoding="utf-8")
     workflow = active.read_text(encoding="utf-8")
     assert "path: uyava-legacy" in workflow
     assert "repository: Sergey-Bulavka/Uyava-Legacy" in workflow

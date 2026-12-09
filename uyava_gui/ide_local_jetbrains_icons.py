@@ -45,7 +45,8 @@ def _sibling_variant(name: str, dark: bool) -> str:
 def _local_ide_roots() -> tuple[Path, ...]:
     home = Path.home()
     roots: list[Path] = []
-    override = os.environ.get("PYNIX_JETBRAINS_APP_PATH", "").strip()
+    override = os.environ.get("UYAVA_JETBRAINS_APP_PATH",
+                              os.environ.get("PYNIX_JETBRAINS_APP_PATH", "")).strip()
     if override:
         # This is a filesystem path, never an URL.
         roots.append(Path(override).expanduser())

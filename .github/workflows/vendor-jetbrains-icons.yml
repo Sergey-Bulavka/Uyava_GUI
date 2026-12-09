@@ -12,6 +12,7 @@ permissions:
   contents: write
 
 concurrency:
+  # Keep the existing cross-branch concurrency identity during migration.
   group: pynix-full-icon-vendor-${{ github.ref }}
   cancel-in-progress: false
 
@@ -20,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
-      - name: Checkout PYNIX branch
+      - name: Checkout Uyava branch
         uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}

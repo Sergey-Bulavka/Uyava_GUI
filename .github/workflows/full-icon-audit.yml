@@ -19,5 +19,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - name: Audit whole JetBrains expui catalog without modifying PYNIX
+      - name: Audit whole JetBrains expui catalog without modifying Uyava
         run: bash scripts/import_full_new_ui_icons.sh --dry-run
