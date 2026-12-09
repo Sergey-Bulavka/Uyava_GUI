@@ -248,3 +248,20 @@ copyright notices, or icon artwork. The debug capabilities descriptor,
 terminal scope/host environment identifiers and coordinated remaining
 workspace/edge/menu branding are separate follow-up work.
 Local acceptance OPEN.
+
+
+## Workspace labels and menu identity (HIST-4D.4G.2B)
+
+Owner macOS ARM64 acceptance at `2b9f2385e332aac2097d5a8e724096fedd8b3153`:
+999 GUI tests, real Core recovery/run and debugger bridge passed, assets
+unchanged and clean worktree. HIST-4D.4G.2A CLOSED.
+
+Coordinate the V4 workspace labels, menu/title, editor/diagnostics,
+terminal/packages tool labels, edge action lookup and preview template
+with Uyava. Tooltip cleanup follows the new disabled-tool wording.
+Service client display/initialize name and package metadata User-Agent
+use the new brand; transport and operations are unchanged. Retain
+historical copyright, resource keys and SVGs, terminal scope tokens,
+persistent fallbacks and compiler protocol names. Examples outside this
+workspace and remaining internal names belong to subsequent batches.
+Local automated and manual visual acceptance OPEN.

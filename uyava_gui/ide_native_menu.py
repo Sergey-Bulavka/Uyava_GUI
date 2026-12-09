@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Native menu adapter for the V4 WKWebView acceptance workspace.
 
-The public Zunyite_GUI MenuBar belongs to GUIRuntime windows. V4 currently uses
+The public Uyava GUI MenuBar belongs to GUIRuntime windows. V4 currently uses
 a raw WKWebView, so this narrow adapter forwards native selections to existing
 browser actions instead of introducing a second IDE command implementation.
 """
@@ -49,10 +49,10 @@ def install_native_workspace_menu(app, webview, appkit):
             webview.evaluateJavaScript_completionHandler_(script, None)
 
     dispatcher = MenuDispatcher.alloc().init()
-    main_menu = appkit.NSMenu.alloc().initWithTitle_("Zunyite IDE")
-    app_menu = appkit.NSMenu.alloc().initWithTitle_("Zunyite IDE")
+    main_menu = appkit.NSMenu.alloc().initWithTitle_("Uyava IDE")
+    app_menu = appkit.NSMenu.alloc().initWithTitle_("Uyava IDE")
     quit_item = appkit.NSMenuItem.alloc().initWithTitle_action_keyEquivalent_(
-        "Quit Zunyite IDE", "terminate:", "q")
+        "Quit Uyava IDE", "terminate:", "q")
     settings_item = appkit.NSMenuItem.alloc().initWithTitle_action_keyEquivalent_(
         "Settings…", "activate:", ",")
     settings_item.setTarget_(dispatcher)

@@ -283,7 +283,7 @@ def main() -> None:
         AppKit.NSBackingStoreBuffered,
         False,
     )
-    window.setTitle_("Zunyite IDE")
+    window.setTitle_("Uyava IDE")
     window.setTitleVisibility_(AppKit.NSWindowTitleHidden)
     window.setTitlebarAppearsTransparent_(True)
     window.setMovableByWindowBackground_(False)
@@ -346,7 +346,7 @@ def main() -> None:
     url = NSURL.fileURLWithPath_(str(PREVIEW_PATH.resolve()))
     # Reuse the same approved vector artwork, but display a full-size IDE workspace
     # instead of a miniature IDE embedded inside the icon gallery.
-    parser = argparse.ArgumentParser(description="Zunyite IDE V4 preview")
+    parser = argparse.ArgumentParser(description="Uyava IDE V4 preview")
     parser.add_argument("--project", type=Path, help="Source project to explore")
     parser.add_argument("--ide-core", type=Path, help="Official Uyava IDE Core checkout")
     parser.add_argument("--diagnostics", action="store_true", help="Read Uyava-Legacy compiler diagnostics on startup")

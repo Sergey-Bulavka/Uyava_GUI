@@ -121,7 +121,7 @@ class ProjectServices:
                     **profile,
                     "state": runtime.get("state", "disconnected"),
                     "since": runtime.get("since"),
-                    "client": "Zunyite IDE",
+                    "client": "Uyava IDE",
                     "version": "0.1.0",
                     "transport": "SSE",
                     "tools": list(runtime.get("tools", [])),
@@ -254,7 +254,7 @@ class ProjectServices:
                                 "jsonrpc": "2.0", "id": 1, "method": "initialize",
                                 "params": {"protocolVersion": "2024-11-05",
                                            "capabilities": {},
-                                           "clientInfo": {"name": "Zunyite IDE", "version": "0.1.0"}}})
+                                           "clientInfo": {"name": "Uyava IDE", "version": "0.1.0"}}})
                         elif event == "message" and data:
                             try:
                                 msg = json.loads(data)

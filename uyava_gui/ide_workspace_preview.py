@@ -92,7 +92,7 @@ __UYAVA_DISPLAY_LEXER__
  editorInput.className='uyava-source-input';
  editorInput.spellcheck=false;
  editorInput.wrap='off';
- editorInput.setAttribute('aria-label','Zunyite source editor');
+ editorInput.setAttribute('aria-label','Uyava source editor');
  editorInput.hidden=true;
  const editLayer=document.createElement('div');
  editLayer.className='uyava-edit-layer';
@@ -648,9 +648,9 @@ __UYAVA_DISPLAY_LEXER__
  let debugStatusTimer=null;
  const debugInfoButton=document.createElement('button');
  debugInfoButton.type='button';debugInfoButton.className='nav-action uyava-debug-status';
- debugInfoButton.title='Experimental Zunyite interpreter debugger; stepping is not release-verified';
+ debugInfoButton.title='Experimental Uyava interpreter debugger; stepping is not release-verified';
  debugInfoButton.addEventListener('click',()=>{
-   window.alert('Experimental Zunyite debugger. Run/Check are independent. Interactive stepping and source mapping have not passed release acceptance.');
+   window.alert('Experimental Uyava debugger. Run/Check are independent. Interactive stepping and source mapping have not passed release acceptance.');
  });
  const refreshDebugControls=()=>{
    const paused=debugState==='paused';
@@ -672,7 +672,7 @@ __UYAVA_DISPLAY_LEXER__
    control.addEventListener('click',()=>{
      if(control.disabled)return;
      const bridge=window.webkit?.messageHandlers?.uyavaDebugCommand;
-     if(!bridge){window.alert('Native Zunyite debugger unavailable');return;}
+     if(!bridge){window.alert('Native Uyava debugger unavailable');return;}
      if(action==='launch'){
        persistBuffer();
        if([...byName.values()].some(file=>file.dirty)){
@@ -687,11 +687,11 @@ __UYAVA_DISPLAY_LEXER__
      debugInspectPhase=null;
      if(action==='launch'){
        debugOutput=[];
-       debugInfoButton.title='Starting Zunyite debugger for '+String(current||'no selected file');
+       debugInfoButton.title='Starting Uyava debugger for '+String(current||'no selected file');
        const consolePanel=document.querySelector('.terminal-console');
        if(consolePanel){
          const notification=document.createElement('div');
-         notification.textContent='Starting Zunyite debugger · '+String(current||'no file selected');
+         notification.textContent='Starting Uyava debugger · '+String(current||'no file selected');
          consolePanel.replaceChildren(notification);
        }
      }
@@ -703,7 +703,7 @@ __UYAVA_DISPLAY_LEXER__
      catch(error){
        debugBusy=false;debugState='error';
        const panel=document.querySelector('.terminal-console');
-       if(panel)panel.textContent='Zunyite debugger failed: '+String(error);
+       if(panel)panel.textContent='Uyava debugger failed: '+String(error);
        refreshDebugControls();window.alert(String(error));
      }
    });
@@ -956,7 +956,7 @@ __UYAVA_DISPLAY_LEXER__
      location:packet?.location||null};
    panel.replaceChildren();
    const header=document.createElement('div');
-   header.textContent='Zunyite Debug (experimental) · '+(state||event||'unknown');
+   header.textContent='Uyava Debug (experimental) · '+(state||event||'unknown');
    panel.appendChild(header);
    const inspector=document.createElement('div');
    inspector.className='uyava-debug-inspector uyava-debug-inspector-docked';
@@ -1016,7 +1016,7 @@ __UYAVA_DISPLAY_LEXER__
  document.querySelector('.workspace-toolbar')?.append(runButton,stopButton);
  const runModeSelect=document.createElement('select');
  runModeSelect.className='uyava-run-mode';
- runModeSelect.setAttribute('aria-label','Zunyite run configuration');
+ runModeSelect.setAttribute('aria-label','Uyava run configuration');
  for(const [value,label] of [['file','Current File'],['run','Run project'],['check','Check project']]){
    const option=document.createElement('option');
    option.value=value;option.textContent=label;
@@ -1027,7 +1027,7 @@ __UYAVA_DISPLAY_LEXER__
  let lastRunRequest=null;
  function runProjectAction(action){
    const bridge=window.webkit?.messageHandlers?.uyavaProjectRun;
-   if(!bridge){window.alert('Run/Stop requires native Zunyite IDE');return;}
+   if(!bridge){window.alert('Run/Stop requires native Uyava IDE');return;}
    if(action==='stop'){
      bridge.postMessage({action:'stop'});
      return;
@@ -1055,7 +1055,7 @@ __UYAVA_DISPLAY_LEXER__
      bridge.postMessage(request);
    }else{
      if([...byName.values()].some(file=>file.dirty)){
-       window.alert('Save all changes before running the Zunyite project.');return;
+       window.alert('Save all changes before running the Uyava project.');return;
      }
      lastRunRequest={mode};
      // Existing project and check configurations remain supported.
@@ -1109,7 +1109,7 @@ __UYAVA_DISPLAY_LEXER__
    const consolePanel=document.querySelector('.terminal-console');
    if(!consolePanel)return;
    if(state==='running')consolePanel.textContent=
-     'Running '+(lastRunRequest?.source||'Zunyite project')+'…';
+     'Running '+(lastRunRequest?.source||'Uyava project')+'…';
    else if(state==='output'){
      const chunk=typeof packet.chunk==='string'?packet.chunk:'';
      consolePanel.textContent=(consolePanel.textContent||'')+chunk;
@@ -1297,7 +1297,7 @@ __UYAVA_DISPLAY_LEXER__
      const kind=compilerSymbolKinds.get(word)||
        (completionKeywords.includes(word)?'keyword':'local');
      item.textContent=word+'  ·  '+kind;
-     item.title=kind==='local'?'Identifier in current source':'Zunyite '+kind;
+     item.title=kind==='local'?'Identifier in current source':'Uyava '+kind;
      item.setAttribute('role','option');
      item.setAttribute('aria-selected',i===completionIndex?'true':'false');
      item.addEventListener('mousedown',event=>event.preventDefault());
@@ -1404,7 +1404,7 @@ editorInput.addEventListener('keydown',event=>{
  function renameLocalIdentifier(){
    if(!current||!editing||editorInput.hidden)return;
    const old=selectedIdentifier();
-   if(!old){window.alert('Select a Zunyite identifier to rename');return;}
+   if(!old){window.alert('Select a Uyava identifier to rename');return;}
    const replacement=window.prompt('Rename occurrences in CURRENT file (textual, not semantic):',old);
    if(replacement===null||replacement===old)return;
    if(!/^[A-Za-z_][A-Za-z0-9_]*$/.test(replacement)){
@@ -1443,11 +1443,11 @@ editorInput.addEventListener('keydown',event=>{
      window.alert('Restore IDE Core before semantic rename.');return;
    }
    const symbol=selectedIdentifier();
-   if(!symbol){window.alert('Place the caret on a Zunyite symbol');return;}
+   if(!symbol){window.alert('Place the caret on a Uyava symbol');return;}
    const newName=window.prompt('Rename resolved symbol throughout the project:',symbol);
    if(newName===null||newName===symbol)return;
    if(!/^[A-Za-z_][A-Za-z_0-9]*$/.test(newName)){
-     window.alert('New name must be a Zunyite identifier');return;
+     window.alert('New name must be a Uyava identifier');return;
    }
    const bridge=window.webkit?.messageHandlers?.uyavaSemanticRename;
    if(!bridge){window.alert('Compiler rename requires the native IDE');return;}
@@ -2107,7 +2107,7 @@ editorInput.addEventListener('keydown',event=>{
      glyph.dataset.fileName=entry.name.toLowerCase();
      // JetBrains icon bridge is the single visible painter for standard
      // Project rows. Do not paint the legacy Lucide/file-type icons first.
-     // The Python and native Zunyite identities remain intentional exceptions:
+     // The Python and native Uyava identities remain intentional exceptions:
      // neither appears in the eligible licensed JetBrains SVG catalog.
      glyph.dataset.uyavaSemantic=entry.folder?'folder':
        (fileType==='python'?'python':fileType==='pynix'?'pynix':'generic');
@@ -2385,7 +2385,7 @@ editorInput.addEventListener('keydown',event=>{
      label.type='button';
      label.className='uyava-editor-tab-label';
      label.textContent=fileName.split('/').pop()+(file?.dirty?' *':'');
-     // Preserve the native Zunyite/Python/file-type icon in editor tabs; the
+     // Preserve the native Uyava/Python/file-type icon in editor tabs; the
      // licensed New UI bridge substitutes known generic file glyphs in place.
      const tabGlyph=document.createElement('span');
      const tabFileType=file?.icon||'file';
@@ -2537,12 +2537,12 @@ editorInput.addEventListener('keydown',event=>{
  newSourceButton.type='button';
  newSourceButton.className='nav-action uyava-new-source';
  newSourceButton.textContent='New .uy';
- newSourceButton.title='Create a new Zunyite file inside the current project';
+ newSourceButton.title='Create a new Uyava file inside the current project';
  document.querySelector('.workspace-toolbar')?.appendChild(newSourceButton);
  newSourceButton.addEventListener('click',()=>{
    const selected=selectedPath||current||'';
    const base=selected.includes('/')?selected.slice(0,selected.lastIndexOf('/')+1):'';
-   const proposed=window.prompt('New Zunyite file (project-relative path):',base+'new_file.uy');
+   const proposed=window.prompt('New Uyava file (project-relative path):',base+'new_file.uy');
    if(proposed===null)return;
    if(!/^[A-Za-z0-9_./-]+\\.uy$/.test(proposed)){
      window.alert('Use a project-relative .uy path without spaces');return;
@@ -2774,8 +2774,8 @@ def attach_workspace(html_source: str, session: WorkspaceSession) -> str:
         raise ValueError("Missing HTML body")
     # The project caption is data, not HTML; escape before inserting.
     escaped_name = html.escape(session.root.name)
-    html_source = html_source.replace("Zunyite</b> / Icon System",
-                                      "Zunyite</b> / " + escaped_name, 1)
+    html_source = html_source.replace("Uyava</b> / Icon System",
+                                      "Uyava</b> / " + escaped_name, 1)
     project_chevron = (
         '<span class="uyava-project-dropdown-chevron" aria-hidden="true">'
         '<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">'
@@ -2788,7 +2788,7 @@ def attach_workspace(html_source: str, session: WorkspaceSession) -> str:
     html_source = html_source.replace("⑂ main · 1 modified", escaped_name, 1)
     # The live cursor status is populated by the workspace editor. Drop the
     # gallery's static sample "Ln 7" rather than duplicating line indicators.
-    html_source = html_source.replace("Zunyite · UTF-8 · Ln 7", "UTF-8 · LF", 1)
+    html_source = html_source.replace("Uyava · UTF-8 · Ln 7", "UTF-8 · LF", 1)
     return html_source.replace("</body>", workspace_bootstrap(session) + "</body>", 1)
 
 
@@ -2913,7 +2913,7 @@ def attach_navigation(html_source: str, result: dict, command: str) -> str:
    };
    const result=payload.result;
    if(result.error){print(result.error);return;}
-   print('Zunyite tooling · '+payload.command);
+   print('Uyava tooling · '+payload.command);
    if(payload.command==='definition'){
      const d=result.definition;
      print(d?((d.qualifiedName||d.name||'')+' · '+d.source+':'+(d.start?.line||1)):'No definition at this position');

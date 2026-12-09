@@ -40,7 +40,7 @@ EDITOR_THEME_STYLE = """<style id="uyava-v4-editor-darcula">
 .workspace-mode .uyava-edit-python-class{color:#56a8f5!important}
 .workspace-mode .uyava-edit-python-call{color:#a8bde1!important}
 .workspace-mode .uyava-edit-python-builtin{color:#c6a8d6!important}
-/* Zunyite has its own syntax, with the same reduced-intensity visual hierarchy.
+/* Uyava has its own syntax, with the same reduced-intensity visual hierarchy.
    Language identity and highlighting categories are separate from Python. */
 .workspace-mode .uyava-edit-keyword{color:#cf8e6d!important}
 .workspace-mode .uyava-edit-definition{color:#56a8f5!important}
@@ -50,7 +50,7 @@ EDITOR_THEME_STYLE = """<style id="uyava-v4-editor-darcula">
 .workspace-mode .uyava-edit-type{color:#a8c1da!important}
 .workspace-mode .uyava-edit-call{color:#a8bde1!important}
 .workspace-mode .uyava-edit-builtin{color:#c6a8d6!important}
-/* The read-only Zunyite preview uses Python-produced tokens, not the live
+/* The read-only Uyava preview uses Python-produced tokens, not the live
    textarea layer. Keep both views visually consistent. */
 .workspace-mode .uyava-token.uyava-plain{color:#bcbec4!important}
 .workspace-mode .uyava-token.uyava-keyword{color:#cf8e6d!important}

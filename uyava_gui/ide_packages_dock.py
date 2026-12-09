@@ -1,14 +1,14 @@
 # Copyright 2026 Sergii V. Bulavka
 # SPDX-License-Identifier: Apache-2.0
-"""Python Packages style tool window for the Zunyite IDE."""
+"""Python Packages style tool window for the Uyava IDE."""
 
 PACKAGES_DOCK_JS = r"""
   const packagesPane=document.createElement('section');
   packagesPane.className='uyava-packages-pane';
   packagesPane.hidden=true;
-  packagesPane.setAttribute('aria-label','Zunyite Packages');
+  packagesPane.setAttribute('aria-label','Uyava Packages');
   packagesPane.innerHTML=[
-    '<div class="uyava-packages-header"><strong>Zunyite Packages</strong>',
+    '<div class="uyava-packages-header"><strong>Uyava Packages</strong>',
     '<span class="uyava-packages-interpreter" title="Current interpreter"></span>',
     '<button class="uyava-packages-refresh" type="button" aria-label="Refresh packages" title="Refresh packages">↻</button>',
     '<button class="uyava-packages-hide" type="button" aria-label="Hide packages" title="Hide packages">−</button></div>',
@@ -50,7 +50,7 @@ PACKAGES_DOCK_JS = r"""
   const packageSend=(action,name,version)=>{
     const native=window.webkit?.messageHandlers?.uyavaPackages;
     if(!native){
-      packageStatus.textContent='Package management requires native Zunyite IDE.';
+      packageStatus.textContent='Package management requires native Uyava IDE.';
       return false;
     }
     native.postMessage({action,name:name||'',version:version||'',requestId:++packageSerial});
