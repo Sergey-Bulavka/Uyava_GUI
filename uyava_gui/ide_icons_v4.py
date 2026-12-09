@@ -26,7 +26,7 @@ def paint_asset(appkit, x, y, name, size=16, selected=False):
     if name not in ICON_NAMES:
         raise ValueError(f"Unknown V4 icon: {name}")
     if name not in {"folder", "folder-open", "file", "pnx", "test", "toml"}:
-        from pynix_gui.ide_iconography import draw_icon
+        from uyava_gui.ide_iconography import draw_icon
         tint = _color(appkit, PALETTE["active" if selected else "muted"])
         return draw_icon(appkit, x, y, name, tint, size)
 

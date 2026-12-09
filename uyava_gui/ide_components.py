@@ -7,7 +7,7 @@ Native backend styling and editor-specific decoration are separate acceptance ga
 """
 
 from dataclasses import dataclass
-from pynix_gui import button, column, fill, row, text, separator, toolbar, status_bar
+from uyava_gui import button, column, fill, row, text, separator, toolbar, status_bar
 
 
 @dataclass(frozen=True)

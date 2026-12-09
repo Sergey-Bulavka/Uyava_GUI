@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 
-from pynix_gui.ide_tooling_symbols import read_symbols
+from uyava_gui.ide_tooling_symbols import read_symbols
 
 
 def test_symbols_adapter_accepts_public_protocol_and_bounds_entries(tmp_path, monkeypatch):
@@ -23,7 +23,7 @@ def test_symbols_adapter_accepts_public_protocol_and_bounds_entries(tmp_path, mo
     def fake_run(command, **kwargs):
         calls.append((command, kwargs))
         return SimpleNamespace(returncode=0, stdout=json.dumps(payload))
-    monkeypatch.setattr("pynix_gui.ide_tooling_symbols.subprocess.run", fake_run)
+    monkeypatch.setattr("uyava_gui.ide_tooling_symbols.subprocess.run", fake_run)
     result = read_symbols(tmp_path, interpreter)
     assert result == {"symbols": [
         {"name": "helper", "kind": "function"},
@@ -39,7 +39,7 @@ def test_symbols_adapter_rejects_unknown_protocol(tmp_path, monkeypatch):
     interpreter.write_text("", encoding="utf-8")
     def fake_run(command, **kwargs):
         return SimpleNamespace(returncode=0, stdout='{"version":2,"symbols":[]}')
-    monkeypatch.setattr("pynix_gui.ide_tooling_symbols.subprocess.run", fake_run)
+    monkeypatch.setattr("uyava_gui.ide_tooling_symbols.subprocess.run", fake_run)
     result = read_symbols(tmp_path, interpreter)
     assert result["symbols"] == []
     assert "protocol" in result["error"]

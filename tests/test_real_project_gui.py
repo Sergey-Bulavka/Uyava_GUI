@@ -3,7 +3,7 @@
 
 """Pure GUI contract checks for the real project example."""
 
-from pynix_gui import GUIEvent, validate_view
+from uyava_gui import GUIEvent, validate_view
 from examples.project_explorer import ProjectExplorer
 from examples.real_project_app import build, dispatch
 

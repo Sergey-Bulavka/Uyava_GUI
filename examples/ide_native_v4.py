@@ -178,7 +178,7 @@ def main() -> None:
     import WebKit
     import objc
     from Foundation import NSObject, NSURL
-    from pynix_gui.ide_navigation_bridge import (
+    from uyava_gui.ide_navigation_bridge import (
         attach_navigation_controls, normalize_webkit_request, validate_request, result_script,
     )
 
@@ -369,30 +369,30 @@ def main() -> None:
         else:
             raise SystemExit("No project selected. Run with --project /path/to/Zunyite")
     if project_path is not None:
-        from zunyite_gui.ide_workspace_session import WorkspaceSession
-        from zunyite_gui.ide_workspace_preview import attach_workspace, attach_git_snapshot
-        from zunyite_gui.ide_git_snapshot import read_git_snapshot
+        from uyava_gui.ide_workspace_session import WorkspaceSession
+        from uyava_gui.ide_workspace_preview import attach_workspace, attach_git_snapshot
+        from uyava_gui.ide_git_snapshot import read_git_snapshot
         session = WorkspaceSession(project_path)
         document = attach_workspace(document, session)
         document = attach_git_snapshot(document, read_git_snapshot(session.root))
         if args.diagnostics:
-            from zunyite_gui.ide_tooling_diagnostics import read_diagnostics
-            from zunyite_gui.ide_workspace_preview import attach_diagnostics
+            from uyava_gui.ide_tooling_diagnostics import read_diagnostics
+            from uyava_gui.ide_workspace_preview import attach_diagnostics
             compiler_python = args.compiler_python or (session.root / ".venv" / "bin" / "python")
             document = attach_diagnostics(document, read_diagnostics(session.root, compiler_python))
         if args.nav_command:
             if not args.nav_source:
                 parser.error("--nav-command requires --nav-source")
-            from zunyite_gui.ide_tooling_navigation import query_navigation
-            from zunyite_gui.ide_workspace_preview import attach_navigation
+            from uyava_gui.ide_tooling_navigation import query_navigation
+            from uyava_gui.ide_workspace_preview import attach_navigation
             compiler_python = args.compiler_python or (session.root / ".venv" / "bin" / "python")
             result = query_navigation(session.root, compiler_python, args.nav_command,
                                       args.nav_source, args.nav_line, args.nav_column)
             document = attach_navigation(document, result, args.nav_command)
-    from zunyite_gui.ide_core_read_bridge import CoreSnapshotError
+    from uyava_gui.ide_core_read_bridge import CoreSnapshotError
     core_reader = None
     if args.ide_core:
-        from zunyite_gui.ide_core_persistent import PersistentCoreReader
+        from uyava_gui.ide_core_persistent import PersistentCoreReader
         from html import escape
         compiler_for_core = args.compiler_python or (session.root / ".venv" / "bin" / "python")
         try:
@@ -404,13 +404,13 @@ def main() -> None:
             core_status = "IDE Core: " + str(exc)[:180]
         indicator = '<div class="pynix-core-bridge-indicator" role="status" style="position:fixed;right:16px;bottom:30px;z-index:9000;background:#1c2939;color:#e5effc;border:1px solid #496782;padding:5px 10px;border-radius:6px;font:12px system-ui">' + escape(core_status) + '</div>'
         document = document.replace("</body>", indicator + "</body>", 1)
-    from zunyite_gui.ide_tooling_navigation import query_navigation
+    from uyava_gui.ide_tooling_navigation import query_navigation
     compiler_python = args.compiler_python or (session.root / ".venv" / "bin" / "python")
     available_sources = set(session.list_files(limit=5000))
     class SemanticRenameHandler(NSObject):
         def userContentController_didReceiveScriptMessage_(self, controller, message):
             import json
-            from zunyite_gui.ide_semantic_rename import plan_semantic_rename, RenamePlanError
+            from uyava_gui.ide_semantic_rename import plan_semantic_rename, RenamePlanError
             try:
                 request = normalize_webkit_request(message.body())
                 _, source, line, column = validate_request(
@@ -432,7 +432,7 @@ def main() -> None:
             view.evaluateJavaScript_completionHandler_(
                 "window.pynixSemanticRenamePlan(" + serialized + ");", None)
 
-    from zunyite_gui.ide_project_runner import ProjectRunner, RunError
+    from uyava_gui.ide_project_runner import ProjectRunner, RunError
     import json as run_json
     import threading as run_threading
     from Foundation import NSOperationQueue
@@ -464,7 +464,7 @@ def main() -> None:
                     publish_run_result({"state": "error", "error": str(exc)[:300]})
         run_threading.Thread(target=worker, daemon=True).start()
 
-    from zunyite_gui.ide_debug_process_client import DebugProcessClient
+    from uyava_gui.ide_debug_process_client import DebugProcessClient
     debug_client = DebugProcessClient(session.root, compiler_python)
 
     class DebugCommandHandler(NSObject):
@@ -542,7 +542,7 @@ def main() -> None:
     class ProjectFileActionHandler(NSObject):
         def userContentController_didReceiveScriptMessage_(self, controller, message):
             import json
-            from zunyite_gui.ide_workspace_session import WorkspaceError
+            from uyava_gui.ide_workspace_session import WorkspaceError
             response = {"ok": False}
             try:
                 request = dict(message.body())
@@ -583,11 +583,11 @@ def main() -> None:
     class ProjectCreateHandler(NSObject):
         def userContentController_didReceiveScriptMessage_(self, controller, message):
             import json
-            from zunyite_gui.ide_workspace_session import WorkspaceError
+            from uyava_gui.ide_workspace_session import WorkspaceError
             response = {"ok": False}
             try:
                 request = dict(message.body())
-                from zunyite_gui.ide_file_icons import (
+                from uyava_gui.ide_file_icons import (
                     ICON_BY_EXTENSION, SPECIAL_NAMES, file_icon_type,
                 )
                 relative = request.get("source")
@@ -628,7 +628,7 @@ def main() -> None:
     class SymbolsHandler(NSObject):
         def userContentController_didReceiveScriptMessage_(self, controller, message):
             import json
-            from zunyite_gui.ide_tooling_symbols import read_symbols
+            from uyava_gui.ide_tooling_symbols import read_symbols
             result = read_symbols(session.root, compiler_python)
             serialized = json.dumps(result, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
             view.evaluateJavaScript_completionHandler_(
@@ -639,7 +639,7 @@ def main() -> None:
     class DiagnosticsHandler(NSObject):
         def userContentController_didReceiveScriptMessage_(self, controller, message):
             # Tooling can take up to 20 seconds. Keep WKWebView's UI thread live.
-            from zunyite_gui.ide_tooling_diagnostics import read_diagnostics
+            from uyava_gui.ide_tooling_diagnostics import read_diagnostics
             diagnostics_generation["value"] += 1
             generation = diagnostics_generation["value"]
 
@@ -665,7 +665,7 @@ def main() -> None:
 
     class GitLogHandler(NSObject):
         def userContentController_didReceiveScriptMessage_(self, controller, message):
-            from zunyite_gui.ide_git_log import (
+            from uyava_gui.ide_git_log import (
                 GitLogError, read_git_log, read_git_commit, read_git_diff,
             )
             try:
@@ -723,7 +723,7 @@ def main() -> None:
     class FileOpenHandler(NSObject):
         def userContentController_didReceiveScriptMessage_(self, controller, message):
             import json
-            from zunyite_gui.ide_syntax_highlight import highlight_document
+            from uyava_gui.ide_syntax_highlight import highlight_document
             request = message.body()
             try:
                 request = dict(request)
@@ -894,7 +894,7 @@ def main() -> None:
                         core_reader.acknowledge_saved_source(source, content)
                     except CoreSnapshotError as exc:
                         print("IDE Core save baseline mirror:", exc, file=sys.stderr)
-                from zunyite_gui.ide_tooling_diagnostics import read_diagnostics
+                from uyava_gui.ide_tooling_diagnostics import read_diagnostics
                 snapshot = read_diagnostics(session.root, compiler_python)
                 response["diagnostics"] = [
                     {"source": problem.source, "line": problem.line,
@@ -973,7 +973,7 @@ def main() -> None:
     # System Terminal and Zunyite Console deliberately have independent native
     # backends. The frontend does not launch a real shell until + or Terminal.
     import atexit
-    from pynix_gui.ide_terminal_sessions import (
+    from uyava_gui.ide_terminal_sessions import (
         LocalTerminalSessions, PynixCommandConsole, TerminalSessionError,
     )
     native_shells = LocalTerminalSessions(session.root)
@@ -1032,7 +1032,7 @@ def main() -> None:
                     "error": str(exc),
                 })
 
-    from pynix_gui.ide_project_packages import ProjectPackages, PackageError
+    from uyava_gui.ide_project_packages import ProjectPackages, PackageError
     packages_manager = ProjectPackages(session.root)
     packages_lock = run_threading.Lock()
 
@@ -1090,7 +1090,7 @@ def main() -> None:
                      "requestId": request.get("requestId", 0) if "request" in locals() else 0,
                      "error": str(exc)[:1000]})
 
-    from pynix_gui.ide_project_services import ProjectServices, ServicesError
+    from uyava_gui.ide_project_services import ProjectServices, ServicesError
     services_registry = ProjectServices(session.root)
 
     def publish_services_result(result):
@@ -1123,7 +1123,7 @@ def main() -> None:
 
     # A real separate macOS Settings window (not the old sixth sidebar tool).
     # Keep the controller and WKWebView alive while the window is visible.
-    from pynix_gui.ide_settings_window import (
+    from uyava_gui.ide_settings_window import (
         SettingsStore, settings_html, editor_font_script,
     )
     settings_store = SettingsStore()
@@ -1228,9 +1228,9 @@ def main() -> None:
     controller.addScriptMessageHandler_name_(file_save_handler, "pynixFileSave")
     controller.addScriptMessageHandler_name_(project_search_handler, "pynixProjectSearch")
     document = attach_navigation_controls(document)
-    from pynix_gui.ide_icon_parity import apply_new_ui_icons
-    from pynix_gui.ide_edge_profile import apply_edge_profile
-    from pynix_gui.ide_pycharm_chrome import apply_pycharm_chrome
+    from uyava_gui.ide_icon_parity import apply_new_ui_icons
+    from uyava_gui.ide_edge_profile import apply_edge_profile
+    from uyava_gui.ide_pycharm_chrome import apply_pycharm_chrome
     if args.with_icons:
         # Explicit opt-in: preserve the licensed icon library and old preview
         # behavior, but never activate its DOM mutation observers by default.
@@ -1238,7 +1238,7 @@ def main() -> None:
         document = apply_edge_profile(document)
         document = apply_pycharm_chrome(document)
     else:
-        from pynix_gui.ide_iconless_mode import apply_iconless_mode
+        from uyava_gui.ide_iconless_mode import apply_iconless_mode
         document = apply_edge_profile(document, iconless=True)
         document = apply_pycharm_chrome(document, iconless=True)
         document = apply_iconless_mode(document)
@@ -1247,20 +1247,20 @@ def main() -> None:
         document = apply_new_ui_icons(document, tree_only=True)
     # One delegated hover/focus layer for every JetBrains-style icon,
     # including tool windows and dynamically rebuilt Project controls.
-    from pynix_gui.ide_tooltips import apply_native_tooltips
+    from uyava_gui.ide_tooltips import apply_native_tooltips
     document = apply_native_tooltips(document)
-    from pynix_gui.ide_search_everywhere import apply_search_everywhere
+    from uyava_gui.ide_search_everywhere import apply_search_everywhere
     document = apply_search_everywhere(document)
     # JetBrains Problems owns a separate diagnostic view; never overwrite Terminal.
-    from pynix_gui.ide_problems_window import apply_problems_window
+    from uyava_gui.ide_problems_window import apply_problems_window
     document = apply_problems_window(document)
-    from pynix_gui.ide_git_window import apply_git_window
+    from uyava_gui.ide_git_window import apply_git_window
     document = apply_git_window(document)
     # Final, editor-scoped theme layer: do not recolor toolbar, caret, selection.
-    from pynix_gui.ide_editor_theme import apply_editor_darcula
+    from uyava_gui.ide_editor_theme import apply_editor_darcula
     document = apply_editor_darcula(document)
     # Synchronize Project header with real editor tab bounds, not only CSS.
-    from pynix_gui.ide_project_header_sync import apply_project_header_alignment
+    from uyava_gui.ide_project_header_sync import apply_project_header_alignment
     document = apply_project_header_alignment(document)
     document = document.replace("</body>", TOOLBAR_DRAG_SCRIPT + "</body>", 1)
     document = document.replace("</body>",
@@ -1269,7 +1269,7 @@ def main() -> None:
         "},{once:true});</script></body>", 1)
     view.loadHTMLString_baseURL_(document, url.URLByDeletingLastPathComponent())
     # The original content view remains window-owned and resizable.
-    from pynix_gui.ide_native_menu import install_native_workspace_menu
+    from uyava_gui.ide_native_menu import install_native_workspace_menu
     menu_dispatcher = install_native_workspace_menu(app, view, AppKit)
     window.makeKeyAndOrderFront_(None)
     window.makeFirstResponder_(view)

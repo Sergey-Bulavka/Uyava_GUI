@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from pynix_gui import validate_view
+from uyava_gui import validate_view
 
 
 def _gallery_module():
@@ -140,7 +140,7 @@ def test_workspace_compact_mode_preserves_all_pages():
 
 
 def test_workspace_visual_tokens_and_keyboard_discovery_are_consistent():
-    from pynix_gui.design import WORKSPACE_METRICS
+    from uyava_gui.design import WORKSPACE_METRICS
     assert WORKSPACE_METRICS["sidebarMinimum"] <= WORKSPACE_METRICS["sidebarMaximum"]
     assert WORKSPACE_METRICS["headerGap"] < WORKSPACE_METRICS["sectionGap"]
     assert WORKSPACE_METRICS["contentInset"] >= WORKSPACE_METRICS["sectionGap"]
@@ -198,7 +198,7 @@ def test_responsive_gallery_reflows_card_grids_without_losing_actions():
 def test_responsive_pair_switches_to_column_at_narrow_width():
     gallery = _gallery_module()
     state = _state(gallery)
-    from pynix_gui import button
+    from uyava_gui import button
     children = [button("responsive-a", "A"), button("responsive-b", "B")]
     state["window_width"] = 620
     narrow = gallery.responsive_pair(state, children)
@@ -219,7 +219,7 @@ def test_every_gallery_page_valid_at_three_responsive_widths():
 
 
 def test_overview_content_fits_narrow_viewport_without_horizontal_clipping():
-    from pynix_gui.layout import measure, layout
+    from uyava_gui.layout import measure, layout
 
     gallery = _gallery_module()
     state = _state(gallery)
@@ -231,7 +231,7 @@ def test_overview_content_fits_narrow_viewport_without_horizontal_clipping():
     # preferred text width may force the scroll document wider than its frame.
     measured = measure(root)
     assert measured.minimum.width <= 690.0
-    from pynix_gui.wrap_engine import wrap_text
+    from uyava_gui.wrap_engine import wrap_text
     geometry = layout(
         root, 690, 900,
         wrap_measure=lambda role, value, width: wrap_text(
@@ -284,7 +284,7 @@ def test_advanced_widgets_have_local_viewports_to_keep_workspaces_narrow():
 
 
 def test_advanced_viewport_does_not_mutate_native_widget_identity():
-    from pynix_gui import text
+    from uyava_gui import text
     gallery = _gallery_module()
     widget = text("content")
     viewport = gallery.advanced_viewport(widget, 500, 200)

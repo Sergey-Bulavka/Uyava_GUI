@@ -3,11 +3,11 @@
 
 import pytest
 
-from pynix_gui import column, grid, padding, row, scroll, text
-from pynix_gui.layout import layout
-from pynix_gui.wrap_engine import wrap_text
-from pynix_gui.text_layout import native_text_layout
-from pynix_gui.text_metrics import GUITextExtent, GUITextMetrics
+from uyava_gui import column, grid, padding, row, scroll, text
+from uyava_gui.layout import layout
+from uyava_gui.wrap_engine import wrap_text
+from uyava_gui.text_layout import native_text_layout
+from uyava_gui.text_metrics import GUITextExtent, GUITextMetrics
 
 
 def line_measure(role, value, width):

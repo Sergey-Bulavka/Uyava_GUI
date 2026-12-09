@@ -196,10 +196,10 @@ Sources:
 Branch: `feature/icon-system-v4`.
 
 - `examples/ide_native_v4.py` is the supported macOS host.
-- `pynix_gui/ide_workspace_preview.py` has editor/render runtime and
+- `uyava_gui/ide_workspace_preview.py` has editor/render runtime and
   tool-window integrations but no centralized IDE/project/default settings
   model or native Settings dialog.
-- `pynix_gui/ide_native_menu.py` currently has no Settings storage.
+- `uyava_gui/ide_native_menu.py` currently has no Settings storage.
 - `docs/IDE_V4_TOPBAR_SEARCH_SETTINGS_BETA_GATE.md` explicitly says the
   toolbar Settings gear only delegates to an existing tool action/window;
   **it is not evidence of a full PyCharm Settings implementation.**

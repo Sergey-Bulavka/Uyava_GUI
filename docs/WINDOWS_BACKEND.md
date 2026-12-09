@@ -9,7 +9,7 @@ Implementation complete enough for parity verification; native Windows acceptanc
 The Windows backend is private Qt/PySide6 realization selected by:
 
 ```python
-from pynix_gui.backends import default_backend
+from uyava_gui.backends import default_backend
 backend = default_backend()
 ```
 

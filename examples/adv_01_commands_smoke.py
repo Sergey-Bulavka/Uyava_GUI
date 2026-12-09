@@ -8,7 +8,7 @@ Run:
     python examples/adv_01_commands_smoke.py
 """
 
-from zunyite_gui import (
+from uyava_gui import (
     GUIRuntime,
     button,
     collapsible,
@@ -28,7 +28,7 @@ from zunyite_gui import (
     theme,
     tooltip,
 )
-from zunyite_gui.backends import MacOSGUIBackend
+from uyava_gui.backends import MacOSGUIBackend
 
 
 def app_menu_bar():

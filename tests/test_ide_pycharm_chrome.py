@@ -1,11 +1,11 @@
 """PyCharm screenshot chrome: retain real Zunyite actions and native layout."""
 from pathlib import Path
 
-from pynix_gui.ide_pycharm_chrome import (
+from uyava_gui.ide_pycharm_chrome import (
     CHROME_STYLE, CHROME_SCRIPT, apply_pycharm_chrome,
 )
-from pynix_gui.ide_icon_parity import BUNDLED_ICONS
-from pynix_gui.ide_jetbrains_icons import JetBrainsIconCatalog
+from uyava_gui.ide_icon_parity import BUNDLED_ICONS
+from uyava_gui.ide_jetbrains_icons import JetBrainsIconCatalog
 
 
 def test_chrome_uses_licensed_original_glyphs_and_escapes_svg():
@@ -28,7 +28,7 @@ def test_chrome_uses_licensed_original_glyphs_and_escapes_svg():
 def test_native_chrome_installed_last_after_workspace_and_jetbrains_icons():
     source = (Path(__file__).resolve().parents[1] / "examples" /
               "ide_native_v4.py").read_text(encoding="utf-8")
-    assert "from pynix_gui.ide_pycharm_chrome import apply_pycharm_chrome" in source
+    assert "from uyava_gui.ide_pycharm_chrome import apply_pycharm_chrome" in source
     assert "document = apply_pycharm_chrome(document)" in source
     assert source.index("document = apply_new_ui_icons(document)") < source.index(
         "document = apply_edge_profile(document)"
@@ -90,7 +90,7 @@ def test_native_toolbar_drag_overlay_excludes_centered_working_controls():
 
 
 def test_project_logo_name_chevron_form_one_button_and_not_three_elements():
-    from pynix_gui.ide_pycharm_chrome import CHROME_SCRIPT, CHROME_STYLE
+    from uyava_gui.ide_pycharm_chrome import CHROME_SCRIPT, CHROME_STYLE
     assert "const initIdentity=()=>{" in CHROME_SCRIPT
     assert "project=build('pynix-toolbar-project'" in CHROME_SCRIPT
     assert "brand.className='pynix-toolbar-project-badge';" in CHROME_SCRIPT
@@ -107,9 +107,9 @@ def test_project_logo_name_chevron_form_one_button_and_not_three_elements():
 
 
 def test_git_branch_uses_live_snapshot_not_project_caption_or_hardcoded_main():
-    from pynix_gui.ide_pycharm_chrome import CHROME_SCRIPT, CHROME_STYLE
-    from pynix_gui.ide_workspace_preview import attach_git_snapshot
-    from pynix_gui.ide_git_snapshot import GitSnapshot
+    from uyava_gui.ide_pycharm_chrome import CHROME_SCRIPT, CHROME_STYLE
+    from uyava_gui.ide_workspace_preview import attach_git_snapshot
+    from uyava_gui.ide_git_snapshot import GitSnapshot
     assert "const snapshot=window.pynixGitSnapshot;" in CHROME_SCRIPT
     assert "snapshot?.available&&snapshot.branch?" in CHROME_SCRIPT
     assert "branchTitle=branchName?'Git Branch: '+branchName:" in CHROME_SCRIPT
@@ -128,7 +128,7 @@ def test_git_branch_uses_live_snapshot_not_project_caption_or_hardcoded_main():
 
 
 def test_iconless_native_identity_keeps_only_real_git_and_chevron_icons():
-    from pynix_gui.ide_pycharm_chrome import apply_pycharm_chrome
+    from uyava_gui.ide_pycharm_chrome import apply_pycharm_chrome
     source = "<html><body class='workspace-mode'></body></html>"
     rendered = apply_pycharm_chrome(source, iconless=True)
     assert '"general/chevronDown"' in rendered
@@ -239,7 +239,7 @@ def test_iconless_chrome_still_loads_original_toolbar_icon_assets():
 
 
 def test_actual_v4_toolbar_has_search_settings_update_contract_and_beta_version():
-    from pynix_gui.ide_pycharm_chrome import IDE_BETA_VERSION
+    from uyava_gui.ide_pycharm_chrome import IDE_BETA_VERSION
     assert IDE_BETA_VERSION == "1.1.26-dev"
     for expected in (
         "const search=toolButton('Search Everywhere','general/search'",
@@ -258,7 +258,7 @@ def test_actual_v4_toolbar_has_search_settings_update_contract_and_beta_version(
     ):
         assert expected in CHROME_SCRIPT or expected in (
             Path(__file__).resolve().parents[1] /
-            "pynix_gui/ide_pycharm_chrome.py"
+            "uyava_gui/ide_pycharm_chrome.py"
         ).read_text("utf-8"), expected
     for selector in (
         ".pynix-ide-beta",
@@ -271,7 +271,7 @@ def test_actual_v4_toolbar_has_search_settings_update_contract_and_beta_version(
 
 
 def test_iconless_v4_topbar_retains_search_and_settings_svg():
-    from pynix_gui.ide_iconless_mode import ICONLESS_STYLE
+    from uyava_gui.ide_iconless_mode import ICONLESS_STYLE
     assert ".pynix-ide-search>svg" in ICONLESS_STYLE
     assert ".pynix-ide-settings>svg" in ICONLESS_STYLE
     for key in ("general/search", "general/settings"):

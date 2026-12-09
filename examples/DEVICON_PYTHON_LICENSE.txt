@@ -1,4 +1,4 @@
-The Python file-type SVG in pynix_gui/ide_workspace_preview.py is imported unchanged in shape from Devicon.
+The Python file-type SVG in uyava_gui/ide_workspace_preview.py is imported unchanged in shape from Devicon.
 Source: https://github.com/devicons/devicon/blob/master/icons/python/python-original.svg
 Python logo is a trademark of Python Software Foundation (PSF). PYNIX is not affiliated with PSF.
 

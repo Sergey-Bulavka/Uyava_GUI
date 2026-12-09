@@ -2,13 +2,13 @@
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from pynix_gui.ide_edge_profile import (
+from uyava_gui.ide_edge_profile import (
     apply_edge_profile, PYNIX_BRANDED_TOOLS, PYNIX_BRAND_ICON_FILES,
     BOTTOM_LEFT_ICONS, TOOL_WINDOW_PROFILE, EDGE_PROFILE_STYLE,
 )
-from pynix_gui.ide_iconless_mode import ICONLESS_STYLE
+from uyava_gui.ide_iconless_mode import ICONLESS_STYLE
 
-ICON_DIR = Path(__file__).resolve().parents[1] / "pynix_gui" / "assets" / "icons"
+ICON_DIR = Path(__file__).resolve().parents[1] / "uyava_gui" / "assets" / "icons"
 NS = "{http://www.w3.org/2000/svg}"
 
 
@@ -118,7 +118,7 @@ def test_svg_only_contract_stays_20px_dimmed_and_packaged():
     assert '"assets/icons/*.svg"' in pyproject
 
 def test_all_native_tool_svg_paths_use_antialiasing_not_pixelated_mode():
-    from pynix_gui.ide_iconless_mode import ICONLESS_STYLE
+    from uyava_gui.ide_iconless_mode import ICONLESS_STYLE
     for selector in (
         ".workspace-mode svg",
         ".workspace-mode svg path",

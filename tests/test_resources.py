@@ -3,7 +3,7 @@
 
 import pytest
 
-from pynix_gui import (
+from uyava_gui import (
     GUIError,
     GUIResourceCatalog,
     GUIRuntime,
@@ -15,7 +15,7 @@ from pynix_gui import (
     vector_icon,
     vector_resource,
 )
-from pynix_gui.layout import measure
+from uyava_gui.layout import measure
 
 
 def test_resources_catalog_resolves_logical_image_names():

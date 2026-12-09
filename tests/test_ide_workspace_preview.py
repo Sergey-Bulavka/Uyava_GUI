@@ -1,7 +1,7 @@
 from pathlib import Path
 
-from pynix_gui.ide_workspace_preview import attach_workspace, workspace_bootstrap
-from pynix_gui.ide_workspace_session import WorkspaceSession
+from uyava_gui.ide_workspace_preview import attach_workspace, workspace_bootstrap
+from uyava_gui.ide_workspace_session import WorkspaceSession
 
 
 def test_real_source_embeds_only_project_files(tmp_path):

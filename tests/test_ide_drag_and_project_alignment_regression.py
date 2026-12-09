@@ -7,7 +7,7 @@ import subprocess
 import pytest
 
 from examples.ide_native_v4 import normalize_toolbar_drag_areas, toolbar_drag_frame
-from pynix_gui.ide_project_header_sync import (
+from uyava_gui.ide_project_header_sync import (
     PROJECT_HEADER_SYNC_SCRIPT, PROJECT_HEADER_SYNC_STYLE,
     apply_project_header_alignment,
 )

@@ -1,8 +1,8 @@
 # Copyright 2026 Sergii V.Bulavka
 # SPDX-License-Identifier: Apache-2.0
 
-from pynix_gui.core import validate_view
-from pynix_gui.ide_components import (
+from uyava_gui.core import validate_view
+from uyava_gui.ide_components import (
     METRICS, ide_command_bar, ide_editor_tab_strip,
     ide_tool_window_header, ide_status_strip,
 )

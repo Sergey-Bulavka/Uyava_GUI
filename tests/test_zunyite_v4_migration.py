@@ -2,10 +2,10 @@
 
 from pathlib import Path
 
-from pynix_gui.ide_file_icons import file_icon_type
-from pynix_gui.ide_workspace_preview import workspace_bootstrap
-from pynix_gui.ide_workspace_session import WorkspaceSession
-from pynix_gui.ide_project_runner import ProjectRunner
+from uyava_gui.ide_file_icons import file_icon_type
+from uyava_gui.ide_workspace_preview import workspace_bootstrap
+from uyava_gui.ide_workspace_session import WorkspaceSession
+from uyava_gui.ide_project_runner import ProjectRunner
 
 
 def test_zunyite_and_legacy_extensions_share_file_icon():

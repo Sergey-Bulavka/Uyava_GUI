@@ -3,8 +3,8 @@
 
 import pytest
 
-from pynix_gui import GUIEvent
-from pynix_gui.core import GUIError
+from uyava_gui import GUIEvent
+from uyava_gui.core import GUIError
 
 
 def test_resize_event_supports_logical_viewport_dimensions():

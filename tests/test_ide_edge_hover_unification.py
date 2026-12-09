@@ -3,7 +3,7 @@
 Availability controls execution only: unfinished tools still expose their
 label and status on hover without impersonating working commands.
 """
-from pynix_gui.ide_edge_profile import (
+from uyava_gui.ide_edge_profile import (
     EDGE_PROFILE_SCRIPT, EDGE_PROFILE_STYLE, PINNED_TOOLS,
     TOOL_WINDOW_PROFILE, apply_edge_profile,
 )

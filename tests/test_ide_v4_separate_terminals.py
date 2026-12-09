@@ -8,13 +8,13 @@ import time
 
 import pytest
 
-from pynix_gui.ide_edge_profile import EXISTING_ACTIONS, EDGE_PROFILE_SCRIPT
-from pynix_gui.ide_terminal_dock import TERMINAL_DOCK_JS
-from pynix_gui.ide_terminal_sessions import (
+from uyava_gui.ide_edge_profile import EXISTING_ACTIONS, EDGE_PROFILE_SCRIPT
+from uyava_gui.ide_terminal_dock import TERMINAL_DOCK_JS
+from uyava_gui.ide_terminal_sessions import (
     LocalTerminalSessions, TerminalSessionError, PynixCommandConsole,
 )
-from pynix_gui.ide_workspace_preview import workspace_bootstrap
-from pynix_gui.ide_workspace_session import WorkspaceSession
+from uyava_gui.ide_workspace_preview import workspace_bootstrap
+from uyava_gui.ide_workspace_session import WorkspaceSession
 
 
 def test_pynix_and_system_terminal_have_distinct_commands_and_selection():

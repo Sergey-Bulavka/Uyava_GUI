@@ -1,8 +1,8 @@
 """Actual V4 Search Everywhere routes to existing IDE actions and project data."""
 from pathlib import Path
 
-from pynix_gui.ide_search_everywhere import SEARCH_SCRIPT, apply_search_everywhere
-from pynix_gui.ide_workspace_preview import workspace_bootstrap
+from uyava_gui.ide_search_everywhere import SEARCH_SCRIPT, apply_search_everywhere
+from uyava_gui.ide_workspace_preview import workspace_bootstrap
 
 
 def test_search_palette_is_injected_once_and_preserves_document():
@@ -17,7 +17,7 @@ def test_search_palette_is_injected_once_and_preserves_document():
 
 def test_search_palette_uses_authoritative_buffers_and_safe_targets():
     source=(Path(__file__).resolve().parents[1] /
-            "pynix_gui/ide_workspace_preview.py").read_text("utf-8")
+            "uyava_gui/ide_workspace_preview.py").read_text("utf-8")
     for contract in (
         "window.pynixSearchEverywhereCatalog=()=>{",
         "persistBuffer();",
@@ -58,7 +58,7 @@ def test_search_over_available_actions_and_settings_not_an_unconnected_mock():
 def test_actual_native_v4_injects_search_in_both_display_modes():
     source=(Path(__file__).resolve().parents[1] /
             "examples/ide_native_v4.py").read_text("utf-8")
-    assert "from pynix_gui.ide_search_everywhere import apply_search_everywhere" in source
+    assert "from uyava_gui.ide_search_everywhere import apply_search_everywhere" in source
     assert "document = apply_search_everywhere(document)" in source
     assert source.index("document = apply_search_everywhere(document)") > source.index(
         "document = apply_native_tooltips(document)"
@@ -67,5 +67,5 @@ def test_actual_native_v4_injects_search_in_both_display_modes():
 
 
 def test_search_tooltip_can_show_reference_multiline_description():
-    from pynix_gui.ide_tooltips import TOOLTIP_STYLE
+    from uyava_gui.ide_tooltips import TOOLTIP_STYLE
     assert "white-space:pre-line;" in TOOLTIP_STYLE

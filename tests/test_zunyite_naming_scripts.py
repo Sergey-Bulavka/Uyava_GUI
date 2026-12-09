@@ -46,10 +46,38 @@ def test_active_launcher_has_valid_bash_syntax(script_name):
 
 
 def test_public_package_name_remains_canonical():
-    config = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
-    assert 'name = "zunyite-gui"' in config
-    package = (ROOT / "zunyite_gui" / "__init__.py").read_text(encoding="utf-8")
-    assert "from pynix_gui import *" in package  # deliberate old-module bridge
+    import ast
+    import tomllib
+
+    config = tomllib.loads(
+        (ROOT / "pyproject.toml").read_text()
+    )
+
+    assert config["project"]["name"] == "uyava-gui"
+
+    settings = config["tool"]["setuptools"]
+
+    assert settings["packages"]["find"]["include"] == ["uyava_gui*"]
+
+    package = ROOT / "uyava_gui" / "__init__.py"
+    tree = ast.parse(package.read_text())
+
+    assert any(
+        isinstance(node, ast.ImportFrom)
+        and node.level == 1
+        and node.module == "core"
+        for node in tree.body
+    )
+
+    assert not any(
+        isinstance(node, ast.ImportFrom)
+        and node.module == "uyava_gui"
+        and any(alias.name == "*" for alias in node.names)
+        for node in tree.body
+    )
+
+    for retired in ("pynix_gui", "zunyite_gui"):
+        assert not (ROOT / retired / "__init__.py").exists()
 
 
 def test_active_debugger_workflow_uses_canonical_checkout_path():
@@ -64,10 +92,10 @@ def test_active_debugger_workflow_uses_canonical_checkout_path():
 
 
 def test_user_facing_navigation_errors_name_zunyite():
-    navigation = (ROOT / "zunyite_gui" / "ide_tooling_navigation.py").read_text(
+    navigation = (ROOT / "uyava_gui" / "ide_tooling_navigation.py").read_text(
         encoding="utf-8"
     )
-    snapshot = (ROOT / "zunyite_gui" / "ide_core_read_bridge.py").read_text(
+    snapshot = (ROOT / "uyava_gui" / "ide_core_read_bridge.py").read_text(
         encoding="utf-8"
     )
     assert "Select a Zunyite source (.uny or legacy .pnx)" in navigation

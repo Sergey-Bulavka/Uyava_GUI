@@ -6,7 +6,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PYTHON="${PYTHON:-$ROOT/.venv/bin/python}"
 if [[ ! -x "$PYTHON" ]]; then PYTHON=python3; fi
-DEST="$ROOT/pynix_gui/assets/jetbrains_new_ui"
+DEST="$ROOT/uyava_gui/assets/jetbrains_new_ui"
 
 MODE="${1:---dry-run}"
 if [[ "$MODE" != "--dry-run" && "$MODE" != "--apply" ]]; then
@@ -29,10 +29,10 @@ if [[ ! -d "$SOURCE" ]]; then
 fi
 
 if [[ "$MODE" == "--dry-run" ]]; then
-  "$PYTHON" -m pynix_gui.ide_jetbrains_icons "$SOURCE" "$DEST" --dry-run
+  "$PYTHON" -m uyava_gui.ide_jetbrains_icons "$SOURCE" "$DEST" --dry-run
   echo "No files have been modified. Run --apply after reviewing licensing."
 else
-  "$PYTHON" -m pynix_gui.ide_jetbrains_icons "$SOURCE" "$DEST"
+  "$PYTHON" -m uyava_gui.ide_jetbrains_icons "$SOURCE" "$DEST"
   printf '%s\n' "$REVISION" > "$DEST/UPSTREAM_COMMIT"
   "$PYTHON" -m examples.icon_catalog_gallery "$DEST"
   echo "Imported approved files and generated offline gallery."

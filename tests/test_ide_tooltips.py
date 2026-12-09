@@ -1,11 +1,11 @@
 """PyCharm-style icon tooltips work in native WKWebView without OS title popups."""
 from pathlib import Path
 
-from pynix_gui.ide_tooltips import (
+from uyava_gui.ide_tooltips import (
     TOOLTIP_SCRIPT, TOOLTIP_SHORTCUTS, TOOLTIP_STYLE,
     apply_native_tooltips,
 )
-from pynix_gui.ide_edge_profile import EDGE_PROFILE_SCRIPT, EDGE_PROFILE_STYLE
+from uyava_gui.ide_edge_profile import EDGE_PROFILE_SCRIPT, EDGE_PROFILE_STYLE
 
 
 def test_all_reference_shortcut_labels_are_explicit_and_order_independent():
@@ -99,7 +99,7 @@ def test_tooltip_owns_style_instead_of_late_native_title_popup():
 def test_native_v4_always_installs_single_tooltip_layer_both_theme_modes():
     source = (Path(__file__).resolve().parents[1] /
               "examples" / "ide_native_v4.py").read_text("utf-8")
-    assert "from pynix_gui.ide_tooltips import apply_native_tooltips" in source
+    assert "from uyava_gui.ide_tooltips import apply_native_tooltips" in source
     assert "document = apply_native_tooltips(document)" in source
     assert source.index("document = apply_native_tooltips(document)") > source.index(
         "document = apply_iconless_mode(document)")
@@ -108,7 +108,7 @@ def test_native_v4_always_installs_single_tooltip_layer_both_theme_modes():
 
 
 def test_run_and_debug_use_dynamic_filenames_with_native_macos_shortcuts():
-    from pynix_gui.ide_pycharm_chrome import CHROME_SCRIPT
+    from uyava_gui.ide_pycharm_chrome import CHROME_SCRIPT
     assert "'⌃R'" in CHROME_SCRIPT
     assert "'⌃D'" in CHROME_SCRIPT
     assert "control.dataset.pynixShortcut=shortcut;" in CHROME_SCRIPT

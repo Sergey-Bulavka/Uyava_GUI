@@ -1,12 +1,12 @@
 """New UI edge roster and native host integration contracts."""
 from pathlib import Path
 
-from pynix_gui.ide_edge_profile import (
+from uyava_gui.ide_edge_profile import (
     TOOL_WINDOW_PROFILE, apply_edge_profile, EDGE_PROFILE_SCRIPT,
     EDGE_PROFILE_STYLE,
 )
-from pynix_gui.ide_icon_parity import BUNDLED_ICONS
-from pynix_gui.ide_jetbrains_icons import JetBrainsIconCatalog
+from uyava_gui.ide_icon_parity import BUNDLED_ICONS
+from uyava_gui.ide_jetbrains_icons import JetBrainsIconCatalog
 
 
 def test_profile_has_four_edges_unique_labels_and_real_licensed_assets():
@@ -41,7 +41,7 @@ def test_profile_is_idempotent_and_never_pretends_disabled_tools_work():
 def test_native_preview_loads_roster_after_original_icon_bindings():
     source = (Path(__file__).resolve().parents[1] / "examples" /
               "ide_native_v4.py").read_text(encoding="utf-8")
-    assert "from pynix_gui.ide_edge_profile import apply_edge_profile" in source
+    assert "from uyava_gui.ide_edge_profile import apply_edge_profile" in source
     assert "document = apply_edge_profile(document)" in source
     assert source.index("document = apply_new_ui_icons(document)") < source.index(
         "document = apply_edge_profile(document)"
@@ -66,7 +66,7 @@ def test_new_ui_rail_placement_keeps_existing_buttons_and_bottom_anchors():
 
 
 def test_screenshot_pins_only_reference_icons_and_keeps_extra_tools_in_menu():
-    from pynix_gui.ide_edge_profile import PINNED_TOOLS, EXISTING_ACTIONS
+    from uyava_gui.ide_edge_profile import PINNED_TOOLS, EXISTING_ACTIONS
     assert {"Project", "Commit", "Pull Requests", "Structure",
             "Run", "Zunyite Terminal", "Zunyite Packages", "Services",
             "Terminal", "Problems", "Git",
@@ -98,7 +98,7 @@ def test_overflow_menu_escapes_scroll_clipping_and_stays_on_screen():
     assert "Math.min(window.innerHeight-height-4,bounds.top)" in EDGE_PROFILE_SCRIPT
 
 def test_tool_window_icons_do_not_use_handmade_python_or_other_fallbacks():
-    from pynix_gui.ide_edge_profile import EDGE_PROFILE_SCRIPT
+    from uyava_gui.ide_edge_profile import EDGE_PROFILE_SCRIPT
     assert "window.pynixPythonFileIcon?.()" not in EDGE_PROFILE_SCRIPT
     assert "entry.label==='Python Console'" not in EDGE_PROFILE_SCRIPT
     assert "const visual=(iconless&&!pictogram)?null:entry.svg;" in EDGE_PROFILE_SCRIPT
@@ -107,7 +107,7 @@ def test_tool_window_icons_do_not_use_handmade_python_or_other_fallbacks():
 
 
 def test_exact_requested_six_items_in_the_top_left():
-    from pynix_gui.ide_edge_profile import TOP_LEFT_ICONS, PINNED_TOOLS
+    from uyava_gui.ide_edge_profile import TOP_LEFT_ICONS, PINNED_TOOLS
     visible = [label for label, _, edge, _ in TOOL_WINDOW_PROFILE
                if edge == "left-top" and label in PINNED_TOOLS]
     assert visible == ["Project", "Commit", "Pull Requests", "Structure"]
@@ -123,7 +123,7 @@ def test_exact_requested_six_items_in_the_top_left():
 
 
 def test_top_left_icons_load_in_iconless_mode_without_loading_other_rails():
-    from pynix_gui.ide_icon_parity import BUNDLED_ICONS
+    from uyava_gui.ide_icon_parity import BUNDLED_ICONS
     result = apply_edge_profile(
         "<html><body class='workspace-mode'></body></html>",
         directory=BUNDLED_ICONS, iconless=True,
@@ -140,7 +140,7 @@ def test_top_left_icons_load_in_iconless_mode_without_loading_other_rails():
 
 
 def test_window_focus_changes_brightness_not_original_svg_variants():
-    from pynix_gui.ide_edge_profile import EDGE_PROFILE_STYLE, EDGE_PROFILE_SCRIPT
+    from uyava_gui.ide_edge_profile import EDGE_PROFILE_STYLE, EDGE_PROFILE_SCRIPT
     assert "window.pynixSetWindowActive=setWindowActive;" in EDGE_PROFILE_SCRIPT
     assert "window.addEventListener('focus',()=>setWindowActive(true));" in EDGE_PROFILE_SCRIPT
     assert "window.addEventListener('blur',()=>setWindowActive(false));" in EDGE_PROFILE_SCRIPT
@@ -151,7 +151,7 @@ def test_window_focus_changes_brightness_not_original_svg_variants():
     assert "background:#3a3b41!important" in EDGE_PROFILE_STYLE
     assert "@media(prefers-reduced-motion:reduce)" in EDGE_PROFILE_STYLE
     assert "catalog.svg(key, dark=dark, tool_window=True)" in (
-        Path(__file__).resolve().parents[1] / "pynix_gui" /
+        Path(__file__).resolve().parents[1] / "uyava_gui" /
         "ide_edge_profile.py").read_text(encoding="utf-8")
 
 
@@ -168,7 +168,7 @@ def test_macos_native_window_key_resign_events_notify_icon_layer():
 
 
 def test_left_top_more_popup_matches_pycharm_reference_in_exact_order():
-    from pynix_gui.ide_edge_profile import MORE_TOOL_WINDOWS, EDGE_PROFILE_SCRIPT
+    from uyava_gui.ide_edge_profile import MORE_TOOL_WINDOWS, EDGE_PROFILE_SCRIPT
     labels = [item[0] for item in MORE_TOOL_WINDOWS]
     assert labels == [
         "Bookmarks", "Find", "Debug", "Coverage", "Endpoints",
@@ -190,7 +190,7 @@ def test_left_top_more_popup_matches_pycharm_reference_in_exact_order():
 
 
 def test_left_top_more_icons_are_verifiable_jetbrains_art_not_drawn_fallbacks():
-    from pynix_gui.ide_edge_profile import MORE_TOOL_WINDOWS
+    from uyava_gui.ide_edge_profile import MORE_TOOL_WINDOWS
     catalog = JetBrainsIconCatalog(BUNDLED_ICONS)
     for label, key, _, _ in MORE_TOOL_WINDOWS:
         if label == "Endpoints":
@@ -218,7 +218,7 @@ def test_left_top_more_icons_are_verifiable_jetbrains_art_not_drawn_fallbacks():
 
 
 def test_left_top_more_popup_visual_scope_and_overflow_placement():
-    from pynix_gui.ide_edge_profile import EDGE_PROFILE_STYLE, EDGE_PROFILE_SCRIPT
+    from uyava_gui.ide_edge_profile import EDGE_PROFILE_STYLE, EDGE_PROFILE_SCRIPT
     assert '.pynix-tool-profile-popover[data-edge="left-top"]' in EDGE_PROFILE_STYLE
     assert "width:296px!important" in EDGE_PROFILE_STYLE
     # PyCharm's screenshot has ~24 CSS px per row, not our old 36 px.
@@ -233,7 +233,7 @@ def test_left_top_more_popup_visual_scope_and_overflow_placement():
 
 
 def test_more_menu_resolves_original_endpoints_from_local_pycharm(monkeypatch):
-    from pynix_gui import ide_edge_profile
+    from uyava_gui import ide_edge_profile
     bundled = BUNDLED_ICONS / "svg/toolwindows/find_dark.svg"
     # The production resolver only returns bytes sourced from a local IDE
     # archive. Inject known original JetBrains artwork for this bridge test.
@@ -252,7 +252,7 @@ def test_more_menu_resolves_original_endpoints_from_local_pycharm(monkeypatch):
 
 
 def test_bottom_left_matches_seven_pycharm_reference_tools_without_more_button():
-    from pynix_gui.ide_edge_profile import (
+    from uyava_gui.ide_edge_profile import (
         BOTTOM_LEFT_ICONS, PINNED_TOOLS, EXISTING_ACTIONS,
     )
     visible = tuple(label for label, _, edge, _ in TOOL_WINDOW_PROFILE
@@ -273,7 +273,7 @@ def test_bottom_left_matches_seven_pycharm_reference_tools_without_more_button()
 
 
 def test_lower_left_icons_are_exact_upstream_jetbrains_art_and_native_pynix_brand():
-    from pynix_gui.ide_edge_profile import (
+    from uyava_gui.ide_edge_profile import (
         BOTTOM_LEFT_ICONS, PYNIX_BRANDED_TOOLS,
     )
     catalog = JetBrainsIconCatalog(BUNDLED_ICONS)
@@ -311,7 +311,7 @@ def test_lower_left_icons_are_exact_upstream_jetbrains_art_and_native_pynix_bran
 
 
 def test_lower_left_icons_visible_in_iconless_mode_and_dim_on_blur():
-    from pynix_gui.ide_iconless_mode import ICONLESS_STYLE
+    from uyava_gui.ide_iconless_mode import ICONLESS_STYLE
     assert '.pynix-extra-tools[data-edge="left-bottom"]' in EDGE_PROFILE_STYLE
     assert "gap:7px!important;padding-bottom:7px!important" in EDGE_PROFILE_STYLE
     assert "width:36px!important;height:36px!important" in EDGE_PROFILE_STYLE
@@ -323,7 +323,7 @@ def test_lower_left_icons_visible_in_iconless_mode_and_dim_on_blur():
 
 
 def test_right_top_uses_exact_jetbrains_notifications_and_chat_icons():
-    from pynix_gui.ide_edge_profile import RIGHT_TOP_ICONS, PINNED_TOOLS
+    from uyava_gui.ide_edge_profile import RIGHT_TOP_ICONS, PINNED_TOOLS
     actual = tuple(label for label, _, edge, _ in TOOL_WINDOW_PROFILE
                    if edge == "right-top" and label in PINNED_TOOLS)
     assert actual == RIGHT_TOP_ICONS == ("Notifications", "AI Chat")
@@ -347,10 +347,10 @@ def test_right_top_uses_exact_jetbrains_notifications_and_chat_icons():
 
 
 def test_right_top_buttons_keep_source_svg_and_state_dot_separate():
-    from pynix_gui.ide_edge_profile import (
+    from uyava_gui.ide_edge_profile import (
         EDGE_PROFILE_SCRIPT, EDGE_PROFILE_STYLE, apply_edge_profile,
     )
-    from pynix_gui.ide_iconless_mode import ICONLESS_STYLE
+    from uyava_gui.ide_iconless_mode import ICONLESS_STYLE
     html = apply_edge_profile(
         "<html><body class='workspace-mode'></body></html>",
         iconless=True,
@@ -371,7 +371,7 @@ def test_right_top_buttons_keep_source_svg_and_state_dot_separate():
 
 
 def test_right_top_no_more_menu_and_no_fake_ready_status():
-    from pynix_gui.ide_edge_profile import (
+    from uyava_gui.ide_edge_profile import (
         TOOL_WINDOW_PROFILE, EXISTING_ACTIONS, EDGE_PROFILE_SCRIPT,
     )
     state = {label: status for label, _, edge, status in TOOL_WINDOW_PROFILE

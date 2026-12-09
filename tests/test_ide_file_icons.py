@@ -1,6 +1,6 @@
-from pynix_gui.ide_file_icons import file_icon_type, ICON_TINT
-from pynix_gui.ide_workspace_preview import workspace_bootstrap
-from pynix_gui.ide_workspace_session import WorkspaceSession
+from uyava_gui.ide_file_icons import file_icon_type, ICON_TINT
+from uyava_gui.ide_workspace_preview import workspace_bootstrap
+from uyava_gui.ide_workspace_session import WorkspaceSession
 
 def test_file_type_recognition():
     expected = {"main.pnx":"pynix","compiler.py":"python","README.md":"markdown",
@@ -24,7 +24,7 @@ def test_project_preview_has_icon_metadata(tmp_path):
 
 def test_python_icon_uses_upstream_original_vector_not_hand_drawn_path():
     from pathlib import Path
-    source = (Path(__file__).resolve().parents[1] / "pynix_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
+    source = (Path(__file__).resolve().parents[1] / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
     assert "python-original-a" in source
     assert "linearGradient" in source
     assert 'viewBox=\'0 0 128 128\'' in source
@@ -33,7 +33,7 @@ def test_python_icon_uses_upstream_original_vector_not_hand_drawn_path():
 
 def test_python_svg_is_valid_javascript_template_literal():
     from pathlib import Path
-    src = (Path(__file__).resolve().parents[1] / "pynix_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
+    src = (Path(__file__).resolve().parents[1] / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
     start = src.index("if(type==='python') return ")
     end = src.index("if(type==='markdown')", start)
     statement = src[start:end]
@@ -45,7 +45,7 @@ def test_python_svg_is_valid_javascript_template_literal():
 
 
 def test_additional_source_resource_types_use_stable_file_extensions():
-    from pynix_gui.ide_file_icons import ICON_BY_EXTENSION, SPECIAL_NAMES
+    from uyava_gui.ide_file_icons import ICON_BY_EXTENSION, SPECIAL_NAMES
     expected={
         "styles/main.css":"code", "src/main.js":"code", "src/App.tsx":"code",
         "db/schema.sql":"code", "config/dev.yaml":"settings",

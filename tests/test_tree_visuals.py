@@ -1,8 +1,8 @@
 # Copyright 2026 Sergii V.Bulavka
 # SPDX-License-Identifier: Apache-2.0
 
-from pynix_gui import tree_node
-from pynix_gui.tree_visuals import tree_node_kind, compact_tree_label_width, tree_icon_size, tree_disclosure_size, tree_file_icon_kind, tree_disclosure_column_width, tree_disclosure_baseline_offset, pnx_icon_path
+from uyava_gui import tree_node
+from uyava_gui.tree_visuals import tree_node_kind, compact_tree_label_width, tree_icon_size, tree_disclosure_size, tree_file_icon_kind, tree_disclosure_column_width, tree_disclosure_baseline_offset, pnx_icon_path
 
 
 def test_folder_and_document_visually_distinguishable():

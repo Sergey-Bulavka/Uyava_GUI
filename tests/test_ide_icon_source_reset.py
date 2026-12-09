@@ -1,19 +1,19 @@
 """A single visible icon source and licensed New UI fallback boundaries."""
 import xml.etree.ElementTree as ET
 
-from pynix_gui.ide_icon_parity import BUNDLED_ICONS
-from pynix_gui.ide_jetbrains_icons import JetBrainsIconCatalog, check_svg
-from pynix_gui.ide_icon_parity import (
+from uyava_gui.ide_icon_parity import BUNDLED_ICONS
+from uyava_gui.ide_jetbrains_icons import JetBrainsIconCatalog, check_svg
+from uyava_gui.ide_icon_parity import (
     TREE_ICON_BINDINGS, ICON_BINDINGS, DYNAMIC_ICON_BINDINGS,
 )
-from pynix_gui.ide_edge_profile import (
+from uyava_gui.ide_edge_profile import (
     TOOL_WINDOW_PROFILE, PINNED_TOOLS, EDGE_PROFILE_STYLE,
     EDGE_PROFILE_SCRIPT,
 )
 
 
 def test_all_visible_top_left_vectors_are_licensed_jetbrains_originals():
-    from pynix_gui.ide_edge_profile import TOP_LEFT_ICONS
+    from uyava_gui.ide_edge_profile import TOP_LEFT_ICONS
     catalog = JetBrainsIconCatalog(BUNDLED_ICONS)
     for label, key, edge, _ in TOOL_WINDOW_PROFILE:
         if edge != "left-top" or label not in TOP_LEFT_ICONS:
@@ -34,7 +34,7 @@ def test_one_authority_for_each_visible_rail_and_project_glyph():
             "Run", "Terminal"} <= PINNED_TOOLS
     assert '.workspace-mode .ide>.rail>.rail-item{display:none!important}' in EDGE_PROFILE_STYLE
     assert "button.querySelectorAll('svg').forEach(svg=>svg.remove());" in EDGE_PROFILE_SCRIPT
-    from pynix_gui.ide_edge_profile import apply_edge_profile
+    from uyava_gui.ide_edge_profile import apply_edge_profile
     import inspect
     source = inspect.getsource(apply_edge_profile)
     assert "native_tool_icon" not in source
@@ -50,7 +50,7 @@ def test_one_authority_for_each_visible_rail_and_project_glyph():
 def test_project_source_does_not_create_old_generic_or_folder_vectors():
     from pathlib import Path
     source = (Path(__file__).resolve().parents[1] /
-              "pynix_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
+              "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
     assert "glyph.dataset.pynixSemantic=entry.folder?'folder':" in source
     assert "glyph.innerHTML=entry.folder?(isOpen?icon['folder-open']:icon.folder):fileIconMarkup(fileType)" not in source
     assert "glyph.dataset.pynixSemantic==='python'||glyph.dataset.pynixSemantic==='pynix'" in source

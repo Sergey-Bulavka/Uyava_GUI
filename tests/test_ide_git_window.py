@@ -7,14 +7,14 @@ import subprocess
 
 import pytest
 
-from pynix_gui.ide_git_log import (
+from uyava_gui.ide_git_log import (
     GitLogError, read_git_commit, read_git_diff, read_git_log,
 )
-from pynix_gui.ide_git_window import (
+from uyava_gui.ide_git_window import (
     GIT_WINDOW_STYLE, GIT_WINDOW_SCRIPT, apply_git_window,
 )
-from pynix_gui.ide_edge_profile import EDGE_PROFILE_SCRIPT, EXISTING_ACTIONS
-from pynix_gui.ide_terminal_dock import TERMINAL_DOCK_JS
+from uyava_gui.ide_edge_profile import EDGE_PROFILE_SCRIPT, EXISTING_ACTIONS
+from uyava_gui.ide_terminal_dock import TERMINAL_DOCK_JS
 
 
 def git(root, *args):

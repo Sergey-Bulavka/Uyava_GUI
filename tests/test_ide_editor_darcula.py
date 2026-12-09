@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from pynix_gui.ide_editor_lexer import EDITOR_LEXER_JS
-from pynix_gui.ide_editor_theme import EDITOR_THEME_STYLE, apply_editor_darcula
+from uyava_gui.ide_editor_lexer import EDITOR_LEXER_JS
+from uyava_gui.ide_editor_theme import EDITOR_THEME_STYLE, apply_editor_darcula
 
 
 def test_editor_theme_is_a_noninvasive_final_css_layer():
@@ -43,7 +43,7 @@ def test_native_v4_installs_editor_palette_after_existing_styles():
         "document = apply_iconless_mode(document)"
     )
     bootstrap=(Path(__file__).resolve().parents[1] /
-               "pynix_gui/ide_workspace_preview.py").read_text("utf-8")
+               "uyava_gui/ide_workspace_preview.py").read_text("utf-8")
     assert '"__PYNIX_DISPLAY_LEXER__", EDITOR_LEXER_JS' in bootstrap
     assert "window.pynixHighlightTokens(value,current||'')" in bootstrap
     assert "const previewTokens=file.tokens?[]:window.pynixHighlightTokens(file.text,file.name);" in bootstrap

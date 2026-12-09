@@ -5,11 +5,11 @@ import subprocess
 
 import pytest
 
-from pynix_gui.ide_editor_tab_advanced import TAB_ADVANCED_JS
-from pynix_gui.ide_editor_tab_controls import TAB_CONTROL_JS
-from pynix_gui.ide_pycharm_chrome import CHROME_STYLE
-from pynix_gui.ide_workspace_preview import workspace_bootstrap
-from pynix_gui.ide_workspace_session import WorkspaceSession
+from uyava_gui.ide_editor_tab_advanced import TAB_ADVANCED_JS
+from uyava_gui.ide_editor_tab_controls import TAB_CONTROL_JS
+from uyava_gui.ide_pycharm_chrome import CHROME_STYLE
+from uyava_gui.ide_workspace_preview import workspace_bootstrap
+from uyava_gui.ide_workspace_session import WorkspaceSession
 
 
 def test_menu_geometry_does_not_regress_to_oversized_blank_rows():

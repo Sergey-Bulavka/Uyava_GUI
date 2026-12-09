@@ -28,7 +28,7 @@ def test_native_indicator_exposes_only_its_own_core_pid():
 
 
 def test_recovery_click_is_delegated_before_late_native_indicator_insertion():
-    preview = (ROOT / "pynix_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
+    preview = (ROOT / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
     native = (ROOT / "examples" / "ide_native_v4.py").read_text(encoding="utf-8")
     assert "document.addEventListener('click',event=>{" in preview
     assert "event.target?.closest?.('.pynix-core-bridge-indicator')" in preview

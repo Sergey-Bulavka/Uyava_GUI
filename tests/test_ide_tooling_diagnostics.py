@@ -2,8 +2,8 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 
-from pynix_gui.ide_tooling_diagnostics import read_diagnostics, DiagnosticSnapshot, Problem
-from pynix_gui.ide_workspace_preview import attach_diagnostics
+from uyava_gui.ide_tooling_diagnostics import read_diagnostics, DiagnosticSnapshot, Problem
+from uyava_gui.ide_workspace_preview import attach_diagnostics
 
 
 def test_diagnostics_reads_public_tooling_v1(monkeypatch, tmp_path):
@@ -19,7 +19,7 @@ def test_diagnostics_reads_public_tooling_v1(monkeypatch, tmp_path):
     def run(cmd, **kwargs):
         captured["cmd"] = cmd
         return SimpleNamespace(returncode=0, stdout=json.dumps(data))
-    monkeypatch.setattr("pynix_gui.ide_tooling_diagnostics.subprocess.run", run)
+    monkeypatch.setattr("uyava_gui.ide_tooling_diagnostics.subprocess.run", run)
     result = read_diagnostics(tmp_path, python)
     assert result.error == ""
     assert result.problems == (Problem("src/main.pnx", 3, 5, "E123", "Unknown name"),)
@@ -59,7 +59,7 @@ def test_tooling_target_is_project_not_manifest(tmp_path, monkeypatch):
         return SimpleNamespace(returncode=0, stdout=json.dumps({
             "protocol": "pynix-tooling", "version": 1,
             "kind": "diagnostics", "diagnostics": []}))
-    monkeypatch.setattr("pynix_gui.ide_tooling_diagnostics.subprocess.run", run)
+    monkeypatch.setattr("uyava_gui.ide_tooling_diagnostics.subprocess.run", run)
     result = read_diagnostics(tmp_path, executable)
     assert not result.error
     assert called[0][-1] == str(tmp_path.resolve())
@@ -80,7 +80,7 @@ def test_zunyite_diagnostics_preserves_virtualenv_python_symlink(tmp_path, monke
             "protocol": "pynix-tooling", "version": 1,
             "kind": "diagnostics", "diagnostics": [],
         }))
-    monkeypatch.setattr("pynix_gui.ide_tooling_diagnostics.subprocess.run", fake_run)
+    monkeypatch.setattr("uyava_gui.ide_tooling_diagnostics.subprocess.run", fake_run)
     result = read_diagnostics(tmp_path, interpreter)
     assert not result.error
     assert invoked[0][0] == str(interpreter)

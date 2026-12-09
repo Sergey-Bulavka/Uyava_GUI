@@ -1,5 +1,5 @@
 """Debugger availability is reported truthfully until a runtime API exists."""
-from pynix_gui.ide_debug_capabilities import current_debug_capabilities
+from uyava_gui.ide_debug_capabilities import current_debug_capabilities
 
 
 def test_debug_capabilities_do_not_claim_unimplemented_runtime_stepping():
@@ -16,6 +16,6 @@ def test_debug_capabilities_do_not_claim_unimplemented_runtime_stepping():
 def test_debug_ui_does_not_claim_interactive_support():
     from pathlib import Path
     preview = (Path(__file__).resolve().parents[1] /
-               "pynix_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
+               "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
     assert "Debug (experimental" in preview
     assert "Interactive stepping and source mapping have not passed release acceptance." in preview

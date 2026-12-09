@@ -1,7 +1,7 @@
 # Copyright 2026 Sergii V.Bulavka
 # SPDX-License-Identifier: Apache-2.0
 
-from pynix_gui.design import (
+from uyava_gui.design import (
     BUTTON_VISUALS,
     COLOR_ROLES,
     CONTROL_METRICS,

@@ -3,7 +3,7 @@
 
 import pytest
 
-from pynix_gui import (
+from uyava_gui import (
     GUIError,
     alert,
     badge,
@@ -110,7 +110,7 @@ def test_commercial_components_reject_invalid_values():
 
 
 def test_property_row_reserves_space_for_native_label_glyphs():
-    from pynix_gui.layout import measure, layout
+    from uyava_gui.layout import measure, layout
     item = property_row("Commands", "Menus · Dialogs · Shortcuts")
     left_column = item.children[0]
     assert left_column.children[0].kind == "padding"
@@ -127,7 +127,7 @@ def test_property_row_commands_reserves_measured_macos_glyph_width():
     # AppKit measured 71.5pt for "Commands" at 13pt semibold.
     # The property-row text allocation must leave at least that much
     # space inside its padded column at the default scale.
-    from pynix_gui.layout import measure
+    from uyava_gui.layout import measure
     value = property_row("Commands", "Menus · Dialogs · Shortcuts")
     column = value.children[0]
     assert measure(column).minimum.width >= 71.5 + 2

@@ -46,9 +46,9 @@ cd /Users/morphey/PycharmProjects/PYNIX_GUI
 
 # Obtain a JetBrains source checkout separately, then point at its expui tree.
 # The source location changes with upstream releases.
-./.venv/bin/python -m pynix_gui.ide_jetbrains_icons \
+./.venv/bin/python -m uyava_gui.ide_jetbrains_icons \
   /path/to/intellij-community/platform/icons/src/expui \
-  ./pynix_gui/assets/jetbrains_new_ui \
+  ./uyava_gui/assets/jetbrains_new_ui \
   --dry-run
 
 # After reviewing the license/skip report, remove --dry-run to copy all
@@ -64,16 +64,16 @@ light/dark variants directly in a local browser:
 
 ```bash
 ./.venv/bin/python -m examples.icon_catalog_gallery \
-  ./pynix_gui/assets/jetbrains_new_ui
-open ./pynix_gui/assets/jetbrains_new_ui/gallery.html
+  ./uyava_gui/assets/jetbrains_new_ui
+open ./uyava_gui/assets/jetbrains_new_ui/gallery.html
 ```
 
 For an imported collection use:
 
 ```python
-from pynix_gui.ide_jetbrains_icons import JetBrainsIconCatalog
+from uyava_gui.ide_jetbrains_icons import JetBrainsIconCatalog
 
-catalog = JetBrainsIconCatalog("pynix_gui/assets/jetbrains_new_ui")
+catalog = JetBrainsIconCatalog("uyava_gui/assets/jetbrains_new_ui")
 print(len(catalog), list(catalog.names("actions/"))[:10])
 svg = catalog.svg("actions/add", dark=True)
 ```

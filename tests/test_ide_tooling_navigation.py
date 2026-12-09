@@ -3,8 +3,8 @@ from pathlib import Path
 from types import SimpleNamespace
 import pytest
 
-from pynix_gui.ide_tooling_navigation import query_navigation
-from pynix_gui.ide_workspace_preview import attach_navigation
+from uyava_gui.ide_tooling_navigation import query_navigation
+from uyava_gui.ide_workspace_preview import attach_navigation
 
 
 def test_definition_query_uses_public_compiler_cli(monkeypatch, tmp_path):
@@ -17,7 +17,7 @@ def test_definition_query_uses_public_compiler_cli(monkeypatch, tmp_path):
         return SimpleNamespace(returncode=0, stdout=json.dumps({
             "protocol":"pynix-tooling","version":1,"kind":"definition",
             "definition":{"name":"main","source":"main.pnx","start":{"line":1,"column":1}}}))
-    monkeypatch.setattr("pynix_gui.ide_tooling_navigation.subprocess.run",run)
+    monkeypatch.setattr("uyava_gui.ide_tooling_navigation.subprocess.run",run)
     result=query_navigation(tmp_path, exe, "definition", "main.pnx", 1, 10)
     assert result["definition"]["name"]=="main"
     assert observed[0][2:5] == ["compiler","tooling","definition"]
@@ -55,7 +55,7 @@ def test_navigation_outside_compiled_module_graph_is_actionable(monkeypatch, tmp
     (tmp_path / "example.pnx").write_text("function main()")
     executable = tmp_path / "python"
     executable.write_text("")
-    monkeypatch.setattr("pynix_gui.ide_tooling_navigation.subprocess.run",
+    monkeypatch.setattr("uyava_gui.ide_tooling_navigation.subprocess.run",
         lambda *args, **kwargs: SimpleNamespace(
             returncode=1, stdout="", stderr=(
                 "Tooling definition source does not belong to the compiled project")))

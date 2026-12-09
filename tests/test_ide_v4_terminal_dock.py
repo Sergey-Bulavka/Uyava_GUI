@@ -5,11 +5,11 @@ import subprocess
 
 import pytest
 
-from pynix_gui.ide_terminal_dock import TERMINAL_DOCK_JS
-from pynix_gui.ide_pycharm_chrome import CHROME_STYLE, apply_pycharm_chrome
-from pynix_gui.ide_edge_profile import EXISTING_ACTIONS
-from pynix_gui.ide_workspace_preview import workspace_bootstrap
-from pynix_gui.ide_workspace_session import WorkspaceSession
+from uyava_gui.ide_terminal_dock import TERMINAL_DOCK_JS
+from uyava_gui.ide_pycharm_chrome import CHROME_STYLE, apply_pycharm_chrome
+from uyava_gui.ide_edge_profile import EXISTING_ACTIONS
+from uyava_gui.ide_workspace_preview import workspace_bootstrap
+from uyava_gui.ide_workspace_session import WorkspaceSession
 
 
 def test_two_real_tool_window_actions_never_alias():

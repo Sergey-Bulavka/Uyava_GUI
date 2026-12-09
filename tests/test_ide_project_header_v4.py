@@ -2,12 +2,12 @@
 
 from pathlib import Path
 
-from pynix_gui.ide_pycharm_chrome import (
+from uyava_gui.ide_pycharm_chrome import (
     CHROME_SCRIPT, CHROME_STYLE, apply_pycharm_chrome,
 )
-from pynix_gui.ide_iconless_mode import ICONLESS_STYLE
-from pynix_gui.ide_workspace_preview import workspace_bootstrap
-from pynix_gui.ide_workspace_session import WorkspaceSession
+from uyava_gui.ide_iconless_mode import ICONLESS_STYLE
+from uyava_gui.ide_workspace_preview import workspace_bootstrap
+from uyava_gui.ide_workspace_session import WorkspaceSession
 
 
 def test_root_shows_actual_local_project_path_with_safe_js_quoting(tmp_path):
@@ -122,7 +122,7 @@ def test_native_creates_file_and_directory_through_safe_workspace_api(tmp_path):
 
 
 def test_tooltips_are_delegated_and_shortcuts_preserved():
-    from pynix_gui.ide_tooltips import TOOLTIP_SCRIPT
+    from uyava_gui.ide_tooltips import TOOLTIP_SCRIPT
     assert "locate.dataset.pynixShortcut='⌥F1, 1'" in CHROME_SCRIPT
     assert "expand.dataset.pynixTooltip='Expand Selected\\nPress ⇧⌘+ to expand all nodes'" in CHROME_SCRIPT
     assert "hide.dataset.pynixShortcut='⇧⎋'" in CHROME_SCRIPT

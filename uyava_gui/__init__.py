@@ -1,11 +1,7 @@
 # Copyright 2026 Sergii V.Bulavka
 # SPDX-License-Identifier: Apache-2.0
 
-"""Legacy import namespace for the Zunyite GUI runtime.
-
-New integrations should import ``zunyite_gui``; this namespace remains for
-older applications and internal modules until a separately verified refactor.
-"""
+"""Public Uyava GUI namespace."""
 
 __version__ = "0.1.6-dev"
 

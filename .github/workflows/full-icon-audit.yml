@@ -7,7 +7,7 @@ on:
     paths:
       - ".github/workflows/full-icon-audit.yml"
       - "scripts/import_full_new_ui_icons.sh"
-      - "pynix_gui/ide_jetbrains_icons.py"
+      - "uyava_gui/ide_jetbrains_icons.py"
   workflow_dispatch:
 
 jobs:

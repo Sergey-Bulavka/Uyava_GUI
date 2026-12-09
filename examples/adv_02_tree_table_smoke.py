@@ -3,7 +3,7 @@
 
 """Native macOS smoke for GUI-ADV-02 Tree and Table."""
 
-from zunyite_gui import (
+from uyava_gui import (
     GUIRuntime,
     column,
     group,
@@ -16,7 +16,7 @@ from zunyite_gui import (
     tree,
     tree_node,
 )
-from zunyite_gui.backends import MacOSGUIBackend
+from uyava_gui.backends import MacOSGUIBackend
 
 
 TREE_NODES = [

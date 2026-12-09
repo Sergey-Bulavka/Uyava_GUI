@@ -3,7 +3,7 @@
 
 import pytest
 
-from pynix_gui import GUIError, tree_node, tree, validate_view
+from uyava_gui import GUIError, tree_node, tree, validate_view
 
 
 def test_declared_children_without_loaded_nodes():

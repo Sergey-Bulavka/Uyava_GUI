@@ -6,7 +6,7 @@ A macOS live resize still requires visual acceptance.
 """
 from pathlib import Path
 
-from pynix_gui.ide_pycharm_chrome import CHROME_SCRIPT, CHROME_STYLE, apply_pycharm_chrome
+from uyava_gui.ide_pycharm_chrome import CHROME_SCRIPT, CHROME_STYLE, apply_pycharm_chrome
 
 
 def test_toolbar_uses_one_continuous_flex_layout_at_all_window_widths():

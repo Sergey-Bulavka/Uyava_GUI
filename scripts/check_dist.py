@@ -16,26 +16,26 @@ import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
-REQUIRED = {"pynix_gui/__init__.py", "pynix_gui/core.py",
-            "pynix_gui/runtime.py", "pynix_gui/py.typed",
-            "zunyite_gui/__init__.py", "zunyite_gui/core.py",
-            "zunyite_gui/runtime.py", "zunyite_gui/py.typed",
-            "zunyite_gui/wrap_engine.py", "zunyite_gui/text_metrics.py",
-            "zunyite_gui/ide_core_persistent.py",
-            "zunyite_gui/ide_workspace_session.py",
-            "zunyite_gui/ide_project_runner.py",
-            "zunyite_gui/ide_debug_process_client.py",
-            "zunyite_gui/ide_git_snapshot.py", "zunyite_gui/ide_git_log.py",
-            "zunyite_gui/ide_file_icons.py",
-            "zunyite_gui/ide_syntax_highlight.py",
-            "zunyite_gui/ide_editor_lexer.py",
-            "zunyite_gui/ide_semantic_rename.py",
-            "pynix_gui/assets/jetbrains_new_ui/manifest.json"}
+REQUIRED = {"uyava_gui/__init__.py", "uyava_gui/core.py",
+            "uyava_gui/runtime.py", "uyava_gui/py.typed",
+            "uyava_gui/__init__.py", "uyava_gui/core.py",
+            "uyava_gui/runtime.py", "uyava_gui/py.typed",
+            "uyava_gui/wrap_engine.py", "uyava_gui/text_metrics.py",
+            "uyava_gui/ide_core_persistent.py",
+            "uyava_gui/ide_workspace_session.py",
+            "uyava_gui/ide_project_runner.py",
+            "uyava_gui/ide_debug_process_client.py",
+            "uyava_gui/ide_git_snapshot.py", "uyava_gui/ide_git_log.py",
+            "uyava_gui/ide_file_icons.py",
+            "uyava_gui/ide_syntax_highlight.py",
+            "uyava_gui/ide_editor_lexer.py",
+            "uyava_gui/ide_semantic_rename.py",
+            "uyava_gui/assets/jetbrains_new_ui/manifest.json"}
 
 
 def main():
-    wheels = list(DIST.glob("zunyite_gui-*.whl"))
-    sdists = list(DIST.glob("zunyite_gui-*.tar.gz"))
+    wheels = list(DIST.glob("uyava_gui-*.whl"))
+    sdists = list(DIST.glob("uyava_gui-*.tar.gz"))
     if len(wheels) != 1 or len(sdists) != 1:
         raise SystemExit("Expected exactly one Zunyite GUI wheel and one sdist")
     with zipfile.ZipFile(wheels[0]) as archive:
@@ -58,17 +58,17 @@ def main():
         )
         subprocess.run(
             [str(python), "-c",
-             "import pynix_gui, zunyite_gui; "
-             "assert zunyite_gui.GUIRuntime is pynix_gui.GUIRuntime; "
-             "assert zunyite_gui.__version__ == pynix_gui.__version__; "
-             "from zunyite_gui.wrap_engine import GUIWrappedText; "
-             "from pynix_gui.wrap_engine import GUIWrappedText as OldWrappedText; "
+             "import uyava_gui, uyava_gui; "
+             "assert uyava_gui.GUIRuntime is uyava_gui.GUIRuntime; "
+             "assert uyava_gui.__version__ == uyava_gui.__version__; "
+             "from uyava_gui.wrap_engine import GUIWrappedText; "
+             "from uyava_gui.wrap_engine import GUIWrappedText as OldWrappedText; "
              "assert GUIWrappedText is OldWrappedText; "
-             "from zunyite_gui.ide_workspace_session import WorkspaceSession; "
-             "from pynix_gui.ide_workspace_session import WorkspaceSession as OldWorkspace; "
+             "from uyava_gui.ide_workspace_session import WorkspaceSession; "
+             "from uyava_gui.ide_workspace_session import WorkspaceSession as OldWorkspace; "
              "assert WorkspaceSession is OldWorkspace; "
-             "import zunyite_gui.ide_debug_process_client as DebugNew; "
-             "import pynix_gui.ide_debug_process_client as DebugLegacy; "
+             "import uyava_gui.ide_debug_process_client as DebugNew; "
+             "import uyava_gui.ide_debug_process_client as DebugLegacy; "
              "assert DebugNew is DebugLegacy; "
              "assert DebugNew._Worker is DebugLegacy._Worker"],
             check=True,

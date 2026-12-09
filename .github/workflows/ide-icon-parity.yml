@@ -6,9 +6,9 @@ on:
       - feature/icon-system-v4
   pull_request:
     paths:
-      - "pynix_gui/ide_jetbrains_icons.py"
-      - "pynix_gui/ide_icon_parity.py"
-      - "pynix_gui/assets/jetbrains_new_ui/**"
+      - "uyava_gui/ide_jetbrains_icons.py"
+      - "uyava_gui/ide_icon_parity.py"
+      - "uyava_gui/assets/jetbrains_new_ui/**"
       - "examples/ide_native_v4.py"
       - "examples/icon_catalog_gallery.py"
       - "tests/test_ide_jetbrains_icons.py"

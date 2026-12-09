@@ -9,7 +9,7 @@ from collections import defaultdict
 from pathlib import Path
 import re
 
-from zunyite_gui.ide_tooling_navigation import query_navigation
+from uyava_gui.ide_tooling_navigation import query_navigation
 
 _NAME = re.compile(r"[A-Za-z_][A-Za-z_0-9]*\Z")
 _RESERVED = frozenset((

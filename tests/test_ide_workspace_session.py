@@ -1,7 +1,7 @@
 from pathlib import Path
 import pytest
 
-from pynix_gui.ide_workspace_session import WorkspaceError, WorkspaceSession
+from uyava_gui.ide_workspace_session import WorkspaceError, WorkspaceSession
 
 
 def test_project_file_discovery_and_tab_switching(tmp_path):
@@ -84,7 +84,7 @@ def test_external_disk_changes_block_save(tmp_path):
 
 
 def test_safe_metadata_dotfiles_visible_but_secret_files_still_hidden(tmp_path):
-    from pynix_gui.ide_workspace_session import WorkspaceSession
+    from uyava_gui.ide_workspace_session import WorkspaceSession
     (tmp_path / ".gitignore").write_text("*.pyc\n")
     (tmp_path / ".gitattributes").write_text("*.pnx text\n")
     (tmp_path / ".editorconfig").write_text("root = true\n")
@@ -99,7 +99,7 @@ def test_safe_metadata_dotfiles_visible_but_secret_files_still_hidden(tmp_path):
 
 
 def test_creating_canonical_uny_file_is_indexed_and_never_overwrites(tmp_path):
-    from pynix_gui.ide_file_icons import file_icon_type
+    from uyava_gui.ide_file_icons import file_icon_type
 
     (tmp_path / "src").mkdir()
     session = WorkspaceSession(tmp_path)
@@ -127,7 +127,7 @@ def test_workspace_new_file_defaults_to_uny_and_native_bridge_accepts_it():
     from pathlib import Path
 
     root = Path(__file__).resolve().parents[1]
-    preview = (root / "pynix_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
+    preview = (root / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
     native = (root / "examples" / "ide_native_v4.py").read_text(encoding="utf-8")
 
     assert "newSourceButton.textContent='New .uny';" in preview

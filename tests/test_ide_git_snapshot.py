@@ -1,7 +1,7 @@
 import subprocess
 
-from pynix_gui.ide_git_snapshot import read_git_snapshot
-from pynix_gui.ide_workspace_preview import attach_git_snapshot
+from uyava_gui.ide_git_snapshot import read_git_snapshot
+from uyava_gui.ide_workspace_preview import attach_git_snapshot
 
 
 def git(root, *args):

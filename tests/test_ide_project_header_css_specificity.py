@@ -9,8 +9,8 @@ CSS cascade compares specificity BEFORE source order, even for !important.
 
 import re
 
-from pynix_gui.ide_pycharm_chrome import CHROME_STYLE, apply_pycharm_chrome
-from pynix_gui.ide_project_header_sync import (
+from uyava_gui.ide_pycharm_chrome import CHROME_STYLE, apply_pycharm_chrome
+from uyava_gui.ide_project_header_sync import (
     PROJECT_HEADER_SYNC_STYLE, apply_project_header_alignment,
 )
 
@@ -73,8 +73,8 @@ def test_runtime_alignment_rule_matches_original_full_selector_specificity():
 
 def test_project_header_height_does_not_change_when_rebuilding_tree():
     # RenderTree replaces only DOM nodes, the stylesheet is not replaced.
-    from pynix_gui.ide_workspace_preview import workspace_bootstrap
-    from pynix_gui.ide_workspace_session import WorkspaceSession
+    from uyava_gui.ide_workspace_preview import workspace_bootstrap
+    from uyava_gui.ide_workspace_session import WorkspaceSession
     from pathlib import Path
     import tempfile
 

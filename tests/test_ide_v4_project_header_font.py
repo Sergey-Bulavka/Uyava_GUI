@@ -2,7 +2,7 @@
 
 import re
 
-from pynix_gui.ide_pycharm_chrome import CHROME_STYLE, CHROME_SCRIPT, apply_pycharm_chrome
+from uyava_gui.ide_pycharm_chrome import CHROME_STYLE, CHROME_SCRIPT, apply_pycharm_chrome
 
 
 def test_project_view_label_uses_13_px_without_resizing_icons_or_hitbox():

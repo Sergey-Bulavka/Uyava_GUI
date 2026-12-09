@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import sys
 
-from pynix_gui.ide_iconography import draw_icon
+from uyava_gui.ide_iconography import draw_icon
 
 GIT_PREVIEW = "--git" in sys.argv
 GIT_CHANGES = (("M", "src/main.uny"), ("M", "src/gui.uny"), ("U", "docs/NOTES.md"))

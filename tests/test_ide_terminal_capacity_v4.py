@@ -7,7 +7,7 @@ import sys
 
 import pytest
 
-from pynix_gui import ide_terminal_sessions as terminals
+from uyava_gui import ide_terminal_sessions as terminals
 
 
 @pytest.mark.skipif(os.name != "posix", reason="Native PTYs require POSIX")

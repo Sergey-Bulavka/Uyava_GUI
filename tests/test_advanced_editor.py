@@ -3,7 +3,7 @@
 
 import pytest
 
-from pynix_gui import (
+from uyava_gui import (
     GUIError,
     GUIEvent,
     layout,
@@ -12,7 +12,7 @@ from pynix_gui import (
     text_span,
     validate_view,
 )
-from pynix_gui.backends import MacOSGUIBackend
+from uyava_gui.backends import MacOSGUIBackend
 
 
 SOURCE = "fn main() {\n    let answer = 42\n}\n"

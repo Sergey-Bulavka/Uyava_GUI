@@ -8,7 +8,7 @@ Run from the Zunyite_GUI repository:
     python examples/macos_smoke.py
 """
 
-from zunyite_gui import (
+from uyava_gui import (
     GUIRuntime,
     button,
     column,
@@ -20,7 +20,7 @@ from zunyite_gui import (
     text_field,
     theme,
 )
-from zunyite_gui.backends import MacOSGUIBackend
+from uyava_gui.backends import MacOSGUIBackend
 
 
 def build_root():

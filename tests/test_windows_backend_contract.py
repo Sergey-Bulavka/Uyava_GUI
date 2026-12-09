@@ -1,7 +1,7 @@
 # Copyright 2026 Sergii V.Bulavka
 # SPDX-License-Identifier: Apache-2.0
 
-from pynix_gui.backends import (
+from uyava_gui.backends import (
     MacOSGUIBackend,
     WindowsGUIBackend,
     default_backend,

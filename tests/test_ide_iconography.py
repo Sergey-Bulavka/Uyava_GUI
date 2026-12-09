@@ -3,7 +3,7 @@
 
 import pytest
 
-from pynix_gui.ide_iconography import GRID, STROKE, ICONS, draw_icon
+from uyava_gui.ide_iconography import GRID, STROKE, ICONS, draw_icon
 
 
 def test_icon_vocabulary_covers_ide_shell():
@@ -80,7 +80,7 @@ def test_vector_painter_executes_without_graphics_context_selectors():
 
 
 def test_folder_silhouettes_are_filled_but_document_code_detail_remains_visible():
-    from pynix_gui.ide_iconography import FILLED_KINDS
+    from uyava_gui.ide_iconography import FILLED_KINDS
     assert {"folder", "folder-open"} <= FILLED_KINDS
     assert "pnx" not in FILLED_KINDS
     assert "file" not in FILLED_KINDS

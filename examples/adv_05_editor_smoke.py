@@ -3,7 +3,7 @@
 
 """Native macOS smoke for GUI-ADV-05 Rich Editor."""
 
-from zunyite_gui import (
+from uyava_gui import (
     GUIRuntime,
     column,
     rich_editor,
@@ -11,7 +11,7 @@ from zunyite_gui import (
     text_span,
     theme,
 )
-from zunyite_gui.backends import MacOSGUIBackend
+from uyava_gui.backends import MacOSGUIBackend
 
 
 INITIAL = """fn main() {

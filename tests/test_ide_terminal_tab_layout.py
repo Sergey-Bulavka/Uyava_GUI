@@ -6,8 +6,8 @@ on macOS remains a separate step.
 """
 import re
 
-from pynix_gui.ide_pycharm_chrome import CHROME_STYLE
-from pynix_gui.ide_terminal_dock import TERMINAL_DOCK_JS
+from uyava_gui.ide_pycharm_chrome import CHROME_STYLE
+from uyava_gui.ide_terminal_dock import TERMINAL_DOCK_JS
 
 
 def css_rule(selector):

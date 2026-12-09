@@ -3,7 +3,7 @@
 
 import pytest
 
-from pynix_gui.core import (
+from uyava_gui.core import (
     GUIError,
     GUIEvent,
     button,

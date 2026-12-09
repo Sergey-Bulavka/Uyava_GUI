@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from pynix_gui import (
+from uyava_gui import (
     GUIError,
     GUIEvent,
     column,
@@ -23,8 +23,8 @@ from pynix_gui import (
     text,
     validate_view,
 )
-from pynix_gui.backends import MacOSGUIBackend
-from pynix_gui.layout import layout, measure
+from uyava_gui.backends import MacOSGUIBackend
+from uyava_gui.layout import layout, measure
 
 
 def panels():

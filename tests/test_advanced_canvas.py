@@ -3,7 +3,7 @@
 
 import pytest
 
-from pynix_gui import (
+from uyava_gui import (
     GUIError,
     canvas,
     canvas_clip,
@@ -105,7 +105,7 @@ def test_adv04_canvas_layout_can_scale_to_larger_host_rect():
 
 
 def test_adv04_canvas_hit_testing_uses_semantic_target():
-    from pynix_gui.backends import MacOSGUIBackend
+    from uyava_gui.backends import MacOSGUIBackend
 
     backend = MacOSGUIBackend(platform_name="test", appkit=object())
     value = canvas_scene(
@@ -121,7 +121,7 @@ def test_adv04_canvas_hit_testing_uses_semantic_target():
 
 
 def test_adv04_canvas_transform_hit_testing_follows_logical_transform():
-    from pynix_gui.backends import MacOSGUIBackend
+    from uyava_gui.backends import MacOSGUIBackend
 
     backend = MacOSGUIBackend(platform_name="test", appkit=object())
     value = canvas_scene(
@@ -147,7 +147,7 @@ def test_adv04_canvas_diagnostics_reject_zero_scale():
 
 
 def test_adv04_canvas_rotated_transform_hit_testing():
-    from pynix_gui.backends import MacOSGUIBackend
+    from uyava_gui.backends import MacOSGUIBackend
 
     backend = MacOSGUIBackend(platform_name="test", appkit=object())
     value = canvas_scene(
@@ -168,7 +168,7 @@ def test_adv04_canvas_rotated_transform_hit_testing():
 
 
 def test_adv04_canvas_ellipse_hit_test_uses_ellipse_not_bounding_box():
-    from pynix_gui.canvas import hit_test_scene
+    from uyava_gui.canvas import hit_test_scene
 
     value = canvas_scene(
         100,
@@ -184,15 +184,15 @@ def test_adv04_canvas_ellipse_hit_test_uses_ellipse_not_bounding_box():
 
 
 def test_adv04_public_canvas_export_is_callable():
-    import pynix_gui
+    import uyava_gui
 
-    assert callable(pynix_gui.canvas)
-    view = pynix_gui.canvas("diagram", scene())
+    assert callable(uyava_gui.canvas)
+    view = uyava_gui.canvas("diagram", scene())
     assert view.kind == "canvas"
 
 
 def test_adv04_canvas_viewport_preserves_aspect_ratio_and_centers_scene():
-    from pynix_gui.canvas import canvas_viewport
+    from uyava_gui.canvas import canvas_viewport
 
     value = canvas_scene(200, 100, [])
     scale, offset_x, offset_y = canvas_viewport(value, 200, 200)
@@ -203,7 +203,7 @@ def test_adv04_canvas_viewport_preserves_aspect_ratio_and_centers_scene():
 
 
 def test_adv04_canvas_hit_testing_ignores_letterbox_margins():
-    from pynix_gui.canvas import hit_test_scene
+    from uyava_gui.canvas import hit_test_scene
 
     value = canvas_scene(
         200,
@@ -217,7 +217,7 @@ def test_adv04_canvas_hit_testing_ignores_letterbox_margins():
 
 
 def test_adv04_canvas_uniform_viewport_keeps_circle_geometry_circular():
-    from pynix_gui.canvas import canvas_viewport
+    from uyava_gui.canvas import canvas_viewport
 
     value = canvas_scene(
         200,
@@ -301,13 +301,13 @@ def test_canvas_finite_negative_translation_and_rotation_are_supported():
 
 
 def test_canvas_retained_command_rejects_nonfinite_stroke():
-    from pynix_gui.canvas import GUICanvasCommand
+    from uyava_gui.canvas import GUICanvasCommand
     with pytest.raises(GUIError, match="line width"):
         GUICanvasCommand("line", (0.0, 0.0, 10.0, 10.0), line_width=float("nan"))
 
 
 def test_canvas_retained_scene_rejects_nonfinite_dimensions():
-    from pynix_gui.canvas import GUICanvasScene
+    from uyava_gui.canvas import GUICanvasScene
     with pytest.raises(GUIError, match="size"):
         GUICanvasScene((), float("inf"), 100)
 
@@ -315,7 +315,7 @@ def test_canvas_retained_scene_rejects_nonfinite_dimensions():
 
 @pytest.mark.parametrize("invalid", [float("nan"), float("inf"), -float("inf")])
 def test_canvas_viewport_rejects_nonfinite_host_dimensions(invalid):
-    from pynix_gui.canvas import canvas_viewport
+    from uyava_gui.canvas import canvas_viewport
     for host_width, host_height in ((invalid, 100), (100, invalid)):
         with pytest.raises(GUIError, match="finite"):
             canvas_viewport(scene(), host_width, host_height)
@@ -323,7 +323,7 @@ def test_canvas_viewport_rejects_nonfinite_host_dimensions(invalid):
 
 @pytest.mark.parametrize("invalid", [float("nan"), float("inf"), -float("inf")])
 def test_canvas_hit_test_rejects_nonfinite_coordinates_and_host_dimensions(invalid):
-    from pynix_gui.canvas import hit_test_scene
+    from uyava_gui.canvas import hit_test_scene
     value = canvas_scene(100, 100, [canvas_rect(10, 10, 50, 50, hit_target="shape")])
     for x, y, width, height in (
         (invalid, 20, 100, 100),
@@ -336,7 +336,7 @@ def test_canvas_hit_test_rejects_nonfinite_coordinates_and_host_dimensions(inval
 
 
 def test_canvas_hit_test_retains_letterbox_and_valid_target_behavior():
-    from pynix_gui.canvas import canvas_viewport, hit_test_scene
+    from uyava_gui.canvas import canvas_viewport, hit_test_scene
     value = canvas_scene(100, 50, [canvas_rect(0, 0, 100, 50, hit_target="surface")])
     assert canvas_viewport(value, 200, 200) == (2.0, 0.0, 50.0)
     assert hit_test_scene(value, 100, 100, 200, 200) == "surface"
@@ -354,7 +354,7 @@ def test_canvas_hit_test_retains_letterbox_and_valid_target_behavior():
     ],
 )
 def test_canvas_text_placement_uses_actual_measured_size(align, valign, expected):
-    from pynix_gui.canvas import canvas_text_origin
+    from uyava_gui.canvas import canvas_text_origin
     command = canvas_text(
         100, 200, "CENTER", width=100, height=60,
         align=align, valign=valign,
@@ -363,20 +363,20 @@ def test_canvas_text_placement_uses_actual_measured_size(align, valign, expected
 
 
 def test_canvas_unbounded_text_keeps_original_origin():
-    from pynix_gui.canvas import canvas_text_origin
+    from uyava_gui.canvas import canvas_text_origin
     assert canvas_text_origin(canvas_text(10, 20, "Hello"), 50, 12) == (10.0, 20.0)
 
 
 @pytest.mark.parametrize("invalid", [float("nan"), float("inf"), -float("inf"), -1])
 def test_canvas_text_placement_rejects_invalid_measurement(invalid):
-    from pynix_gui.canvas import canvas_text_origin
+    from uyava_gui.canvas import canvas_text_origin
     command = canvas_text(0, 0, "T", width=50, height=30)
     with pytest.raises(GUIError):
         canvas_text_origin(command, invalid, 10)
 
 
 def test_canvas_text_placement_handles_long_label_without_clamping():
-    from pynix_gui.canvas import canvas_text_origin
+    from uyava_gui.canvas import canvas_text_origin
     command = canvas_text(100, 50, "Very long label", width=20, height=10,
                           align="center", valign="center")
     assert canvas_text_origin(command, 80, 20) == (70.0, 45.0)

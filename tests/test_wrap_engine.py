@@ -3,7 +3,7 @@
 
 import pytest
 
-from pynix_gui.wrap_engine import GUIWrappedText, wrap_text
+from uyava_gui.wrap_engine import GUIWrappedText, wrap_text
 
 
 def width(value):

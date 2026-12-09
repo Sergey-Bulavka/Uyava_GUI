@@ -3,10 +3,10 @@
 
 import pytest
 
-from pynix_gui import text, row, max_size
-from pynix_gui.layout import layout, measure
-from pynix_gui.text_layout import native_text_layout
-from pynix_gui.text_metrics import GUITextMetrics, GUITextExtent
+from uyava_gui import text, row, max_size
+from uyava_gui.layout import layout, measure
+from uyava_gui.text_layout import native_text_layout
+from uyava_gui.text_metrics import GUITextMetrics, GUITextExtent
 
 
 def test_native_text_pass_uses_measured_geometry():

@@ -3,7 +3,7 @@
 """Generate an offline visual gallery for *all* imported licensed UI icons.
 
 Usage:
-    python -m examples.icon_catalog_gallery pynix_gui/assets/jetbrains_new_ui
+    python -m examples.icon_catalog_gallery uyava_gui/assets/jetbrains_new_ui
 
 The gallery previews every manifest category and both light/dark SVG variants.
 No dependency on an external website or an IDE window.
@@ -14,7 +14,7 @@ from html import escape
 from pathlib import Path
 import argparse
 
-from pynix_gui.ide_jetbrains_icons import JetBrainsIconCatalog
+from uyava_gui.ide_jetbrains_icons import JetBrainsIconCatalog
 
 
 def render_gallery(catalog: JetBrainsIconCatalog) -> str:

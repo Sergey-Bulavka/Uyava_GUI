@@ -37,7 +37,7 @@ retaining the misleading `compiler/` path.
 Suggested package layout:
 
 ```text
-pynix_gui/
+uyava_gui/
     core.py
     layout.py
     design.py

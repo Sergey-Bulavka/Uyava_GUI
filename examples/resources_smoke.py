@@ -3,7 +3,7 @@
 
 """Native resource/vector acceptance smoke."""
 
-from zunyite_gui import (
+from uyava_gui import (
     GUIRuntime,
     canvas_rect,
     canvas_scene,
@@ -14,7 +14,7 @@ from zunyite_gui import (
     vector_icon,
     vector_resource,
 )
-from zunyite_gui.backends import default_backend
+from uyava_gui.backends import default_backend
 
 
 def main():

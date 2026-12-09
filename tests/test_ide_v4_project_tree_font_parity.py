@@ -7,7 +7,7 @@ the Project toolbar and hover targets.
 import re
 from pathlib import Path
 
-from pynix_gui.ide_pycharm_chrome import CHROME_STYLE, apply_pycharm_chrome
+from uyava_gui.ide_pycharm_chrome import CHROME_STYLE, apply_pycharm_chrome
 
 
 def test_reference_editor_is_13px_in_edit_and_preview_modes():

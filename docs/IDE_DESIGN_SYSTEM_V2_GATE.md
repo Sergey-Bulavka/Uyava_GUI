@@ -4,7 +4,7 @@ Reference: the original compact IDE concept (left Explorer, center editor,
 bottom tool window, pinned status bar), not the expanded gallery mockup.
 
 ## What is implemented in this branch
-- Reusable `pynix_gui.ide_components` module with immutable chrome metrics.
+- Reusable `uyava_gui.ide_components` module with immutable chrome metrics.
 - Shared command bar, tab-strip composition, tool window header and status.
 - The shell showcase consumes those primitives; compiler integration stays frozen.
 - Regression tests for widget contracts and initial-state presentation.

@@ -3,8 +3,8 @@
 
 """Regression tests for stable semantic table identities during rerender."""
 
-from pynix_gui import column, table, table_column, table_row
-from pynix_gui.backends.macos import MacOSGUIBackend
+from uyava_gui import column, table, table_column, table_row
+from uyava_gui.backends.macos import MacOSGUIBackend
 
 
 def _screen(names):

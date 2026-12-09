@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from pynix_gui.layout import GUIRect, layout, measure
+from uyava_gui.layout import GUIRect, layout, measure
 
 
 def view(kind, **kwargs):
@@ -117,7 +117,7 @@ def test_native_text_intrinsic_width_has_headroom_for_uppercase_badge():
 
 
 def test_property_labels_keep_minimum_width_inside_row():
-    from pynix_gui.components import property_row
+    from uyava_gui.components import property_row
     root = property_row("Commands", "Menus · Dialogs · Shortcuts")
     measured = measure(root)
     laid_out = layout(root, measured.minimum.width, measured.minimum.height)

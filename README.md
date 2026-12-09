@@ -25,7 +25,7 @@ GUI.canvas(...)
 Repository separation is an internal engineering boundary. It must not make Zunyite source
 code more complicated.
 
-> **Naming migration status (2026-11-07):** Distribution `zunyite-gui` and public Python namespace `zunyite_gui` are canonical. Zunyite source uses `.uny` and `zunyite.toml`; `.pnx` and `pynix.toml` remain supported for legacy projects. Native Workspace V4 and real compiler/IDE Core integration have passed local macOS regression and live bridge checks. The internal `pynix_gui` namespace, WebView bridge identifiers, and versioned `pynix-*` protocol IDs are retained as compatibility contracts; internal-module renaming and shipped-product consolidation are **not complete**. Cross-platform GUI visual parity is not yet verified.
+> **Naming migration status (2026-11-07):** Distribution `uyava-gui` and public Python namespace `uyava_gui` are canonical. Zunyite source uses `.uny` and `zunyite.toml`; `.pnx` and `pynix.toml` remain supported for legacy projects. Native Workspace V4 and real compiler/IDE Core integration have passed local macOS regression and live bridge checks. The internal `uyava_gui` namespace, WebView bridge identifiers, and versioned `pynix-*` protocol IDs are retained as compatibility contracts; internal-module renaming and shipped-product consolidation are **not complete**. Cross-platform GUI visual parity is not yet verified.
 
 ## Product principles
 
@@ -83,14 +83,14 @@ The interactive **Workspace V4** currently lives on
 `feature/icon-system-v4`, in `examples/ide_native_v4.py`. It is a macOS
 WKWebView-based **integration/acceptance prototype**, not the shipped Zunyite_IDE
 application or the public cross-platform GUI widget API. It uses
-`examples/icon_direction_preview.html`, `pynix_gui/ide_workspace_session.py`,
-`pynix_gui/ide_workspace_preview.py`, and the existing navigation/diagnostics
+`examples/icon_direction_preview.html`, `uyava_gui/ide_workspace_session.py`,
+`uyava_gui/ide_workspace_preview.py`, and the existing navigation/diagnostics
 bridges. Opened files, editing, saving and compiler navigation have real
 integrations, but remaining workspace panels may still be previews.
 
 The native File/Edit/Navigate menu is installed by
-`pynix_gui/ide_native_menu.py`; selections dispatch to the *existing* WebView
-actions. The menu foundation in `pynix_gui/commands.py` remains the general
+`uyava_gui/ide_native_menu.py`; selections dispatch to the *existing* WebView
+actions. The menu foundation in `uyava_gui/commands.py` remains the general
 GUI toolkit contract and must not be replaced by an IDE-specific version.
 
 Launch from this branch on macOS using the canonical script:

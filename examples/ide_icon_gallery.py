@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Native macOS V4 icon gallery. Review shapes before IDE integration."""
 import sys
-from pynix_gui.ide_icons_v4 import ICON_NAMES, paint_asset
+from uyava_gui.ide_icons_v4 import ICON_NAMES, paint_asset
 
 def main():
     if sys.platform != "darwin":

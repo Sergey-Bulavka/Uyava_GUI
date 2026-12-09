@@ -46,8 +46,8 @@ jobs:
         run: |
           python - <<'PY'
           from pathlib import Path
-          from pynix_gui.ide_jetbrains_icons import JetBrainsIconCatalog,check_svg
-          root=Path("pynix_gui/assets/jetbrains_new_ui")
+          from uyava_gui.ide_jetbrains_icons import JetBrainsIconCatalog,check_svg
+          root=Path("uyava_gui/assets/jetbrains_new_ui")
           catalog=JetBrainsIconCatalog(root)
           all_files=list((root/"svg").rglob("*.svg"))
           assert len(catalog)>=750,(len(catalog),len(all_files))
@@ -63,7 +63,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pynix_gui/assets/jetbrains_new_ui/
+          git add uyava_gui/assets/jetbrains_new_ui/
           if git diff --cached --quiet; then
             echo "Icon catalog already up to date"
           else

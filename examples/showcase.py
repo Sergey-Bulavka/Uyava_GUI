@@ -3,7 +3,7 @@
 
 """Zunyite GUI Product Gallery — commercial showcase and capability browser."""
 
-from zunyite_gui import (
+from uyava_gui import (
     GUIRuntime,
     alert,
     badge,
@@ -55,9 +55,9 @@ from zunyite_gui import (
     tree,
     tree_node,
 )
-from zunyite_gui import dialog, dialog_action
-from zunyite_gui.backends import default_backend
-from zunyite_gui.design import WORKSPACE_METRICS
+from uyava_gui import dialog, dialog_action
+from uyava_gui.backends import default_backend
+from uyava_gui.design import WORKSPACE_METRICS
 
 
 NAVIGATION = (

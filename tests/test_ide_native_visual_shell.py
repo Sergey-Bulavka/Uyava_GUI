@@ -35,7 +35,7 @@ def test_native_visual_preview_has_no_appkit_import_at_module_load():
 
 def test_native_visual_shell_uses_real_vector_shapes_for_terminal_and_documents():
     source = Path(scene.__file__).read_text(encoding="utf-8")
-    from pynix_gui.ide_iconography import ICONS
+    from uyava_gui.ide_iconography import ICONS
     assert "terminal" in ICONS
     assert "pnx" in ICONS
     assert any(command[0] == "poly" for command in ICONS["terminal"])

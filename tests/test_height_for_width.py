@@ -1,9 +1,9 @@
 # Copyright 2026 Sergii V.Bulavka
 # SPDX-License-Identifier: Apache-2.0
 
-from pynix_gui import column, grid, padding, row, text
-from pynix_gui.height_for_width import height_for_width
-from pynix_gui.wrap_engine import wrap_text
+from uyava_gui import column, grid, padding, row, text
+from uyava_gui.height_for_width import height_for_width
+from uyava_gui.wrap_engine import wrap_text
 
 
 def wrapped(value):

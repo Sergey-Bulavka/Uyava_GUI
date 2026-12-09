@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from pynix_gui.ide_workspace_session import WorkspaceError, WorkspaceSession
+from uyava_gui.ide_workspace_session import WorkspaceError, WorkspaceSession
 
 
 def test_two_recovered_editor_snapshots_save_atomically_without_loss(tmp_path):

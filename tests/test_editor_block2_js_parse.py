@@ -5,8 +5,8 @@ import subprocess
 
 import pytest
 
-from pynix_gui.ide_workspace_preview import workspace_bootstrap
-from pynix_gui.ide_workspace_session import WorkspaceSession
+from uyava_gui.ide_workspace_preview import workspace_bootstrap
+from uyava_gui.ide_workspace_session import WorkspaceSession
 
 
 def test_generated_editor_javascript_parses_with_node_when_available(tmp_path):

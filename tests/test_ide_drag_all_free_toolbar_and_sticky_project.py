@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from examples.ide_native_v4 import TOOLBAR_DRAG_SCRIPT, toolbar_drag_frame
-from pynix_gui.ide_pycharm_chrome import CHROME_STYLE, apply_pycharm_chrome
+from uyava_gui.ide_pycharm_chrome import CHROME_STYLE, apply_pycharm_chrome
 
 
 def test_native_hit_zones_reject_controls_and_invalid_geometry():

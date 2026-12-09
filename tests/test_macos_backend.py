@@ -3,8 +3,8 @@
 
 from types import SimpleNamespace
 
-from pynix_gui import GUIEvent, GUIRuntime, button
-from pynix_gui.backends import MacOSGUIBackend
+from uyava_gui import GUIEvent, GUIRuntime, button
+from uyava_gui.backends import MacOSGUIBackend
 
 
 class FakeThread:
@@ -133,7 +133,7 @@ def test_macos_runtime_close_uses_standalone_host_boundary():
 
 
 def test_macos_backend_module_has_no_compiler_or_desktop_dependency():
-    assert MacOSGUIBackend.__module__ == "pynix_gui.backends.macos"
+    assert MacOSGUIBackend.__module__ == "uyava_gui.backends.macos"
     assert all("compiler" not in cls.__module__ for cls in MacOSGUIBackend.__mro__)
     assert all("desktop" not in cls.__module__ for cls in MacOSGUIBackend.__mro__)
 
@@ -167,7 +167,7 @@ def test_macos_backend_preserves_rich_editor_focus_across_rerender():
 
 
 def test_macos_resize_smaller_than_minimum_keeps_last_valid_geometry(monkeypatch):
-    from pynix_gui import text
+    from uyava_gui import text
     backend = MacOSGUIBackend(platform_name="darwin", appkit=fake_host_appkit())
     window = FakeWindow()
     root = object()
@@ -188,9 +188,9 @@ def test_macos_resize_smaller_than_minimum_keeps_last_valid_geometry(monkeypatch
 
 
 def test_macos_resize_does_not_hide_unrelated_layout_errors(monkeypatch):
-    from pynix_gui import text
+    from uyava_gui import text
     import pytest
-    import pynix_gui.backends.macos as macos_module
+    import uyava_gui.backends.macos as macos_module
 
     backend = MacOSGUIBackend(platform_name="darwin", appkit=fake_host_appkit())
     window = FakeWindow()

@@ -3,7 +3,7 @@ requires = ["setuptools>=69"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "zunyite-gui"
+name = "uyava-gui"
 version = "0.1.6.dev0"
 description = "Commercial-grade desktop GUI toolkit for the Zunyite programming language"
 readme = "README.md"
@@ -30,7 +30,7 @@ addopts = "-q"
 
 
 [tool.setuptools.package-data]
-pynix_gui = [
+uyava_gui = [
     "py.typed",
     "assets/icons/*.png",
     "assets/icons/*.svg",
@@ -41,7 +41,6 @@ pynix_gui = [
     "assets/jetbrains_new_ui/NOTICE.md",
     "assets/jetbrains_new_ui/UPSTREAM_COMMIT",
 ]
-zunyite_gui = ["py.typed"]
 
 [tool.setuptools.packages.find]
-include = ["pynix_gui*", "zunyite_gui*"]
+include = ["uyava_gui*"]

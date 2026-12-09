@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from pynix_gui.ide_jetbrains_icons import (
+from uyava_gui.ide_jetbrains_icons import (
     JetBrainsIconCatalog, _source_key, build_catalog, check_svg,
 )
 
@@ -158,8 +158,8 @@ def test_windows_git_crlf_normalization_preserves_verified_svg(tmp_path):
 
 
 def test_official_python_process_output_uses_sha_pinned_license_exception(tmp_path):
-    from pynix_gui.ide_icon_parity import BUNDLED_ICONS
-    from pynix_gui.ide_jetbrains_icons import OFFICIAL_UNHEADERED_ICONS
+    from uyava_gui.ide_icon_parity import BUNDLED_ICONS
+    from uyava_gui.ide_jetbrains_icons import OFFICIAL_UNHEADERED_ICONS
     for name, expected_sha in OFFICIAL_UNHEADERED_ICONS.items():
         path = BUNDLED_ICONS / "svg" / name
         assert path.is_file()

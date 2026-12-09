@@ -3,7 +3,7 @@ import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "pynix_gui" / "ide_workspace_preview.py"
+SCRIPT = ROOT / "uyava_gui" / "ide_workspace_preview.py"
 HTML = ROOT / "examples" / "icon_direction_preview.html"
 
 

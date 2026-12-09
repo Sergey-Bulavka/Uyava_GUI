@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from pynix_gui.ide_settings_window import (
+from uyava_gui.ide_settings_window import (
     CATEGORIES, DEFAULTS, SettingsStore, editor_font_script,
     settings_html, validate_editor_settings,
 )
@@ -99,7 +99,7 @@ def test_settings_font_script_is_editor_scoped_without_changing_menu_font():
 def test_native_settings_window_and_topbar_menu_are_connected():
     root = Path(__file__).resolve().parents[1]
     native = (root / "examples/ide_native_v4.py").read_text(encoding="utf-8")
-    chrome = (root / "pynix_gui/ide_pycharm_chrome.py").read_text(encoding="utf-8")
+    chrome = (root / "uyava_gui/ide_pycharm_chrome.py").read_text(encoding="utf-8")
     assert "class SettingsWindowHandler(NSObject):" in native
     assert 'settings_handler, "pynixIDEWindow"' in native
     assert 'self, "pynixSettings"' in native
@@ -145,7 +145,7 @@ def test_reopening_visible_native_settings_keeps_current_page_draft():
 
 
 def test_gear_popup_has_keyboard_and_safe_viewport_navigation():
-    from pynix_gui.ide_pycharm_chrome import CHROME_SCRIPT, CHROME_STYLE
+    from uyava_gui.ide_pycharm_chrome import CHROME_SCRIPT, CHROME_STYLE
     assert "settings.addEventListener('keydown',event=>{" in CHROME_SCRIPT
     assert "gearMenu.addEventListener('keydown',event=>{" in CHROME_SCRIPT
     assert "gearMenu.querySelector('button:not(:disabled)')?.focus();" in CHROME_SCRIPT
@@ -166,7 +166,7 @@ def test_settings_store_atomic_write_keeps_valid_config_on_failed_input(tmp_path
 
 def test_default_settings_path_uses_zunyite_and_migrates_legacy_read(tmp_path, monkeypatch):
     monkeypatch.setattr(
-        "pynix_gui.ide_settings_window.Path.home", lambda: tmp_path
+        "uyava_gui.ide_settings_window.Path.home", lambda: tmp_path
     )
     support = tmp_path / "Library" / "Application Support"
     old = support / "PYNIX" / "ide-settings-v1.json"

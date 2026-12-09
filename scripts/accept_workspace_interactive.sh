@@ -11,7 +11,7 @@ if [[ ! -x "$PYTHON" || ! -f "$CORE/src/workspace_read_host.uny" ]]; then
   echo "Expected sibling Zunyite/.venv and Zunyite_IDE checkout" >&2
   exit 2
 fi
-PROJECT="$(mktemp -d "${TMPDIR:-/tmp}/zunyite-gui-acceptance.XXXXXX")"
+PROJECT="$(mktemp -d "${TMPDIR:-/tmp}/uyava-gui-acceptance.XXXXXX")"
 mkdir -p "$PROJECT/src"
 cat > "$PROJECT/zunyite.toml" <<'TOML'
 [project]

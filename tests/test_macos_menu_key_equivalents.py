@@ -4,8 +4,8 @@
 from types import SimpleNamespace
 from collections import deque
 
-from pynix_gui.core import GUIEvent
-from pynix_gui.backends._macos_host import MacOSHostBackend
+from uyava_gui.core import GUIEvent
+from uyava_gui.backends._macos_host import MacOSHostBackend
 
 
 class Event:

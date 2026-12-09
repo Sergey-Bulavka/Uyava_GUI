@@ -4,12 +4,12 @@ PYNIX_GUI is the canonical owner of the GUI runtime implementation.
 
 ## Canonical modules
 
-- `pynix_gui.core` — immutable GUI values, logical events, constructors, validation;
-- `pynix_gui.layout` — deterministic geometry and layout;
-- `pynix_gui.design` — PYNIX Standard tokens and semantic visual mappings;
-- `pynix_gui.runtime` — backend-neutral standalone lifecycle;
-- `pynix_gui.backends.macos` — macOS realization;
-- `pynix_gui.backends._macos_host` — Cocoa host boundary.
+- `uyava_gui.core` — immutable GUI values, logical events, constructors, validation;
+- `uyava_gui.layout` — deterministic geometry and layout;
+- `uyava_gui.design` — PYNIX Standard tokens and semantic visual mappings;
+- `uyava_gui.runtime` — backend-neutral standalone lifecycle;
+- `uyava_gui.backends.macos` — macOS realization;
+- `uyava_gui.backends._macos_host` — Cocoa host boundary.
 
 ## PYNIX language repository boundary
 

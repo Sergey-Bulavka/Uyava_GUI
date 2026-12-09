@@ -3,8 +3,8 @@
 
 import pytest
 
-from pynix_gui.core import GUIError, GUIEvent, button, empty
-from pynix_gui.runtime import GUIRuntime, GUIRuntimeState
+from uyava_gui.core import GUIError, GUIEvent, button, empty
+from uyava_gui.runtime import GUIRuntime, GUIRuntimeState
 
 
 class FakeBackend:

@@ -4,8 +4,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from pynix_gui.ide_core_persistent import PersistentCoreReader
-from pynix_gui.ide_core_read_bridge import CoreSnapshotError
+from uyava_gui.ide_core_persistent import PersistentCoreReader
+from uyava_gui.ide_core_read_bridge import CoreSnapshotError
 
 
 def test_persistent_reader_reuses_one_running_process(tmp_path):
@@ -63,7 +63,7 @@ def test_unsaved_buffer_mirrored_without_disk_write(tmp_path):
 
 def test_v4_publishes_unsaved_buffers_on_input():
     root = Path(__file__).resolve().parents[1]
-    js = (root / "pynix_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
+    js = (root / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
     native = (root / "examples" / "ide_native_v4.py").read_text(encoding="utf-8")
     assert 'scheduleCoreBufferSync();' in js
     assert 'pynixCoreBuffer' in js
@@ -113,7 +113,7 @@ def test_rejects_revision_mismatch(tmp_path):
 
 def test_v4_tracks_revisions_per_source():
     root = Path(__file__).resolve().parents[1]
-    js = (root / "pynix_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
+    js = (root / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
     assert "const coreRevisions=new Map();" in js
     assert "coreRevisions.set(source,revision)" in js
     assert "bridge.postMessage({source,text:content,revision})" in js
@@ -140,7 +140,7 @@ def test_discard_source_clears_only_core_mirror(tmp_path):
 
 def test_switch_flushes_pending_revisions_and_discard_cancels_pending():
     root = Path(__file__).resolve().parents[1]
-    src = (root / "pynix_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
+    src = (root / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
     app = (root / "examples" / "ide_native_v4.py").read_text(encoding="utf-8")
     assert "function cancelCoreBufferSync(name)" in src
     assert "if(coreSyncTimers.has(source))" in src
@@ -153,7 +153,7 @@ def test_switch_flushes_pending_revisions_and_discard_cancels_pending():
 
 def test_core_revision_acknowledgment_ignores_stale_callbacks():
     root = Path(__file__).resolve().parents[1]
-    js = (root / "pynix_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
+    js = (root / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
     native = (root / "examples" / "ide_native_v4.py").read_text(encoding="utf-8")
     assert "window.pynixCoreBufferResult=reply=>" in js
     assert "if(revision!==(coreRevisions.get(source)||0))return;" in js
@@ -172,7 +172,7 @@ def test_wkwebview_numeric_revision_is_normalized_at_native_boundary():
 
 def test_save_is_a_versioned_core_barrier_before_atomic_disk_write():
     root = Path(__file__).resolve().parents[1]
-    js = (root / "pynix_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
+    js = (root / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
     app = (root / "examples" / "ide_native_v4.py").read_text(encoding="utf-8")
     assert "function prepareNativeSave(source,content)" in js
     assert "cancelCoreBufferSync(source);" in js
@@ -188,7 +188,7 @@ def test_save_is_a_versioned_core_barrier_before_atomic_disk_write():
 
 def test_editor_keeps_caret_selection_and_scroll_per_tab():
     root = Path(__file__).resolve().parents[1]
-    js = (root / "pynix_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
+    js = (root / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
     assert "file.cursorStart=editorInput.selectionStart;" in js
     assert "file.cursorEnd=editorInput.selectionEnd;" in js
     assert "file.scrollTop=editorInput.scrollTop;" in js
@@ -201,7 +201,7 @@ def test_editor_keeps_caret_selection_and_scroll_per_tab():
 
 
 def test_webkit_restoration_suppresses_deferred_selection_and_scroll_events():
-    source = (Path(__file__).resolve().parents[1] / "pynix_gui" /
+    source = (Path(__file__).resolve().parents[1] / "uyava_gui" /
               "ide_workspace_preview.py").read_text(encoding="utf-8")
     assert "if(restoringEditor||!editing||!current)return;" in source
     assert "const start=file.cursorStart??0;" in source
@@ -266,7 +266,7 @@ def test_save_requires_authoritative_core_readback_before_disk_write():
 def test_editor_sync_verifies_core_readback_and_tracks_tab_dirty_state():
     root = Path(__file__).resolve().parents[1]
     native = (root / "examples" / "ide_native_v4.py").read_text(encoding="utf-8")
-    preview = (root / "pynix_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
+    preview = (root / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
     handler = native.split("class CoreBufferHandler(NSObject):", 1)[1].split(
         "class CoreDiscardHandler(NSObject):", 1)[0]
     assert handler.index("core_reader.update_source(source, content, revision)") < (
@@ -296,7 +296,7 @@ def test_core_close_clean_source_and_native_tab_lifecycle(tmp_path):
     assert target.read_text(encoding="utf-8") == "saved"
     root = Path(__file__).resolve().parents[1]
     native = (root / "examples" / "ide_native_v4.py").read_text(encoding="utf-8")
-    preview = (root / "pynix_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
+    preview = (root / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
     assert 'core_reader.close_source(source)' in native
     assert '"pynixCoreClose"' in native
     assert "bridge.postMessage({source:name,discard});" in preview
@@ -305,7 +305,7 @@ def test_core_close_clean_source_and_native_tab_lifecycle(tmp_path):
 
 def test_late_core_and_file_responses_cannot_resurrect_closed_tabs():
     root = Path(__file__).resolve().parents[1]
-    preview = (root / "pynix_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
+    preview = (root / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
     core = preview.split("window.pynixCoreBufferResult=reply=>{", 1)[1].split(
         "function scheduleCoreBufferSync()", 1)[0]
     load = preview.split("window.pynixReceiveFile=function(payload){", 1)[1].split(
@@ -370,8 +370,8 @@ def test_core_recovery_rejects_invalid_batch_before_stopping_process(tmp_path, m
 def test_core_recovery_bridge_keeps_live_editor_text():
     root = Path(__file__).resolve().parents[1]
     native = (root / "examples" / "ide_native_v4.py").read_text(encoding="utf-8")
-    preview = (root / "pynix_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
-    adapter = (root / "zunyite_gui" / "ide_core_persistent.py").read_text(encoding="utf-8")
+    preview = (root / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
+    adapter = (root / "uyava_gui" / "ide_core_persistent.py").read_text(encoding="utf-8")
     assert "class CoreRecoveryHandler(NSObject):" in native
     assert '"pynixCoreRecover"' in native
     assert "core_reader.restart_with_buffers(buffers)" in native
@@ -383,7 +383,7 @@ def test_core_recovery_bridge_keeps_live_editor_text():
 
 def test_recovery_ack_resyncs_inactive_tabs_edited_during_restart():
     root = Path(__file__).resolve().parents[1]
-    preview = (root / "pynix_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
+    preview = (root / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
     recovery = preview.split("window.pynixCoreRecoveryResult=reply=>{", 1)[1].split(
         "document.addEventListener('click',event=>{", 1)[0]
     assert "const replay=coreRecoverySnapshot||[];" in recovery
@@ -396,7 +396,7 @@ def test_recovery_ack_resyncs_inactive_tabs_edited_during_restart():
 
 def test_recovery_does_not_overwrite_unsaved_editor_buffers():
     root = Path(__file__).resolve().parents[1]
-    preview = (root / "pynix_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
+    preview = (root / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
     recovery = preview.split("window.pynixCoreRecoveryResult=reply=>{", 1)[1].split(
         "document.addEventListener('click',event=>{", 1)[0]
     assert "file.text===item.content" in recovery
@@ -408,7 +408,7 @@ def test_recovery_does_not_overwrite_unsaved_editor_buffers():
 def test_core_save_failures_return_to_editor_and_keep_dirty_tab_open():
     root = Path(__file__).resolve().parents[1]
     native = (root / "examples" / "ide_native_v4.py").read_text(encoding="utf-8")
-    preview = (root / "pynix_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
+    preview = (root / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
     handler = native.split("class FileSaveHandler(NSObject):", 1)[1].split(
         "class ProjectSearchHandler(NSObject):", 1)[0]
     callback = preview.split("window.pynixSaveResult=payload=>{", 1)[1].split(
@@ -426,7 +426,7 @@ def test_core_save_failures_return_to_editor_and_keep_dirty_tab_open():
 def test_native_core_close_ack_is_required_before_tab_is_unloaded():
     root = Path(__file__).resolve().parents[1]
     native = (root / "examples" / "ide_native_v4.py").read_text(encoding="utf-8")
-    preview = (root / "pynix_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
+    preview = (root / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
     handler = native.split("class CoreCloseHandler(NSObject):", 1)[1].split(
         "class CoreDiscardHandler(NSObject):", 1)[0]
     assert "core_reader.discard_source(source)" in handler
@@ -446,7 +446,7 @@ def test_native_core_close_ack_is_required_before_tab_is_unloaded():
 def test_pynix_file_open_uses_core_authoritative_text_and_revision():
     root = Path(__file__).resolve().parents[1]
     native = (root / "examples" / "ide_native_v4.py").read_text(encoding="utf-8")
-    preview = (root / "pynix_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
+    preview = (root / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
     handler = native.split("class FileOpenHandler(NSObject):", 1)[1].split(
         "class CoreBufferHandler(NSObject):", 1)[0]
     assert "core_reader.open_source(source)" in handler
@@ -466,7 +466,7 @@ def test_pynix_file_open_uses_core_authoritative_text_and_revision():
 def test_save_reply_is_bound_to_exact_editor_revision_and_preserves_new_edits():
     root = Path(__file__).resolve().parents[1]
     native = (root / "examples" / "ide_native_v4.py").read_text(encoding="utf-8")
-    preview = (root / "pynix_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
+    preview = (root / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
     handler = native.split("class FileSaveHandler(NSObject):", 1)[1].split(
         "class ProjectSearchHandler(NSObject):", 1)[0]
     assert 'response = {"source": source, "revision": request.get("revision")}' in handler
@@ -485,7 +485,7 @@ def test_save_reply_is_bound_to_exact_editor_revision_and_preserves_new_edits():
 
 def test_serialized_native_saves_do_not_replace_inflight_revision():
     root = Path(__file__).resolve().parents[1]
-    preview = (root / "pynix_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
+    preview = (root / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
     save = preview.split("function prepareNativeSave(source,content){", 1)[1].split(
         "saveButton.addEventListener('click',saveSource);", 1)[0]
     assert "if(pendingNativeSaves.has(source))return null;" in save
@@ -500,7 +500,7 @@ def test_serialized_native_saves_do_not_replace_inflight_revision():
 
 def test_core_close_rejects_completion_after_inflight_text_changes():
     root = Path(__file__).resolve().parents[1]
-    preview = (root / "pynix_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
+    preview = (root / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
     close = preview.split("function closeTabNow(name,discard=false){", 1)[1].split(
         "function finishTabClose(name){", 1)[0]
     assert "text:file?.text" in close
@@ -511,7 +511,7 @@ def test_core_close_rejects_completion_after_inflight_text_changes():
 
 def test_recovery_is_fenced_from_inflight_save_and_close():
     root = Path(__file__).resolve().parents[1]
-    preview = (root / "pynix_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
+    preview = (root / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
     recovery = preview.split("function recoverCoreBuffers(){", 1)[1].split(
         "window.pynixCoreRecoveryResult=reply=>{", 1)[0]
     assert "if(pendingNativeSaves.size||pendingCoreClose.size){" in recovery
@@ -530,7 +530,7 @@ def test_recovery_is_fenced_from_inflight_save_and_close():
 
 def test_recovery_fence_retains_live_editor_buffer_during_restart():
     root = Path(__file__).resolve().parents[1]
-    preview = (root / "pynix_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
+    preview = (root / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
     recovery = preview.split("function recoverCoreBuffers(){", 1)[1].split(
         "window.pynixCoreRecoveryResult=reply=>{", 1)[0]
     guard = recovery.split("if(pendingNativeSaves.size||pendingCoreClose.size){", 1)[1].split(
@@ -552,7 +552,7 @@ def test_configured_core_never_silently_falls_back_to_disk_only_save():
 
 def test_recovery_listener_works_for_native_indicator_inserted_after_bootstrap():
     root = Path(__file__).resolve().parents[1]
-    preview = (root / "pynix_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
+    preview = (root / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
     callback = preview.split("window.pynixCoreRecoveryResult=reply=>{", 1)[1].split(
         "document.addEventListener('click',event=>{", 1)[0]
     assert "file.text===item.content" in callback

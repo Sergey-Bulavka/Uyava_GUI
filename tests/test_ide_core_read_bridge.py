@@ -4,7 +4,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
-from pynix_gui import ide_core_read_bridge as bridge
+from uyava_gui import ide_core_read_bridge as bridge
 
 
 def test_read_snapshot_runs_official_core_in_isolated_temp_project(tmp_path, monkeypatch):

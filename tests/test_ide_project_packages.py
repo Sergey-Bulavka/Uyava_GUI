@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from pynix_gui.ide_project_packages import PackageError, ProjectPackages
+from uyava_gui.ide_project_packages import PackageError, ProjectPackages
 
 
 @pytest.fixture
@@ -81,7 +81,7 @@ def test_mutations_use_argument_arrays_never_shell(monkeypatch, env):
 
 
 def test_metadata_lookup_uses_pypi_https_and_bounds_text(monkeypatch, env):
-    from pynix_gui import ide_project_packages
+    from uyava_gui import ide_project_packages
     seen = []
     class FakeResponse:
         status = 200
@@ -110,11 +110,11 @@ def test_metadata_lookup_uses_pypi_https_and_bounds_text(monkeypatch, env):
 
 def test_packages_ui_is_isolated_from_project_tree_and_run():
     root = Path(__file__).resolve().parents[1]
-    edge = (root / "pynix_gui/ide_edge_profile.py").read_text(encoding="utf-8")
-    dock = (root / "pynix_gui/ide_terminal_dock.py").read_text(encoding="utf-8")
-    chrome = (root / "pynix_gui/ide_pycharm_chrome.py").read_text(encoding="utf-8")
-    ui = (root / "pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
-    package_ui = (root / "pynix_gui/ide_packages_dock.py").read_text(encoding="utf-8")
+    edge = (root / "uyava_gui/ide_edge_profile.py").read_text(encoding="utf-8")
+    dock = (root / "uyava_gui/ide_terminal_dock.py").read_text(encoding="utf-8")
+    chrome = (root / "uyava_gui/ide_pycharm_chrome.py").read_text(encoding="utf-8")
+    ui = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    package_ui = (root / "uyava_gui/ide_packages_dock.py").read_text(encoding="utf-8")
     native = (root / "examples/ide_native_v4.py").read_text(encoding="utf-8")
 
     assert '"Zunyite Packages": "packages-window"' in edge
@@ -138,7 +138,7 @@ def test_packages_ui_is_isolated_from_project_tree_and_run():
 
 
 def test_package_controls_require_confirmation_and_use_safe_dom():
-    ui = (Path(__file__).resolve().parents[1] / "pynix_gui" /
+    ui = (Path(__file__).resolve().parents[1] / "uyava_gui" /
           "ide_packages_dock.py").read_text(encoding="utf-8")
     assert "window.confirm(message)" in ui
     assert "packagePart('description').textContent" in ui
@@ -149,8 +149,8 @@ def test_package_controls_require_confirmation_and_use_safe_dom():
 
 def test_packages_icons_match_pycharm_search_install_and_package_list():
     root = Path(__file__).resolve().parents[1]
-    ui = (root / "pynix_gui/ide_packages_dock.py").read_text(encoding="utf-8")
-    chrome = (root / "pynix_gui/ide_pycharm_chrome.py").read_text(encoding="utf-8")
+    ui = (root / "uyava_gui/ide_packages_dock.py").read_text(encoding="utf-8")
+    chrome = (root / "uyava_gui/ide_pycharm_chrome.py").read_text(encoding="utf-8")
 
     # Replace platform-dependent Unicode glyphs with stable SVG geometry.
     assert '<label class="pynix-packages-searchbox">' in ui
@@ -183,8 +183,8 @@ def test_native_iconless_mode_restores_packages_svg_glyphs():
     Package search, PyPI button, and installed-package cubes are native
     controls, so their specific opt-in rules must win that cascade.
     """
-    from pynix_gui.ide_iconless_mode import ICONLESS_STYLE, apply_iconless_mode
-    from pynix_gui.ide_packages_dock import PACKAGES_DOCK_JS
+    from uyava_gui.ide_iconless_mode import ICONLESS_STYLE, apply_iconless_mode
+    from uyava_gui.ide_packages_dock import PACKAGES_DOCK_JS
 
     assert ".workspace-mode svg," in ICONLESS_STYLE
     assert "display:none!important;" in ICONLESS_STYLE
@@ -245,10 +245,10 @@ def test_outdated_check_fails_without_breaking_installed_list(monkeypatch, env):
 
 def test_packages_rows_compact_and_updates_conditional():
     root = Path(__file__).resolve().parents[1]
-    ui = (root / "pynix_gui/ide_packages_dock.py").read_text(encoding="utf-8")
-    chrome = (root / "pynix_gui/ide_pycharm_chrome.py").read_text(encoding="utf-8")
+    ui = (root / "uyava_gui/ide_packages_dock.py").read_text(encoding="utf-8")
+    chrome = (root / "uyava_gui/ide_pycharm_chrome.py").read_text(encoding="utf-8")
     native = (root / "examples/ide_native_v4.py").read_text(encoding="utf-8")
-    iconless = (root / "pynix_gui/ide_iconless_mode.py").read_text(encoding="utf-8")
+    iconless = (root / "uyava_gui/ide_iconless_mode.py").read_text(encoding="utf-8")
 
     assert "padding:3px 8px" in chrome
     assert "min-height:26px" in chrome
@@ -273,7 +273,7 @@ def test_packages_rows_compact_and_updates_conditional():
 
 
 def test_packages_update_icons_appear_only_for_outdated_installed_items():
-    ui = (Path(__file__).resolve().parents[1] / "pynix_gui" /
+    ui = (Path(__file__).resolve().parents[1] / "uyava_gui" /
           "ide_packages_dock.py").read_text(encoding="utf-8")
     assert "new Map()" in ui
     assert "if(update){" in ui

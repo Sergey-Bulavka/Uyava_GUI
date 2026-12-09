@@ -5,13 +5,13 @@
 Run: python -m examples.ide_shell_showcase
 """
 
-from pynix_gui import (
+from uyava_gui import (
     GUIRuntime, button, column, fill, max_size, min_size, padding,
     rich_editor, row, text, text_span, tree, tree_node, toolbar, status_bar,
     separator, menu, menu_bar, menu_item, search_field,
 )
-from pynix_gui.ide_components import ide_command_bar, ide_editor_tab_strip, ide_tool_window_header, ide_status_strip
-from pynix_gui.backends import default_backend
+from uyava_gui.ide_components import ide_command_bar, ide_editor_tab_strip, ide_tool_window_header, ide_status_strip
+from uyava_gui.backends import default_backend
 
 SOURCES = {
     "main.uny": 'function main()\n    message = "Hello from Zunyite"\n    count = 3\n    print(message)\n',

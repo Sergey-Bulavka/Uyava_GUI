@@ -4,7 +4,7 @@ import ast
 from pathlib import Path
 import pytest
 
-from pynix_gui.ide_icons_v4 import ICON_NAMES, PALETTE, paint_asset
+from uyava_gui.ide_icons_v4 import ICON_NAMES, PALETTE, paint_asset
 
 def test_v4_categories_complete():
     assert {"folder","folder-open","file","pnx","test","toml",

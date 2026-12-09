@@ -12,7 +12,7 @@ def test_native_workspace_remains_resizable_below_legacy_minimum():
 
 
 def test_explorer_active_and_selected_are_distinct():
-    script = (ROOT / "pynix_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
+    script = (ROOT / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
     html = (ROOT / "examples" / "icon_direction_preview.html").read_text(encoding="utf-8")
     assert "entry.path===(selectedPath??current)" in script
     assert "line.classList.add('workspace-selected')" in script
@@ -37,7 +37,7 @@ def test_legacy_fifth_entry_demo_highlight_does_not_bleed_into_explorer():
 
 
 def test_editor_bracket_pairs_wrap_selection_and_skip_existing_closer():
-    preview = (ROOT / "pynix_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
+    preview = (ROOT / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
     editor = preview.split("editorInput.addEventListener('keydown',e=>{", 1)[1].split(
         "const coreSyncTimers=", 1)[0]
     assert "const pairs={'(' : ')','[' : ']','{' : '}'," in editor

@@ -4,7 +4,7 @@ from io import StringIO
 from types import SimpleNamespace
 import pytest
 
-from pynix_gui.ide_project_runner import ProjectRunner, RunError
+from uyava_gui.ide_project_runner import ProjectRunner, RunError
 
 
 def test_runner_rejects_project_without_manifest(tmp_path):
@@ -27,7 +27,7 @@ def test_runner_invokes_compiler_without_shell(tmp_path, monkeypatch):
     def fake_popen(command, **kwargs):
         captured.append((command, kwargs))
         return FakeProcess()
-    monkeypatch.setattr("pynix_gui.ide_project_runner.subprocess.Popen", fake_popen)
+    monkeypatch.setattr("uyava_gui.ide_project_runner.subprocess.Popen", fake_popen)
     runner = ProjectRunner(tmp_path, python)
     runner.start()
     chunks = []
@@ -43,7 +43,7 @@ def test_runner_invokes_compiler_without_shell(tmp_path, monkeypatch):
 def test_native_run_stop_wiring_and_dirty_buffer_guard():
     root = Path(__file__).resolve().parents[1]
     native = (root / "examples/ide_native_v4.py").read_text(encoding="utf-8")
-    preview = (root / "pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    preview = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     assert 'controller.addScriptMessageHandler_name_(project_run_handler, "pynixProjectRun")' in native
     assert "project_runner.close()" in native
     assert "run_threading.Thread(target=worker, daemon=True).start()" in native
@@ -55,7 +55,7 @@ def test_native_run_stop_wiring_and_dirty_buffer_guard():
 def test_native_controller_publishes_chunks():
     root = Path(__file__).resolve().parents[1]
     native = (root / "examples/ide_native_v4.py").read_text(encoding="utf-8")
-    preview = (root / "pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    preview = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     assert 'result = project_runner.collect(on_output=deliver)' in native
     assert '{"state": "output", "chunk": chunk}' in native
     assert "else if(state==='output')" in preview
@@ -65,7 +65,7 @@ def test_native_controller_publishes_chunks():
 def test_restart_is_generation_guarded_and_nonblocking():
     root = Path(__file__).resolve().parents[1]
     native = (root / "examples/ide_native_v4.py").read_text(encoding="utf-8")
-    preview = (root / "pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    preview = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     assert 'elif action in ("stop", "restart"):' in native
     assert 'if action == "restart":' in native
     assert 'run_generation["value"] == generation' in native
@@ -78,7 +78,7 @@ def test_restart_is_generation_guarded_and_nonblocking():
 
 def test_run_error_locations_are_clickable_and_bounded():
     root = Path(__file__).resolve().parents[1]
-    source = (root / "pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    source = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     assert "function renderRunOutputLinks(panel,output)" in source
     assert "window.pynixIndexedSources||[]" in source
     assert "split('\\\\n').slice(0,4000)" in source
@@ -101,7 +101,7 @@ def test_runner_check_configuration_uses_pinned_compiler(tmp_path, monkeypatch):
     def fake_popen(command, **kwargs):
         commands.append((command, kwargs))
         return FakeProcess()
-    monkeypatch.setattr("pynix_gui.ide_project_runner.subprocess.Popen", fake_popen)
+    monkeypatch.setattr("uyava_gui.ide_project_runner.subprocess.Popen", fake_popen)
     runner = ProjectRunner(tmp_path, python)
     runner.start(mode="check")
     assert commands[0][0] == [str(python), "-u", "-m", "compiler", "check", str(tmp_path)]
@@ -113,7 +113,7 @@ def test_runner_check_configuration_uses_pinned_compiler(tmp_path, monkeypatch):
 def test_run_configuration_is_restricted_at_native_and_ui_boundaries():
     root = Path(__file__).resolve().parents[1]
     native = (root / "examples/ide_native_v4.py").read_text(encoding="utf-8")
-    preview = (root / "pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    preview = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     assert 'if mode not in ("run", "check"):' in native
     assert 'start_project_run(mode, source)' in native
     assert "runModeSelect.setAttribute('aria-label','Zunyite run configuration')" in preview
@@ -140,7 +140,7 @@ def test_run_current_pynix_file_invokes_single_file_compiler(tmp_path, monkeypat
         def wait(self, timeout=None): return 0
 
     monkeypatch.setattr(
-        "pynix_gui.ide_project_runner.subprocess.Popen",
+        "uyava_gui.ide_project_runner.subprocess.Popen",
         lambda command, **kwargs: (calls.append((command, kwargs)) or FakeProcess()),
     )
     runner = ProjectRunner(tmp_path, python)
@@ -169,7 +169,7 @@ def test_run_current_python_file_uses_project_interpreter(tmp_path, monkeypatch)
         def wait(self, timeout=None): return 0
 
     monkeypatch.setattr(
-        "pynix_gui.ide_project_runner.subprocess.Popen",
+        "uyava_gui.ide_project_runner.subprocess.Popen",
         lambda command, **kwargs: (calls.append(command) or FakeProcess()),
     )
     runner = ProjectRunner(tmp_path, compiler_python)
@@ -203,9 +203,9 @@ def test_run_current_rejects_symlink_outside_root(tmp_path):
 def test_native_run_buttons_select_current_file_and_output_window():
     root = Path(__file__).resolve().parents[1]
     native = (root / "examples/ide_native_v4.py").read_text(encoding="utf-8")
-    preview = (root / "pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
-    dock = (root / "pynix_gui/ide_terminal_dock.py").read_text(encoding="utf-8")
-    chrome = (root / "pynix_gui/ide_pycharm_chrome.py").read_text(encoding="utf-8")
+    preview = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    dock = (root / "uyava_gui/ide_terminal_dock.py").read_text(encoding="utf-8")
+    chrome = (root / "uyava_gui/ide_pycharm_chrome.py").read_text(encoding="utf-8")
     assert 'source not in available_sources' in native
     assert 'start_project_run(mode, source)' in native
     assert "window.pynixProjectRunResult=packet=>" in preview
@@ -221,7 +221,7 @@ def test_native_run_buttons_select_current_file_and_output_window():
 def test_run_output_links_support_python_tracebacks_and_pynix_locations():
     preview = (
         Path(__file__).resolve().parents[1] /
-        "pynix_gui" / "ide_workspace_preview.py"
+        "uyava_gui" / "ide_workspace_preview.py"
     ).read_text(encoding="utf-8")
     assert r"\\.(?:uny|pnx|py)" in preview
     assert 'line.match(/File ["\']' in preview
@@ -230,9 +230,9 @@ def test_run_output_links_support_python_tracebacks_and_pynix_locations():
 
 def test_run_sidebar_does_not_switch_project_tree():
     root = Path(__file__).resolve().parents[1]
-    edge = (root / "pynix_gui/ide_edge_profile.py").read_text(encoding="utf-8")
-    dock = (root / "pynix_gui/ide_terminal_dock.py").read_text(encoding="utf-8")
-    preview = (root / "pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    edge = (root / "uyava_gui/ide_edge_profile.py").read_text(encoding="utf-8")
+    dock = (root / "uyava_gui/ide_terminal_dock.py").read_text(encoding="utf-8")
+    preview = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     html = (root / "examples/icon_direction_preview.html").read_text(encoding="utf-8")
 
     assert '"Run": "run-window"' in edge
@@ -256,7 +256,7 @@ def test_run_sidebar_does_not_switch_project_tree():
 def test_current_file_regex_has_valid_python_string_escape():
     import ast
     root = Path(__file__).resolve().parents[1]
-    preview_file = root / "pynix_gui/ide_workspace_preview.py"
+    preview_file = root / "uyava_gui/ide_workspace_preview.py"
     source = preview_file.read_text(encoding="utf-8")
     ast.parse(source)
     assert r"if(!/\\.(uny|pnx|py)$/i.test(source)" in source
@@ -265,7 +265,7 @@ def test_current_file_regex_has_valid_python_string_escape():
 
 def test_run_current_file_and_error_navigation_include_canonical_uny():
     root = Path(__file__).resolve().parents[1]
-    preview = (root / "pynix_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
+    preview = (root / "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
     assert r"if(!/\\.(uny|pnx|py)$/i.test(source)" in preview
     assert r"\\.(?:uny|pnx|py)):(\\d+)" in preview
     assert "Run supports saved .uny, .pnx and .py project files." in preview

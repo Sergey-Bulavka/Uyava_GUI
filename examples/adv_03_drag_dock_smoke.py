@@ -3,7 +3,7 @@
 
 """Native macOS smoke for GUI-ADV-03 Drag/Drop and Docking."""
 
-from zunyite_gui import (
+from uyava_gui import (
     GUIRuntime,
     column,
     dock_panel,
@@ -18,7 +18,7 @@ from zunyite_gui import (
     text,
     theme,
 )
-from zunyite_gui.backends import MacOSGUIBackend
+from uyava_gui.backends import MacOSGUIBackend
 
 
 PANELS = [

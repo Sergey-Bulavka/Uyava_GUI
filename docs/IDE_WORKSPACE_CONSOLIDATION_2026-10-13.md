@@ -12,7 +12,7 @@ The goal is to clarify ownership and consolidate without discarding work.
 | Project | Current role | Facts from repository |
 | --- | --- | --- |
 | PYNIX | language/compiler/public Desktop runtime | `compiler/desktop.py` does not yet expose the standalone ADV-01 native menu contract |
-| PYNIX_GUI | reusable GUI toolkit | `pynix_gui/commands.py` exposes menu/shortcut model; macOS and Windows backends exist |
+| PYNIX_GUI | reusable GUI toolkit | `uyava_gui/commands.py` exposes menu/shortcut model; macOS and Windows backends exist |
 | PYNIX_GUI feature/icon-system-v4 | active Workspace V4 acceptance prototype | `examples/ide_native_v4.py` hosts WKWebView; `ide_workspace_preview.py` implements actual editor actions; `ide_native_menu.py` bridges system-menu entries to them |
 | PYNIX_IDE main | legacy PYNIX-written Desktop Shell/TUI/GUI and IDE Core | `src/gui_main.pnx` launches an older UI; `src/ide_session.pnx` maintains independent IDE operations |
 
@@ -36,7 +36,7 @@ menus; retain it for regression evidence.
 
 ## Work completed in the current branch
 
-- Native menu adapter `pynix_gui/ide_native_menu.py`.
+- Native menu adapter `uyava_gui/ide_native_menu.py`.
 - V4 installation in `examples/ide_native_v4.py`.
 - Existing JavaScript action reuse in `ide_workspace_preview.py`.
 - Contract checks in `tests/test_ide_native_menu.py`.
@@ -166,8 +166,8 @@ force-merge them or delete them based only on these numbers.
 
 Compared representative high-impact diverged branches to V4, not just their
 branch ancestry. The following files reported by older branches **already
-exist** on V4: `pynix_gui/tree_visuals.py`,
-`pynix_gui/wrap_engine.py`, `pynix_gui/height_for_width.py`,
+exist** on V4: `uyava_gui/tree_visuals.py`,
+`uyava_gui/wrap_engine.py`, `uyava_gui/height_for_width.py`,
 `tests/test_open_event.py`, and
 `tests/test_macos_menu_key_equivalents.py`.
 
@@ -229,7 +229,7 @@ throughout the transition.
 
 ## Persistent read-only Core connection (2026-10-13)
 
-`pynix_gui/ide_core_persistent.py` now starts one PYNIX
+`uyava_gui/ide_core_persistent.py` now starts one PYNIX
 `workspace_read_host.pnx` process through the user-selected compiler.
 It retains the same IDE Core session across `openProject`, `openSource`
 and `snapshot` requests. The V4 launcher with `--ide-core` uses this

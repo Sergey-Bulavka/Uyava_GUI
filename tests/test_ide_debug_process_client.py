@@ -1,6 +1,6 @@
 """Experimental native debugger IPC integration contracts."""
 from pathlib import Path
-from pynix_gui.ide_debug_process_client import DebugProcessClient, DebugClientError
+from uyava_gui.ide_debug_process_client import DebugProcessClient, DebugClientError
 import pytest
 
 
@@ -16,7 +16,7 @@ def test_client_rejects_bad_debug_sources(tmp_path):
 def test_native_debug_bridge_uses_background_worker_and_safe_ui():
     root = Path(__file__).resolve().parents[1]
     native = (root / "examples/ide_native_v4.py").read_text(encoding="utf-8")
-    view = (root / "pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    view = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     assert 'controller.addScriptMessageHandler_name_(debug_command_handler, "pynixDebugCommand")' in native
     assert 'run_threading.Thread(target=job, daemon=True).start()' in native
     assert 'debug_client.close()' in native
@@ -28,7 +28,7 @@ def test_worker_reads_multiple_packets_without_losing_prefetched_bytes():
     import json
     import os
     from types import SimpleNamespace
-    from pynix_gui.ide_debug_process_client import _Worker
+    from uyava_gui.ide_debug_process_client import _Worker
 
     read_fd, write_fd = os.pipe()
     worker = _Worker(Path("/usr/bin/python3"), Path("."))
@@ -49,7 +49,7 @@ def test_worker_reads_multiple_packets_without_losing_prefetched_bytes():
 def test_worker_response_timeout_is_bounded():
     import os
     from types import SimpleNamespace
-    from pynix_gui.ide_debug_process_client import _Worker
+    from uyava_gui.ide_debug_process_client import _Worker
 
     read_fd, write_fd = os.pipe()
     worker = _Worker(Path("/usr/bin/python3"), Path("."))
@@ -66,7 +66,7 @@ def test_worker_rejects_oversized_response():
     import os
     from threading import Thread
     from types import SimpleNamespace
-    from pynix_gui.ide_debug_process_client import _Worker
+    from uyava_gui.ide_debug_process_client import _Worker
 
     read_fd, write_fd = os.pipe()
     worker = _Worker(Path("/usr/bin/python3"), Path("."))
@@ -117,7 +117,7 @@ def test_client_releases_broken_worker_after_command_failure(tmp_path):
 
 def test_debug_toolbar_serializes_requests_and_reports_experimental_state():
     root = Path(__file__).resolve().parents[1]
-    source = (root / "pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    source = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     assert "let debugBusy=false;" in source
     assert "debugControls.set(action,control);" in source
     assert "control.disabled=debugBusy" in source
@@ -130,7 +130,7 @@ def test_debug_toolbar_serializes_requests_and_reports_experimental_state():
 
 def test_debugger_navigation_requires_paused_valid_project_location():
     root = Path(__file__).resolve().parents[1]
-    source = (root / "pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    source = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     assert "if(debugState==='paused'&&location&&" in source
     assert "byName.has(location.source)" in source
     assert "Number.isSafeInteger(location.line)&&location.line>0" in source
@@ -177,7 +177,7 @@ def test_native_bridge_routes_breakpoint_updates_to_client():
 
 def test_editor_gutter_toggles_and_transmits_real_breakpoints():
     root = Path(__file__).resolve().parents[1]
-    source = (root / "pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    source = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     assert "const breakpoints=new Map();" in source
     assert "gutter.addEventListener('click',event=>" in source
     assert "if(!current||debugBusy||debugActive)return;" in source
@@ -189,7 +189,7 @@ def test_editor_gutter_toggles_and_transmits_real_breakpoints():
 
 def test_native_debugger_marks_paused_line_and_structures_inspection():
     root = Path(__file__).resolve().parents[1]
-    source = (root / "pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    source = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     assert "pynix-debug-execution-line" in source
     assert "function updateDebugExecutionLine()" in source
     assert "debugLocation={source:location.source,line:location.line,column:location.column};" in source
@@ -202,7 +202,7 @@ def test_native_debugger_marks_paused_line_and_structures_inspection():
 
 def test_debug_inspection_is_serialized_and_nonrecursive():
     root = Path(__file__).resolve().parents[1]
-    source = (root / "pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    source = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     assert "let debugInspectPhase=null;" in source
     assert "debugInspectPhase='variables';" in source
     assert "bridge?.postMessage({action:'variables',source:current});" in source
@@ -215,7 +215,7 @@ def test_debug_inspection_is_serialized_and_nonrecursive():
 def test_native_debug_disconnect_releases_ui_session():
     root = Path(__file__).resolve().parents[1]
     native = (root / "examples/ide_native_v4.py").read_text(encoding="utf-8")
-    preview = (root / "pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    preview = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     assert '"disconnected" if disconnected else "error"' in native
     assert "else if(event==='disconnected'){debugActive=false;debugState='disconnected';}" in preview
     assert "event==='error'||event==='disconnected'" in preview
@@ -245,7 +245,7 @@ def test_client_closes_worker_when_program_finishes_naturally(tmp_path):
 
 def test_debugger_program_output_is_bounded_and_rendered_as_text():
     root = Path(__file__).resolve().parents[1]
-    source = (root / "pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    source = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     assert "let debugOutput=[];" in source
     assert "if(action==='launch'){" in source
     assert "debugOutput=[];" in source
@@ -257,7 +257,7 @@ def test_debugger_program_output_is_bounded_and_rendered_as_text():
 
 
 def test_client_does_not_retain_worker_if_program_finishes_during_launch(tmp_path, monkeypatch):
-    from pynix_gui import ide_debug_process_client as bridge
+    from uyava_gui import ide_debug_process_client as bridge
 
     source = tmp_path / "main.pnx"
     source.write_text("function main()\\n    print(1)\n", encoding="utf-8")
@@ -327,7 +327,7 @@ def test_real_debug_worker_pipe_lifecycle_without_private_compiler(tmp_path):
     """Exercise actual subprocess pipes and JSON framing on every CI OS."""
     import json
     import sys
-    from pynix_gui.ide_debug_process_client import _Worker
+    from uyava_gui.ide_debug_process_client import _Worker
 
     package = tmp_path / "compiler"
     package.mkdir()
@@ -358,7 +358,7 @@ def test_real_debug_worker_pipe_lifecycle_without_private_compiler(tmp_path):
 def test_real_debug_worker_pipe_preserves_unicode_and_split_frames(tmp_path):
     """Real process sends fragmented UTF-8 JSON and preserves Unicode."""
     import sys
-    from pynix_gui.ide_debug_process_client import _Worker
+    from uyava_gui.ide_debug_process_client import _Worker
 
     package = tmp_path / "compiler"
     package.mkdir()
@@ -388,7 +388,7 @@ def test_real_debug_worker_pipe_preserves_unicode_and_split_frames(tmp_path):
 
 def test_debugger_status_polling_uses_native_bridge_and_stops_when_inactive():
     root = Path(__file__).resolve().parents[1]
-    view = (root / "pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    view = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     native = (root / "examples/ide_native_v4.py").read_text(encoding="utf-8")
     assert "let debugStatusTimer=null;" in view
     assert "clearTimeout(debugStatusTimer);" in view
@@ -423,7 +423,7 @@ def test_native_client_can_query_debugger_status_without_stopping(tmp_path):
 
 def test_debug_controls_are_kept_out_of_flat_top_toolbar():
     root = Path(__file__).resolve().parents[1]
-    view = (root / "pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    view = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     html = (root / "examples/icon_direction_preview.html").read_text(encoding="utf-8")
     assert "debugMenu.className='pynix-debug-menu';" in view
     assert "debugMenu.append(debugMenuLabel,debugToolbar);" in view
@@ -434,7 +434,7 @@ def test_debug_controls_are_kept_out_of_flat_top_toolbar():
 
 def test_debug_start_remains_primary_visible_action_and_reports_state():
     root = Path(__file__).resolve().parents[1]
-    js = (root / "pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    js = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     css = (root / "examples/icon_direction_preview.html").read_text(encoding="utf-8")
     assert "control.classList.add('pynix-debug-primary');" in js
     assert "document.querySelector('.workspace-toolbar')?.appendChild(control);" in js
@@ -447,7 +447,7 @@ def test_debug_start_remains_primary_visible_action_and_reports_state():
 
 def test_secondary_workspace_commands_use_overflow_not_flat_toolbar():
     root = Path(__file__).resolve().parents[1]
-    js = (root / "pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    js = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     html = (root / "examples/icon_direction_preview.html").read_text(encoding="utf-8")
     assert "toolsMenu.className='pynix-tools-menu';" in js
     assert "toolsMenuItems.className='pynix-tools-menu-items';" in js
@@ -461,7 +461,7 @@ def test_debug_worker_discovers_compiler_outside_user_project(tmp_path):
     """A venv-based compiler works even if the edited project is unrelated."""
     import os
     import sys
-    from pynix_gui.ide_debug_process_client import _Worker
+    from uyava_gui.ide_debug_process_client import _Worker
 
     compiler_root = tmp_path / "PYNIX"
     project = tmp_path / "user-project"
@@ -495,7 +495,7 @@ def test_debug_worker_discovers_compiler_outside_user_project(tmp_path):
 
 def test_v5_docked_debugger_panel_keeps_controls_and_short_stack_paths():
     root = Path(__file__).resolve().parents[1]
-    js = (root / "pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    js = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     html = (root / "examples/icon_direction_preview.html").read_text(encoding="utf-8")
     assert "debugPanelBar.className='pynix-debug-panel-toolbar';" in js
     assert "terminal?.prepend(debugPanelBar);" in js
@@ -507,7 +507,7 @@ def test_v5_docked_debugger_panel_keeps_controls_and_short_stack_paths():
 
 def test_v5_debug_inspector_has_separate_stack_and_locals_sections():
     root = Path(__file__).resolve().parents[1]
-    view = (root / "pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    view = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     html = (root / "examples/icon_direction_preview.html").read_text(encoding="utf-8")
     assert "inspector.className='pynix-debug-inspector pynix-debug-inspector-docked';" in view
     assert "section.className='pynix-debug-inspector-section';" in view
@@ -517,7 +517,7 @@ def test_v5_debug_inspector_has_separate_stack_and_locals_sections():
 
 def test_v5_debug_dock_is_session_scoped_and_console_tab_is_selected():
     root = Path(__file__).resolve().parents[1]
-    js = (root / "pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    js = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     css = (root / "examples/icon_direction_preview.html").read_text(encoding="utf-8")
     assert "debugPanelBar.hidden=true;" in js
     assert "debugPanelBar.hidden=!debugActive;" in js
@@ -553,7 +553,7 @@ def test_reference_dark_theme_matches_editor_gutter_and_debug_layers():
 def test_reference_toolbar_keeps_run_debug_visible_and_moves_secondary_actions():
     from pathlib import Path
     root = Path(__file__).resolve().parents[1]
-    js = (root / "pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    js = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     assert "secondaryLabels=new Set(['Preview','Definition','References','Type','Restart'])" in js
     assert "toolsMenuItems.appendChild(button);" in js
     assert "window.addEventListener('load',()=>{" in js
@@ -563,7 +563,7 @@ def test_reference_toolbar_keeps_run_debug_visible_and_moves_secondary_actions()
 def test_reference_gutter_breakpoint_replaces_line_number():
     from pathlib import Path
     root = Path(__file__).resolve().parents[1]
-    source = (root / "pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    source = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     html = (root / "examples/icon_direction_preview.html").read_text(encoding="utf-8")
     assert "row.className=marked.has(i)?'pynix-gutter-breakpoint':'pynix-gutter-number';" in source
     assert "row.textContent=marked.has(i)?'●':String(i);" in source
@@ -582,7 +582,7 @@ def test_reference_breakpoint_is_red_and_number_rows_match_line_height():
 def test_bottom_tool_window_can_collapse_and_restore_without_destroying_contents():
     from pathlib import Path
     root = Path(__file__).resolve().parents[1]
-    js = (root / "pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    js = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     html = (root / "examples/icon_direction_preview.html").read_text(encoding="utf-8")
     assert "function setToolWindowVisible(visible){" in js
     assert "terminal.classList.toggle('pynix-tool-window-collapsed',!visible);" in js
@@ -595,7 +595,7 @@ def test_bottom_tool_window_can_collapse_and_restore_without_destroying_contents
 def test_only_selected_bottom_tool_tab_has_active_reference_styling():
     from pathlib import Path
     root = Path(__file__).resolve().parents[1]
-    source = (root / "pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    source = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     css = (root / "examples/icon_direction_preview.html").read_text(encoding="utf-8")
     assert "toolTabs?.addEventListener('click',event=>{" in source
     assert "child.classList.remove('pynix-active-tab');" in source
@@ -605,7 +605,7 @@ def test_only_selected_bottom_tool_tab_has_active_reference_styling():
 
 def test_tool_window_reopens_for_debug_run_and_diagnostics_results():
     from pathlib import Path
-    src = (Path(__file__).resolve().parents[1] / "pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    src = (Path(__file__).resolve().parents[1] / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     assert "window.pynixDebugResult=packet=>{\n   setToolWindowVisible(true);" in src
     assert "window.pynixLiveDiagnosticsResult=payload=>{\n   setToolWindowVisible(true);" in src
     assert "dockRestore.textContent='Tool Windows ↑';" in src
@@ -613,7 +613,7 @@ def test_tool_window_reopens_for_debug_run_and_diagnostics_results():
 
 def test_debug_inspection_actions_are_docked_below_editor_not_in_floating_menu():
     root = Path(__file__).resolve().parents[1]
-    js = (root / "pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    js = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     assert "document.querySelector('.workspace-toolbar')?.append(debugInfoButton);" in js
     assert "for(const action of ['stack','variables']){" in js
     assert "if(control)debugPanelBar.appendChild(control);" in js
@@ -641,7 +641,7 @@ def test_compact_toolbar_uses_vector_debug_and_run_actions():
 def test_project_header_and_terminal_local_session_follow_tool_window_layout():
     from pathlib import Path
     root = Path(__file__).resolve().parents[1]
-    js = (root / "pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    js = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     css = (root / "examples/icon_direction_preview.html").read_text(encoding="utf-8")
     assert "heading.className='tree-title pynix-project-header';" in js
     assert "projectTitle.textContent='Project';" in js
@@ -654,7 +654,7 @@ def test_project_header_and_terminal_local_session_follow_tool_window_layout():
 def test_project_tool_window_collapse_action_preserves_root():
     from pathlib import Path
     root = Path(__file__).resolve().parents[1]
-    js = (root / "pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    js = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     css = (root / "examples/icon_direction_preview.html").read_text(encoding="utf-8")
     assert "collapseFolders.setAttribute('aria-label','Collapse project folders');" in js
     assert "expanded.clear();\n     expanded.add('');\n     renderTree();" in js
@@ -664,7 +664,7 @@ def test_project_tool_window_collapse_action_preserves_root():
 def test_project_tool_window_rail_toggle_is_accessible_and_restores_tree():
     from pathlib import Path
     root = Path(__file__).resolve().parents[1]
-    js = (root / "pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    js = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     css = (root / "examples/icon_direction_preview.html").read_text(encoding="utf-8")
     assert "function setExplorerVisible(visible){" in js
     assert "tree.hidden=!visible;" in js
@@ -676,7 +676,7 @@ def test_project_tool_window_rail_toggle_is_accessible_and_restores_tree():
 
 def test_keyboard_shortcuts_for_project_and_bottom_tool_windows():
     from pathlib import Path
-    source = (Path(__file__).resolve().parents[1] / "pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    source = (Path(__file__).resolve().parents[1] / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     assert "modifier&&event.altKey&&event.key==='1'" in source
     assert "document.querySelectorAll('.rail-item')[0]?.click();" in source
     assert "modifier&&event.altKey&&event.key==='4'" in source
@@ -687,7 +687,7 @@ def test_keyboard_shortcuts_for_project_and_bottom_tool_windows():
 
 def test_tool_tabs_keyboard_activation_and_aria_selection():
     from pathlib import Path
-    source = (Path(__file__).resolve().parents[1] / "pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    source = (Path(__file__).resolve().parents[1] / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     assert "tab.setAttribute('role','tab');" in source
     assert "tab.setAttribute('tabindex','0');" in source
     assert "tab.click();" in source
@@ -697,7 +697,7 @@ def test_tool_tabs_keyboard_activation_and_aria_selection():
 
 def test_bottom_tool_views_keep_independent_dom_snapshots():
     from pathlib import Path
-    source = (Path(__file__).resolve().parents[1] / "pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    source = (Path(__file__).resolve().parents[1] / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     assert "const toolViews=new Map();" in source
     assert "function saveToolView(name){" in source
     assert "while(toolConsole.firstChild)snapshot.appendChild(toolConsole.firstChild);" in source
@@ -710,7 +710,7 @@ def test_bottom_tool_views_keep_independent_dom_snapshots():
 def test_debug_frames_and_variables_stay_visible_in_docked_columns():
     from pathlib import Path
     root = Path(__file__).resolve().parents[1]
-    source = (root / "pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    source = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     html = (root / "examples/icon_direction_preview.html").read_text(encoding="utf-8")
     assert "empty.textContent='No data available';" in source
     assert ".pynix-debug-inspector-docked{display:grid!important" in html
@@ -721,7 +721,7 @@ def test_pycharm_reference_shell_visual_density_and_project_context():
     from pathlib import Path
     root=Path(__file__).resolve().parents[1]
     css=(root/"examples/icon_direction_preview.html").read_text(encoding="utf-8")
-    source=(root/"pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    source=(root/"uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     assert "Zunyite V5 / PyCharm 2026 New UI reference" in css
     assert ".workspace-mode .rail{background:#2b2d30!important;width:40px!important" in css
     assert ".workspace-mode .editor-tabs button.active{background:#2b2d30!important" in css
@@ -733,7 +733,7 @@ def test_pycharm_reference_shell_visual_density_and_project_context():
 def test_project_toolbar_context_does_not_overlap_or_show_demo_read_only_label():
     from pathlib import Path
     root = Path(__file__).resolve().parents[1]
-    source = (root / "pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    source = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     css = (root / "examples/icon_direction_preview.html").read_text(encoding="utf-8")
     assert '"▾ main.pnx", "▾ Current File", 1' in source
     assert '"⑂ main · 1 modified", escaped_name, 1' in source

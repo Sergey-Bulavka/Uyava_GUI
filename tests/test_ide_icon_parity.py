@@ -1,10 +1,10 @@
 """Smoke tests for bundled JetBrains expui vectors in the live PYNIX IDE."""
 from pathlib import Path
 
-from pynix_gui.ide_icon_parity import (
+from uyava_gui.ide_icon_parity import (
     BUNDLED_ICONS, ICON_BINDINGS, apply_new_ui_icons,
 )
-from pynix_gui.ide_jetbrains_icons import JetBrainsIconCatalog, check_svg, OFFICIAL_UNHEADERED_ICONS
+from uyava_gui.ide_jetbrains_icons import JetBrainsIconCatalog, check_svg, OFFICIAL_UNHEADERED_ICONS
 
 
 def test_bundled_icons_are_original_licensed_vectors():
@@ -42,7 +42,7 @@ def test_native_workspace_imports_icons_after_navigation_bridge():
     native = (
         Path(__file__).resolve().parents[1] / "examples" / "ide_native_v4.py"
     ).read_text(encoding="utf-8")
-    assert "from pynix_gui.ide_icon_parity import apply_new_ui_icons" in native
+    assert "from uyava_gui.ide_icon_parity import apply_new_ui_icons" in native
     assert "document = apply_new_ui_icons(document)" in native
     assert native.index("document = attach_navigation_controls(document)") < native.index(
         "document = apply_new_ui_icons(document)"
@@ -93,7 +93,7 @@ def test_all_imported_buttons_already_exist_and_have_semantic_bindings():
 
 
 def test_action_icon_bridge_does_not_compete_with_the_visible_edge_renderer():
-    from pynix_gui.ide_icon_parity import ICON_BINDINGS
+    from uyava_gui.ide_icon_parity import ICON_BINDINGS
 
     bindings = {selector: name for selector, name, _, _ in ICON_BINDINGS}
     assert bindings[".workspace-mode .workspace-toolbar .pynix-run-action"] == "run/run"
@@ -101,7 +101,7 @@ def test_action_icon_bridge_does_not_compete_with_the_visible_edge_renderer():
     assert all(".rail > .rail-item" not in selector for selector in bindings)
     assert all(".right-tools" not in selector for selector in bindings)
     # The only visible rail painter is now the dedicated New UI edge profile.
-    from pynix_gui.ide_edge_profile import TOOL_WINDOW_PROFILE, EDGE_PROFILE_SCRIPT
+    from uyava_gui.ide_edge_profile import TOOL_WINDOW_PROFILE, EDGE_PROFILE_SCRIPT
     names = {label: icon for label, icon, _, _ in TOOL_WINDOW_PROFILE}
     assert names["Project"] == "toolwindows/project"
     assert names["Search"] == "toolwindows/find"
@@ -110,7 +110,7 @@ def test_action_icon_bridge_does_not_compete_with_the_visible_edge_renderer():
 
 
 def test_project_tree_icons_use_original_new_ui_nodes_and_file_types():
-    from pynix_gui.ide_icon_parity import DYNAMIC_ICON_BINDINGS, ICON_BRIDGE_SCRIPT
+    from uyava_gui.ide_icon_parity import DYNAMIC_ICON_BINDINGS, ICON_BRIDGE_SCRIPT
 
     bindings = {selector: name for selector, name, _ in DYNAMIC_ICON_BINDINGS}
     assert bindings[".workspace-mode .project-glyph[data-pynix-semantic='folder']"] == "nodes/folder"
@@ -150,7 +150,7 @@ def test_dynamic_file_icons_are_serialized_without_raw_svg_script_injection():
 
 
 def test_editor_tabs_and_status_strip_are_native_icon_targets():
-    from pynix_gui.ide_icon_parity import (
+    from uyava_gui.ide_icon_parity import (
         DYNAMIC_ICON_BINDINGS, ICON_BINDINGS, ICON_BRIDGE_SCRIPT,
     )
     static = {selector: name for selector, name, _, _ in ICON_BINDINGS}
@@ -182,7 +182,7 @@ def test_original_icon_source_for_status_and_tabs_is_available():
 
 
 def test_extended_file_extension_catalog_bindings_are_correct_and_licensed():
-    from pynix_gui.ide_icon_parity import DYNAMIC_ICON_BINDINGS, EXTENSION_ICON_NAMES
+    from uyava_gui.ide_icon_parity import DYNAMIC_ICON_BINDINGS, EXTENSION_ICON_NAMES
     catalog = JetBrainsIconCatalog(BUNDLED_ICONS)
     role_by_extension = dict(EXTENSION_ICON_NAMES)
     expected = {
@@ -208,7 +208,7 @@ def test_extended_file_extension_catalog_bindings_are_correct_and_licensed():
 
 
 def test_native_debugger_toolbar_uses_official_step_icons_and_accessible_buttons():
-    from pynix_gui.ide_icon_parity import ICON_BINDINGS
+    from uyava_gui.ide_icon_parity import ICON_BINDINGS
     names = {selector: name for selector, name, _, _ in ICON_BINDINGS}
     actions = {
         "continue": "run/resume",
@@ -228,7 +228,7 @@ def test_native_debugger_toolbar_uses_official_step_icons_and_accessible_buttons
         assert catalog.resolve(icon_name, dark=True) is not None
 
     source = (Path(__file__).resolve().parents[1] /
-              "pynix_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
+              "uyava_gui" / "ide_workspace_preview.py").read_text(encoding="utf-8")
     assert "control.dataset.pynixDebugAction=action;" in source
     assert "control.setAttribute('aria-label',label);" in source
     assert "control.addEventListener('click',()=>{" in source
@@ -242,7 +242,7 @@ def test_native_debugger_toolbar_uses_official_step_icons_and_accessible_buttons
 
 
 def test_new_ui_interaction_states_are_scoped_and_keyboard_accessible():
-    from pynix_gui.ide_icon_parity import ICON_STATE_STYLE
+    from uyava_gui.ide_icon_parity import ICON_STATE_STYLE
 
     document = "<html><body class='workspace-mode'></body></html>"
     output = apply_new_ui_icons(document)
@@ -264,7 +264,7 @@ def test_new_ui_interaction_states_are_scoped_and_keyboard_accessible():
 
 
 def test_bottom_dock_icons_bind_after_dynamic_controls_mount():
-    from pynix_gui.ide_icon_parity import DOCK_ICON_BINDINGS, ICON_BRIDGE_SCRIPT
+    from uyava_gui.ide_icon_parity import DOCK_ICON_BINDINGS, ICON_BRIDGE_SCRIPT
     names = {selector: (name, replace) for selector, name, replace in DOCK_ICON_BINDINGS}
     assert names[".workspace-mode .pynix-tool-window-toggle"] == ("general/hide", True)
     assert names[".workspace-mode .pynix-tool-window-restore"] == ("toolwindows/messages", False)
@@ -282,7 +282,7 @@ def test_bottom_dock_icons_bind_after_dynamic_controls_mount():
 
 
 def test_perimeter_icon_geometry_has_consistent_scales_without_click_overlays():
-    from pynix_gui.ide_icon_parity import ICON_STATE_STYLE
+    from uyava_gui.ide_icon_parity import ICON_STATE_STYLE
     style = ICON_STATE_STYLE
     for selector in (
         ".workspace-mode .rail > .rail-item > .pynix-jetbrains-icon",
@@ -298,7 +298,7 @@ def test_perimeter_icon_geometry_has_consistent_scales_without_click_overlays():
 
 
 def test_icon_bridge_reapplication_is_idempotent_and_repairs_removed_icons():
-    from pynix_gui.ide_icon_parity import ICON_BRIDGE_SCRIPT
+    from uyava_gui.ide_icon_parity import ICON_BRIDGE_SCRIPT
     document = "<html><body class='workspace-mode'></body></html>"
     first = apply_new_ui_icons(document)
     assert apply_new_ui_icons(first) == first
@@ -312,7 +312,7 @@ def test_icon_bridge_reapplication_is_idempotent_and_repairs_removed_icons():
 
 
 def test_project_tree_icons_are_extension_specific_with_safe_generic_fallback():
-    from pynix_gui.ide_icon_parity import (
+    from uyava_gui.ide_icon_parity import (
         TREE_EXTENSION_BINDINGS, TREE_FILENAME_BINDINGS,
         DYNAMIC_ICON_BINDINGS, ICON_BRIDGE_SCRIPT, EXTENSION_ICON_NAMES,
     )

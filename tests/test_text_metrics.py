@@ -4,9 +4,9 @@
 from types import SimpleNamespace
 import pytest
 
-from pynix_gui import text, row
-from pynix_gui.layout import layout, measure
-from pynix_gui.text_metrics import (
+from uyava_gui import text, row
+from uyava_gui.layout import layout, measure
+from uyava_gui.text_metrics import (
     GUITextExtent, GUITextMetrics, collect_text_requests, snapshot_text_metrics,
 )
 

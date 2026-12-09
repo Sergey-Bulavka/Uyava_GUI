@@ -1,9 +1,9 @@
 """Regression checks for the native V4 menu adapter (portable, no AppKit import)."""
 from pathlib import Path
 
-from pynix_gui.ide_native_menu import MENU_GROUPS, command_ids
+from uyava_gui.ide_native_menu import MENU_GROUPS, command_ids
 from examples import ide_native_v4
-from pynix_gui import ide_workspace_preview
+from uyava_gui import ide_workspace_preview
 
 
 def test_native_menu_commands_are_unique():
@@ -44,13 +44,13 @@ def test_replace_uses_native_command_option_f():
     menu = {command: (key, shift) for _, items in MENU_GROUPS
             for command, _, key, shift in items}
     assert menu["edit.replace"] == ("f", False)
-    source = Path(__import__("pynix_gui.ide_native_menu", fromlist=["__file__"]).__file__).read_text(encoding="utf-8")
+    source = Path(__import__("uyava_gui.ide_native_menu", fromlist=["__file__"]).__file__).read_text(encoding="utf-8")
     assert 'if command == "edit.replace":' in source
     assert "mask |= appkit.NSEventModifierFlagOption" in source
 
 
 def test_native_app_menu_opens_same_separate_settings_window_with_command_comma():
-    from pynix_gui import ide_native_menu
+    from uyava_gui import ide_native_menu
     source = Path(ide_native_menu.__file__).read_text(encoding="utf-8")
     assert 'if command == "ide.settings":' in source
     assert '"window.pynixOpenSettingsWindow?.(\'Editor\');"' in source

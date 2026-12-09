@@ -9,14 +9,14 @@ from types import SimpleNamespace
 
 import pytest
 
-from pynix_gui.ide_problems_window import (
+from uyava_gui.ide_problems_window import (
     PROBLEMS_CSS, PROBLEMS_JS, apply_problems_window,
 )
-from pynix_gui.ide_edge_profile import EDGE_PROFILE_SCRIPT
-from pynix_gui.ide_terminal_dock import TERMINAL_DOCK_JS
-from pynix_gui.ide_workspace_preview import workspace_bootstrap
-from pynix_gui.ide_workspace_session import WorkspaceSession
-from pynix_gui.ide_tooling_diagnostics import Problem, read_diagnostics
+from uyava_gui.ide_edge_profile import EDGE_PROFILE_SCRIPT
+from uyava_gui.ide_terminal_dock import TERMINAL_DOCK_JS
+from uyava_gui.ide_workspace_preview import workspace_bootstrap
+from uyava_gui.ide_workspace_session import WorkspaceSession
+from uyava_gui.ide_tooling_diagnostics import Problem, read_diagnostics
 
 
 def test_problems_is_a_separate_dock_tool_and_not_terminal_buffer():
@@ -101,7 +101,7 @@ def test_diagnostic_severity_from_tooling_is_preserved(monkeypatch,tmp_path):
                  "severity":"warning","start":{"line":3,"column":4}},
                 {"source":"main.pnx","code":"E102","message":"Unknown name",
                  "start":{"line":7,"column":8}}]}
-    monkeypatch.setattr("pynix_gui.ide_tooling_diagnostics.subprocess.run",
+    monkeypatch.setattr("uyava_gui.ide_tooling_diagnostics.subprocess.run",
                         lambda *args,**kwargs: SimpleNamespace(
                             returncode=0,stdout=json.dumps(packet)))
     snapshot=read_diagnostics(tmp_path,interpreter)
@@ -124,7 +124,7 @@ def test_diagnostics_normalizes_absolute_sources_but_ignores_escape(monkeypatch,
                  {"source":str(inner),"code":"E1","message":"Valid"},
                  {"source":str(tmp_path.parent/"outside.pnx"),"code":"E2","message":"Outside"},
                  {"source":"../outside.pnx","code":"E3","message":"Traversal"}]}
-    monkeypatch.setattr("pynix_gui.ide_tooling_diagnostics.subprocess.run",
+    monkeypatch.setattr("uyava_gui.ide_tooling_diagnostics.subprocess.run",
                         lambda *args,**kwargs: SimpleNamespace(
                             returncode=0,stdout=json.dumps(payload)))
     result=read_diagnostics(tmp_path,compiler)

@@ -1,9 +1,9 @@
 """Icon-free native shell contract: no icon painter, preserved real commands."""
 from pathlib import Path
 
-from pynix_gui.ide_iconless_mode import ICONLESS_STYLE, apply_iconless_mode
-from pynix_gui.ide_edge_profile import apply_edge_profile, EDGE_PROFILE_SCRIPT
-from pynix_gui.ide_pycharm_chrome import apply_pycharm_chrome, CHROME_SCRIPT
+from uyava_gui.ide_iconless_mode import ICONLESS_STYLE, apply_iconless_mode
+from uyava_gui.ide_edge_profile import apply_edge_profile, EDGE_PROFILE_SCRIPT
+from uyava_gui.ide_pycharm_chrome import apply_pycharm_chrome, CHROME_SCRIPT
 
 
 def test_iconless_document_style_is_reversible_and_idempotent():

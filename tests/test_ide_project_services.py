@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from pynix_gui.ide_project_services import ProjectServices, ServicesError, _endpoint
+from uyava_gui.ide_project_services import ProjectServices, ServicesError, _endpoint
 
 
 def test_mcp_sse_url_requires_https_outside_loopback():
@@ -113,12 +113,12 @@ def test_mcp_sse_rejects_cross_origin_post_endpoint(monkeypatch, tmp_path):
 
 def test_services_sidebar_and_dock_are_isolated_from_project_and_packages():
     root = Path(__file__).resolve().parents[1]
-    edge = (root / "pynix_gui/ide_edge_profile.py").read_text(encoding="utf-8")
-    dock = (root / "pynix_gui/ide_terminal_dock.py").read_text(encoding="utf-8")
-    chrome = (root / "pynix_gui/ide_pycharm_chrome.py").read_text(encoding="utf-8")
+    edge = (root / "uyava_gui/ide_edge_profile.py").read_text(encoding="utf-8")
+    dock = (root / "uyava_gui/ide_terminal_dock.py").read_text(encoding="utf-8")
+    chrome = (root / "uyava_gui/ide_pycharm_chrome.py").read_text(encoding="utf-8")
     native = (root / "examples/ide_native_v4.py").read_text(encoding="utf-8")
-    workspace = (root / "pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
-    ui = (root / "pynix_gui/ide_services_dock.py").read_text(encoding="utf-8")
+    workspace = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    ui = (root / "uyava_gui/ide_services_dock.py").read_text(encoding="utf-8")
     assert '("Services", "toolwindows/services", "left-bottom", "existing")' in edge
     assert '"Services": "services-window"' in edge
     assert "window.pynixTerminalDock?.toggleServices?.();" in edge
@@ -141,7 +141,7 @@ def test_services_sidebar_and_dock_are_isolated_from_project_and_packages():
 
 
 def test_services_do_not_auto_call_remote_tools():
-    source = (Path(__file__).resolve().parents[1] / "pynix_gui" /
+    source = (Path(__file__).resolve().parents[1] / "uyava_gui" /
               "ide_project_services.py").read_text(encoding="utf-8")
     assert '"method": "initialize"' in source
     assert '"method": "tools/list"' in source
@@ -150,9 +150,9 @@ def test_services_do_not_auto_call_remote_tools():
 
 def test_services_tree_and_options_actions_are_real_not_inert():
     root = Path(__file__).resolve().parents[1]
-    ui = (root / "pynix_gui/ide_services_dock.py").read_text(encoding="utf-8")
-    css = (root / "pynix_gui/ide_pycharm_chrome.py").read_text(encoding="utf-8")
-    backend = (root / "pynix_gui/ide_project_services.py").read_text(encoding="utf-8")
+    ui = (root / "uyava_gui/ide_services_dock.py").read_text(encoding="utf-8")
+    css = (root / "uyava_gui/ide_pycharm_chrome.py").read_text(encoding="utf-8")
+    backend = (root / "uyava_gui/ide_project_services.py").read_text(encoding="utf-8")
     assert 'data-sv="toolbar"' in ui
     assert 'data-sv="optionsMenu"' in ui
     assert 'data-sv="sessionTab"' in ui
@@ -182,7 +182,7 @@ def test_service_profiles_do_not_accept_credentials_or_remote_plaintext(tmp_path
 
 def test_services_header_is_inside_rounded_dock_with_13px_regular_text():
     root = Path(__file__).resolve().parents[1]
-    chrome = (root / "pynix_gui/ide_pycharm_chrome.py").read_text(encoding="utf-8")
+    chrome = (root / "uyava_gui/ide_pycharm_chrome.py").read_text(encoding="utf-8")
     style = chrome.split("/* Services: split-tree tool window")[1].split("</style>")[0]
 
     assert ".workspace-mode .integrated-terminal .pynix-services-pane{" in style
@@ -202,9 +202,9 @@ def test_services_header_is_inside_rounded_dock_with_13px_regular_text():
 
 def test_services_uses_exact_bundled_jetbrains_svg_assets():
     import json
-    from pynix_gui.ide_icon_parity import BUNDLED_ICONS
-    from pynix_gui.ide_jetbrains_icons import JetBrainsIconCatalog
-    from pynix_gui.ide_services_dock import (
+    from uyava_gui.ide_icon_parity import BUNDLED_ICONS
+    from uyava_gui.ide_jetbrains_icons import JetBrainsIconCatalog
+    from uyava_gui.ide_services_dock import (
         SERVICES_JETBRAINS_ICON_NAMES, services_jetbrains_icons_json,
         SERVICES_DOCK_JS,
     )
@@ -249,8 +249,8 @@ def test_services_uses_exact_bundled_jetbrains_svg_assets():
 
 def test_services_jetbrains_icons_keep_native_16px_size_in_mac_theme():
     root = Path(__file__).resolve().parents[1]
-    chrome = (root / "pynix_gui/ide_pycharm_chrome.py").read_text(encoding="utf-8")
-    iconless = (root / "pynix_gui/ide_iconless_mode.py").read_text(encoding="utf-8")
+    chrome = (root / "uyava_gui/ide_pycharm_chrome.py").read_text(encoding="utf-8")
+    iconless = (root / "uyava_gui/ide_iconless_mode.py").read_text(encoding="utf-8")
     assert ".workspace-mode .pynix-services-header button>svg," in chrome
     assert ".workspace-mode .pynix-services-toolbar>button>svg," in chrome
     assert "width:16px!important;height:16px!important" in chrome
@@ -267,9 +267,9 @@ def test_services_jetbrains_icons_keep_native_16px_size_in_mac_theme():
 
 
 def test_services_right_actions_match_pycharm_and_only_appear_on_hover():
-    from pynix_gui.ide_services_dock import SERVICES_JETBRAINS_ICON_NAMES, SERVICES_DOCK_JS
-    from pynix_gui.ide_icon_parity import BUNDLED_ICONS
-    from pynix_gui.ide_jetbrains_icons import JetBrainsIconCatalog
+    from uyava_gui.ide_services_dock import SERVICES_JETBRAINS_ICON_NAMES, SERVICES_DOCK_JS
+    from uyava_gui.ide_icon_parity import BUNDLED_ICONS
+    from uyava_gui.ide_jetbrains_icons import JetBrainsIconCatalog
 
     assert SERVICES_JETBRAINS_ICON_NAMES["refresh"] == "general/locate"
     assert "general/refresh" not in SERVICES_JETBRAINS_ICON_NAMES.values()
@@ -279,7 +279,7 @@ def test_services_right_actions_match_pycharm_and_only_appear_on_hover():
     assert "svRefresh();" in SERVICES_DOCK_JS
 
     root = Path(__file__).resolve().parents[1]
-    css = (root / "pynix_gui/ide_pycharm_chrome.py").read_text(encoding="utf-8")
+    css = (root / "uyava_gui/ide_pycharm_chrome.py").read_text(encoding="utf-8")
     for action in ('refresh', 'options', 'hide'):
         assert 'button[data-sv="' + action + '"]' in css
     assert "opacity:0!important;visibility:hidden!important" in css
@@ -290,7 +290,7 @@ def test_services_right_actions_match_pycharm_and_only_appear_on_hover():
 
 def test_services_options_menu_matches_jetbrains_with_real_actions():
     ui = (Path(__file__).resolve().parents[1] /
-          "pynix_gui/ide_services_dock.py").read_text(encoding="utf-8")
+          "uyava_gui/ide_services_dock.py").read_text(encoding="utf-8")
     for item in (
         "Navigate with Single Click", "Always Select Opened Element",
         "Always Select Active Service", "Show Services Tree",
@@ -317,7 +317,7 @@ def test_services_options_menu_matches_jetbrains_with_real_actions():
 
 def test_services_sidebar_can_be_restored_through_more_tool_windows():
     root = Path(__file__).resolve().parents[1]
-    edge = (root / "pynix_gui/ide_edge_profile.py").read_text(encoding="utf-8")
+    edge = (root / "uyava_gui/ide_edge_profile.py").read_text(encoding="utf-8")
     assert '("Services", "toolwindows/services", "", "services-window")' in edge
     assert "window.addEventListener('pynix:services-pin',syncPin);" in edge
     assert "button.classList.toggle('pynix-services-unpinned',!pinned)" in edge
@@ -326,8 +326,8 @@ def test_services_sidebar_can_be_restored_through_more_tool_windows():
 
 def test_services_option_submenus_can_float_outside_dock():
     root = Path(__file__).resolve().parents[1]
-    css = (root / "pynix_gui/ide_pycharm_chrome.py").read_text(encoding="utf-8")
-    iconless = (root / "pynix_gui/ide_iconless_mode.py").read_text(encoding="utf-8")
+    css = (root / "uyava_gui/ide_pycharm_chrome.py").read_text(encoding="utf-8")
+    iconless = (root / "uyava_gui/ide_iconless_mode.py").read_text(encoding="utf-8")
     assert "position:fixed!important;top:0;left:0;" in css
     assert "overflow:visible!important" in css
     assert ".pynix-services-option-wrap.has-submenu:hover>.pynix-services-submenu" in css
@@ -336,8 +336,8 @@ def test_services_option_submenus_can_float_outside_dock():
 
 def test_services_options_use_original_jetbrains_icons_at_pycharm_visual_sizes():
     root = Path(__file__).resolve().parents[1]
-    chrome = (root / "pynix_gui/ide_pycharm_chrome.py").read_text(encoding="utf-8")
-    iconless = (root / "pynix_gui/ide_iconless_mode.py").read_text(encoding="utf-8")
+    chrome = (root / "uyava_gui/ide_pycharm_chrome.py").read_text(encoding="utf-8")
+    iconless = (root / "uyava_gui/ide_iconless_mode.py").read_text(encoding="utf-8")
     menu = chrome.split("/* JetBrains Services Options is portaled")[1].split(
         "/* Header actions are contextual")[0]
 
@@ -382,11 +382,11 @@ def test_services_options_use_original_jetbrains_icons_at_pycharm_visual_sizes()
 
 
 def test_services_options_checkmarks_use_original_jetbrains_asset():
-    from pynix_gui.ide_services_dock import (
+    from uyava_gui.ide_services_dock import (
         SERVICES_JETBRAINS_ICON_NAMES, SERVICES_DOCK_JS, services_jetbrains_icons_json,
     )
-    from pynix_gui.ide_icon_parity import BUNDLED_ICONS
-    from pynix_gui.ide_jetbrains_icons import JetBrainsIconCatalog
+    from uyava_gui.ide_icon_parity import BUNDLED_ICONS
+    from uyava_gui.ide_jetbrains_icons import JetBrainsIconCatalog
     import json
 
     assert SERVICES_JETBRAINS_ICON_NAMES["checked"] == "actions/checked"
@@ -402,7 +402,7 @@ def test_services_options_checkmarks_use_original_jetbrains_asset():
 
 def test_services_options_labels_remain_13px_with_calibrated_jetbrains_svg_sizes():
     root = Path(__file__).resolve().parents[1]
-    chrome = (root / "pynix_gui/ide_pycharm_chrome.py").read_text(encoding="utf-8")
+    chrome = (root / "uyava_gui/ide_pycharm_chrome.py").read_text(encoding="utf-8")
     full = chrome.split("/* Services: split-tree tool window")[1].split("</style>")[0]
     menu = full.split("/* JetBrains Services Options is portaled")[1].split(
         "/* Header actions are contextual")[0]
@@ -420,8 +420,8 @@ def test_services_options_labels_remain_13px_with_calibrated_jetbrains_svg_sizes
 
 def test_services_tree_shortcut_uses_mac_key_glyphs_not_one_font_fallback_run():
     root = Path(__file__).resolve().parents[1]
-    ui = (root / "pynix_gui/ide_services_dock.py").read_text(encoding="utf-8")
-    chrome = (root / "pynix_gui/ide_pycharm_chrome.py").read_text(encoding="utf-8")
+    ui = (root / "uyava_gui/ide_services_dock.py").read_text(encoding="utf-8")
+    chrome = (root / "uyava_gui/ide_pycharm_chrome.py").read_text(encoding="utf-8")
     menu = chrome.split("/* JetBrains Services Options is portaled")[1].split(
         "/* Header actions are contextual")[0]
 

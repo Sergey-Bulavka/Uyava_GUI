@@ -3,7 +3,7 @@
 
 import pytest
 
-from pynix_gui import (
+from uyava_gui import (
     GUIError,
     GUIRuntime,
     collapsible,
@@ -21,7 +21,7 @@ from pynix_gui import (
     tooltip,
     validate_view,
 )
-from pynix_gui.layout import measure
+from uyava_gui.layout import measure
 
 
 class FakeAdvancedBackend:
@@ -198,7 +198,7 @@ def test_adv01_runtime_delegates_dialog_present_and_dismiss():
 
 
 def test_adv01_dialog_event_maps_survive_main_render_replacement():
-    from pynix_gui.backends import MacOSGUIBackend
+    from uyava_gui.backends import MacOSGUIBackend
 
     backend = MacOSGUIBackend(platform_name="test", appkit=object())
     window = object()

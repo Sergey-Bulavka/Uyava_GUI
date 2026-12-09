@@ -4,8 +4,8 @@
 from types import SimpleNamespace
 
 from examples.ide_shell_showcase import SOURCE, build, dispatch, initial_state, shell_menus
-from pynix_gui.core import validate_view
-from pynix_gui.layout import layout, measure
+from uyava_gui.core import validate_view
+from uyava_gui.layout import layout, measure
 
 
 def assert_shell_valid(scene):

@@ -1,8 +1,8 @@
 # Copyright 2026 Sergii V.Bulavka
 # SPDX-License-Identifier: Apache-2.0
 
-from pynix_gui import column, preferred_size, scroll, text
-from pynix_gui.layout import layout, measure
+from uyava_gui import column, preferred_size, scroll, text
+from uyava_gui.layout import layout, measure
 
 
 def test_scroll_content_uses_viewport_when_only_preferred_width_is_wider():

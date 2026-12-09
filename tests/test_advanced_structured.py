@@ -3,7 +3,7 @@
 
 import pytest
 
-from pynix_gui import (
+from uyava_gui import (
     GUIError,
     GUIEvent,
     table,
@@ -13,8 +13,8 @@ from pynix_gui import (
     tree_node,
     validate_view,
 )
-from pynix_gui.backends import MacOSGUIBackend
-from pynix_gui.layout import measure
+from uyava_gui.backends import MacOSGUIBackend
+from uyava_gui.layout import measure
 
 
 def sample_tree():

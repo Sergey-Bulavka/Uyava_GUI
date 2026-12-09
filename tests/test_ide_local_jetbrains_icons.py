@@ -6,10 +6,10 @@ no copies of closed-source JetBrains resources are committed or fabricated.
 from pathlib import Path
 from zipfile import ZipFile
 
-from pynix_gui.ide_local_jetbrains_icons import (
+from uyava_gui.ide_local_jetbrains_icons import (
     _official_ide_bundles, _validate_svg, original_endpoints_svg,
 )
-from pynix_gui.ide_icon_parity import BUNDLED_ICONS
+from uyava_gui.ide_icon_parity import BUNDLED_ICONS
 
 
 def _bundle(tmp_path: Path, *, dark_only: bool = False) -> tuple[Path, str, str]:

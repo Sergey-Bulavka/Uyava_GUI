@@ -1,7 +1,7 @@
 """Safe project file operations: no data loss or path escape."""
 import pytest
 
-from pynix_gui.ide_workspace_session import WorkspaceError, WorkspaceSession
+from uyava_gui.ide_workspace_session import WorkspaceError, WorkspaceSession
 
 
 def test_create_rename_delete_preserves_document_and_active_tab(tmp_path):
@@ -82,7 +82,7 @@ def test_native_project_create_is_bound_to_workspace_and_updates_file_index():
     from pathlib import Path
     root = Path(__file__).resolve().parents[1]
     native = (root / "examples/ide_native_v4.py").read_text(encoding="utf-8")
-    preview = (root / "pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    preview = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     assert "class ProjectCreateHandler(NSObject)" in native
     assert "doc = session.create_file(relative)" in native
     assert "available_sources.add(relative)" in native
@@ -96,7 +96,7 @@ def test_native_project_rename_delete_guard_core_and_refresh_explorer():
     from pathlib import Path
     root = Path(__file__).resolve().parents[1]
     native = (root / "examples/ide_native_v4.py").read_text(encoding="utf-8")
-    preview = (root / "pynix_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
+    preview = (root / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     assert "class ProjectFileActionHandler(NSObject)" in native
     assert 'core_reader.close_source(source)' in native
     assert 'state["dirty"]' in native

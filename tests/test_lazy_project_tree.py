@@ -5,7 +5,7 @@
 
 from pathlib import Path
 
-from pynix_gui import GUIEvent, validate_view
+from uyava_gui import GUIEvent, validate_view
 from examples.project_explorer import ProjectExplorer
 from examples.real_project_app import _nodes, build, dispatch
 

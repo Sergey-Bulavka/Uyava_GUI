@@ -3,7 +3,7 @@
 
 """Native macOS smoke for GUI-ADV-04 Canvas 2D."""
 
-from zunyite_gui import (
+from uyava_gui import (
     GUIRuntime,
     canvas,
     canvas_clip,
@@ -18,7 +18,7 @@ from zunyite_gui import (
     text,
     theme,
 )
-from zunyite_gui.backends import MacOSGUIBackend
+from uyava_gui.backends import MacOSGUIBackend
 
 
 def make_scene():

@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from pynix_gui.ide_semantic_rename import RenamePlanError, plan_semantic_rename
+from uyava_gui.ide_semantic_rename import RenamePlanError, plan_semantic_rename
 
 
 def _project(tmp_path):
@@ -42,7 +42,7 @@ def test_semantic_rename_updates_only_compiler_verified_cross_file_spans(tmp_pat
         ],
     }
     monkeypatch.setattr(
-        "pynix_gui.ide_semantic_rename.query_navigation",
+        "uyava_gui.ide_semantic_rename.query_navigation",
         lambda *args: payload,
     )
     plan = plan_semantic_rename(tmp_path, tmp_path / "python", "src/main.pnx", 3, 22, "renamed")
@@ -60,7 +60,7 @@ def test_semantic_rename_updates_only_compiler_verified_cross_file_spans(tmp_pat
 def test_semantic_rename_fails_closed_on_incorrect_compiler_offset(tmp_path, monkeypatch):
     main, util = _project(tmp_path)
     monkeypatch.setattr(
-        "pynix_gui.ide_semantic_rename.query_navigation", lambda *args: {
+        "uyava_gui.ide_semantic_rename.query_navigation", lambda *args: {
             "protocol": "pynix-tooling", "version": 1, "kind": "references",
             "definition": {"name": "helper", "source": str(util),
                            "start": {"line": 1}},
@@ -78,7 +78,7 @@ def test_semantic_rename_rejects_keyword_and_outside_project(tmp_path, monkeypat
     outside = tmp_path.parent / "outside.pnx"
     outside.write_text("function external()\n    pass\n", encoding="utf-8")
     monkeypatch.setattr(
-        "pynix_gui.ide_semantic_rename.query_navigation", lambda *args: {
+        "uyava_gui.ide_semantic_rename.query_navigation", lambda *args: {
             "protocol": "pynix-tooling", "version": 1, "kind": "references",
             "definition": {"name": "external", "source": str(outside),
                            "start": {"line": 1}},
