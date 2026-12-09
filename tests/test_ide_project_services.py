@@ -302,7 +302,7 @@ def test_services_options_menu_matches_jetbrains_with_real_actions():
     assert "document.body.appendChild(optionsMenu);" in ui
     assert "optionsMenu.setAttribute('aria-label','Services Options');" in ui
     assert "new CustomEvent('pynix:services-pin'" in ui
-    assert "localStorage.setItem('pynix.services.options'" in ui
+    assert "localStorage.setItem('uyava.services.options'" in ui
     assert "servicesPane.classList.toggle('hide-toolbar'" in ui
     assert "servicesPane.classList.toggle('hide-tree'" in ui
     assert "terminal.style.setProperty('flex-basis'" in ui

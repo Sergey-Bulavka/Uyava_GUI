@@ -6,9 +6,9 @@ Inserted inside the editor workspace scope; no parallel editor state.
 TAB_ADVANCED_JS = r"""
   // Safe, project-scoped session preferences. The in-memory copy still works
   // if WebKit's current document has no localStorage entitlement.
-  const optionsKey='pynix.ide.tabs.v1:'+PROJECT_PATH;
+  const optionsKey='uyava.ide.tabs.v1:'+PROJECT_PATH;
   let savedOptions={};
-  try{savedOptions=JSON.parse(localStorage.getItem(optionsKey)||'{}')||{};}catch(_){}
+  try{savedOptions=JSON.parse((localStorage.getItem(optionsKey)??localStorage.getItem('pynix.ide.tabs.v1:'+PROJECT_PATH))||'{}')||{};}catch(_){}
   const pref={
    compact:savedOptions.compact===true,
    icons:savedOptions.icons!==false,

@@ -487,7 +487,7 @@ EDGE_PROFILE_SCRIPT = r"""<script>
     const syncPin=event=>{
      let pinned=event?.detail?.pinned;
      if(typeof pinned!=='boolean'){
-      try{pinned=localStorage.getItem('pynix.services.unpinned')!=='true';}
+      try{pinned=(localStorage.getItem('uyava.services.unpinned')??localStorage.getItem('pynix.services.unpinned'))!=='true';}
       catch(_){pinned=true;}
      }
      button.classList.toggle('uyava-services-unpinned',!pinned);

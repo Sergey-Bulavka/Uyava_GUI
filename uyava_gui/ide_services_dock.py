@@ -112,24 +112,24 @@ SERVICES_DOCK_JS = r"""
   const svRunStates=new Map();
   let svIncluded=new Set();
   try{
-   const stored=JSON.parse(localStorage.getItem('pynix.services.run-types')||'[]');
+   const stored=JSON.parse((localStorage.getItem('uyava.services.run-types')??localStorage.getItem('pynix.services.run-types'))||'[]');
    if(Array.isArray(stored))for(const id of stored)
     if(['file','run','check'].includes(id))svIncluded.add(id);
   }catch(_){}
   const svNames={file:'Current File',run:'Run Project',check:'Check Project'};
-  const svSave=()=>{try{localStorage.setItem('pynix.services.run-types',JSON.stringify([...svIncluded]));}catch(_){}};
+  const svSave=()=>{try{localStorage.setItem('uyava.services.run-types',JSON.stringify([...svIncluded]));}catch(_){}};
   const svPreferences={
    singleClick:true,alwaysSelectOpened:false,alwaysSelectActive:true,
    showTree:true,doubleClickRun:true,showToolbar:true
   };
   try{
-   const stored=JSON.parse(localStorage.getItem('pynix.services.options')||'{}');
+   const stored=JSON.parse((localStorage.getItem('uyava.services.options')??localStorage.getItem('pynix.services.options'))||'{}');
    if(stored&&typeof stored==='object')
     for(const key of Object.keys(svPreferences))
      if(typeof stored[key]==='boolean')svPreferences[key]=stored[key];
   }catch(_){}
   const svSavePreferences=()=>{
-   try{localStorage.setItem('pynix.services.options',JSON.stringify(svPreferences));}catch(_){}
+   try{localStorage.setItem('uyava.services.options',JSON.stringify(svPreferences));}catch(_){}
   };
   const svApplyPreferences=()=>{
    servicesPane.classList.toggle('hide-tree',!svPreferences.showTree);
@@ -392,11 +392,11 @@ SERVICES_DOCK_JS = r"""
    return row;
   };
   const svIsPinned=()=>{
-   try{return localStorage.getItem('pynix.services.unpinned')!=='true';}
+   try{return (localStorage.getItem('uyava.services.unpinned')??localStorage.getItem('pynix.services.unpinned'))!=='true';}
    catch(_){return true;}
   };
   const svSetPinned=pinned=>{
-   try{localStorage.setItem('pynix.services.unpinned',String(!pinned));}catch(_){}
+   try{localStorage.setItem('uyava.services.unpinned',String(!pinned));}catch(_){}
    window.dispatchEvent(new CustomEvent('pynix:services-pin',{detail:{pinned}}));
   };
   // We only advertise actually supported tool-window mode/placement here.

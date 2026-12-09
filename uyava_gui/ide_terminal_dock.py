@@ -181,7 +181,7 @@ TERMINAL_DOCK_JS = r"""
   let activeId=null,scope='other',serial=0,uyavaBusy=false;
   const uyavaTabs=new Map();let uyavaId=null,uyavaSerial=0,uyavaPending=null,shellCreating=false;
   let defaultShell='zsh';
-  try{defaultShell=localStorage.getItem('pynix.ide.defaultShell')||'zsh';}catch(_){}
+  try{defaultShell=(localStorage.getItem('uyava.ide.defaultShell')??localStorage.getItem('pynix.ide.defaultShell'))||'zsh';}catch(_){}
   if(!['bash','zsh'].includes(defaultShell))defaultShell='zsh';
   const native=(message)=>{
    const handler=window.webkit?.messageHandlers?.uyavaTerminalSession;
@@ -616,7 +616,7 @@ TERMINAL_DOCK_JS = r"""
   };
   const setDefaultShell=shell=>{
    defaultShell=shell;
-   try{localStorage.setItem('pynix.ide.defaultShell',shell);}catch(_){}
+   try{localStorage.setItem('uyava.ide.defaultShell',shell);}catch(_){}
    renderShellMenu();
   };
   const renderShellMenu=(settings=false)=>{

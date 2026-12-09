@@ -48,7 +48,7 @@ def test_all_reference_menu_commands_route_to_real_editor_implementations():
 
 def test_bookmark_sets_persist_and_restore_through_real_open_file_path():
     for expected in (
-        "const optionsKey='pynix.ide.tabs.v1:'+PROJECT_PATH;",
+        "const optionsKey='uyava.ide.tabs.v1:'+PROJECT_PATH;",
         "localStorage.getItem(optionsKey)",
         "localStorage.setItem(optionsKey,JSON.stringify({",
         "files:[...openTabs]",

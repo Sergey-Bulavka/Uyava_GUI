@@ -191,3 +191,24 @@ change the existing path-based project digest; transferring those profiles
 is a separate explicit relocation task, not an implicit identity migration.
 Browser storage keys and transient event names are a separate gate.
 Local acceptance of this commit is OPEN.
+
+
+## WebKit preference keys (HIST-4D.4F.2)
+
+Owner evidence: GUI `6e7aab257514baddb9aed0add6bc60168c395bd3`,
+51 storage contract tests, 993 full GUI tests passed, assets unchanged,
+clean worktree. HIST-4D.4F.1 CLOSED on macOS ARM64.
+
+Five persisted keys in the V4 workspace use canonical uyava prefixes:
+editor tab options/bookmarks (project-scoped), default shell, services
+run types, services options, and services unpinned. Both services pin
+readers use identical precedence. Read old pynix keys only when the
+canonical key is absent (nullish selection, not truthiness); empty or
+malformed canonical data must not revive historical values. Existing
+validation/default behavior is preserved, and mutations write canonical
+keys only. No eager storage copy, deletion or automatic network action.
+No new public API. Transient CustomEvent identifiers are deferred to
+HIST-4D.4G; they are not persistent data. Actual WKWebView origin/storage
+availability and project-path relocation remain explicit manual acceptance
+boundaries; no cross-origin or directory-move migration is claimed.
+Local acceptance OPEN.
