@@ -11,7 +11,7 @@ def test_symbols_adapter_accepts_public_protocol_and_bounds_entries(tmp_path, mo
     interpreter = tmp_path / "python"
     interpreter.write_text("", encoding="utf-8")
     payload = {
-        "protocol": "pynix-tooling", "version": 1, "kind": "symbols",
+        "protocol": "uyava-tooling", "version": 1, "kind": "symbols",
         "symbols": [
             {"name": "helper", "kind": "function"},
             {"name": "Widget", "kind": "class"},

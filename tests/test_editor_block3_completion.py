@@ -64,7 +64,7 @@ def test_project_symbol_completion_uses_public_compiler_protocol():
     native = (ROOT / "examples/ide_native_v4.py").read_text(encoding="utf-8")
     preview = (ROOT / "uyava_gui/ide_workspace_preview.py").read_text(encoding="utf-8")
     assert '"tooling", "symbols", str(root)' in source
-    assert 'payload.get("protocol") != "pynix-tooling"' in source
+    assert 'payload.get("protocol") != "uyava-tooling"' in source
     assert "payload.get(\"version\") != 1" in source
     assert 'controller.addScriptMessageHandler_name_(symbols_handler, "uyavaProjectSymbols")' in native
     assert "window.uyavaProjectSymbolsResult=packet=>" in preview

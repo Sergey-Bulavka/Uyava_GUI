@@ -62,7 +62,7 @@ def plan_semantic_rename(root: Path, compiler_python: Path,
     payload = query_navigation(root, compiler_python, "references", source, line, column)
     if payload.get("error"):
         raise RenamePlanError(str(payload["error"]))
-    if payload.get("protocol") != "pynix-tooling" or payload.get("kind") != "references" or payload.get("version") != 1:
+    if payload.get("protocol") != "uyava-tooling" or payload.get("kind") != "references" or payload.get("version") != 1:
         raise RenamePlanError("Invalid compiler reference protocol")
     definition = payload.get("definition")
     references = payload.get("references")

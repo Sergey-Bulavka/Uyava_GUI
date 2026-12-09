@@ -27,7 +27,7 @@ def test_semantic_rename_updates_only_compiler_verified_cross_file_spans(tmp_pat
     main_start = first.index("util.helper")
     util_start = second.rindex("helper")
     payload = {
-        "protocol": "pynix-tooling", "version": 1, "kind": "references",
+        "protocol": "uyava-tooling", "version": 1, "kind": "references",
         "definition": {
             "name": "helper", "kind": "function", "source": str(util),
             "start": {"line": 1, "column": 1, "offset": 0},
@@ -61,7 +61,7 @@ def test_semantic_rename_fails_closed_on_incorrect_compiler_offset(tmp_path, mon
     main, util = _project(tmp_path)
     monkeypatch.setattr(
         "uyava_gui.ide_semantic_rename.query_navigation", lambda *args: {
-            "protocol": "pynix-tooling", "version": 1, "kind": "references",
+            "protocol": "uyava-tooling", "version": 1, "kind": "references",
             "definition": {"name": "helper", "source": str(util),
                            "start": {"line": 1}},
             "references": [{"source": str(main),
@@ -79,7 +79,7 @@ def test_semantic_rename_rejects_keyword_and_outside_project(tmp_path, monkeypat
     outside.write_text("function external()\n    pass\n", encoding="utf-8")
     monkeypatch.setattr(
         "uyava_gui.ide_semantic_rename.query_navigation", lambda *args: {
-            "protocol": "pynix-tooling", "version": 1, "kind": "references",
+            "protocol": "uyava-tooling", "version": 1, "kind": "references",
             "definition": {"name": "external", "source": str(outside),
                            "start": {"line": 1}},
             "references": [],

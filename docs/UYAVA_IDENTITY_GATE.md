@@ -104,3 +104,26 @@ The Python adapters still require the appropriate Python compiler provider;
 real Uyava-Legacy debugger/tooling integration and migrated IDE Core sources
 are prerequisites for full-stack acceptance. Historical main and all asset
 payloads are preserved. No current native compiler acceptance is inferred.
+
+## GUI legacy provider wire identity (HIST-4D.4E.1)
+
+Owner macOS ARM64 evidence for `cf55a0df71e480df8b09b1043e5847359f25f52d`
+on 2026-12-09: four source-format contract tests and the full GUI regression
+completed successfully, with a clean worktree and diff check. This closes
+the local regression portion of HIST-4D.4D, not live cross-repository acceptance.
+
+Source inspection at Uyava-Legacy `31857e81484793bc6e1b6fe4c821d581f3294d7b`:
+`compiler/tooling.py` emits `uyava-tooling` v1; `compiler/debug_protocol.py`
+and `compiler/debug_worker.py` use `uyava-debug` v1. The existing GUI Python
+subprocess adapters now match these exact wire names. No schema, transport,
+CLI invocation, feature flag, or native compiler compatibility is changed.
+Existing positive fixtures are coordinated; negative tests reject both retired
+wire names and unsupported versions. The separate historical GUI capability
+descriptor is not a provider wire packet and is outside this batch.
+
+Local regression and real-provider integration for this new commit remain OPEN.
+The IDE repository still has `.uny` host sources and `zunyite.toml` at
+`24dc763efa0907a424964a34957ed99e71e93734`; its tooling consumer still
+expects `pynix-tooling`. IDE migration and checkout discovery are separate
+dependent work. Do not run full-stack acceptance or claim native parity
+until these dependencies have been resolved.

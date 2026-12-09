@@ -20,7 +20,7 @@ def read_symbols(project_root: Path, compiler_python: Path, *,
         if completed.returncode:
             return {"error": "Compiler symbol lookup failed", "symbols": []}
         payload = json.loads(completed.stdout)
-        if (not isinstance(payload, dict) or payload.get("protocol") != "pynix-tooling"
+        if (not isinstance(payload, dict) or payload.get("protocol") != "uyava-tooling"
                 or payload.get("version") != 1 or payload.get("kind") != "symbols"
                 or not isinstance(payload.get("symbols"), list)):
             return {"error": "Unexpected compiler symbols protocol", "symbols": []}

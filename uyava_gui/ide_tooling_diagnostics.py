@@ -43,7 +43,7 @@ def read_diagnostics(project_root: Path, compiler_python: Path, *,
         if completed.returncode:
             return DiagnosticSnapshot((), "Compiler tooling returned an error")
         payload = json.loads(completed.stdout)
-        if (not isinstance(payload, dict) or payload.get("protocol") != "pynix-tooling"
+        if (not isinstance(payload, dict) or payload.get("protocol") != "uyava-tooling"
                 or payload.get("version") != 1 or payload.get("kind") != "diagnostics"
                 or not isinstance(payload.get("diagnostics"), list)):
             return DiagnosticSnapshot((), "Unexpected compiler tooling protocol")

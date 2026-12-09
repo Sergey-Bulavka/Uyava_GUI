@@ -48,7 +48,7 @@ class DebugProcessClient:
             try:
                 worker.start()
                 session = uuid4().hex
-                worker.send({"protocol": "pynix-debug", "version": 1,
+                worker.send({"protocol": "uyava-debug", "version": 1,
                              "command": "launch", "session": session, "source": source})
                 response = worker.receive()
                 if response.get("event") != "started":
@@ -73,7 +73,7 @@ class DebugProcessClient:
                               "stepOut", "stack", "variables", "status", "stop"}:
                 raise DebugClientError("Unknown debugger action")
             try:
-                self._worker.send({"protocol": "pynix-debug", "version": 1,
+                self._worker.send({"protocol": "uyava-debug", "version": 1,
                                    "command": action, "session": self._session})
                 result = self._worker.receive()
             except (OSError, ValueError, EOFError):
@@ -106,7 +106,7 @@ class DebugProcessClient:
             if self._worker is None or self._session is None:
                 raise DebugClientError("No active debugger session")
             try:
-                self._worker.send({"protocol": "pynix-debug", "version": 1,
+                self._worker.send({"protocol": "uyava-debug", "version": 1,
                                    "command": "setBreakpoints", "session": self._session,
                                    "breakpoints": normalized})
                 return self._worker.receive()
@@ -214,7 +214,7 @@ class _Worker:
             data = json.loads(line.decode("utf-8"))
         except (UnicodeError, ValueError) as error:
             raise DebugClientError("Invalid debugger response") from error
-        if not isinstance(data, dict) or data.get("protocol") != "pynix-debug" or data.get("version") != 1:
+        if not isinstance(data, dict) or data.get("protocol") != "uyava-debug" or data.get("version") != 1:
             raise DebugClientError("Unexpected debugger protocol")
         return data
 

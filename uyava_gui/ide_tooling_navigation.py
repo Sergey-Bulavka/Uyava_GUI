@@ -41,7 +41,7 @@ def query_navigation(root: Path, python: Path, command: str, source: str,
             return {"error": ("Compiler tooling failed: " + detail) if detail
                     else f"Compiler tooling exited with code {result.returncode}"}
         data = json.loads(result.stdout)
-        if (not isinstance(data, dict) or data.get("protocol") != "pynix-tooling"
+        if (not isinstance(data, dict) or data.get("protocol") != "uyava-tooling"
             or data.get("version") != 1 or data.get("kind") != KINDS[command]):
             return {"error": "Unsupported tooling protocol response"}
         return data

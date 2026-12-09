@@ -35,8 +35,8 @@ def test_worker_reads_multiple_packets_without_losing_prefetched_bytes():
     with os.fdopen(read_fd, "rb", buffering=0) as reader:
         worker.process = SimpleNamespace(stdout=reader)
         packets = [
-            {"protocol": "pynix-debug", "version": 1, "event": "ready"},
-            {"protocol": "pynix-debug", "version": 1, "event": "started"},
+            {"protocol": "uyava-debug", "version": 1, "event": "ready"},
+            {"protocol": "uyava-debug", "version": 1, "event": "started"},
         ]
         try:
             os.write(write_fd, b"".join(json.dumps(p).encode() + b"\n" for p in packets))
@@ -157,7 +157,7 @@ def test_client_transmits_project_breakpoints(tmp_path):
         def send(self, packet):
             self.packet = packet
         def receive(self):
-            return {"protocol": "pynix-debug", "version": 1,
+            return {"protocol": "uyava-debug", "version": 1,
                     "command": "setBreakpoints", "breakpoints": 1}
     client = DebugProcessClient(tmp_path, tmp_path / "python")
     client._worker = Worker()
@@ -228,7 +228,7 @@ def test_client_closes_worker_when_program_finishes_naturally(tmp_path):
         def send(self, packet):
             assert packet["command"] == "stack"
         def receive(self):
-            return {"protocol": "pynix-debug", "version": 1,
+            return {"protocol": "uyava-debug", "version": 1,
                     "command": "stack", "state": "finished"}
         def close(self):
             self.closed = True
@@ -275,7 +275,7 @@ def test_client_does_not_retain_worker_if_program_finishes_during_launch(tmp_pat
             assert packet["command"] == "launch"
 
         def receive(self):
-            return {"protocol": "pynix-debug", "version": 1,
+            return {"protocol": "uyava-debug", "version": 1,
                     "event": "started", "state": "finished", "output": "1"}
 
         def close(self):
@@ -304,7 +304,7 @@ def test_debugger_finished_reply_preserves_final_output_and_releases_worker(tmp_
             assert packet["session"] == "live"
 
         def receive(self):
-            return {"protocol": "pynix-debug", "version": 1,
+            return {"protocol": "uyava-debug", "version": 1,
                     "command": action, "state": "finished",
                     "output": "last line"}
 
@@ -335,7 +335,7 @@ def test_real_debug_worker_pipe_lifecycle_without_private_compiler(tmp_path):
     (package / "debug_worker.py").write_text(
         "import json, sys\n"
         "def send(event):\n"
-        "    sys.stdout.write(json.dumps({'protocol':'pynix-debug','version':1,'event':event})+'\\n')\n"
+        "    sys.stdout.write(json.dumps({'protocol':'uyava-debug','version':1,'event':event})+'\\n')\n"
         "    sys.stdout.flush()\n"
         "send('ready')\n"
         "for line in sys.stdin:\n"
@@ -347,8 +347,8 @@ def test_real_debug_worker_pipe_lifecycle_without_private_compiler(tmp_path):
     worker = _Worker(Path(sys.executable), tmp_path)
     try:
         worker.start()
-        worker.send({"protocol": "pynix-debug", "version": 1, "command": "ping"})
-        worker.send({"protocol": "pynix-debug", "version": 1, "command": "shutdown"})
+        worker.send({"protocol": "uyava-debug", "version": 1, "command": "ping"})
+        worker.send({"protocol": "uyava-debug", "version": 1, "command": "shutdown"})
         assert worker.receive(timeout=3)["event"] == "pong"
         assert worker.receive(timeout=3)["event"] == "exited"
     finally:
@@ -369,16 +369,16 @@ def test_real_debug_worker_pipe_preserves_unicode_and_split_frames(tmp_path):
         "def send(obj):",
         "    data = json.dumps(obj, ensure_ascii=False).encode('utf-8') + bytes([10])",
         "    for i in range(0, len(data), 2): os.write(fd, data[i:i+2])",
-        "send({'protocol':'pynix-debug','version':1,'event':'ready'})",
+        "send({'protocol':'uyava-debug','version':1,'event':'ready'})",
         "for line in sys.stdin.buffer:",
-        "    send({'protocol':'pynix-debug','version':1,'event':'pong','output':'Привіт 🌍'})",
+        "    send({'protocol':'uyava-debug','version':1,'event':'pong','output':'Привіт 🌍'})",
         "    break",
     ])
     (package / "debug_worker.py").write_text(script + "\n", encoding="utf-8")
     worker = _Worker(Path(sys.executable), tmp_path)
     try:
         worker.start()
-        worker.send({"protocol": "pynix-debug", "version": 1, "command": "ping"})
+        worker.send({"protocol": "uyava-debug", "version": 1, "command": "ping"})
         response = worker.receive(timeout=3)
         assert response["event"] == "pong"
         assert response["output"] == "Привіт 🌍"
@@ -405,7 +405,7 @@ def test_native_client_can_query_debugger_status_without_stopping(tmp_path):
         def send(self, packet):
             self.requests.append(packet)
         def receive(self):
-            return {"protocol": "pynix-debug", "version": 1,
+            return {"protocol": "uyava-debug", "version": 1,
                     "command": "status", "state": "running"}
         def close(self):
             raise AssertionError("Polling running debugger must not stop its worker")
@@ -471,9 +471,9 @@ def test_debug_worker_discovers_compiler_outside_user_project(tmp_path):
     (module / "__init__.py").write_text("", encoding="utf-8")
     (module / "debug_worker.py").write_text(
         "import sys, json\n"
-        "print(json.dumps({'protocol':'pynix-debug','version':1,'event':'ready'}),flush=True)\n"
+        "print(json.dumps({'protocol':'uyava-debug','version':1,'event':'ready'}),flush=True)\n"
         "for line in sys.stdin:\n"
-        " print(json.dumps({'protocol':'pynix-debug','version':1,'event':'pong'}),flush=True)\n",
+        " print(json.dumps({'protocol':'uyava-debug','version':1,'event':'pong'}),flush=True)\n",
         encoding="utf-8",
     )
     venv_bin = compiler_root / ".venv" / ("Scripts" if os.name == "nt" else "bin")
@@ -487,7 +487,7 @@ def test_debug_worker_discovers_compiler_outside_user_project(tmp_path):
     worker = _Worker(interpreter, project)
     try:
         worker.start()
-        worker.send({"protocol": "pynix-debug", "version": 1, "command": "ping"})
+        worker.send({"protocol": "uyava-debug", "version": 1, "command": "ping"})
         assert worker.receive()["event"] == "pong"
     finally:
         worker.close()

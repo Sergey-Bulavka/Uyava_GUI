@@ -15,7 +15,7 @@ def test_definition_query_uses_public_compiler_cli(monkeypatch, tmp_path):
     def run(cmd, **kwargs):
         observed.append(cmd)
         return SimpleNamespace(returncode=0, stdout=json.dumps({
-            "protocol":"pynix-tooling","version":1,"kind":"definition",
+            "protocol":"uyava-tooling","version":1,"kind":"definition",
             "definition":{"name":"main","source":"main.uy","start":{"line":1,"column":1}}}))
     monkeypatch.setattr("uyava_gui.ide_tooling_navigation.subprocess.run",run)
     result=query_navigation(tmp_path, exe, "definition", "main.uy", 1, 10)
@@ -37,7 +37,7 @@ def test_reject_bad_navigation_query(tmp_path):
 
 
 def test_navigation_result_has_safe_script_encoding():
-    result={"protocol":"pynix-tooling","version":1,"kind":"definition",
+    result={"protocol":"uyava-tooling","version":1,"kind":"definition",
             "definition":{"name":"</script><script>bad()</script>","source":"main.uy"}}
     html=attach_navigation("<body></body>",result,"definition")
     assert "</script><script>bad()" not in html

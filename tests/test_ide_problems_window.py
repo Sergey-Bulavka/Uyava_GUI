@@ -95,7 +95,7 @@ def test_diagnostic_severity_from_tooling_is_preserved(monkeypatch,tmp_path):
     (tmp_path/"uyava.toml").write_text("[project]\n",encoding="utf-8")
     interpreter=tmp_path/"python"
     interpreter.write_text("",encoding="utf-8")
-    packet={"protocol":"pynix-tooling","version":1,"kind":"diagnostics",
+    packet={"protocol":"uyava-tooling","version":1,"kind":"diagnostics",
             "diagnostics":[
                 {"source":"main.uy","code":"W101","message":"Unused name",
                  "severity":"warning","start":{"line":3,"column":4}},
@@ -119,7 +119,7 @@ def test_diagnostics_normalizes_absolute_sources_but_ignores_escape(monkeypatch,
     inner=tmp_path/"src"/"main.uy"
     inner.parent.mkdir()
     inner.write_text("function main()\n",encoding="utf-8")
-    payload={"protocol":"pynix-tooling","version":1,"kind":"diagnostics",
+    payload={"protocol":"uyava-tooling","version":1,"kind":"diagnostics",
              "diagnostics":[
                  {"source":str(inner),"code":"E1","message":"Valid"},
                  {"source":str(tmp_path.parent/"outside.uy"),"code":"E2","message":"Outside"},

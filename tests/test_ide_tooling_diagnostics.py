@@ -11,7 +11,7 @@ def test_diagnostics_reads_public_tooling_v1(monkeypatch, tmp_path):
     python = tmp_path / "python"
     python.write_text("")
     data = {
-        "protocol": "pynix-tooling", "version": 1, "kind": "diagnostics",
+        "protocol": "uyava-tooling", "version": 1, "kind": "diagnostics",
         "diagnostics": [{"source": "src/main.uy", "code": "E123",
                          "message": "Unknown name", "start": {"line": 3, "column": 5}}]
     }
@@ -57,7 +57,7 @@ def test_tooling_target_is_project_not_manifest(tmp_path, monkeypatch):
     def run(command, **kwargs):
         called.append(command)
         return SimpleNamespace(returncode=0, stdout=json.dumps({
-            "protocol": "pynix-tooling", "version": 1,
+            "protocol": "uyava-tooling", "version": 1,
             "kind": "diagnostics", "diagnostics": []}))
     monkeypatch.setattr("uyava_gui.ide_tooling_diagnostics.subprocess.run", run)
     result = read_diagnostics(tmp_path, executable)
@@ -77,7 +77,7 @@ def test_zunyite_diagnostics_preserves_virtualenv_python_symlink(tmp_path, monke
     def fake_run(command, **kwargs):
         invoked.append(command)
         return SimpleNamespace(returncode=0, stdout=json.dumps({
-            "protocol": "pynix-tooling", "version": 1,
+            "protocol": "uyava-tooling", "version": 1,
             "kind": "diagnostics", "diagnostics": [],
         }))
     monkeypatch.setattr("uyava_gui.ide_tooling_diagnostics.subprocess.run", fake_run)
