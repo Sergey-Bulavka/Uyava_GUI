@@ -357,8 +357,11 @@ def main() -> None:
     parser.add_argument("--nav-source", help="Relative .uy path for navigation")
     parser.add_argument("--nav-line", type=int, default=1)
     parser.add_argument("--nav-column", type=int, default=1)
-    parser.add_argument("--export-webkit-preferences", type=Path,
-                        help="Export existing workspace storage to a new private JSON file and exit")
+    preferences = parser.add_mutually_exclusive_group()
+    preferences.add_argument("--export-webkit-preferences", type=Path,
+                             help="Export existing workspace storage to a new private JSON file and exit")
+    preferences.add_argument("--export-live-webkit-preferences", type=Path,
+                             help="Export storage after loading the actual workspace, then continue")
     args = parser.parse_args()
     if args.export_webkit_preferences is not None:
         from uyava_gui._webkit_preferences_export import export_preferences
@@ -1271,14 +1274,19 @@ def main() -> None:
         "<script>window.addEventListener('load',function(){" +
         editor_font_script(settings_store.read()) +
         "},{once:true});</script></body>", 1)
-    view.loadHTMLString_baseURL_(document, url.URLByDeletingLastPathComponent())
-    # The original content view remains window-owned and resizable.
-    from uyava_gui.ide_native_menu import install_native_workspace_menu
-    menu_dispatcher = install_native_workspace_menu(app, view, AppKit)
-    window.makeKeyAndOrderFront_(None)
-    window.makeFirstResponder_(view)
-    app.activateIgnoringOtherApps_(True)
     try:
+        if args.export_live_webkit_preferences is not None:
+            from uyava_gui._webkit_preferences_export import export_preferences
+            export_preferences(view, url.URLByDeletingLastPathComponent(),
+                               args.export_live_webkit_preferences, document=document)
+        else:
+            view.loadHTMLString_baseURL_(document, url.URLByDeletingLastPathComponent())
+        # The original content view remains window-owned and resizable.
+        from uyava_gui.ide_native_menu import install_native_workspace_menu
+        menu_dispatcher = install_native_workspace_menu(app, view, AppKit)
+        window.makeKeyAndOrderFront_(None)
+        window.makeFirstResponder_(view)
+        app.activateIgnoringOtherApps_(True)
         app.run()
     finally:
         debug_client.close()

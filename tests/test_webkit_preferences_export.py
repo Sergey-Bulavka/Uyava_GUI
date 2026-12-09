@@ -71,3 +71,18 @@ console.log(SNAPSHOT);
     parsed = validate_snapshot(result.stdout)
     assert dict(parsed["entries"]) == dict(list(values.items())[:3])
     assert parsed["otherCount"] == 2
+
+
+def test_live_export_loads_actual_workspace_and_keeps_normal_launch():
+    from pathlib import Path
+    import ast
+
+    root = Path(__file__).resolve().parents[1]
+    source = (root / "examples/ide_native_v4.py").read_text(encoding="utf-8")
+    ast.parse(source)
+    assert 'preferences = parser.add_mutually_exclusive_group()' in source
+    assert 'args.export_live_webkit_preferences, document=document)' in source
+    assert source.index('args.export_live_webkit_preferences, document=document)') < source.index('        app.run()')
+    assert 'view.loadHTMLString_baseURL_(document, url.URLByDeletingLastPathComponent())' in source
+    runner = (root / "scripts/accept_workspace_interactive.sh").read_text(encoding="utf-8")
+    assert '--ide-core "$CORE" --compiler-python "$PYTHON" "$@"' in runner

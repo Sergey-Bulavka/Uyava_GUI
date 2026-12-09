@@ -48,4 +48,4 @@ echo "All changes are restricted to the temporary project above."
 echo
 cd "$ROOT"
 exec bash scripts/run_ide_workspace.sh "$PROJECT" \
-  --ide-core "$CORE" --compiler-python "$PYTHON"
+  --ide-core "$CORE" --compiler-python "$PYTHON" "$@"

@@ -76,9 +76,10 @@ def write_snapshot(path: Path, data: dict) -> None:
         os.fsync(stream.fileno())
 
 
-def export_preferences(view, base_url, output: Path) -> None:
-    # Use the same instantiated workspace view and base URL, but no workspace
-    # scripts, compiler, project or settings writes. Drive the actual run loop.
+def export_preferences(view, base_url, output: Path, *, document: str | None = None) -> None:
+    # The default probe is blank. An explicit document captures the actual
+    # workspace after navigation, without replacing it with a second page.
+    # Drive the same native run loop in both modes.
     from Foundation import NSObject, NSDate, NSRunLoop
 
     result = {}
@@ -103,7 +104,10 @@ def export_preferences(view, base_url, output: Path) -> None:
     delegate = UyavaPreferencesProbeDelegate.alloc().init()
     view.setNavigationDelegate_(delegate)
     try:
-        view.loadHTMLString_baseURL_("<!doctype html><html><body></body></html>", base_url)
+        view.loadHTMLString_baseURL_(
+            "<!doctype html><html><body></body></html>" if document is None else document,
+            base_url,
+        )
         deadline = time.monotonic() + 15
         while not result and time.monotonic() < deadline:
             NSRunLoop.currentRunLoop().runUntilDate_(NSDate.dateWithTimeIntervalSinceNow_(0.05))

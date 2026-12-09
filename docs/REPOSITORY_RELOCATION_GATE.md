@@ -36,3 +36,23 @@ Owner macOS preflight at GUI `eb8bc70625d28e262e0dd23207262f186bd2000a`, IDE `a8
 Use the optional native preview argument `--export-webkit-preferences /path/to/new-private-backup.json` with a new destination in a private directory. It uses the same workspace WKWebView instance and base URL as normal launch, but a blank document without the workspace's mutating startup scripts. It reads only the known current and historical preference keys (including all project-scoped tab keys), records origin/document URL and count of other keys, writes an exclusive mode-0600 JSON backup and exits before starting the compiler or IDE Core. No values are printed. An unavailable store, timeout or existing destination is a failure, not an empty successful export. Unknown keys are counted, not exported. A successful empty result alone does not prove prior storage was empty: compare with the live workspace if there is any doubt. Do not restore or move until actual storage continuity is established. No native WebKit probe acceptance is claimed from Python unit tests.
 
 The preflight and documented checkpoints do not authorize deleting the old checkout, original venv, local user files or WebKit data. Final distribution and manual UI acceptance remain OPEN.
+
+
+## H.2 storage and distribution owner acceptance (2026-12-09)
+
+At GUI `87226bfad34171a7c38eb3ba3eef55ee97745261`: 1013 tests passed,
+both GUI and IDE Python 3.14.4 environments inventoried, wheel/sdist and
+isolated import passed, assets and LICENSE unchanged, clean worktree.
+Blank-document native WebKit export succeeded with zero known entries
+and zero other keys. This does not establish actual workspace storage
+continuity. Manual acceptance remains OPEN.
+
+Use the existing isolated interactive runner with
+`--export-live-webkit-preferences /path/to/new-private-backup.json`.
+The option snapshots the actual workspace document on navigation
+completion, then continues normal interaction without reloading it.
+The blank and live options are mutually exclusive. Compare the saved
+snapshots locally; unknown keys or mismatches require investigation
+before relocation. The live snapshot occurs at startup, not on exit.
+Retain all backups and do not treat an empty snapshot as proof of
+durable storage. No restore or relocation is performed by this mode.
