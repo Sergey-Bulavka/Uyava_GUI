@@ -1,6 +1,6 @@
 # Repository relocation gate — H.2
 
-Status: plan only; no local move, repository rename, settings write or deletion authorized by this document.
+Status: repository and local directory rename PASS; environment recovery and post-move verification OPEN. Full manual UI acceptance deferred by owner. No deletion of backups authorized.
 
 ## Scope and accepted checkpoints
 
@@ -56,3 +56,10 @@ snapshots locally; unknown keys or mismatches require investigation
 before relocation. The live snapshot occurs at startup, not on exit.
 Retain all backups and do not treat an empty snapshot as proof of
 durable storage. No restore or relocation is performed by this mode.
+
+
+## H.3 owner rename acceptance (2026-12-09)
+
+GUI at `8683fae6de26d3eb7a8fa113be27b9d3badb67b2`: 1014 tests passed. Actual workspace opened and live export returned zero known and zero other keys, matching the blank probe's counts. This is startup evidence, not full manual interaction or proof of durable storage. Owner explicitly deferred full manual UI acceptance and prioritized rename.
+
+Both GitHub repositories and local directories renamed successfully: `Uyava_GUI` (ID 1410746101), `Uyava_IDE` (ID 1395581302). IDE HEAD `a8739300d7d54a1260472b40bccad5f17aff1e27`. New origin URLs and exact work-branch remote HEADs verified; clean local trees. Original environments remain inside moved checkouts; do not use their launchers until recreated or verified. Preserve original environments and the existing private backup directory. No settings restore, deletion, main merge or remote CI. Post-relocation environment and storage checks OPEN.
